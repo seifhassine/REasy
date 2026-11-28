@@ -1298,6 +1298,19 @@ class ProjectManager(QDockWidget):
         self.tree_pak.setModel(proxy)
         self.tree_pak.setEditTriggers(QAbstractItemView.NoEditTriggers)
 
+    def current_resource_path(self) -> str:
+        """The resource path of the single file selected in the active browser tab ('' if nothing, several items,
+        or a folder is selected). A PAK path is relative (as ``explicit_mdf_path`` and similar want); a project path
+        is the absolute local file."""
+        if self._active_tab == "pak":
+            paths = self._collect_selected_pak_paths()
+            return paths[0] if len(paths) == 1 else ""
+        if self._active_tab == "proj":
+            index = self.tree_proj.currentIndex()
+            if index.isValid() and not self._index_is_dir(index):
+                return self._index_path(index) or ""
+        return ""
+
     def _collect_selected_pak_paths(self) -> list[str]:
         paths: list[str] = []
         model = self.tree_pak.model()
