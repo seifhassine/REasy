@@ -435,8 +435,8 @@ class MeshViewer(QWidget):
         self.nearby_mdf_button = QToolButton(self.material_panel)
         self.nearby_mdf_button.setText(self.tr("Nearby MDF2…"))
         self.nearby_mdf_button.setToolTip(self.tr(
-            "MDF2 files found near this mesh (by folder layout, or by PAK path), with how many material slots each "
-            "matches. Choosing one previews with it instead of the automatic match."))
+            "MDF2 files found near this mesh (by folder layout, or by PAK path) whose material slots fully match "
+            "this mesh. Choosing one previews with it instead of the automatic match."))
         self.nearby_mdf_button.setPopupMode(QToolButton.InstantPopup)
         nearby_mdf_menu = QMenu(self.nearby_mdf_button)
         nearby_mdf_menu.aboutToShow.connect(self._populate_nearby_mdf_menu)
@@ -624,22 +624,23 @@ class MeshViewer(QWidget):
         menu = self.nearby_mdf_button.menu()
         menu.clear()
         material_names = list(getattr(getattr(self.handler, "mesh", None), "material_names", ()) or ())
-        candidates = list(MeshMaterialResolver.iter_nearby_mdf_paths(self.handler))
-        if not candidates:
-            action = menu.addAction(self.tr("No nearby MDF2 files found"))
-            action.setEnabled(False)
-            return
-        for path in candidates:
-            label = path
+        full_matches: list[str] = []
+        for path in MeshMaterialResolver.iter_nearby_mdf_paths(self.handler):
             try:
                 resolved = MeshMaterialResolver.resolve_mdf_path_for_handler(self.handler, path)
             except Exception:
-                resolved = None
-            if resolved is not None and material_names:
-                matched, total, _missing = material_match_counts(resolved, material_names)
-                label = self.tr("{path}  ({matched}/{total} slots matched)").format(
-                    path=path, matched=matched, total=total)
-            action = menu.addAction(label)
+                continue
+            if resolved is None or not material_names:
+                continue
+            matched, total, missing = material_match_counts(resolved, material_names)
+            if not missing and matched == total:
+                full_matches.append(path)
+        if not full_matches:
+            action = menu.addAction(self.tr("No fully matching nearby MDF2 files found"))
+            action.setEnabled(False)
+            return
+        for path in full_matches:
+            action = menu.addAction(path)
             action.triggered.connect(partial(self._apply_candidate_mdf, path))
 
     def _apply_candidate_mdf(self, path: str) -> None:
