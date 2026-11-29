@@ -812,7 +812,7 @@ class MdfViewer(QWidget):
 	def _refresh_details_for_current_material(self):
 		md = self._current_material()
 		self.parameter_model.set_material(md)
-		self.material_preview.set_surface(None if md is None else surface_profile(md, self._current_file_version()))
+		self.material_preview.refresh()
 		if md is None:
 			self.mmtr_edit.setText("")
 			self.matname_edit.setText("")
@@ -923,7 +923,7 @@ class MdfViewer(QWidget):
 				self._refresh_overview(md)
 			self._refresh_tab(md)
 		if index == self.preview_tab_idx:
-			self.material_preview.set_surface(self._current_material_surface())
+			self.material_preview.refresh()
 
 	def _current_material(self):
 		m = self.handler.mdf

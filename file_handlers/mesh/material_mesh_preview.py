@@ -48,6 +48,7 @@ class MaterialMeshPreview(QWidget):
         self._handler = handler
         self._surface_provider = surface_provider
         self._surface = None
+        self._surface_error = ""
         self._preview_handler = None
         self.viewport = None
         self._materials = None
@@ -58,7 +59,7 @@ class MaterialMeshPreview(QWidget):
         self._available: dict[str, bool] = {}
         self._poll = QTimer(self)
         self._poll.setInterval(_POLL_MS)
-        self._poll.timeout.connect(self._poll_surface)
+        self._poll.timeout.connect(self.refresh)
 
         layout = QVBoxLayout(self)
         layout.setContentsMargins(0, 0, 0, 0)
@@ -84,7 +85,7 @@ class MaterialMeshPreview(QWidget):
 
     def showEvent(self, event):
         super().showEvent(event)
-        self._poll_surface()
+        self.refresh()
         self._poll.start()
 
     def hideEvent(self, event):
@@ -92,6 +93,7 @@ class MaterialMeshPreview(QWidget):
         super().hideEvent(event)
 
     def set_surface(self, surface) -> None:
+        self._surface_error = ""
         self._surface = surface
         self._sync_surface()
 
@@ -103,22 +105,35 @@ class MaterialMeshPreview(QWidget):
         self.cleanup()
         super().closeEvent(event)
 
-    def _sync_surface(self) -> None:
-        if self._material_session is None:
-            return
-        if self._surface == self._material_session.override_surface:
-            return
-        self._material_session.override_surface = self._surface
-        self._material_session.reload()
-
-    def _poll_surface(self) -> None:
+    def refresh(self) -> None:
+        """Re-reads the bound material from ``surface_provider`` (if one was given; a no-op otherwise) and
+        applies it. If the provider raises - e.g. a material mid-edit with a momentarily invalid parameter
+        layout - keeps showing whatever was last bound successfully, with the reason in the status line, rather
+        than blanking the preview on every transient invalid edit."""
         if self._surface_provider is None:
             return
         try:
             surface = self._surface_provider()
-        except Exception:
-            surface = None
+        except Exception as exc:
+            self._surface_error = str(exc)
+            if self.viewport is not None:
+                self.status_label.setText(self._surface_error)
+            return
+        self._surface_error = ""
         self.set_surface(surface)
+
+    def _sync_surface(self) -> None:
+        if self._material_session is None:
+            return
+        session = self._material_session
+        # resolved_mdf is None on a session that has never been reloaded - a just-built one (see _rebuild, which
+        # adds it with start=False) still needs its first reload even when override_surface already matches.
+        if self._surface != session.override_surface or session.resolved_mdf is None:
+            session.override_surface = self._surface
+            session.reload()
+        if self.viewport is not None:
+            # Only when _rebuild() didn't already set an explanatory status of its own (no mesh available, etc).
+            self.status_label.setText(self._surface_error)
 
     def _probe_availability(self) -> None:
         for shape in SHADEREDITOR_SHAPES:
@@ -216,7 +231,7 @@ class MaterialMeshPreview(QWidget):
         self.shader_preview.shading_shown.connect(self.viewport.set_shading_controls)
         self.viewport.set_shading_controls(self.shader_preview.shading())
         self._body.addWidget(self.shader_preview)
-        self._material_session.reload()
+        self._sync_surface()
 
     @contextmanager
     def _blocked_combo(self):
