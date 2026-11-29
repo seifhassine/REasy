@@ -233,26 +233,25 @@ def shadereditor_mesh_candidates(game: str) -> dict[str, tuple[str, ...]]:
     }
 
 
-def resolve_shadereditor_mesh(handler, shape: str) -> "MeshFile | None":
-    """Reads the RE Engine's own ``shape`` preview mesh (see ``SHADEREDITOR_SHAPES``) for ``handler``'s game.
+def shadereditor_mesh_handler(handler, shape: str) -> "MeshHandler | None":
+    """Opens the RE Engine's own ``shape`` preview mesh (see ``SHADEREDITOR_SHAPES``) for ``handler``'s game, as a
+    ready ``MeshHandler`` (same resource context, same app) for its own resolution and rendering code to use.
 
     ``None`` when the game has no registered mesh profile, or none of its candidate paths resolve (not in the
     project, and not in the configured PAKs) or parse."""
-    from .mesh_file import MeshFile
+    from .mesh_handler import MeshHandler
 
-    game = str(getattr(handler, "game_version", "") or getattr(resource_context_for_handler(handler), "game", ""))
+    context = resource_context_for_handler(handler)
+    game = str(getattr(handler, "game_version", "") or getattr(context, "game", ""))
     for path in shadereditor_mesh_candidates(game).get(shape, ()):
         resolved = MeshMaterialResolver._resolve_resource(handler, path)
         if resolved is None:
             continue
         actual_path, data = resolved
-        version = resource_version_from_path(actual_path, "mesh")
-        if version is None:
-            continue
         try:
-            mesh = MeshFile()
-            if mesh.read(data, file_version=version):
-                return mesh
+            return MeshHandler.from_bytes(
+                actual_path, data, app=getattr(handler, "app", None), resource_context=context, game_version=game,
+            )
         except Exception:
             continue
     return None

@@ -82,6 +82,7 @@ class MeshMaterialSession(QObject):
         resource_scope: str | None = None,
         texture_quality: str = DEFAULT_TEXTURE_QUALITY,
         parse_in_subprocess: bool = True,
+        override_surface=None,
         resource_cache: MutableMapping[
             tuple[bool, str], tuple[str, bytes] | None
         ] | None = None,
@@ -94,6 +95,10 @@ class MeshMaterialSession(QObject):
         self.forced_flags = forced_flags
         self.mdf_material = mdf_material
         self.material_scope = material_scope
+        # When set, every one of the handler's mesh material names is bound to this surface directly - no MDF is
+        # read or resolved. For a small preview mesh (see shadereditor_mesh_candidates) shown with one material
+        # someone is editing, not yet necessarily saved to any MDF on disk.
+        self.override_surface = override_surface
         self.resource_scope = (
             str(getattr(handler, "filepath", "") or "")
             if resource_scope is None
@@ -129,12 +134,23 @@ class MeshMaterialSession(QObject):
         self._previews.clear()
         self._refresh_cache_scope()
         self._resolved_once = True
-        self.resolved_mdf, self.bindings = MeshMaterialResolver.resolve_for_handler(
-            self.handler,
-            explicit_mdf_path=self.explicit_mdf_path,
-            parse_in_subprocess=self.parse_in_subprocess,
-            mdf_material=self.mdf_material,
-        )
+        if self.override_surface is not None:
+            names = list(getattr(getattr(self.handler, "mesh", None), "material_names", []) or [])
+            surface = self.override_surface
+            self.resolved_mdf = ResolvedMdf(path="", surfaces=dict.fromkeys(names, surface))
+            self.bindings = [
+                MeshMaterialBinding(mesh_material_name=name, mdf_material_name=surface.material_name,
+                                    texture_type=surface.texture_type, texture_path=surface.texture_path,
+                                    surface=surface, status="Resolved MDF")
+                for name in names
+            ]
+        else:
+            self.resolved_mdf, self.bindings = MeshMaterialResolver.resolve_for_handler(
+                self.handler,
+                explicit_mdf_path=self.explicit_mdf_path,
+                parse_in_subprocess=self.parse_in_subprocess,
+                mdf_material=self.mdf_material,
+            )
         self.profiles = {
             self.material_key(binding.mesh_material_name): _forced(binding.surface, self.forced_flags)
             for binding in self.bindings
