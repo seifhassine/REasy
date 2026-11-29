@@ -140,10 +140,20 @@ class MdfViewer(QWidget):
 		self.meshlet_check.stateChanged.connect(self._on_meshlet_changed)
 		head.addWidget(self.meshlet_check)
 		head.addStretch(1)
+		# Rarely touched once set, and the floating panel it replaced could overlap the viewport's own FPS/
+		# quality panel - collapsed by default like mesh_viewer.py's own Textures/Mesh data toggles, not a
+		# permanent fixture beside the material list.
+		self.shading_toggle_btn = tool_button(
+			"palette", self.tr("Shading mode and light intensity for the preview."),
+			self._toggle_shading_panel, text=self.tr("Shading"), parent=self,
+		)
+		self.shading_toggle_btn.setCheckable(True)
+		head.addWidget(self.shading_toggle_btn)
 		layout.addWidget(header)
 
 		splitter = QSplitter()
 		splitter.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Expanding)
+		self._main_splitter = splitter
 		body = QVBoxLayout()
 		body.setContentsMargins(6, 6, 6, 6)
 		body.addWidget(splitter)
@@ -157,6 +167,7 @@ class MdfViewer(QWidget):
 		left_v = QVBoxLayout(left_panel)
 		left_v.setContentsMargins(0, 0, 0, 0)
 		left_v.setSpacing(0)
+		self.material_preview.shading_container.setVisible(False)
 		left_v.addWidget(self.material_preview.shading_container)
 		toolbar_strip, toolbar = editor_strip("header", margins=(4, 3, 4, 3), spacing=2)
 		self.filter_edit = search_field(QLineEdit())
@@ -210,12 +221,14 @@ class MdfViewer(QWidget):
 		left_column.addWidget(left_panel)
 		left_column.setStretchFactor(0, 2)
 		left_column.setStretchFactor(1, 3)
+		left_column.setSizes([280, 420])
 		splitter.addWidget(left_column)
 
 		self.tabs = QTabWidget()
 		splitter.addWidget(self.tabs)
 		splitter.setStretchFactor(0, 1)
 		splitter.setStretchFactor(1, 2)
+		splitter.setSizes([420, 900])
 
 		self._texture_completer = TexturePathCompleter(self.handler, self)
 		self.material_graph = MdfMaterialGraph(texture_completer=self._texture_completer)
@@ -467,6 +480,12 @@ class MdfViewer(QWidget):
 			m.header.meshlet_material = enabled
 			self.modified = True
 		self._label_byte_2()
+
+	def _toggle_shading_panel(self, visible: bool) -> None:
+		self.material_preview.shading_container.setVisible(visible)
+		self.shading_toggle_btn.setToolTip(
+			self.tr("Hide shading mode and light intensity.") if visible else
+			self.tr("Shading mode and light intensity for the preview."))
 
 	def _refresh_material_row(self, r: int):
 		m = self.handler.mdf
