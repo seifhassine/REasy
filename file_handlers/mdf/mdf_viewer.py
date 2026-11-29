@@ -235,7 +235,7 @@ class MdfViewer(QWidget):
 		# A setSizes() call made before the widget's first real layout pass is replaced by Qt's own sizeHint-driven
 		# default once it's actually shown, regardless of what was requested here - deferred to the next event
 		# loop tick (after that first layout has settled), the same ratio is reliably honored.
-		call_later(self, 0, lambda: splitter.setSizes([270, 1130]))
+		call_later(self, 0, lambda: splitter.setSizes([375, 1130]))
 
 		self._texture_completer = TexturePathCompleter(self.handler, self)
 		self.material_graph = MdfMaterialGraph(texture_completer=self._texture_completer)
