@@ -200,19 +200,20 @@ class MdfViewer(QWidget):
 
 		self.tabs = QTabWidget()
 		splitter.addWidget(self.tabs)
+		# Kept beside the tabs, not inside them: a live preview of the material being edited should stay visible
+		# whichever of Material Graph/Overview/Textures/Parameters/etc the user is looking at, the way a familiar
+		# material editor's own preview window does.
+		self.material_preview = MaterialMeshPreview(self.handler, self._current_material_surface, self)
+		splitter.addWidget(self.material_preview)
 		splitter.setStretchFactor(0, 1)
 		splitter.setStretchFactor(1, 3)
+		splitter.setStretchFactor(2, 2)
 
 		self._texture_completer = TexturePathCompleter(self.handler, self)
 		self.material_graph = MdfMaterialGraph(texture_completer=self._texture_completer)
 		self.material_graph.material_changed.connect(self._on_graph_material_changed)
 		self.material_graph_tab_idx = self.tabs.addTab(
 			self.material_graph, self.tr("Material Graph")
-		)
-
-		self.material_preview = MaterialMeshPreview(self.handler, self._current_material_surface, self)
-		self.preview_tab_idx = self.tabs.addTab(
-			self.material_preview, self.tr("Preview")
 		)
 
 		overview = QWidget()
@@ -922,8 +923,6 @@ class MdfViewer(QWidget):
 			if index == self.overview_tab_idx:
 				self._refresh_overview(md)
 			self._refresh_tab(md)
-		if index == self.preview_tab_idx:
-			self.material_preview.refresh()
 
 	def _current_material(self):
 		m = self.handler.mdf
