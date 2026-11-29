@@ -12,6 +12,8 @@ from PySide6.QtWidgets import (
 lazy from PySide6.QtGui import QPixmap
 from PySide6.QtCore import QT_TRANSLATE_NOOP, Qt, Signal
 lazy from file_handlers.mesh.material_resolver import MeshMaterialResolver
+lazy from file_handlers.mesh.material_resolver import surface_profile
+lazy from file_handlers.mesh.material_mesh_preview import MaterialMeshPreview
 lazy from file_handlers.mmtr.material_context import MaterialInstanceContext
 lazy from file_handlers.mmtr.material_family import bind_drawn_master, drawn_master, parsed_master
 lazy from file_handlers.mmtr.material_usage import native_input_usage
@@ -206,6 +208,11 @@ class MdfViewer(QWidget):
 		self.material_graph.material_changed.connect(self._on_graph_material_changed)
 		self.material_graph_tab_idx = self.tabs.addTab(
 			self.material_graph, self.tr("Material Graph")
+		)
+
+		self.material_preview = MaterialMeshPreview(self.handler, self._current_material_surface, self)
+		self.preview_tab_idx = self.tabs.addTab(
+			self.material_preview, self.tr("Preview")
 		)
 
 		overview = QWidget()
@@ -805,6 +812,7 @@ class MdfViewer(QWidget):
 	def _refresh_details_for_current_material(self):
 		md = self._current_material()
 		self.parameter_model.set_material(md)
+		self.material_preview.set_surface(None if md is None else surface_profile(md, self._current_file_version()))
 		if md is None:
 			self.mmtr_edit.setText("")
 			self.matname_edit.setText("")
@@ -914,12 +922,20 @@ class MdfViewer(QWidget):
 			if index == self.overview_tab_idx:
 				self._refresh_overview(md)
 			self._refresh_tab(md)
+		if index == self.preview_tab_idx:
+			self.material_preview.set_surface(self._current_material_surface())
 
 	def _current_material(self):
 		m = self.handler.mdf
 		if m and 0 <= self._current_index < len(m.materials):
 			return m.materials[self._current_index]
 		return None
+
+	def _current_material_surface(self):
+		"""For MaterialMeshPreview's ``surface_provider``: a fresh read of whichever material is selected right
+		now, so edits anywhere in this editor reach the preview without this editor calling into it directly."""
+		md = self._current_material()
+		return None if md is None else surface_profile(md, self._current_file_version())
 
 	def _material_edited(self, md, *, textures=False):
 		self._refresh_material_row(self._current_index)
@@ -1056,6 +1072,7 @@ class MdfViewer(QWidget):
 
 	def cleanup(self):
 		self._master_jobs.close()
+		self.material_preview.cleanup()
 
 	def _master_error(self, error) -> str:
 		return self.tr("Could not resolve the compiled master material: {error}").format(error=error)
