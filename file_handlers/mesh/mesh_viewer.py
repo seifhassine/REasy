@@ -2532,6 +2532,12 @@ class MeshViewer(QWidget):
         self.texture_preview.setToolTip(binding.resolved_texture_path)
 
 
+def simple_mesh_viewport(mesh, *, use_vertex_colors: bool = False) -> "_MeshViewport":
+    """A standalone ``_MeshViewport`` with no settings persistence, for a small preview outside the full mesh
+    editor (e.g. a material editor's own preview panel)."""
+    return _MeshViewport(mesh, None, use_vertex_colors=use_vertex_colors)
+
+
 class _MeshViewport(ScenePreviewWidget):
     geometry_changed = Signal(object)
     camera_changed = Signal(str, bool)
