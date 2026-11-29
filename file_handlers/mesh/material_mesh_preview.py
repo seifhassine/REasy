@@ -135,6 +135,17 @@ class MaterialMeshPreview(QWidget):
             # Only when _rebuild() didn't already set an explanatory status of its own (no mesh available, etc).
             self.status_label.setText(self._surface_error)
 
+    def _on_material_reset(self) -> None:
+        """``session.reset`` fires on every reload, including the session's very first one - which happens after
+        MaterialShaderControls already activated LitPreview once (gathering with no binding yet, since the
+        session had not been reloaded; see _rebuild), leaving it stuck refusing Game lighting/G-buffer with that
+        stale failure. Mirrors MeshViewer's own ``_on_material_reset`` to recover from that the same way: re-gather
+        now that bindings are real, then let the shader controls drop the now-stale refusal and retry the mode
+        the user actually wants."""
+        self.lit_preview.scene_changed()
+        self.shader_preview.retry()
+        self.textures_preview.scene_changed()
+
     def _probe_availability(self) -> None:
         for shape in SHADEREDITOR_SHAPES:
             try:
@@ -208,6 +219,7 @@ class MaterialMeshPreview(QWidget):
         self._material_session = MeshMaterialSession(
             self._preview_handler, override_surface=self._surface, parse_in_subprocess=False, parent=self._materials,
         )
+        self._material_session.reset.connect(self._on_material_reset)
         self._materials.add("preview", self._material_session, start=False)
         self.lit_preview = LitPreview(self._preview_handler, self._material_session,
                                       lambda: self.viewport.inspection, self)
