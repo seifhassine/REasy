@@ -33,7 +33,8 @@ lazy from ui.mdf_template_export_dialog import MdfTemplateExportDialog
 lazy from ui.mdf_template_manager_dialog import MdfTemplateManagerDialog
 lazy from ui.icons import line_icon
 lazy from ui.styles import current_colors, set_style_role
-lazy from ui.editor_widgets import editor_strip, search_field, styled_label, tool_button
+lazy from ui.editor_widgets import editor_strip, search_field, styled_label, tool_button, toolbar_separator
+lazy from ui.qt_timers import call_later
 lazy from .material_graph import MdfMaterialGraph, layer_color_channel, pick_parameter_color
 lazy from .parameter_model import MdfParameterModel
 lazy from .texture_list import MdfTextureList
@@ -161,7 +162,10 @@ class MdfViewer(QWidget):
 
 		# Built first: left_panel below adds this preview's shading_container above its own material list, the
 		# way a familiar material editor stacks its preview viewport over the selected asset's detail panel.
-		self.material_preview = MaterialMeshPreview(self.handler, self._current_material_surface, self)
+		self.material_preview = MaterialMeshPreview(
+			self.handler, self._current_material_surface,
+			mdf_surfaces_provider=self._current_mdf_surfaces, parent=self,
+		)
 
 		left_panel = QWidget()
 		left_v = QVBoxLayout(left_panel)
@@ -228,7 +232,10 @@ class MdfViewer(QWidget):
 		splitter.addWidget(self.tabs)
 		splitter.setStretchFactor(0, 1)
 		splitter.setStretchFactor(1, 2)
-		splitter.setSizes([420, 900])
+		# A setSizes() call made before the widget's first real layout pass is replaced by Qt's own sizeHint-driven
+		# default once it's actually shown, regardless of what was requested here - deferred to the next event
+		# loop tick (after that first layout has settled), the same ratio is reliably honored.
+		call_later(self, 0, lambda: splitter.setSizes([270, 1130]))
 
 		self._texture_completer = TexturePathCompleter(self.handler, self)
 		self.material_graph = MdfMaterialGraph(texture_completer=self._texture_completer)
@@ -962,6 +969,15 @@ class MdfViewer(QWidget):
 		now, so edits anywhere in this editor reach the preview without this editor calling into it directly."""
 		md = self._current_material()
 		return None if md is None else surface_profile(md, self._current_file_version())
+
+	def _current_mdf_surfaces(self):
+		"""For MaterialMeshPreview's ``mdf_surfaces_provider``: every material in this MDF2 right now, keyed by
+		name, for its "Whole MDF2" toggle."""
+		m = self.handler.mdf
+		if not m:
+			return {}
+		version = self._current_file_version()
+		return {md.header.mat_name: surface_profile(md, version) for md in m.materials}
 
 	def _material_edited(self, md, *, textures=False):
 		self._refresh_material_row(self._current_index)

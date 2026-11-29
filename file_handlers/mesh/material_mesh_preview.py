@@ -5,11 +5,16 @@ Shaped after a familiar material-editor preview: a compact render area with a ro
 docked at its bottom-right corner (the last of which previews with whatever mesh is currently selected in the
 project browser instead of one of the RE Engine's own basic shapes), and - laid out by the host editor, not by
 this widget - a persistent ``shading_container`` holding the shading-mode/light-intensity controls, meant to sit
-beside the host's own material list rather than float over the render area."""
+beside the host's own material list rather than float over the render area.
+
+A "Whole MDF2" toggle (off by default) switches from previewing just the material being edited - bound to every
+material slot on the preview mesh - to previewing the host's whole in-memory MDF2, matching the preview mesh's own
+material slot names against it, so a mesh with several slots (typically a "custom" one picked in the project
+browser) shows every one of its materials together rather than a single material repeated everywhere."""
 
 from __future__ import annotations
 
-from contextlib import contextmanager
+from contextlib import contextmanager, suppress
 from functools import partial
 from typing import Callable
 
@@ -17,7 +22,7 @@ from PySide6.QtCore import QT_TRANSLATE_NOOP, Qt, QTimer
 from PySide6.QtWidgets import QButtonGroup, QFrame, QGroupBox, QHBoxLayout, QMessageBox, QToolButton, QVBoxLayout, QWidget
 
 from ui.asset_families import resource_extension
-from ui.editor_widgets import styled_label, tool_button
+from ui.editor_widgets import styled_label, tool_button, toolbar_separator
 from ui.scene.viewport_overlay import overlay_panel_stylesheet
 
 from .lit_preview import LitPreview
@@ -50,13 +55,24 @@ class MaterialMeshPreview(QWidget):
     on the dataclass it returns, not a file read) - e.g. ``lambda: surface_profile(current_material(), version())``
     - so edits made anywhere in the host editor reach the preview with no further wiring. Call ``set_surface``
     directly instead (e.g. right after the user picks a different material, for instant feedback) when no
-    provider is given, or to force an update between polls; either way, ``None`` clears the preview."""
+    provider is given, or to force an update between polls; either way, ``None`` clears the preview.
 
-    def __init__(self, handler, surface_provider: Callable[[], object | None] | None = None, parent=None):
+    ``mdf_surfaces_provider``, when given, is polled the same way while the "Whole MDF2" toggle is on - e.g.
+    ``lambda: {m.header.mat_name: surface_profile(m, version()) for m in mdf.materials}`` - one surface per
+    material in the host's MDF2, keyed by name. Omit it (or leave it ``None``) where the host has no such
+    concept (e.g. a single-material editor); the toggle is then disabled."""
+
+    def __init__(
+        self, handler, surface_provider: Callable[[], object | None] | None = None, *,
+        mdf_surfaces_provider: Callable[[], dict[str, object]] | None = None, parent=None,
+    ):
         super().__init__(parent)
         self.setObjectName("materialMeshPreview")
         self._handler = handler
         self._surface_provider = surface_provider
+        self._mdf_surfaces_provider = mdf_surfaces_provider
+        self._whole_mdf2 = False
+        self._surfaces: dict[str, object] = {}
         self._surface = None
         self._surface_error = ""
         self._preview_handler = None
@@ -71,6 +87,7 @@ class MaterialMeshPreview(QWidget):
         self._available: dict[str, bool] = {}
         self._shape_buttons: dict[str, QToolButton] = {}
         self._shape_group: QButtonGroup | None = None
+        self._whole_mdf2_button: QToolButton | None = None
         self._poll = QTimer(self)
         self._poll.setInterval(_POLL_MS)
         self._poll.timeout.connect(self.refresh)
@@ -119,31 +136,46 @@ class MaterialMeshPreview(QWidget):
         super().closeEvent(event)
 
     def refresh(self) -> None:
-        """Re-reads the bound material from ``surface_provider`` (if one was given; a no-op otherwise) and
-        applies it. If the provider raises - e.g. a material mid-edit with a momentarily invalid parameter
-        layout - keeps showing whatever was last bound successfully, with the reason in the status line, rather
-        than blanking the preview on every transient invalid edit."""
-        if self._surface_provider is None:
+        """Re-reads whichever provider is active right now - ``mdf_surfaces_provider`` while the "Whole MDF2"
+        toggle is on, ``surface_provider`` otherwise - and applies it. If the provider raises - e.g. a material
+        mid-edit with a momentarily invalid parameter layout - keeps showing whatever was last bound
+        successfully, with the reason in the status line, rather than blanking the preview on every transient
+        invalid edit."""
+        provider = self._mdf_surfaces_provider if self._whole_mdf2 else self._surface_provider
+        if provider is None:
             return
         try:
-            surface = self._surface_provider()
+            value = provider()
         except Exception as exc:
             self._surface_error = str(exc)
             if self.viewport is not None:
                 self.status_label.setText(self._surface_error)
             return
         self._surface_error = ""
-        self.set_surface(surface)
+        if self._whole_mdf2:
+            self._surfaces = value or {}
+            self._sync_surface()
+        else:
+            self.set_surface(value)
 
     def _sync_surface(self) -> None:
         if self._material_session is None:
             return
         session = self._material_session
         # resolved_mdf is None on a session that has never been reloaded - a just-built one (see _rebuild, which
-        # adds it with start=False) still needs its first reload even when override_surface already matches.
-        if self._surface != session.override_surface or session.resolved_mdf is None:
-            session.override_surface = self._surface
-            session.reload()
+        # adds it with start=False) still needs its first reload even when the desired state already matches.
+        if self._whole_mdf2:
+            if (session.override_surfaces != self._surfaces or session.override_surface is not None
+                    or session.resolved_mdf is None):
+                session.override_surface = None
+                session.override_surfaces = self._surfaces
+                session.reload()
+        else:
+            if (self._surface != session.override_surface or session.override_surfaces is not None
+                    or session.resolved_mdf is None):
+                session.override_surfaces = None
+                session.override_surface = self._surface
+                session.reload()
         if self.viewport is not None:
             # Only when _rebuild() didn't already set an explanatory status of its own (no mesh available, etc).
             self.status_label.setText(self._surface_error)
@@ -197,6 +229,49 @@ class MaterialMeshPreview(QWidget):
         if self._shape_group is not None:
             self._shape_group.blockSignals(False)
 
+    # -- "Whole MDF2" toggle -----------------------------------------------------------------------------------
+
+    def _toggle_whole_mdf2(self, checked: bool) -> None:
+        if checked and not self._confirm_whole_mdf2():
+            if self._whole_mdf2_button is not None:
+                self._whole_mdf2_button.blockSignals(True)
+                self._whole_mdf2_button.setChecked(False)
+                self._whole_mdf2_button.blockSignals(False)
+            return
+        self._whole_mdf2 = checked
+        if checked and self._mdf_surfaces_provider is not None:
+            try:
+                self._surfaces = self._mdf_surfaces_provider() or {}
+                self._surface_error = ""
+            except Exception as exc:
+                self._surface_error = str(exc)
+        self._sync_surface()
+
+    def _confirm_whole_mdf2(self) -> bool:
+        """Asked right as the user turns the toggle on - never again on a later shape switch while it stays on,
+        the way ``_use_custom_mesh`` only warns about a mismatch at the moment of choosing a mesh."""
+        if self._mdf_surfaces_provider is None:
+            return False
+        try:
+            surfaces = self._mdf_surfaces_provider() or {}
+        except Exception:
+            surfaces = {}
+        mesh_names = list(getattr(getattr(self._preview_handler, "mesh", None), "material_names", []) or [])
+        missing = [name for name in mesh_names if name not in surfaces]
+        if not mesh_names or not missing:
+            return True
+        shown = "\n".join(missing[:10])
+        if len(missing) > 10:
+            shown += "\n" + self.tr("…and {more} more").format(more=len(missing) - 10)
+        return QMessageBox.question(
+            self, self.tr("Preview Whole MDF2"),
+            self.tr(
+                "{missing} of this preview mesh's {total} material slots have no matching material in this "
+                "MDF2 (by name) and will show as unresolved:\n{names}\n\nPreview anyway?"
+            ).format(missing=len(missing), total=len(mesh_names), names=shown),
+            QMessageBox.Yes | QMessageBox.No, QMessageBox.Yes,
+        ) == QMessageBox.Yes
+
     # -- body (viewport + overlays) ----------------------------------------------------------------------------
 
     def _clear_body(self) -> None:
@@ -213,6 +288,7 @@ class MaterialMeshPreview(QWidget):
         self.lit_preview = self.textures_preview = self.shader_preview = None
         self._shape_buttons = {}
         self._shape_group = None
+        self._whole_mdf2_button = None
         self._clear_shading_container()
         while self._body.count():
             item = self._body.takeAt(0)
@@ -277,6 +353,11 @@ class MaterialMeshPreview(QWidget):
         self._build_shading_controls()
         self._build_shape_bar()
         self.viewport.set_shading_controls(self.shader_preview.shading())
+        if self._whole_mdf2 and self._mdf_surfaces_provider is not None:
+            # Best-effort immediacy after a shape switch; if this raises, the next poll tick (refresh()) will
+            # surface the error through the status line instead of this silently falling back to stale data.
+            with suppress(Exception):
+                self._surfaces = self._mdf_surfaces_provider() or {}
         self._sync_surface()
 
     # -- shading-mode/light-intensity controls, laid out by the host editor beside its material list ------------
@@ -331,6 +412,21 @@ class MaterialMeshPreview(QWidget):
         self._shape_buttons[_CUSTOM] = custom_button
         self._shape_group = group
         self._sync_shape_buttons()
+        row.addWidget(toolbar_separator(16))
+        self._whole_mdf2_button = tool_button(
+            "layers",
+            self.tr("Preview the whole MDF2 (every material slot) instead of just the material being edited."),
+            parent=bar,
+        )
+        self._whole_mdf2_button.setCheckable(True)
+        self._whole_mdf2_button.setEnabled(self._mdf_surfaces_provider is not None)
+        if self._mdf_surfaces_provider is None:
+            self._whole_mdf2_button.setToolTip(self.tr("Not available for this editor."))
+        self._whole_mdf2_button.blockSignals(True)
+        self._whole_mdf2_button.setChecked(self._whole_mdf2)
+        self._whole_mdf2_button.blockSignals(False)
+        self._whole_mdf2_button.toggled.connect(self._toggle_whole_mdf2)
+        row.addWidget(self._whole_mdf2_button)
         bar.viewport_anchor = "bottom-right"
         self.viewport.setup_viewport_overlay(bar)
         if grip := bar.findChild(QWidget, "overlayResizeGrip"):
