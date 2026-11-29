@@ -25,6 +25,7 @@ lazy from utils.resource_file_utils import (
     ResourceLocation,
     ResourceResolutionContext,
     build_resource_path,
+    get_path_prefix_for_game,
     locate_handler_resource,
     locate_local_resource,
     resource_context_for_handler,
@@ -207,6 +208,54 @@ def surface_profile(material, file_version: int) -> MdfSurfaceProfile:
         components=sum(int(parameter.component_count) for parameter in material.parameters),
         floats=int(material.header.parameter_value_count),
     )
+
+
+# The RE Engine's own material editor's preview meshes. Capcom bakes these into every RE Engine game's PAKs at this
+# fixed path (confirmed, as of this writing, for every game REasy's mesh profiles cover, from DMC5 through MH
+# Wilds) so they need no asset of our own to ship or maintain.
+SHADEREDITOR_SHAPES: tuple[str, ...] = ("sphere", "box", "cylinder", "plane")
+
+
+def shadereditor_mesh_candidates(game: str) -> dict[str, tuple[str, ...]]:
+    """Candidate resource paths for each of ``SHADEREDITOR_SHAPES``, for ``game``'s mesh profile.
+
+    A profile with several resource (file) versions (e.g. one per game patch) yields one candidate per distinct
+    version, newest first; the caller tries them in order and keeps whichever resolves. Empty when ``game`` has no
+    registered mesh profile."""
+    profile = mesh_profile_for_game(game)
+    if profile is None:
+        return {}
+    prefix = get_path_prefix_for_game(game)
+    versions = sorted({version for _internal, version in profile.version_pairs}, reverse=True)
+    return {
+        shape: tuple(f"{prefix}/systems/develop/shadereditor/{shape}.mesh.{version}" for version in versions)
+        for shape in SHADEREDITOR_SHAPES
+    }
+
+
+def resolve_shadereditor_mesh(handler, shape: str) -> "MeshFile | None":
+    """Reads the RE Engine's own ``shape`` preview mesh (see ``SHADEREDITOR_SHAPES``) for ``handler``'s game.
+
+    ``None`` when the game has no registered mesh profile, or none of its candidate paths resolve (not in the
+    project, and not in the configured PAKs) or parse."""
+    from .mesh_file import MeshFile
+
+    game = str(getattr(handler, "game_version", "") or getattr(resource_context_for_handler(handler), "game", ""))
+    for path in shadereditor_mesh_candidates(game).get(shape, ()):
+        resolved = MeshMaterialResolver._resolve_resource(handler, path)
+        if resolved is None:
+            continue
+        actual_path, data = resolved
+        version = resource_version_from_path(actual_path, "mesh")
+        if version is None:
+            continue
+        try:
+            mesh = MeshFile()
+            if mesh.read(data, file_version=version):
+                return mesh
+        except Exception:
+            continue
+    return None
 
 
 class MeshMaterialResolver:
