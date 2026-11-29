@@ -294,7 +294,7 @@ class MaterialMeshPreview(QWidget):
                                                       game_lighting=True, chosen="game")
         body_layout.addWidget(self.shader_preview)
         outer.addWidget(body)
-        panel.viewport_anchor = "top"
+        panel.viewport_anchor = "top-right"
         self.viewport.setup_viewport_overlay(panel, body, fold_button)
         panel.adjustSize()
         self.viewport.place_viewport_overlays()
