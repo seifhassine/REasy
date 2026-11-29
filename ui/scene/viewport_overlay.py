@@ -252,6 +252,14 @@ class ViewportOverlayManager:
                 widget.raise_()
             elif anchor == "top":
                 self.place_at(widget, (self.view.width() - widget.width()) // 2, margin, margin)
+            elif anchor == "bottom-right":
+                body = getattr(widget, "_viewport_body", None)
+                if body is None or body.isVisible():
+                    widget.adjustSize()
+                self.place_at(
+                    widget, self.view.width() - widget.width() - margin,
+                    self.view.height() - widget.height() - margin, margin,
+                )
             elif widget is self.view.overlay:
                 widget.move(margin, margin)
                 widget.raise_()

@@ -257,6 +257,28 @@ def shadereditor_mesh_handler(handler, shape: str) -> "MeshHandler | None":
     return None
 
 
+def custom_mesh_handler(handler, resource_path: str) -> "MeshHandler | None":
+    """Opens an arbitrary mesh resource (e.g. one the user picked in the project browser) as a ready
+    ``MeshHandler``, the same way ``shadereditor_mesh_handler`` opens the RE Engine's own preview meshes.
+
+    ``None`` when ``resource_path`` does not resolve (not in the project, and not in the configured PAKs) or
+    does not parse as a mesh."""
+    from .mesh_handler import MeshHandler
+
+    context = resource_context_for_handler(handler)
+    game = str(getattr(handler, "game_version", "") or getattr(context, "game", ""))
+    resolved = MeshMaterialResolver._resolve_resource(handler, resource_path)
+    if resolved is not None:
+        actual_path, data = resolved
+        try:
+            return MeshHandler.from_bytes(
+                actual_path, data, app=getattr(handler, "app", None), resource_context=context, game_version=game,
+            )
+        except Exception:
+            pass
+    return None
+
+
 class MeshMaterialResolver:
     @classmethod
     def resource_cache_scope(cls, handler) -> tuple | None:
