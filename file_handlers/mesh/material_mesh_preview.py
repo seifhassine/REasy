@@ -10,7 +10,10 @@ beside the host's own material list rather than float over the render area.
 A "Whole MDF2" toggle (off by default) switches from previewing just the material being edited - bound to every
 material slot on the preview mesh - to previewing the host's whole in-memory MDF2, matching the preview mesh's own
 material slot names against it, so a mesh with several slots (typically a "custom" one picked in the project
-browser) shows every one of its materials together rather than a single material repeated everywhere."""
+browser) shows every one of its materials together rather than a single material repeated everywhere. Only
+meaningful on a custom mesh (a basic shape's one slot gains nothing from it, and rarely matches by name) - the
+toggle is disabled outside that selection, and turns itself off on every mesh switch so it is never silently
+carried over onto a mismatched one."""
 
 from __future__ import annotations
 
@@ -298,6 +301,11 @@ class MaterialMeshPreview(QWidget):
                 widget.deleteLater()
 
     def _rebuild(self, selection: tuple[str, str]) -> None:
+        # Any actual mesh switch (a different shape, or a different custom mesh - not just re-choosing the same
+        # one) drops an active "Whole MDF2" preview rather than silently carrying it onto a mesh it was never
+        # confirmed to match; re-enabling it for the new mesh re-runs that confirmation (see _toggle_whole_mdf2).
+        if selection != self._selection:
+            self._whole_mdf2 = False
         self._clear_body()
         self._selection = selection
         kind, name = selection
@@ -419,9 +427,13 @@ class MaterialMeshPreview(QWidget):
             parent=bar,
         )
         self._whole_mdf2_button.setCheckable(True)
-        self._whole_mdf2_button.setEnabled(self._mdf_surfaces_provider is not None)
+        is_custom = self._selection[0] == _CUSTOM
+        self._whole_mdf2_button.setEnabled(is_custom and self._mdf_surfaces_provider is not None)
         if self._mdf_surfaces_provider is None:
             self._whole_mdf2_button.setToolTip(self.tr("Not available for this editor."))
+        elif not is_custom:
+            self._whole_mdf2_button.setToolTip(self.tr(
+                "Select a custom preview mesh first, then preview the whole MDF2 on it."))
         self._whole_mdf2_button.blockSignals(True)
         self._whole_mdf2_button.setChecked(self._whole_mdf2)
         self._whole_mdf2_button.blockSignals(False)
