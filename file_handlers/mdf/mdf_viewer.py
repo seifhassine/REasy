@@ -149,10 +149,15 @@ class MdfViewer(QWidget):
 		body.addWidget(splitter)
 		layout.addLayout(body, 1)
 
+		# Built first: left_panel below adds this preview's shading_container above its own material list, the
+		# way a familiar material editor stacks its preview viewport over the selected asset's detail panel.
+		self.material_preview = MaterialMeshPreview(self.handler, self._current_material_surface, self)
+
 		left_panel = QWidget()
 		left_v = QVBoxLayout(left_panel)
 		left_v.setContentsMargins(0, 0, 0, 0)
 		left_v.setSpacing(0)
+		left_v.addWidget(self.material_preview.shading_container)
 		toolbar_strip, toolbar = editor_strip("header", margins=(4, 3, 4, 3), spacing=2)
 		self.filter_edit = search_field(QLineEdit())
 		self.filter_edit.setPlaceholderText(self.tr("Filter materials..."))
@@ -196,18 +201,21 @@ class MdfViewer(QWidget):
 		self.materials_table.setSelectionMode(QAbstractItemView.ExtendedSelection)
 		self.materials_table.itemChanged.connect(self._on_material_changed)
 		left_v.addWidget(self.materials_table)
-		splitter.addWidget(left_panel)
+
+		# A compact preview viewport over its own detail panel (shading controls + material list), mirroring a
+		# familiar material editor's own preview-over-details layout, rather than either column running the full
+		# height of the window.
+		left_column = QSplitter(Qt.Vertical)
+		left_column.addWidget(self.material_preview)
+		left_column.addWidget(left_panel)
+		left_column.setStretchFactor(0, 2)
+		left_column.setStretchFactor(1, 3)
+		splitter.addWidget(left_column)
 
 		self.tabs = QTabWidget()
 		splitter.addWidget(self.tabs)
-		# Kept beside the tabs, not inside them: a live preview of the material being edited should stay visible
-		# whichever of Material Graph/Overview/Textures/Parameters/etc the user is looking at, the way a familiar
-		# material editor's own preview window does.
-		self.material_preview = MaterialMeshPreview(self.handler, self._current_material_surface, self)
-		splitter.addWidget(self.material_preview)
 		splitter.setStretchFactor(0, 1)
-		splitter.setStretchFactor(1, 3)
-		splitter.setStretchFactor(2, 2)
+		splitter.setStretchFactor(1, 2)
 
 		self._texture_completer = TexturePathCompleter(self.handler, self)
 		self.material_graph = MdfMaterialGraph(texture_completer=self._texture_completer)

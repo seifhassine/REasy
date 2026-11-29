@@ -1,10 +1,11 @@
 """A small, self-contained real-time preview of one in-memory material on a basic shape, for a material editor
 (MDF2, MMTR) that has no mesh of its own open. See material_resolver.SHADEREDITOR_SHAPES.
 
-Shaped after a familiar material-editor preview: a floating, fold-able "Shading" panel docked at the top of the
-render area (shading mode, light intensity - alongside the FPS counter the viewport already shows there), and a
-row of shape-switch icon buttons docked at its bottom-right corner, the last of which previews with whatever mesh
-is currently selected in the project browser instead of one of the RE Engine's own basic shapes."""
+Shaped after a familiar material-editor preview: a compact render area with a row of shape-switch icon buttons
+docked at its bottom-right corner (the last of which previews with whatever mesh is currently selected in the
+project browser instead of one of the RE Engine's own basic shapes), and - laid out by the host editor, not by
+this widget - a persistent ``shading_container`` holding the shading-mode/light-intensity controls, meant to sit
+beside the host's own material list rather than float over the render area."""
 
 from __future__ import annotations
 
@@ -12,12 +13,12 @@ from contextlib import contextmanager
 from functools import partial
 from typing import Callable
 
-from PySide6.QtCore import QT_TRANSLATE_NOOP, QSize, Qt, QTimer
-from PySide6.QtWidgets import QButtonGroup, QFrame, QHBoxLayout, QMessageBox, QToolButton, QVBoxLayout, QWidget
+from PySide6.QtCore import QT_TRANSLATE_NOOP, Qt, QTimer
+from PySide6.QtWidgets import QButtonGroup, QFrame, QGroupBox, QHBoxLayout, QMessageBox, QToolButton, QVBoxLayout, QWidget
 
 from ui.asset_families import resource_extension
 from ui.editor_widgets import styled_label, tool_button
-from ui.scene.viewport_overlay import add_overlay_header, overlay_panel_stylesheet
+from ui.scene.viewport_overlay import overlay_panel_stylesheet
 
 from .lit_preview import LitPreview
 from .material_resolver import SHADEREDITOR_SHAPES, custom_mesh_handler, shadereditor_mesh_handler
@@ -73,6 +74,14 @@ class MaterialMeshPreview(QWidget):
         self._poll = QTimer(self)
         self._poll.setInterval(_POLL_MS)
         self._poll.timeout.connect(self.refresh)
+
+        # Owned by this widget but laid out by the host editor whereever its own material list lives (not inside
+        # this widget's own layout, and not floating over the render area) - its content (shader_preview) is
+        # swapped out on every _rebuild (each shape switch makes a new LitPreview/TexturesPreview pair), but the
+        # container itself, and the host's reference to it, stay stable for the panel's whole lifetime.
+        self.shading_container = QGroupBox(self.tr("Shading"))
+        self._shading_layout = QVBoxLayout(self.shading_container)
+        self._shading_layout.setContentsMargins(8, 4, 8, 6)
 
         layout = QVBoxLayout(self)
         layout.setContentsMargins(0, 0, 0, 0)
@@ -204,6 +213,7 @@ class MaterialMeshPreview(QWidget):
         self.lit_preview = self.textures_preview = self.shader_preview = None
         self._shape_buttons = {}
         self._shape_group = None
+        self._clear_shading_container()
         while self._body.count():
             item = self._body.takeAt(0)
             widget = item.widget()
@@ -264,40 +274,26 @@ class MaterialMeshPreview(QWidget):
                 lambda shown, preview=preview, shading=shading: preview.set_shown(shown in (None, shading)))
             preview.active_changed.connect(partial(self.viewport.set_device_shading, shading))
             preview.frame_changed.connect(partial(self.viewport.show_device_frame, shading))
-        self._build_shading_overlay()
+        self._build_shading_controls()
         self._build_shape_bar()
         self.viewport.set_shading_controls(self.shader_preview.shading())
         self._sync_surface()
 
-    # -- the fold-able "Shading" panel, docked at the top alongside the viewport's own FPS counter --------------
+    # -- shading-mode/light-intensity controls, laid out by the host editor beside its material list ------------
 
-    def _build_shading_overlay(self) -> None:
-        panel = QFrame(self.viewport)
-        panel.setObjectName("materialPreviewShading")
-        panel.setStyleSheet(overlay_panel_stylesheet("materialPreviewShading"))
-        outer = QVBoxLayout(panel)
-        outer.setContentsMargins(0, 0, 0, 0)
-        outer.setSpacing(0)
-        header = add_overlay_header(panel, "materialPreviewShading", left_margin=8)
-        header.addWidget(styled_label(self.tr("Shading"), tone="muted"), 1)
-        fold_button = tool_button("chevron_down", self.tr("Fold panel"), parent=panel)
-        fold_button.setIconSize(QSize(14, 14))
-        fold_button.setFixedSize(20, 20)
-        fold_button.setFocusPolicy(Qt.NoFocus)
-        header.addWidget(fold_button)
-        body = QWidget(panel)
-        body.setObjectName("materialPreviewShadingBody")
-        body.setAttribute(Qt.WA_StyledBackground, True)
-        body_layout = QVBoxLayout(body)
-        body_layout.setContentsMargins(8, 6, 8, 6)
-        self.shader_preview = MaterialShaderControls(self.lit_preview, self.textures_preview, body,
+    def _clear_shading_container(self) -> None:
+        while self._shading_layout.count():
+            item = self._shading_layout.takeAt(0)
+            widget = item.widget()
+            if widget is not None:
+                widget.setParent(None)
+                widget.deleteLater()
+
+    def _build_shading_controls(self) -> None:
+        self._clear_shading_container()
+        self.shader_preview = MaterialShaderControls(self.lit_preview, self.textures_preview, self.shading_container,
                                                       game_lighting=True, chosen="game")
-        body_layout.addWidget(self.shader_preview)
-        outer.addWidget(body)
-        panel.viewport_anchor = "top-right"
-        self.viewport.setup_viewport_overlay(panel, body, fold_button)
-        panel.adjustSize()
-        self.viewport.place_viewport_overlays()
+        self._shading_layout.addWidget(self.shader_preview)
 
     # -- the shape-switch icon bar, docked at the bottom-right corner --------------------------------------------
 
