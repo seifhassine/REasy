@@ -5,6 +5,7 @@ from __future__ import annotations
 
 from contextlib import contextmanager
 from functools import partial
+from typing import Callable
 
 from PySide6.QtCore import QT_TRANSLATE_NOOP, Qt, QTimer
 from PySide6.QtWidgets import QComboBox, QVBoxLayout, QWidget
@@ -33,13 +34,19 @@ _POLL_MS = 300
 class MaterialMeshPreview(QWidget):
     """``handler`` is the material file's own handler (e.g. MdfHandler) - used only for its app/resource_context
     (which game, which project/PAK) to resolve the RE Engine's own preview meshes and the material's textures and
-    master shader; its own file is never read as a mesh. Call ``set_surface`` with an ``MdfSurfaceProfile`` (see
-    material_resolver.surface_profile) whenever the material being edited changes; None clears the preview."""
+    master shader; its own file is never read as a mesh.
 
-    def __init__(self, handler, parent=None):
+    ``surface_provider``, when given, is polled every ``_POLL_MS`` while the panel is visible (an equality check
+    on the dataclass it returns, not a file read) - e.g. ``lambda: surface_profile(current_material(), version())``
+    - so edits made anywhere in the host editor reach the preview with no further wiring. Call ``set_surface``
+    directly instead (e.g. right after the user picks a different material, for instant feedback) when no
+    provider is given, or to force an update between polls; either way, ``None`` clears the preview."""
+
+    def __init__(self, handler, surface_provider: Callable[[], object | None] | None = None, parent=None):
         super().__init__(parent)
         self.setObjectName("materialMeshPreview")
         self._handler = handler
+        self._surface_provider = surface_provider
         self._surface = None
         self._preview_handler = None
         self.viewport = None
@@ -51,7 +58,7 @@ class MaterialMeshPreview(QWidget):
         self._available: dict[str, bool] = {}
         self._poll = QTimer(self)
         self._poll.setInterval(_POLL_MS)
-        self._poll.timeout.connect(self._sync_surface)
+        self._poll.timeout.connect(self._poll_surface)
 
         layout = QVBoxLayout(self)
         layout.setContentsMargins(0, 0, 0, 0)
@@ -77,6 +84,7 @@ class MaterialMeshPreview(QWidget):
 
     def showEvent(self, event):
         super().showEvent(event)
+        self._poll_surface()
         self._poll.start()
 
     def hideEvent(self, event):
@@ -102,6 +110,15 @@ class MaterialMeshPreview(QWidget):
             return
         self._material_session.override_surface = self._surface
         self._material_session.reload()
+
+    def _poll_surface(self) -> None:
+        if self._surface_provider is None:
+            return
+        try:
+            surface = self._surface_provider()
+        except Exception:
+            surface = None
+        self.set_surface(surface)
 
     def _probe_availability(self) -> None:
         for shape in SHADEREDITOR_SHAPES:
