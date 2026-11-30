@@ -685,7 +685,7 @@ def shader_bindings(document, shaders: Mapping[str, tuple], material: PreviewMat
                     heap_start: int = _MATERIAL_HEAP_START, engine_heap: Callable | None = None,
                     shared: SharedMaterials | None = None,
                     streamed: Callable[[str], bool] | None = None, resident_file: Callable | None = None,
-                    made_texture: Callable[[str], tuple] | None = None):
+                    made_texture: Callable[[str], tuple] | None = None, uavs: Mapping[str, int] = frozendict()):
     """Layout rules: docs/internals/mesh-preview.md, Material bindings; ``shared``: docs/internals/meshlets.md."""
     stages = [(stage, contract, shader) for stage, (contract, shader) in shaders.items()]
     prefix = int(document.profile.shader_graph_profile.material_record_prefix_size)
@@ -732,7 +732,8 @@ def shader_bindings(document, shaders: Mapping[str, tuple], material: PreviewMat
             dimension = resource.dimension if resource.input_type == "texture" or resource.input_type.startswith(
                 "rw-typed") else "buffer"
             if kind == "u":
-                tables.append((RANGE_UAV, *place, _UAV_DIMENSIONS.get(dimension, 1), visibility, ()))
+                tables.append((RANGE_UAV, *place, _UAV_DIMENSIONS.get(dimension, 1), visibility,
+                               ((0, 0, 0, uavs[resource.name]),) if resource.name in uavs else ()))
                 continue
             if dimension not in VIEW_DIMENSIONS:
                 raise MaterialPreviewError(QT_TRANSLATE_NOOP("MaterialPreview", "The pass reads a {kind} texture."),

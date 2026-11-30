@@ -705,6 +705,9 @@ class ScenePoser:
             return None
         return np.matmul(constraints.rig.owner_matrix.T, self._models(index, *self._last_pose))
 
+    def joint_models(self, index: int) -> np.ndarray:
+        return self._models(index, *self._last_pose)
+
     def _models(self, index: int, sample, models: list, composed: dict) -> np.ndarray:
         if models[index] is not None:
             return models[index]

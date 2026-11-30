@@ -106,6 +106,13 @@ def camera_view(world: np.ndarray) -> np.ndarray:
     return out
 
 
+def camera_world(view: np.ndarray) -> np.ndarray:
+    turn, origin = np.asarray(view, np.float64)[:, :3], np.asarray(view, np.float64)[:, 3]
+    world = np.eye(4)
+    world[:3, :3], world[3, :3] = turn, -origin @ turn
+    return world.astype(np.float32)
+
+
 def row_lengths(matrix: np.ndarray) -> np.ndarray:
     return np.array([np.sqrt(((a * a + b * b) + c * c) + d * d) for a, b, c, d in matrix[:3]], np.float32)
 

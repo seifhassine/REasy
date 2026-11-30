@@ -7,25 +7,28 @@ import struct
 import zlib
 from collections.abc import Callable, Iterable, Mapping
 from dataclasses import dataclass
-from functools import partial
+from functools import lru_cache, partial
+from operator import itemgetter
 
 lazy import numpy as np
 from PySide6.QtCore import QT_TRANSLATE_NOOP
 
 lazy from file_handlers.ocioc import OCIOC_MAGIC, OciocTexture, parse_ocioc
 from file_handlers.sdf.contracts import program_contracts
+lazy from file_handlers.sdf.hlsl import compile_hlsl_source
 lazy from file_handlers.sdf.models import program_names
 from file_handlers.sdf.sdf_file import parse_sdf_to_draw
 from file_handlers.build_catalog import catalog_file_name, catalog_reader
-lazy from file_handlers.tex.dxgi import DXGI_FORMAT_R32_UINT
+lazy from file_handlers.tex.dxgi import DXGI_FORMAT_R16G16B16A16_FLOAT, DXGI_FORMAT_R32_UINT
 lazy from file_handlers.tex.qt_image_utils import parse_tex_bytes
 
 lazy from .view_fields import camera_settings, effects_on, texture_size_words, view_field_catalog_for, view_field_words
 from .engine_buffers import FRAME_BUFFERS, Camera, camera_key, frame_values, laid_out, scene_values, with_words
 lazy from .frame_clock import clock_words, follows_clock
+lazy from .game_light import display_response_catalog_for, float_word, game_light_catalog_for
 lazy from .material_preview import (
-    RANGE_CBV, RANGE_SAMPLER, RANGE_SRV, RANGE_UAV, _UAV_DIMENSIONS, VIEW_DIMENSIONS, SHADER_VISIBILITY,
-    MaterialPreviewError, _texture_entry,
+    RANGE_CBV, RANGE_SAMPLER, RANGE_SRV, RANGE_UAV, _NO_DEPTH_STENCIL, _RASTERIZER, _TRIANGLE_LIST, _UAV_DIMENSIONS,
+    _UNBLENDED, VIEW_DIMENSIONS, SHADER_VISIBILITY, MaterialPreviewError, _texture_entry,
 )
 from .mesh_draw import program_states
 from .mesh_render import DEPTH_VIEWS, PHASE_DEPTHS, PHASES, MeshScene
@@ -34,7 +37,7 @@ lazy from .profiles.base import mmtr_profile_for_game
 lazy from .sss_profiles import baked_kernels, packed_profiles, sss_profile_catalog_for
 lazy from .resident import DEPTH_STENCIL, RENDER_TARGET, TEXTURE_2D, UNORDERED_ACCESS
 from .sampler_states import sampler_catalog_for
-from .shown_image import shown_step
+from .shown_image import _ABOVE, shown_step
 
 CATALOG_FORMAT = 7
 CATALOG_DIRECTORY = "resources/data/light_passes"
@@ -129,6 +132,12 @@ class MeshPhase:
     @property
     def key(self) -> tuple[str, tuple[tuple[str, ...], ...]]:
         return self.purpose, self.masters
+
+
+def keyed_steps(made) -> list[int]:
+    return [*(step for keyed, steps in made if not keyed for step in steps), *(
+        step for _, steps in sorted((pair for keyed, pairs in made if keyed for pair in pairs), key=itemgetter(0))
+        for step in steps)]
 
 
 def phase_label(purpose: str, masters: tuple[tuple[str, ...], ...]) -> str:
@@ -346,12 +355,33 @@ light_pass_catalog_for = catalog_reader(CATALOG_DIRECTORY, catalog_from_dict, Li
 
 _DIMENSIONS = {False: ("texture2d", "texture2d-array"), True: ("texture3d",)}
 _ALL_BITS = 0xFFFFFFFF
+_BEHIND_VERTEX = """float4 main(uint id : SV_VertexID) : SV_Position
+{
+    return float4(id == 2u ? 3.0 : -1.0, id == 1u ? -3.0 : 1.0, 0.0, 1.0);
+}
+"""
+_BEHIND_PIXEL = f"""cbuffer Behind : register(b0) {{ float4 behind; }};
+Texture2D<float> depth : register(t0);
+
+float4 main(float4 at : SV_Position) : SV_Target
+{{
+    uint bits = asuint(depth[uint2(at.xy)]);
+    if ({_ABOVE})
+        discard;
+    return behind;
+}}
+"""
 _STRUCTURED_BUFFERS = ("structured-buffer", "rw-structured-buffer")
 _BUFFERS = (*_STRUCTURED_BUFFERS, "byte-address-buffer", "rw-byte-address-buffer")
 _LIGHT_BUFFERS = ("LightInfo", "DirectionalLightParameter")
 _ENGINE_BUFFERS = ("SceneInfo", *_LIGHT_BUFFERS, *FRAME_BUFFERS, "ImageSize")
 # The lit-image blurs clamp to these, so they hold size - 1.
 IMAGE_SIZE_FIELDS = ("ImageWidth", "ImageHeight")
+
+
+@lru_cache
+def _compiled(source: str, target: str) -> bytes:
+    return bytes(compile_hlsl_source(source, entry_point="main", target=target))
 
 
 def image_size(size: tuple[int, int]) -> tuple[int, int]:
@@ -363,6 +393,9 @@ class Light:
     """``direction`` points towards the light (as ``DL_Direction``); ``color`` is linear, times intensity."""
     direction: tuple[float, float, float]
     color: tuple[float, float, float]
+    exposure: float
+    sky: float | None
+    behind: tuple[int, int, int]
 
 
 def derived_read(phase: MeshPhase, names: Iterable[str]) -> str | None:
@@ -402,7 +435,7 @@ def _engine_values(name: str, camera: Camera, light: Light, size: tuple[int, int
         return {"DL_Direction": np.asarray(light.direction, np.float64),
                 "DL_Color": np.asarray(light.color, np.float64)}
     if name in FRAME_BUFFERS:
-        return frame_values(name)
+        return frame_values(name, light.exposure)
     if name == "ImageSize":
         return dict(zip(IMAGE_SIZE_FIELDS, map(np.array, image_size(size))))
     return {}
@@ -413,6 +446,8 @@ def _follows(name: str, camera: Camera, light: Light, size: tuple[int, int]) -> 
         return camera_key(camera)
     if name in _LIGHT_BUFFERS:
         return (np.asarray((*light.direction, *light.color), np.float64).tobytes(),)
+    if name in FRAME_BUFFERS:
+        return (light.exposure,)
     if name == "ImageSize":
         return image_size(size)
     return ()
@@ -482,6 +517,12 @@ class LightPasses:
             raise ValueError(f"the scene leaves out the phases {sorted(scene.phases)}, not the catalog's")
         self.scene, self.device, self.catalog, self.samplers = scene, scene.device, catalog, samplers
         self._fields, self._derived = view_field_catalog_for(profile), derived_constants(profile, load_file)
+        light, self._response = game_light_catalog_for(profile), display_response_catalog_for(profile)
+        if self._response is None:
+            raise MaterialPreviewError(QT_TRANSLATE_NOOP(
+                "MaterialPreview", "REasy has not measured how this game build's display shows light, which "
+                                   "what is behind the scene needs."))
+        self._sky, self._sky_texture = None if light is None else light.sky, None
         self.light: Light | None = None
         self.programs = []
         documents = {}
@@ -509,9 +550,12 @@ class LightPasses:
                             if output.initial.kind == "output"}
         self._made_apart = {source.value for source in sources if source.kind == "made"} & self._drawn_onto
         self._carried = sorted({source.value for source in sources if source.kind == "history"})
-        self._starting: list[Callable[[], list[int]]] = []
+        self._starting: list[tuple[Callable[[], list], bool]] = []
+        self._prepassing: list[tuple[Callable[[], list], bool]] = []
         self._made_constants: dict[tuple, tuple[tuple, bytes]] = {}
-        self._added: dict[tuple[int, int, bool], list[Callable[[], list[int]]]] = {}
+        self._added: dict[tuple[int, int, bool], list[Callable[[], list[int]] | dict[int, list]]] = {}
+        self._copying: set[tuple[int, bool]] = set()
+        self._clearing: set[tuple[int, int, float]] = set()
         self.end = (len(catalog.passes), -1)
         self._screen()
 
@@ -528,15 +572,19 @@ class LightPasses:
         self._before: dict[tuple[int, int], int] = {}
         # By phase: what its parts read through and the copies those reads need (``_reads``).
         self._phase_reads: dict[int, tuple] = {}
-        self._shown: dict[tuple, tuple[int, int]] = {}
+        self._shown: tuple[int, int] | None = None
+        self._behind: dict[int, int] = {}
         self._zeros: dict[str, int] = {}
         self._unwritten = True
+        self._copies: dict[tuple[int, bool], tuple[int, int, int]] = {}
+        self._scaled: dict[tuple[int, int, float], tuple[int, int, int]] = {}
 
     def resize(self) -> None:
         """Call after ``MeshScene.resize``."""
         old = [*self.outputs.values(), *self._made.values(), *self._history.values(), *self._own.values(),
                *self._mips.values(), *self._before.values(), self._tested,
-               *(texture for _step, texture in self._shown.values()), *self._zeros.values()]
+               *(() if self._shown is None else self._shown[1:]), *self._zeros.values(),
+               *(texture for _form, texture, _step in (*self._copies.values(), *self._scaled.values()))]
         self._screen()
         self.device.release(old)
 
@@ -917,28 +965,94 @@ class LightPasses:
                                     self.scene.size)
         return texture, constant_buffer, copies
 
-    def add_start(self, steps: Callable[[], list[int]]) -> None:
-        self._starting.append(steps)
+    def add_start(self, steps: Callable[[], list], keyed: bool = False) -> None:
+        self._starting.append((steps, keyed))
 
-    def add(self, at: tuple[int, int], steps: Callable[[], list[int]], inside: bool = False) -> None:
+    def close(self) -> None:
+        self._starting.clear()
+        self._prepassing.clear()
+        self._added.clear()
+        self._phase_reads.clear()
+        self.scene = None
+
+    def add_prepass(self, steps: Callable[[], list], keyed: bool = False) -> None:
+        self._prepassing.append((steps, keyed))
+
+    def add(self, at: tuple[int, int], steps: Callable[[], list], inside: bool = False,
+            segment: int | None = None, keyed: bool = False) -> None:
         """With ``inside``, ``steps()`` runs within phase ``at`` after its non-blending parts."""
         held = {(index, -1) for index in range(len(self.catalog.passes))} | {
             (phase.after, number) for number, phase in enumerate(self.catalog.phases)}
         if tuple(at) not in held or inside and at[1] < 0:
             raise ValueError(f"the light passes' frame holds no position {tuple(at)}{' inside a phase' if inside else ''}")
-        self._added.setdefault((*at, inside), []).append(steps)
+        added = self._added.setdefault((*at, inside), [])
+        if segment is None:
+            added.append(steps)
+        else:
+            group = next((item for item in added if isinstance(item, dict)), None)
+            if group is None:
+                added.append(group := {})
+            group.setdefault(segment, []).append((steps, keyed))
         if inside:
             self._phase_steps.pop(at[1], None)
+
+    def colour_copy(self, number: int, segment: int) -> tuple[int, int]:
+        return self._copy(number, segment, False)[:2]
+
+    def depth_copy(self, number: int, segment: int) -> int:
+        return self._copy(number, segment, True)[1]
+
+    def scaled_target(self, number: int, segment: int, form: int, scale: float) -> tuple[int, int]:
+        return self._scaled_target(number, segment, form, scale)[:2]
+
+    def _scaled_target(self, number: int, segment: int, form: int, scale: float) -> tuple[int, int, int]:
+        key = number, form, scale
+        if key not in self._clearing:
+            self._clearing.add(key)
+            self.add((self.catalog.phases[number].after, number),
+                     lambda: [self._scaled_target(number, segment, form, scale)[2]], segment=segment)
+        if key not in self._scaled:
+            size = int(self.scene.size[0] * scale), int(self.scene.size[1] * scale)
+            texture = self.device.texture(form, size, RENDER_TARGET)
+            self._scaled[key] = form, texture, self.device.scene.clear(form, texture)
+        return self._scaled[key]
+
+    def _copy(self, number: int, segment: int, depth: bool) -> tuple[int, int, int]:
+        if (number, depth) not in self._copying:
+            self._copying.add((number, depth))
+            self.add((self.catalog.phases[number].after, number), lambda: [self._copy(number, segment, depth)[2]],
+                     segment=segment)
+        if (number, depth) not in self._copies:
+            form, source = (self.scene.depth_resource_format, self.scene.depth) if depth else \
+                self.phase_targets(number)[0]
+            texture = self.device.texture(form, self.scene.size, DEPTH_STENCIL if depth else RENDER_TARGET)
+            self._copies[number, depth] = form, texture, self.device.copy(texture, source)
+        return self._copies[number, depth]
 
     def _view(self, name: str) -> dict:
         return {**captured_constants(self.catalog).get(name, {}), **self._derived.get(name, {})}
 
     def gives(self, name: str) -> bool:
-        return name in _ENGINE_BUFFERS or bool(self._view(name)) or follows_clock(self.scene.clock, name)
+        return name in _ENGINE_BUFFERS or bool(self._view(name)) or follows_clock(self.scene.clock, name) or (
+            self._sky is not None and name == self._sky.buffer)
 
-    def engine_block(self, name: str, layout) -> bytes:
-        fields = {**self._view(name), **clock_words(self.scene.clock, name, layout)}
+    def engine_block(self, name: str, layout, given: Mapping[str, tuple[int, ...]] | None = None) -> bytes:
+        sky = self._sky
+        fields = {**self._view(name), **({**sky.words, sky.boost: (float_word(self.light.sky),)} if sky is not None
+                                         and name == sky.buffer else {}),
+                  **clock_words(self.scene.clock, name, layout), **(given or {})}
         return _constant_buffer(name, layout, self.scene.camera, self.light, fields, self.scene.size)
+
+    def sky_entry(self, name: str) -> tuple | None:
+        sky = self._sky
+        if sky is None or name != sky.texture:
+            return None
+        if self._sky_texture is None:
+            width, height, depth = sky.size
+            texels = np.repeat(np.hstack([sky.colors, np.ones((6, 1))]).astype(np.float16), width * height * depth // 6,
+                               axis=0)
+            self._sky_texture = self.device.texture(DXGI_FORMAT_R16G16B16A16_FLOAT, sky.size, 0, texels.tobytes())
+        return 0, DXGI_FORMAT_R16G16B16A16_FLOAT, self._sky_texture
 
     def _constants(self, key: tuple, item: LightPass, name: str, layout) -> bytes:
         size = self.extent(item)[:2]
@@ -966,7 +1080,9 @@ class LightPasses:
         return texture_size_words(int(tex.header.width), sized)
 
     def _added_steps(self, key: tuple[int, int, bool]) -> list[int]:
-        return [*steps() for steps in self._added.get(key, ())]
+        return [*step for item in self._added.get(key, ()) for step in (
+            (item(),) if callable(item) else (keyed_steps([(keyed, steps()) for steps, keyed in item[segment]])
+                                              for segment in sorted(item)))]
 
     def _frame(self) -> None:
         for index in range(len(self.catalog.passes)):
@@ -974,17 +1090,37 @@ class LightPasses:
             for number, phase in enumerate(self.catalog.phases):
                 if phase.after == index:
                     unblended, blended = self.phase_steps(number)
-                    self.device.pending += [*unblended, *self._added_steps((index, number, True)), *blended,
+                    self.device.pending += [*([] if number else [self._behind_step()]), *unblended,
+                                            *self._added_steps((index, number, True)), *blended,
                                             *self._added_steps((index, number, False))]
+
+    def _behind_step(self) -> int:
+        form, texture = self.phase_targets(0)[0]
+        if texture not in self._behind:
+            width, height = self.scene.size
+            held = self.device.following(("behind",), lambda: struct.pack("<4f", *(
+                levels[shade] / self.light.exposure for levels, shade in zip(self._response.levels, self.light.behind)),
+                0.0))
+            self._behind[texture] = self.device.scene.draw({
+                "vertex_shader": _compiled(_BEHIND_VERTEX, "vs_5_0"),
+                "pixel_shader": _compiled(_BEHIND_PIXEL, "ps_5_0"),
+                "vertex_buffers": [], "elements": [], "indices": None, "topology": _TRIANGLE_LIST,
+                "draw": (3, 1, 0, 0, 0), "rasterizer": _RASTERIZER, "depth_stencil": _NO_DEPTH_STENCIL,
+                "blend": (0, 0, [_UNBLENDED]), "heap": [], "size": (width, height),
+                "tables": [(RANGE_CBV, 0, 0, 1, 0, 0, ((0, held),)),
+                           (RANGE_SRV, 0, 0, 1, TEXTURE_2D, SHADER_VISIBILITY["pixel"], (
+                               (0, DEPTH_VIEWS[self.scene.depth_format][1], self.scene.depth),))],
+                "viewport": (0.0, 0.0, float(width), float(height), 0.0, 1.0), "scissor": (0, 0, width, height),
+                "targets": [(form, texture)], "depth": None})
+        return self._behind[texture]
 
     def _image(self) -> int:
         return self.outputs[f"{len(self.catalog.passes) - 1}.{self.catalog.passes[-1].outputs[0].key}"]
 
     def _shown_image(self) -> tuple[int, int]:
-        key = tuple(self.scene.coverage)
-        if key not in self._shown:
-            self._shown[key] = shown_step(self.scene, self._image(), self.catalog.passes[-1].outputs[0].format)
-        return self._shown[key]
+        if self._shown is None:
+            self._shown = shown_step(self.scene, self._image(), self.catalog.passes[-1].outputs[0].format)
+        return self._shown
 
     @property
     def shown(self) -> int:
@@ -997,13 +1133,13 @@ class LightPasses:
         return bool(self._carried)
 
     def drawn(self, light: Light, after: Callable[[int], list[int]]) -> None:
-        self.light = light
+        self.light, self.scene.exposure = light, light.exposure
         # The frame's passes read history no frame left, zeros: no frame of the game's.
         self.from_zeros = self.carries and self._unwritten
         scene, pending = self.scene, self.device.pending
         scene.begin()
-        pending.extend(scene.gbuffer())
-        pending.extend([*steps() for steps in self._starting])
+        pending.extend(scene.gbuffer(vfx=keyed_steps([(keyed, steps()) for steps, keyed in self._prepassing])))
+        pending.extend(keyed_steps([(keyed, steps()) for steps, keyed in self._starting]))
         self._frame()
         step, texture = self._shown_image()
         pending.extend([step, *after(texture)])

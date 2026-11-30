@@ -7,6 +7,7 @@ lazy import numpy as np
 
 lazy from file_handlers.mmtr.draw_rules import MESH_DECAL_RECEIVE
 lazy from file_handlers.mmtr.engine_buffers import Camera
+lazy from file_handlers.mmtr.game_light import GameLight
 lazy from file_handlers.mmtr.textures_view import ProbeLight, VertexLight, ViewLight
 lazy from utils.native_build import ensure_fastmesh
 
@@ -91,6 +92,7 @@ class SceneView:
     orthographic: bool = field(default=False, kw_only=True)
     strands_only: bool = field(default=False, kw_only=True)
     antialiased: bool = field(default=False, kw_only=True)
+    game_light: GameLight | None = field(default=None, kw_only=True)
 
     @classmethod
     def through(cls, camera: Camera, *rest, **named) -> SceneView:

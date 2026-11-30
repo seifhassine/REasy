@@ -235279,5 +235279,2023 @@
 			"name": "Scale",
 			"value": 2
 		}
+	],
+	"via.effect.VolumeDecalVfx.FlowMap.Target": [
+		{
+			"name": "Normal",
+			"value": 1
+		},
+		{
+			"name": "Roughness",
+			"value": 2
+		},
+		{
+			"name": "Emissive",
+			"value": 4
+		},
+		{
+			"name": "BaseColor",
+			"value": 8
+		}
+	],
+	"via.effect.detail.AxisType": [
+		{
+			"name": "PositiveX",
+			"value": 0
+		},
+		{
+			"name": "PositiveY",
+			"value": 1
+		},
+		{
+			"name": "PositiveZ",
+			"value": 2
+		},
+		{
+			"name": "NegativeX",
+			"value": 3
+		},
+		{
+			"name": "NegativeY",
+			"value": 4
+		},
+		{
+			"name": "NegativeZ",
+			"value": 5
+		}
+	],
+	"via.effect.detail.AxisXYZ": [
+		{
+			"name": "X",
+			"value": 0
+		},
+		{
+			"name": "Y",
+			"value": 1
+		},
+		{
+			"name": "Z",
+			"value": 2
+		}
+	],
+	"via.effect.detail.BlendType": [
+		{
+			"name": "AlphaBlend",
+			"value": 0
+		},
+		{
+			"name": "Physical",
+			"value": 1
+		},
+		{
+			"name": "AddContrast",
+			"value": 2
+		},
+		{
+			"name": "EdgeBlend",
+			"value": 3
+		},
+		{
+			"name": "Multiply",
+			"value": 4
+		}
+	],
+	"via.effect.detail.ClipKeyType": [
+		{
+			"name": "Bool",
+			"value": 0
+		},
+		{
+			"name": "Int32",
+			"value": 1
+		},
+		{
+			"name": "Int64",
+			"value": 2
+		},
+		{
+			"name": "UInt32",
+			"value": 3
+		},
+		{
+			"name": "UInt64",
+			"value": 4
+		},
+		{
+			"name": "Float",
+			"value": 5
+		},
+		{
+			"name": "Double",
+			"value": 6
+		}
+	],
+	"via.effect.detail.CullingMode": [
+		{
+			"name": "Draw",
+			"value": 0
+		},
+		{
+			"name": "DrawAndMove",
+			"value": 1
+		}
+	],
+	"via.effect.detail.CullingTarget": [
+		{
+			"name": "Emitter",
+			"value": 0
+		},
+		{
+			"name": "Particle",
+			"value": 1
+		}
+	],
+	"via.effect.detail.DistortionType": [
+		{
+			"name": "Blur",
+			"value": 0
+		},
+		{
+			"name": "Refract",
+			"value": 1
+		},
+		{
+			"name": "BlurTexture",
+			"value": 2
+		}
+	],
+	"via.effect.detail.EffectBoundsType": [
+		{
+			"name": "None",
+			"value": 0
+		},
+		{
+			"name": "Sphere",
+			"value": 1
+		},
+		{
+			"name": "AABB",
+			"value": 2
+		},
+		{
+			"name": "OBB",
+			"value": 3
+		}
+	],
+	"via.effect.detail.EffectExecutor.AsyncInit": [
+		{
+			"name": "NotInitialized",
+			"value": 0
+		},
+		{
+			"name": "Dispatched",
+			"value": 1
+		},
+		{
+			"name": "Initialized",
+			"value": 2
+		}
+	],
+	"via.effect.detail.EffectExecutor.ResourceType": [
+		{
+			"name": "Handle",
+			"value": 0
+		},
+		{
+			"name": "Stream",
+			"value": 1
+		},
+		{
+			"name": "Data",
+			"value": 2
+		}
+	],
+	"via.effect.detail.EmitterColorOperator": [
+		{
+			"name": "Overwrite",
+			"value": 0
+		},
+		{
+			"name": "Multiply",
+			"value": 1
+		}
+	],
+	"via.effect.detail.EmitterContextType": [
+		{
+			"name": "Unknown",
+			"value": 0
+		},
+		{
+			"name": "Billboard2D",
+			"value": 1
+		},
+		{
+			"name": "Billboard3D",
+			"value": 2
+		},
+		{
+			"name": "RibbonFollow",
+			"value": 3
+		},
+		{
+			"name": "RibbonLength",
+			"value": 4
+		},
+		{
+			"name": "RibbonChain",
+			"value": 5
+		},
+		{
+			"name": "Mesh",
+			"value": 6
+		},
+		{
+			"name": "NodeBillboard",
+			"value": 7
+		},
+		{
+			"name": "StrainRibbon",
+			"value": 8
+		},
+		{
+			"name": "NoDraw",
+			"value": 9
+		},
+		{
+			"name": "Polygon",
+			"value": 10
+		},
+		{
+			"name": "RibbonTrail",
+			"value": 11
+		},
+		{
+			"name": "PolygonTrail",
+			"value": 12
+		},
+		{
+			"name": "GpuBillboard",
+			"value": 13
+		},
+		{
+			"name": "GpuPolygon",
+			"value": 14
+		},
+		{
+			"name": "RibbonFixEnd",
+			"value": 15
+		},
+		{
+			"name": "GpuRibbonFollow",
+			"value": 16
+		},
+		{
+			"name": "RibbonLightweight",
+			"value": 17
+		},
+		{
+			"name": "Lightning3D",
+			"value": 18
+		},
+		{
+			"name": "LightningExpensive",
+			"value": 19
+		},
+		{
+			"name": "GpuMesh",
+			"value": 20
+		},
+		{
+			"name": "GpuMeshTrail",
+			"value": 21
+		},
+		{
+			"name": "GpuLightning3D",
+			"value": 22
+		},
+		{
+			"name": "Billboard3DMaterial",
+			"value": 23
+		},
+		{
+			"name": "PolygonMaterial",
+			"value": 24
+		},
+		{
+			"name": "GpuRibbonLength",
+			"value": 25
+		},
+		{
+			"name": "RibbonFollowMaterial",
+			"value": 26
+		},
+		{
+			"name": "RibbonLengthMaterial",
+			"value": 27
+		},
+		{
+			"name": "RibbonChainMaterial",
+			"value": 28
+		},
+		{
+			"name": "RibbonFixEndMaterial",
+			"value": 29
+		},
+		{
+			"name": "RibbonLightweightMaterial",
+			"value": 30
+		},
+		{
+			"name": "StrainRibbonMaterial",
+			"value": 31
+		},
+		{
+			"name": "PolygonTrailMaterial",
+			"value": 32
+		},
+		{
+			"name": "Lightning3DMaterial",
+			"value": 33
+		},
+		{
+			"name": "RibbonParticle",
+			"value": 34
+		},
+		{
+			"name": "ModularBillboard",
+			"value": 35
+		},
+		{
+			"name": "ModularRibbonFollow",
+			"value": 36
+		},
+		{
+			"name": "ModularRibbonLength",
+			"value": 37
+		},
+		{
+			"name": "ModularPolygon",
+			"value": 38
+		},
+		{
+			"name": "ModularMesh",
+			"value": 39
+		}
+	],
+	"via.effect.detail.EmitterDimType": [
+		{
+			"name": "EmitterDimType_2D",
+			"value": 0
+		},
+		{
+			"name": "EmitterDimType_3D",
+			"value": 1
+		}
+	],
+	"via.effect.detail.EmitterExecuteState": [
+		{
+			"name": "Update",
+			"value": 1
+		},
+		{
+			"name": "Reset",
+			"value": 2
+		},
+		{
+			"name": "Kill",
+			"value": 4
+		},
+		{
+			"name": "Stop",
+			"value": 8
+		}
+	],
+	"via.effect.detail.EmitterFlags": [
+		{
+			"name": "Root",
+			"value": 1
+		},
+		{
+			"name": "Ungrouped",
+			"value": 2
+		}
+	],
+	"via.effect.detail.EmitterParticleType": [
+		{
+			"name": "Unknown",
+			"value": 0
+		},
+		{
+			"name": "Billboard",
+			"value": 1
+		},
+		{
+			"name": "Mesh",
+			"value": 2
+		},
+		{
+			"name": "RibbonFollow",
+			"value": 3
+		},
+		{
+			"name": "RibbonLength",
+			"value": 4
+		},
+		{
+			"name": "RibbonChain",
+			"value": 5
+		},
+		{
+			"name": "FluidEmitter",
+			"value": 6
+		},
+		{
+			"name": "NodeBillboardGPU",
+			"value": 7
+		},
+		{
+			"name": "StrainRibbon",
+			"value": 8
+		},
+		{
+			"name": "NoDraw",
+			"value": 9
+		},
+		{
+			"name": "Polygon",
+			"value": 10
+		},
+		{
+			"name": "RibbonTrail",
+			"value": 11
+		},
+		{
+			"name": "PolygonTrail",
+			"value": 12
+		},
+		{
+			"name": "BillboardGPU",
+			"value": 13
+		},
+		{
+			"name": "PolygonGPU",
+			"value": 14
+		},
+		{
+			"name": "RibbonFixEnd",
+			"value": 15
+		},
+		{
+			"name": "RibbonLightweight",
+			"value": 16
+		},
+		{
+			"name": "RibbonFollowGPU",
+			"value": 17
+		},
+		{
+			"name": "Lightning",
+			"value": 18
+		},
+		{
+			"name": "LightningExpensive",
+			"value": 19
+		},
+		{
+			"name": "MeshGPU",
+			"value": 20
+		},
+		{
+			"name": "MeshTrailGPU",
+			"value": 21
+		},
+		{
+			"name": "GpuLightning",
+			"value": 22
+		},
+		{
+			"name": "BillboardMaterial",
+			"value": 23
+		},
+		{
+			"name": "PolygonMaterial",
+			"value": 24
+		},
+		{
+			"name": "RibbonLengthGPU",
+			"value": 25
+		},
+		{
+			"name": "RibbonFollowMaterial",
+			"value": 26
+		},
+		{
+			"name": "RibbonLengthMaterial",
+			"value": 27
+		},
+		{
+			"name": "RibbonChainMaterial",
+			"value": 28
+		},
+		{
+			"name": "RibbonFixEndMaterial",
+			"value": 29
+		},
+		{
+			"name": "RibbonLightweightMaterial",
+			"value": 30
+		},
+		{
+			"name": "StrainRibbonMaterial",
+			"value": 31
+		},
+		{
+			"name": "LightningMaterial",
+			"value": 32
+		},
+		{
+			"name": "PolygonTrailMaterial",
+			"value": 33
+		},
+		{
+			"name": "RibbonParticle",
+			"value": 34
+		},
+		{
+			"name": "ModularBillboard",
+			"value": 35
+		},
+		{
+			"name": "ModularRibbonFollow",
+			"value": 36
+		},
+		{
+			"name": "ModularRibbonLength",
+			"value": 37
+		},
+		{
+			"name": "ModularPolygon",
+			"value": 38
+		},
+		{
+			"name": "ModularMesh",
+			"value": 39
+		}
+	],
+	"via.effect.detail.EmitterStateType": [
+		{
+			"name": "Idle",
+			"value": 0
+		},
+		{
+			"name": "Start",
+			"value": 1
+		},
+		{
+			"name": "Running",
+			"value": 2
+		},
+		{
+			"name": "Stop",
+			"value": 3
+		},
+		{
+			"name": "Kill",
+			"value": 4
+		}
+	],
+	"via.effect.detail.EmitterUpdateStatus": [
+		{
+			"name": "Idle",
+			"value": 0
+		},
+		{
+			"name": "Running",
+			"value": 1
+		},
+		{
+			"name": "RunUntilDie",
+			"value": 2
+		}
+	],
+	"via.effect.detail.ExpressionOperator": [
+		{
+			"name": "Addition",
+			"value": 0
+		},
+		{
+			"name": "Subtraction",
+			"value": 1
+		},
+		{
+			"name": "Multiplication",
+			"value": 2
+		},
+		{
+			"name": "Division",
+			"value": 3
+		},
+		{
+			"name": "Assign",
+			"value": 4
+		},
+		{
+			"name": "ForceWord",
+			"value": 4294967295
+		}
+	],
+	"via.effect.detail.ExternType": [
+		{
+			"name": "Float",
+			"value": 0
+		},
+		{
+			"name": "Color",
+			"value": 1
+		},
+		{
+			"name": "LimitedFloat",
+			"value": 2
+		},
+		{
+			"name": "Bool",
+			"value": 3
+		}
+	],
+	"via.effect.detail.FlipType": [
+		{
+			"name": "None",
+			"value": 0
+		},
+		{
+			"name": "Flip",
+			"value": 1
+		},
+		{
+			"name": "RandomFlip",
+			"value": 2
+		}
+	],
+	"via.effect.detail.FrontDirectionType": [
+		{
+			"name": "ParallelCamera",
+			"value": 0
+		},
+		{
+			"name": "ToCamera",
+			"value": 1
+		}
+	],
+	"via.effect.detail.GroupLevel": [
+		{
+			"name": "GroupLevel_0",
+			"value": 0
+		},
+		{
+			"name": "GroupLevel_1",
+			"value": 1
+		},
+		{
+			"name": "GroupLevel_Num",
+			"value": 2
+		}
+	],
+	"via.effect.detail.LifeState": [
+		{
+			"name": "Unknown",
+			"value": 0
+		},
+		{
+			"name": "Wait",
+			"value": 1
+		},
+		{
+			"name": "Initialize",
+			"value": 2
+		},
+		{
+			"name": "Appear",
+			"value": 3
+		},
+		{
+			"name": "AppearOnly",
+			"value": 4
+		},
+		{
+			"name": "Keep",
+			"value": 5
+		},
+		{
+			"name": "KeepHold",
+			"value": 6
+		},
+		{
+			"name": "KeepAfter",
+			"value": 7
+		},
+		{
+			"name": "Vanish",
+			"value": 8
+		},
+		{
+			"name": "Terminate",
+			"value": 9
+		}
+	],
+	"via.effect.detail.LifeType": [
+		{
+			"name": "None",
+			"value": 0
+		},
+		{
+			"name": "AppearOnly",
+			"value": 1
+		},
+		{
+			"name": "SyncKeepHold",
+			"value": 2
+		},
+		{
+			"name": "KeepHold",
+			"value": 3
+		},
+		{
+			"name": "FinishKeep",
+			"value": 4
+		}
+	],
+	"via.effect.detail.LinePreset": [
+		{
+			"name": "Follow",
+			"value": 0
+		},
+		{
+			"name": "Length",
+			"value": 1
+		},
+		{
+			"name": "Chain",
+			"value": 2
+		}
+	],
+	"via.effect.detail.LuminanceBleedSamplingType": [
+		{
+			"name": "Default",
+			"value": 0
+		},
+		{
+			"name": "NoSubpixel",
+			"value": 1
+		}
+	],
+	"via.effect.detail.LuminanceBleedType": [
+		{
+			"name": "None",
+			"value": 0
+		},
+		{
+			"name": "Transparent",
+			"value": 1
+		},
+		{
+			"name": "PostTransparent",
+			"value": 2
+		}
+	],
+	"via.effect.detail.MaterialParameterType": [
+		{
+			"name": "None",
+			"value": 0
+		},
+		{
+			"name": "Float",
+			"value": 1
+		},
+		{
+			"name": "Range",
+			"value": 2
+		},
+		{
+			"name": "Texture",
+			"value": 3
+		}
+	],
+	"via.effect.detail.MaterialType": [
+		{
+			"name": "Default",
+			"value": 0
+		},
+		{
+			"name": "VertexAnimation",
+			"value": 1
+		}
+	],
+	"via.effect.detail.NodeBillboardShapeType": [
+		{
+			"name": "Box",
+			"value": 0
+		},
+		{
+			"name": "Sphere",
+			"value": 1
+		},
+		{
+			"name": "Num",
+			"value": 2
+		}
+	],
+	"via.effect.detail.OrientDirectionType": [
+		{
+			"name": "None",
+			"value": 0
+		},
+		{
+			"name": "Forward",
+			"value": 1
+		},
+		{
+			"name": "Backward",
+			"value": 2
+		}
+	],
+	"via.effect.detail.PlayOrder": [
+		{
+			"name": "Forward",
+			"value": 0
+		},
+		{
+			"name": "Reverse",
+			"value": 1
+		},
+		{
+			"name": "RandomReverse",
+			"value": 2
+		}
+	],
+	"via.effect.detail.PlayType": [
+		{
+			"name": "Pause",
+			"value": 0
+		},
+		{
+			"name": "Loop",
+			"value": 1
+		},
+		{
+			"name": "Finish",
+			"value": 2
+		},
+		{
+			"name": "Play",
+			"value": 3
+		}
+	],
+	"via.effect.detail.PtClipAttribute": [
+		{
+			"name": "BindToLife",
+			"value": 1
+		}
+	],
+	"via.effect.detail.PtColorOperator": [
+		{
+			"name": "Overwrite",
+			"value": 0
+		},
+		{
+			"name": "Multiply",
+			"value": 1
+		}
+	],
+	"via.effect.detail.PtLifeStatus": [
+		{
+			"name": "Initialize",
+			"value": 0
+		},
+		{
+			"name": "Appear",
+			"value": 1
+		},
+		{
+			"name": "Keep",
+			"value": 2
+		},
+		{
+			"name": "Vanish",
+			"value": 3
+		},
+		{
+			"name": "Terminate",
+			"value": 4
+		},
+		{
+			"name": "Unknown",
+			"value": -1
+		}
+	],
+	"via.effect.detail.Repeat": [
+		{
+			"name": "None",
+			"value": 0
+		},
+		{
+			"name": "U",
+			"value": 1
+		},
+		{
+			"name": "V",
+			"value": 2
+		}
+	],
+	"via.effect.detail.Rotate90": [
+		{
+			"name": "None",
+			"value": 0
+		},
+		{
+			"name": "Rotate",
+			"value": 1
+		},
+		{
+			"name": "RandomRotate",
+			"value": 2
+		}
+	],
+	"via.effect.detail.RotateAnimFlagType": [
+		{
+			"name": "EnableReverseRandom",
+			"value": 1
+		}
+	],
+	"via.effect.detail.SamplingAxisTarget": [
+		{
+			"name": "Emitter",
+			"value": 0
+		},
+		{
+			"name": "Camera",
+			"value": 1
+		}
+	],
+	"via.effect.detail.SamplingPositionType": [
+		{
+			"name": "Emitter",
+			"value": 0
+		},
+		{
+			"name": "Joint",
+			"value": 1
+		},
+		{
+			"name": "Particle",
+			"value": 2
+		}
+	],
+	"via.effect.detail.ShadowType": [
+		{
+			"name": "None",
+			"value": 0
+		},
+		{
+			"name": "Enable",
+			"value": 1
+		},
+		{
+			"name": "ShadowOnly",
+			"value": 2
+		},
+		{
+			"name": "Translucent",
+			"value": 3
+		},
+		{
+			"name": "TranslucentShadowOnly",
+			"value": 4
+		}
+	],
+	"via.effect.detail.Shape2DType": [
+		{
+			"name": "Square",
+			"value": 0
+		},
+		{
+			"name": "Circle",
+			"value": 1
+		}
+	],
+	"via.effect.detail.Shape3DType": [
+		{
+			"name": "Box",
+			"value": 0
+		},
+		{
+			"name": "Sphere",
+			"value": 1
+		},
+		{
+			"name": "Cylinder",
+			"value": 2
+		}
+	],
+	"via.effect.detail.SourceSinkType": [
+		{
+			"name": "Circle",
+			"value": 0
+		},
+		{
+			"name": "Rectangle",
+			"value": 1
+		}
+	],
+	"via.effect.detail.StretchType": [
+		{
+			"name": "Time",
+			"value": 0
+		},
+		{
+			"name": "Distance",
+			"value": 1
+		}
+	],
+	"via.effect.detail.VelocityType": [
+		{
+			"name": "Direction",
+			"value": 0
+		},
+		{
+			"name": "Normal",
+			"value": 1
+		},
+		{
+			"name": "Radial",
+			"value": 2
+		},
+		{
+			"name": "Spread",
+			"value": 3
+		},
+		{
+			"name": "ScreenSpace",
+			"value": 4
+		},
+		{
+			"name": "Max",
+			"value": 5
+		}
+	],
+	"via.effect.fluid.FluidSimulator3D.Command": [
+		{
+			"name": "Initialize",
+			"value": 0
+		},
+		{
+			"name": "Start",
+			"value": 1
+		},
+		{
+			"name": "InitializeVorticity",
+			"value": 2
+		},
+		{
+			"name": "ResetPS",
+			"value": 3
+		},
+		{
+			"name": "CommandCount",
+			"value": 4
+		}
+	],
+	"via.effect.fluid.detail.DebugShader": [
+		{
+			"name": "DrawSolid",
+			"value": 0
+		},
+		{
+			"name": "DrawTile",
+			"value": 1
+		}
+	],
+	"via.effect.gpgpu.DeformedMesh.MaskVertexColorOperator": [
+		{
+			"name": "Union",
+			"value": 0
+		},
+		{
+			"name": "Difference",
+			"value": 1
+		},
+		{
+			"name": "Inclusion",
+			"value": 2
+		},
+		{
+			"name": "Exclusion",
+			"value": 3
+		}
+	],
+	"via.effect.gpgpu.DeformedMesh.MeshCsResource.GeometryProcessingType": [
+		{
+			"name": "Initialize",
+			"value": 0
+		},
+		{
+			"name": "Accumulate",
+			"value": 1
+		},
+		{
+			"name": "Spawn",
+			"value": 2
+		},
+		{
+			"name": "Assign",
+			"value": 3
+		},
+		{
+			"name": "Max",
+			"value": 4
+		}
+	],
+	"via.effect.gpgpu.DeformedMesh.MeshCsResource.SkinningShaderType": [
+		{
+			"name": "SkinningShaderType_None",
+			"value": 0
+		},
+		{
+			"name": "SkinningShaderType_None_PrimaryUV",
+			"value": 1
+		},
+		{
+			"name": "SkinningShaderType_None_SecondaryUV",
+			"value": 2
+		},
+		{
+			"name": "SkinningShaderType_None_PrimaryUVSecondaryUV",
+			"value": 3
+		},
+		{
+			"name": "SkinningShaderType_4w",
+			"value": 4
+		},
+		{
+			"name": "SkinningShaderType_4w_PrimaryUV",
+			"value": 5
+		},
+		{
+			"name": "SkinningShaderType_4w_SecondaryUV",
+			"value": 6
+		},
+		{
+			"name": "SkinningShaderType_4w_PrimaryUVSecondaryUV",
+			"value": 7
+		},
+		{
+			"name": "SkinningShaderType_6w",
+			"value": 8
+		},
+		{
+			"name": "SkinningShaderType_6w_PrimaryUV",
+			"value": 9
+		},
+		{
+			"name": "SkinningShaderType_6w_SecondaryUV",
+			"value": 10
+		},
+		{
+			"name": "SkinningShaderType_6w_PrimaryUVSecondaryUV",
+			"value": 11
+		},
+		{
+			"name": "SkinningShaderType_8w",
+			"value": 12
+		},
+		{
+			"name": "SkinningShaderType_8w_PrimaryUV",
+			"value": 13
+		},
+		{
+			"name": "SkinningShaderType_8w_SecondaryUV",
+			"value": 14
+		},
+		{
+			"name": "SkinningShaderType_8w_PrimaryUVSecondaryUV",
+			"value": 15
+		},
+		{
+			"name": "SkinningShaderType_12w",
+			"value": 16
+		},
+		{
+			"name": "SkinningShaderType_12w_PrimaryUV",
+			"value": 17
+		},
+		{
+			"name": "SkinningShaderType_12w_SecondaryUV",
+			"value": 18
+		},
+		{
+			"name": "SkinningShaderType_12w_PrimaryUVSecondaryUV",
+			"value": 19
+		},
+		{
+			"name": "SkinningShaderType_None_Color",
+			"value": 20
+		},
+		{
+			"name": "SkinningShaderType_None_PrimaryUVColor",
+			"value": 21
+		},
+		{
+			"name": "SkinningShaderType_None_SecondaryUVColor",
+			"value": 22
+		},
+		{
+			"name": "SkinningShaderType_None_PrimaryUVSecondaryUVColor",
+			"value": 23
+		},
+		{
+			"name": "SkinningShaderType_4w_Color",
+			"value": 24
+		},
+		{
+			"name": "SkinningShaderType_4w_PrimaryUVColor",
+			"value": 25
+		},
+		{
+			"name": "SkinningShaderType_4w_SecondaryUVColor",
+			"value": 26
+		},
+		{
+			"name": "SkinningShaderType_4w_PrimaryUVSecondaryUVColor",
+			"value": 27
+		},
+		{
+			"name": "SkinningShaderType_6w_Color",
+			"value": 28
+		},
+		{
+			"name": "SkinningShaderType_6w_PrimaryUVColor",
+			"value": 29
+		},
+		{
+			"name": "SkinningShaderType_6w_SecondaryUVColor",
+			"value": 30
+		},
+		{
+			"name": "SkinningShaderType_6w_PrimaryUVSecondaryUVColor",
+			"value": 31
+		},
+		{
+			"name": "SkinningShaderType_8w_Color",
+			"value": 32
+		},
+		{
+			"name": "SkinningShaderType_8w_PrimaryUVColor",
+			"value": 33
+		},
+		{
+			"name": "SkinningShaderType_8w_SecondaryUVColor",
+			"value": 34
+		},
+		{
+			"name": "SkinningShaderType_8w_PrimaryUVSecondaryUVColor",
+			"value": 35
+		},
+		{
+			"name": "SkinningShaderType_12w_Color",
+			"value": 36
+		},
+		{
+			"name": "SkinningShaderType_12w_PrimaryUVColor",
+			"value": 37
+		},
+		{
+			"name": "SkinningShaderType_12w_SecondaryUVColor",
+			"value": 38
+		},
+		{
+			"name": "SkinningShaderType_12w_PrimaryUVSecondaryUVColor",
+			"value": 39
+		},
+		{
+			"name": "SkinningShaderType_Max",
+			"value": 40
+		},
+		{
+			"name": "SkinningShaderType_DisableVertexColor",
+			"value": 0
+		},
+		{
+			"name": "SkinningShaderType_EnableVertexColor",
+			"value": 20
+		}
+	],
+	"via.effect.gpgpu.DeformedMesh.MeshCsResource.SkinningType": [
+		{
+			"name": "None",
+			"value": 0
+		},
+		{
+			"name": "Weight4",
+			"value": 1
+		},
+		{
+			"name": "Weight6",
+			"value": 2
+		},
+		{
+			"name": "Weight8",
+			"value": 3
+		},
+		{
+			"name": "Weight12",
+			"value": 4
+		},
+		{
+			"name": "Max",
+			"value": 5
+		}
+	],
+	"via.effect.gpgpu.detail.CommonVfxResource.CommonComputeShaderType": [
+		{
+			"name": "InitializeSortCS",
+			"value": 0
+		},
+		{
+			"name": "InitializeSortRibbonCS",
+			"value": 1
+		},
+		{
+			"name": "BitonicSortCS",
+			"value": 2
+		},
+		{
+			"name": "MergeCS",
+			"value": 3
+		},
+		{
+			"name": "MergeGlobalMemoryCS",
+			"value": 4
+		},
+		{
+			"name": "PrepareScreenSpaceEmitter",
+			"value": 5
+		},
+		{
+			"name": "PrepareScreenSpaceEmitterColor",
+			"value": 6
+		},
+		{
+			"name": "RandomizeScreenSpaceEmitter",
+			"value": 7
+		},
+		{
+			"name": "ParticleDepthCollider",
+			"value": 8
+		},
+		{
+			"name": "ParticleDepthColliderHighQuality",
+			"value": 9
+		},
+		{
+			"name": "RibbonDepthColliderHighQuality",
+			"value": 10
+		},
+		{
+			"name": "ParticleDepthEmitter",
+			"value": 11
+		},
+		{
+			"name": "ParticleDepthEmitterHighQuality",
+			"value": 12
+		},
+		{
+			"name": "RibbonDepthEmitterHighQuality",
+			"value": 13
+		},
+		{
+			"name": "DepthOcclusion",
+			"value": 14
+		},
+		{
+			"name": "DepthOcclusionGlobalSparseShadow",
+			"value": 15
+		},
+		{
+			"name": "ParticlePlaneCardCollider",
+			"value": 16
+		},
+		{
+			"name": "ParticlePlaneSphereCollider",
+			"value": 17
+		},
+		{
+			"name": "ParticlePlaneCubeCollider",
+			"value": 18
+		},
+		{
+			"name": "ParticlePlaneCardColliderNoRotate",
+			"value": 19
+		},
+		{
+			"name": "ParticlePlaneSphereColliderNoRotate",
+			"value": 20
+		},
+		{
+			"name": "ParticlePlaneCubeColliderNoRotate",
+			"value": 21
+		},
+		{
+			"name": "MaxType",
+			"value": 22
+		}
+	],
+	"via.effect.gpgpu.detail.FieldType": [
+		{
+			"name": "None",
+			"value": 0
+		},
+		{
+			"name": "Vector",
+			"value": 1
+		},
+		{
+			"name": "Volume",
+			"value": 2
+		},
+		{
+			"name": "GlobalVectorOnly",
+			"value": 3
+		}
+	],
+	"via.effect.gpgpu.detail.GlobalLocalVectorFieldFlags": [
+		{
+			"name": "Local",
+			"value": 1
+		},
+		{
+			"name": "Global",
+			"value": 2
+		}
+	],
+	"via.effect.gpgpu.detail.GpuBufferType": [
+		{
+			"name": "PhysicalProps",
+			"value": 0
+		},
+		{
+			"name": "PropsNum",
+			"value": 1
+		}
+	],
+	"via.effect.gpgpu.detail.GpuEmitterShape": [
+		{
+			"name": "None",
+			"value": 0
+		},
+		{
+			"name": "Sphere",
+			"value": 1
+		},
+		{
+			"name": "Cylinder",
+			"value": 2
+		},
+		{
+			"name": "Box",
+			"value": 3
+		}
+	],
+	"via.effect.gpgpu.detail.GpuItemConstantBufferType": [
+		{
+			"name": "MeshEmitter",
+			"value": 0
+		},
+		{
+			"name": "Max",
+			"value": 1
+		}
+	],
+	"via.effect.gpgpu.detail.GpuItemType": [
+		{
+			"name": "Billboard",
+			"value": 0
+		},
+		{
+			"name": "Polygon",
+			"value": 1
+		},
+		{
+			"name": "RibbonFollow",
+			"value": 2
+		},
+		{
+			"name": "Mesh",
+			"value": 3
+		},
+		{
+			"name": "MeshTrail",
+			"value": 4
+		},
+		{
+			"name": "Life",
+			"value": 5
+		},
+		{
+			"name": "Blink",
+			"value": 6
+		},
+		{
+			"name": "UVSequence",
+			"value": 7
+		},
+		{
+			"name": "Velocity",
+			"value": 8
+		},
+		{
+			"name": "RotateAnim",
+			"value": 9
+		},
+		{
+			"name": "ScaleAnim",
+			"value": 10
+		},
+		{
+			"name": "DepthOperator",
+			"value": 11
+		},
+		{
+			"name": "PlaneCollider",
+			"value": 12
+		},
+		{
+			"name": "WindInfluence",
+			"value": 13
+		},
+		{
+			"name": "ShapeOperator",
+			"value": 14
+		},
+		{
+			"name": "Lightning3D",
+			"value": 15
+		},
+		{
+			"name": "UVScroll",
+			"value": 16
+		},
+		{
+			"name": "Attractor",
+			"value": 17
+		},
+		{
+			"name": "VanishArea3D",
+			"value": 18
+		},
+		{
+			"name": "CustomComputeShader",
+			"value": 19
+		},
+		{
+			"name": "RibbonLength",
+			"value": 20
+		},
+		{
+			"name": "ScreenSpaceEmitter",
+			"value": 21
+		},
+		{
+			"name": "Noise",
+			"value": 22
+		},
+		{
+			"name": "PtVortexelWind",
+			"value": 23
+		},
+		{
+			"name": "ParentOptions",
+			"value": 24
+		},
+		{
+			"name": "RgbCommon",
+			"value": 25
+		},
+		{
+			"name": "RgbWater",
+			"value": 26
+		},
+		{
+			"name": "DirectionalField",
+			"value": 27
+		},
+		{
+			"name": "PhysicalProperty",
+			"value": 28
+		},
+		{
+			"name": "VectorField",
+			"value": 29
+		},
+		{
+			"name": "MeshEmitter",
+			"value": 30
+		},
+		{
+			"name": "PtPathTranslate",
+			"value": 31
+		},
+		{
+			"name": "ShaderSettings",
+			"value": 32
+		},
+		{
+			"name": "Spawn",
+			"value": 33
+		},
+		{
+			"name": "AngularVelocity",
+			"value": 34
+		},
+		{
+			"name": "Listener",
+			"value": 35
+		},
+		{
+			"name": "EmitterShape3D",
+			"value": 36
+		},
+		{
+			"name": "GpuPhysics",
+			"value": 37
+		},
+		{
+			"name": "TexelChannelOperator",
+			"value": 38
+		},
+		{
+			"name": "PtFreezer",
+			"value": 39
+		},
+		{
+			"name": "PtColorMixer",
+			"value": 40
+		},
+		{
+			"name": "DumpGpuParticle",
+			"value": 41
+		},
+		{
+			"name": "PointCloudEmitter",
+			"value": 42
+		},
+		{
+			"name": "TerrainSnap",
+			"value": 43
+		},
+		{
+			"name": "MaxType",
+			"value": 44
+		},
+		{
+			"name": "None",
+			"value": 4294967295
+		}
+	],
+	"via.effect.gpgpu.detail.GpuParentOptions": [
+		{
+			"name": "None",
+			"value": 0
+		},
+		{
+			"name": "UseLocal",
+			"value": 1
+		}
+	],
+	"via.effect.gpgpu.detail.GpuParticlePriority": [
+		{
+			"name": "CS1_BeginFence",
+			"value": 0
+		},
+		{
+			"name": "CS1_Reset",
+			"value": 256
+		},
+		{
+			"name": "CS1_Initialize",
+			"value": 512
+		},
+		{
+			"name": "CS2_AfterDeformer",
+			"value": 0
+		},
+		{
+			"name": "CS2_EmitRoutine",
+			"value": 256
+		},
+		{
+			"name": "CS2_CoprocessAllocate",
+			"value": 512
+		},
+		{
+			"name": "CS2_UpdateRoutine",
+			"value": 768
+		},
+		{
+			"name": "CS3_CoprocessUpdate",
+			"value": 0
+		},
+		{
+			"name": "ParticleWarming_Begin",
+			"value": 0
+		},
+		{
+			"name": "CS5_CoprocessAfterWarming",
+			"value": 0
+		},
+		{
+			"name": "CS5_CoprocessTerminate",
+			"value": 256
+		},
+		{
+			"name": "CS5_CompletePipe",
+			"value": 4095
+		}
+	],
+	"via.effect.gpgpu.detail.ShapeType": [
+		{
+			"name": "AABB",
+			"value": 0
+		},
+		{
+			"name": "OBB",
+			"value": 1
+		},
+		{
+			"name": "Sphere",
+			"value": 2
+		}
+	],
+	"via.effect.gpgpu.detail.VectorFieldFlags": [
+		{
+			"name": "Tiled",
+			"value": 1
+		},
+		{
+			"name": "Local",
+			"value": 2
+		},
+		{
+			"name": "NormalizeLocalVector",
+			"value": 4
+		},
+		{
+			"name": "NormalizeGlobalVector0",
+			"value": 8
+		},
+		{
+			"name": "NormalizeGlobalVector1",
+			"value": 16
+		},
+		{
+			"name": "NormalizeGlobalVector2",
+			"value": 32
+		},
+		{
+			"name": "NormalizeGlobalVector3",
+			"value": 64
+		},
+		{
+			"name": "NormalizeGlobalVector4",
+			"value": 128
+		},
+		{
+			"name": "NormalizeGlobalVector5",
+			"value": 256
+		},
+		{
+			"name": "LocalGlobalVector0",
+			"value": 512
+		},
+		{
+			"name": "LocalGlobalVector1",
+			"value": 1024
+		},
+		{
+			"name": "LocalGlobalVector2",
+			"value": 2048
+		},
+		{
+			"name": "LocalGlobalVector3",
+			"value": 4096
+		},
+		{
+			"name": "LocalGlobalVector4",
+			"value": 8192
+		},
+		{
+			"name": "LocalGlobalVector5",
+			"value": 16384
+		}
+	],
+	"via.effect.gpgpu.detail.VelocityFlags": [
+		{
+			"name": "VelocityType",
+			"value": 0
+		},
+		{
+			"name": "EnableInherit",
+			"value": 4
+		},
+		{
+			"name": "UseWorldCoordinates",
+			"value": 5
+		},
+		{
+			"name": "UseLegacyAccel",
+			"value": 6
+		}
+	],
+	"via.effect.gpgpu.detail.VelocityType": [
+		{
+			"name": "None",
+			"value": 0
+		},
+		{
+			"name": "Radial",
+			"value": 1
+		},
+		{
+			"name": "Normal",
+			"value": 2
+		},
+		{
+			"name": "Direction",
+			"value": 3
+		},
+		{
+			"name": "Spread",
+			"value": 4
+		},
+		{
+			"name": "ScreenSpace",
+			"value": 5
+		},
+		{
+			"name": "TypeMask",
+			"value": 15
+		}
+	],
+	"via.eq.Function.Type": [
+		{
+			"name": "Sin",
+			"value": 0
+		},
+		{
+			"name": "Cos",
+			"value": 1
+		},
+		{
+			"name": "ASin",
+			"value": 2
+		},
+		{
+			"name": "ACos",
+			"value": 3
+		},
+		{
+			"name": "Floor",
+			"value": 4
+		},
+		{
+			"name": "Ceil",
+			"value": 5
+		},
+		{
+			"name": "Log",
+			"value": 6
+		},
+		{
+			"name": "Log10",
+			"value": 7
+		},
+		{
+			"name": "Exp",
+			"value": 8
+		},
+		{
+			"name": "Abs",
+			"value": 9
+		},
+		{
+			"name": "Saturate",
+			"value": 10
+		},
+		{
+			"name": "SinDeg",
+			"value": 11
+		},
+		{
+			"name": "CosDeg",
+			"value": 12
+		},
+		{
+			"name": "ASinDeg",
+			"value": 13
+		},
+		{
+			"name": "ACosDeg",
+			"value": 14
+		},
+		{
+			"name": "Lerp",
+			"value": 15
+		},
+		{
+			"name": "Clamp",
+			"value": 16
+		},
+		{
+			"name": "SmoothStep",
+			"value": 17
+		},
+		{
+			"name": "Min",
+			"value": 18
+		},
+		{
+			"name": "Max",
+			"value": 19
+		},
+		{
+			"name": "Pow",
+			"value": 20
+		}
+	],
+	"via.eq.Operator.Type": [
+		{
+			"name": "Exp",
+			"value": 0
+		},
+		{
+			"name": "Mul",
+			"value": 1
+		},
+		{
+			"name": "Div",
+			"value": 2
+		},
+		{
+			"name": "Mod",
+			"value": 3
+		},
+		{
+			"name": "Add",
+			"value": 4
+		},
+		{
+			"name": "Sub",
+			"value": 5
+		}
+	],
+	"via.eq.Token.Type": [
+		{
+			"name": "Constant",
+			"value": 0
+		},
+		{
+			"name": "Operator",
+			"value": 1
+		},
+		{
+			"name": "UnaryOperator",
+			"value": 2
+		},
+		{
+			"name": "Function",
+			"value": 3
+		},
+		{
+			"name": "Variable",
+			"value": 4
+		}
+	],
+	"via.eq.UnaryOperator.Type": [
+		{
+			"name": "Min",
+			"value": 0
+		}
+	],
+	"via.eq.Var.Identifier": [
+		{
+			"name": "None",
+			"value": 0
+		},
+		{
+			"name": "Constant",
+			"value": 1
+		},
+		{
+			"name": "Override",
+			"value": 2
+		}
 	]
 }

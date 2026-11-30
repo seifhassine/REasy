@@ -7,9 +7,11 @@ import uuid
 from collections.abc import Callable
 from dataclasses import dataclass
 
-from PySide6.QtCore import QSignalBlocker, Qt
+from PySide6.QtCore import QSignalBlocker, QSize, Qt
+from PySide6.QtGui import QColor, QPixmap
 from PySide6.QtWidgets import (
     QCheckBox,
+    QColorDialog,
     QCompleter,
     QFormLayout,
     QHBoxLayout,
@@ -17,11 +19,13 @@ from PySide6.QtWidgets import (
     QLineEdit,
     QPushButton,
     QScrollArea,
+    QToolButton,
     QVBoxLayout,
     QWidget,
 )
 
 lazy from ui.editor_widgets import DisclosureButton, EmbeddedPopupComboBox, set_invalid, styled_label
+lazy from ui.icons import line_icon
 lazy from ui.styles import set_style_role
 lazy from utils.number_format import format_full_float
 
@@ -34,6 +38,9 @@ class Field:
     set: Callable[[object], None] | None = None
     options: dict | None = None
     tooltip: str = ""
+
+
+_IMAGE, _NARROW, _ROOMY = 22, 30, 44
 
 
 def _parse(kind: str, text: str):
@@ -79,13 +86,16 @@ def shape(fields: list[Field]) -> tuple:
 
 
 class FieldForm(QWidget):
-    def __init__(self, fields: list[Field], parent: QWidget | None = None):
+    def __init__(self, fields: list[Field], parent: QWidget | None = None, wrap: bool = False):
         super().__init__(parent)
         self._updaters: list[Callable[[], None]] = []
-        self._live = True
+        self._labels: list[Callable[[], None]] = []
+        self._live, self._part = True, _ROOMY if wrap else _NARROW
         form = QFormLayout(self)
         form.setContentsMargins(8, 4, 8, 8)
         form.setLabelAlignment(Qt.AlignRight | Qt.AlignVCenter)
+        if wrap:
+            form.setRowWrapPolicy(QFormLayout.WrapLongRows)
         for field in fields:
             if field.kind == "section":
                 form.addRow(styled_label(field.label, heading="caption"))
@@ -107,14 +117,20 @@ class FieldForm(QWidget):
         for update in self._updaters:
             update()
 
+    def relabel(self) -> None:
+        for update in self._labels:
+            update()
+
     def retire(self) -> None:
         self._live = False
 
     def _widget(self, field: Field) -> QWidget:
         if field.kind == "readonly":
             widget = styled_label(str(field.get()), tone="muted")
+            widget.setWordWrap(True)
             widget.setTextInteractionFlags(Qt.TextSelectableByMouse)
-            self._updaters.append(lambda: widget.setText(str(field.get())))
+            self._labels.append(lambda: widget.setText(str(field.get())))
+            self._updaters.append(self._labels[-1])
             return widget
         if field.kind == "bool":
             widget = QCheckBox()
@@ -138,11 +154,19 @@ class FieldForm(QWidget):
         if field.kind == "button":
             widget = QPushButton(str(field.get()))
             set_style_role(widget, compact=True)
+            if field.options:
+                widget.setIcon(line_icon(field.options["icon"]))
+                if not widget.text():
+                    widget.setFixedWidth(_IMAGE + 6)
             widget.clicked.connect(lambda: field.set(None))
             self._updaters.append(lambda: widget.setText(str(field.get())))
             return widget
         if field.kind == "row":
             return self._row(field)
+        if field.kind == "color":
+            return self._color(field)
+        if field.kind == "image":
+            return self._image(field)
         widget = QLineEdit(_format(field.kind, field.get()))
         if field.set is None:
             widget.setReadOnly(True)
@@ -169,19 +193,67 @@ class FieldForm(QWidget):
         self._updaters.append(lambda: _quiet(widget, widget.setText, field.options.get(field.get(), "")))
         return widget
 
+    def _color(self, field: Field) -> QToolButton:
+        widget = QToolButton()
+        widget.setAutoRaise(True)
+        widget.setIconSize(QSize(16, 16))
+
+        def show() -> None:
+            pixmap = QPixmap(16, 16)
+            pixmap.fill(QColor(*field.get()[:3]))
+            widget.setIcon(pixmap)
+
+        def choose() -> None:
+            color = QColorDialog.getColor(QColor(*field.get()), widget.window(), self.tr("Colour"),
+                                          QColorDialog.ColorDialogOption.ShowAlphaChannel)
+            if self._live and color.isValid():
+                field.set((color.red(), color.green(), color.blue(), color.alpha()))
+        widget.clicked.connect(choose)
+        show()
+        self._updaters.append(show)
+        return widget
+
+    def _image(self, field: Field) -> QLabel:
+        widget = QLabel()
+        widget.setFixedSize(_IMAGE, _IMAGE)
+
+        def show() -> None:
+            pixmap = field.get()
+            widget.setPixmap(QPixmap() if pixmap is None else pixmap.scaled(
+                _IMAGE, _IMAGE, Qt.KeepAspectRatio, Qt.SmoothTransformation))
+            widget.setToolTip(field.options["tip"]() if field.options else field.tooltip)
+        show()
+        self._updaters.append(show)
+        return widget
+
     def _row(self, field: Field) -> QWidget:
         holder = QWidget()
-        row = QHBoxLayout(holder)
+        fields, breaks = field.options["fields"], field.options.get("breaks", ())
+        if not breaks:
+            self._line(QHBoxLayout(holder), fields)
+            return holder
+        lines = QVBoxLayout(holder)
+        lines.setContentsMargins(0, 0, 0, 0)
+        lines.setSpacing(4)
+        for start, end in zip((0, *breaks), (*breaks, len(fields))):
+            lines.addLayout(self._line(QHBoxLayout(), fields[start:end]))
+        return holder
+
+    def _line(self, row: QHBoxLayout, fields: list[Field]) -> QHBoxLayout:
         row.setContentsMargins(0, 0, 0, 0)
         row.setSpacing(4)
-        kinds = {sub.kind for sub in field.options["fields"]}
-        for sub in field.options["fields"]:
+        kinds = {sub.kind for sub in fields}
+        for sub in fields:
             widget = self._widget(sub)
+            if sub.tooltip:
+                widget.setToolTip(sub.tooltip)
+            if isinstance(widget, QLineEdit):
+                widget.setMinimumWidth(self._part)
             if sub.label:
                 row.addWidget(styled_label(sub.label, tone="subtle"))
             # A button beside other fields keeps its own width.
-            row.addWidget(widget, 0 if sub.kind == "button" and kinds != {"button"} else 1)
-        return holder
+            row.addWidget(widget, 0 if sub.kind in ("button", "color", "image") and kinds != {"button"} else 1)
+        return row
 
     def _commit(self, widget: QLineEdit, field: Field) -> None:
         if not self._live:
@@ -199,8 +271,9 @@ class FieldForm(QWidget):
 
 
 class FieldPanel(QWidget):
-    def __init__(self, parent: QWidget | None = None):
+    def __init__(self, parent: QWidget | None = None, wrap: bool = False):
         super().__init__(parent)
+        self._wrap = wrap
         self.setAttribute(Qt.WA_StyledBackground, True)
         set_style_role(self, surface="view")
         layout = QVBoxLayout(self)
@@ -222,5 +295,5 @@ class FieldPanel(QWidget):
         if (old := self.scroll.widget()) is not None:
             old.retire()
             self.scroll.takeWidget().deleteLater()
-        self.scroll.setWidget(FieldForm(fields))
+        self.scroll.setWidget(FieldForm(fields, wrap=self._wrap))
         self.title.setText(title)

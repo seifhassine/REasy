@@ -1,0 +1,2896 @@
+{
+  "format": 1,
+  "versions": {
+    "1769669": "re2",
+    "1769672": "dmc5",
+    "2228526": "re3",
+    "2621998": "re8",
+    "2818689": "rt",
+    "3474371": "sf6",
+    "3539837": "re4",
+    "5571972": "mhws",
+    "5834247": "wots",
+    "5899767": "dd2",
+    "5965300": "dd2",
+    "5965310": "dd2_game"
+  },
+  "families": {
+    "dd2": {
+      "options": {
+        "LegacyMode2018": false,
+        "FixedSpawnNum": true,
+        "LegacyFixRandomGeneration": false,
+        "LegacyTerminateChild": false,
+        "LegacyEmitterDelayExpression": false,
+        "FixTypeMeshPlayspeedCoef": true,
+        "LegacyMaterialExpressionClip": false,
+        "LegacyMaterialRangeExpression": false
+      },
+      "player": {"still_start": true, "pause_start": true, "finish_wakes": false, "step_starts": false},
+      "seed": {
+        "count": "useRandomSeedTableCount",
+        "table": "randomSeedTable",
+        "group": "tableSelectionGroup",
+        "bits": 32,
+        "random_from": 4294967295,
+        "redrawn": "FixRandomGeneratorExpression",
+        "member": "fixRandomGenerator.randomSeed"
+      },
+      "groups": {
+        "form": "interval", "size": "particleInterval", "kills": ["TypeRibbonParticle", "TypeRibbonParticleMaterial"],
+        "held": true,
+        "ribbon": {
+          "TypeRibbonParticle": {"interval": "intervalFrame", "ring": "ringBufferMode",
+           "ignore": "ignoreIntervalFrameIncSum"},
+          "TypeRibbonParticleMaterial": {"interval": "ribbon.intervalFrame", "ring": "ribbon.ringBufferMode",
+           "ignore": "ribbon.ignoreIntervalFrameIncSum"}
+        }
+      },
+      "fluids": {
+        "kinds": ["FluidSimulator2D", "FluidParticle2DSimulator", "FluidEmitter2D", "FluidEmitter3D"],
+        "timed": "FluidSimulator2D", "once": ["FluidEmitter3D"],
+        "slotted": ["FluidSimulator3D", "FluidEmitter3D"], "unbuilt": ["FluidSimulator3D"],
+        "delay": ["emitterDelayFrame[0]", "emitterDelayFrame[1]"], "counted": ["FluidSimulator2D",
+         "FluidParticle2DSimulator"], "salt": 74, "by": "particle",
+        "second": 0.01666666753590107, "ends": ["FluidParticle2DSimulator", "FluidEmitter2D"], "spawnless_late": false,
+        "held": ["FluidSimulator2D", "FluidParticle2DSimulator"],
+        "undone": ["FluidSimulator2D", "FluidParticle2DSimulator"]
+      },
+      "spawn": {
+        "salt": 1,
+        "cloud": ["PointCloudEmitter", "useSpawnNumFromPointCloud"],
+        "ring": "ringBufferMode",
+        "revival_salt": 3837575582,
+        "externs": true,
+        "slots": "maxParticles",
+        "burst": ["spawnNum.s", "spawnNum.r"],
+        "interval": ["intervalFrame.s", "intervalFrame.r"],
+        "delay": ["emitterDelayFrame.s", "emitterDelayFrame.r"],
+        "loops": ["loopNum.s", "loopNum.r"],
+        "frames": ["spawnFrame.s", "spawnFrame.r"],
+        "by_frames": "useSpawnFrame",
+        "revive": "useRevival",
+        "revivals": ["revivalNum.s", "revivalNum.r"],
+        "revival_wait": ["revivalInterval.s", "revivalInterval.r"],
+        "prime": true,
+        "try_all": "trySpawnAllParticles",
+        "chance": "spawnChanceFrame",
+        "full": "initializeFull",
+        "full_count": "originalMaxParticles",
+        "resync": true,
+        "ratio": "useLoopNumRatio"
+      },
+      "life": {
+        "salt": 41,
+        "states": {"initialize": 2, "appear": 3, "keep": 5, "holding": 6, "vanish": 8, "terminate": 9},
+        "events": {"initialize": 1, "appear": 2, "keep": 3, "holding": 4, "held": 5, "vanish": 6, "terminate": 7},
+        "counted": [1, 1, 0, 0, 0, 1, 1, 1, 2, 2],
+        "kinds": {"self_timer": 0, "keep_hold": 1, "finish_keep": 2}, "forever": 32767,
+        "externs": true,
+        "appear": ["appearFrame[0]", "appearFrame[1]"],
+        "keep": ["keepFrame[0]", "keepFrame[1]"],
+        "vanish": ["vanishFrame[0]", "vanishFrame[1]"],
+        "hold": ["keepHoldFrame[0]", "keepHoldFrame[1]"],
+        "event": "vanishEvent",
+        "opaque": [["TypeLightning3D", "appearVisualType", 2, 3], ["TypeLightning3D", "vanishVisualType", 2, 8],
+                   ["TypeLightning3DMaterial", "appearVisualType", 2, 3],
+                   ["TypeLightning3DMaterial", "vanishVisualType", 2, 8]]
+      },
+      "formula": {
+        "solver": "dd2",
+        "indexed": false,
+        "tokens": ["constant", "operator", "unary", "function", "variable"],
+        "identifiers": {"constant": 1, "override": 2},
+        "calls": {
+          "operator": ["pow", "multiply", "divide", "modulo", "add", "subtract"],
+          "unary": ["negate"],
+          "function": [
+            "sin", "cos", "asin", "acos", "floor", "ceil", "log", "log10", "exp", "abs", "saturate", "sin_degrees",
+            "cos_degrees", "asin_degrees", "acos_degrees", "lerp", "clamp", "smoothstep", "min", "max", "pow", "remap"
+          ]
+        },
+        "variables": {
+          "TIMER": "timer",
+          "PLAY_SPEED": "play_speed",
+          "EM_INIRAND": "start_random",
+          "EM_INIRAND_SHARED": "shared_random",
+          "#3CA4D5D1": "first_random",
+          "RAND": "random",
+          "SRAND": "signed_random",
+          "WIND_SPEED": "scene",
+          "EM_SPEED": "scene"
+        },
+        "particle_hash": [4294967296.0, 2.3283064365386963e-10, 336, 24],
+        "spawn": {
+          "burst": ["spawn.spawnNum", "spawn.spawnNumRange"],
+          "interval": ["spawn.intervalFrame", "spawn.intervalFrameRange"],
+          "delay": ["spawn.emitterDelayFrame", "spawn.emitterDelayFrameRange"],
+          "ratio": "spawn.loopNumRatio"
+        },
+        "life": {
+          "appear": ["life.appearFrame", "life.appearFrameRange"],
+          "keep": ["life.keepFrame", "life.keepFrameRange"],
+          "vanish": ["life.vanishFrame", "life.vanishFrameRange"]
+        },
+        "uv": {
+          "speed": ["uVSequence.playSpeed", "uVSequence.playSpeedRange"],
+          "sequence": ["uVSequence.sequenceNo", "uVSequence.sequenceNoRange"],
+          "pattern": ["uVSequence.patternNo", "uVSequence.patternNoRange"],
+          "once": ["sequence"], "unread": []
+        },
+        "divides": {"members": {"rangeDivideNum": "emitterShape3D.rangeDivideNum",
+                                "rangeDivideHorizontalNum": "emitterShape3D.rangeDivideHorizontalNum",
+                                "rangeDivideVerticalNum": "emitterShape3D.rangeDivideVerticalNum"},
+                    "rebuilt": false, "float": false, "reads": "item", "zeroed": false,
+                    "kept": ["rangeDivideNum", "rangeDivideHorizontalNum", "rangeDivideVerticalNum"]},
+        "parts": {"speed": ["typeMesh.playSpeed", "typeMesh.playSpeedRange"],
+                  "coef": ["typeMesh.playSpeedCoef", "typeMesh.playSpeedCoefRange"],
+                  "start": ["typeMesh.partStartNo", "typeMesh.partStartNoRange"], "zeroed": false},
+        "path": [["ptPathTranslate.speed", "ptPathTranslate.speedRange"],
+                 ["ptPathTranslate.coef", "ptPathTranslate.coefRange"]],
+        "channels": {
+          "RgbCommonExpression": {"item": "RgbCommon", "slots": {
+            "greenChAppearFrame": ["rgbCommon.greenChAppearFrameMin", "rgbCommon.greenChAppearFrameMax"],
+            "greenChKeepFrame": ["rgbCommon.greenChKeepFrameMin", "rgbCommon.greenChKeepFrameMax"],
+            "greenChVanishFrame": ["rgbCommon.greenChVanishFrameMin", "rgbCommon.greenChVanishFrameMax"],
+            "redChAppearFrame": ["rgbCommon.redChAppearFrameMin", "rgbCommon.redChAppearFrameMax"],
+            "redChKeepFrame": ["rgbCommon.redChKeepFrameMin", "rgbCommon.redChKeepFrameMax"],
+            "redChVanishFrame": ["rgbCommon.redChVanishFrameMin", "rgbCommon.redChVanishFrameMax"]
+          }},
+          "RgbWaterExpression": {"item": "RgbWater", "slots": {
+            "specularAppearFrame": ["rgbWater.specularAppearFrameMin", "rgbWater.specularAppearFrameMax"],
+            "specularKeepFrame": ["rgbWater.specularKeepFrameMin", "rgbWater.specularKeepFrameMax"],
+            "specularVanishFrame": ["rgbWater.specularVanishFrameMin", "rgbWater.specularVanishFrameMax"],
+            "sheetAppearFrame": ["rgbWater.sheetAppearFrameMin", "rgbWater.sheetAppearFrameMax"],
+            "sheetKeepFrame": ["rgbWater.sheetKeepFrameMin", "rgbWater.sheetKeepFrameMax"],
+            "sheetVanishFrame": ["rgbWater.sheetVanishFrameMin", "rgbWater.sheetVanishFrameMax"],
+            "gtoBAppearFrame": ["rgbWater.gtoBAppearFrameMin", "rgbWater.gtoBAppearFrameMax"],
+            "gtoBKeepFrame": ["rgbWater.gtoBKeepFrameMin", "rgbWater.gtoBKeepFrameMax"],
+            "gtoBVanishFrame": ["rgbWater.gtoBVanishFrameMin", "rgbWater.gtoBVanishFrameMax"]
+          }}
+        }
+      },
+      "freeze": {
+        "salt": 4013809971,
+        "bits": 32,
+        "delay": ["frozenFrame.s", "frozenFrame.r"],
+        "thaw": ["unFreezeFrame.s", "unFreezeFrame.r"],
+        "run": ["reFreezeFrame.s", "reFreezeFrame.r"],
+        "freeze": ["freezeFrame.s", "freezeFrame.r"],
+        "step": "incrementFrozenFrame",
+        "every": "incrementPerIndex"
+      },
+      "layout": {
+        "count": "particleLength",
+        "saved": "saveLife",
+        "lives": "lifes",
+        "record": ["life", "lifeMax", "lifeState"],
+        "gpu": "isGpuParticle"
+      },
+      "sequence": {
+        "item": "UVSequence", "salt": 43, "ending": 2, "stills": [],
+        "members": {
+          "sequence": "sequenceNo", "pattern": "patternNo", "speed": "playSpeed", "play": "playType",
+          "order": "playOrder", "path": "path"
+        },
+        "attributes": ["flip_h", "flip_v", "playOrder"],
+        "unguarded": ["TypeGpuBillboard", "TypeGpuLightning3D", "TypeGpuMesh", "TypeGpuMeshTrail", "TypeGpuPolygon",
+                      "TypeGpuRibbonFollow", "TypeGpuRibbonLength", "TypeNodeBillboard"],
+        "modifier": {
+          "item": "UVSequenceModifier", "salt": 3805178014,
+          "members": {
+            "coef": "usePlaySpeedModifierCoef", "init": "playSpeedInit",
+            "final": "playSpeedFinal", "change": "playSpeedChangeTimeCoef"
+          },
+          "keep_nan": false, "playing": 3
+        },
+        "strict": false, "clamp": true, "wide": false, "flat_ends": false,
+        "own": {
+          "item": "PtUvSequence", "salt": 88, "clamped": true,
+          "members": {"pattern": ["enablePatternNo", "patternNo"], "speed": ["enablePlaySpeed", "playSpeed"]},
+          "clip": {"item": "PtUvSequenceClip", "salt": 89, "form": "current",
+                   "members": {"pattern": ["patternNo", "U32"], "speed": ["playSpeed", "F32"]}}
+        },
+        "gpu": {"attributes": ["rotate", "flip_v", "flip_h", "playOrder"], "first": -1.0, "modifier": true,
+                "start": "clamp", "count": "sequence"}
+      },
+      "parts": {
+        "item": "TypeMesh", "salt": 17, "ending": 2, "skipped": 7, "epsilon": 0.999969482421875,
+        "draw": {"still": 0, "clamp": 3, "wrap": 0.9999998807907104, "mesh": "meshHandle",
+                 "counted": ["instantiable", "recalculateNormals"], "uncounted": "deformable",
+                 "typed": ["materialType", 1],
+                 "material": {"types": ["TypeMesh"], "item": "TypeMesh", "path": "materialHandle",
+                              "rows": "parameters", "salt": 17, "per_slot": "enableParticleMaterialClip",
+                              "random": "useParticleRandom", "clipped": ["114", 5], "expressed": ["110", 7],
+                              "found": ["ColorParam", "IntensityParam", "EmissiveParam", "EmissiveIntensityParam"],
+                              "intensity": "colorRate", "glows": "enableEmissive", "solve": "emitter",
+                              "emissive": ["emissiveColor", "emissiveRate"],
+                              "expression": {"item": "TypeMeshExpression", "rows": "variadicParameterExpressions"},
+                              "clip": {"item": "TypeMeshClip", "rows": "parameters", "bound": "bindToLife",
+                                       "loop": "loop", "last": "maxFrame", "float": 5},
+                              "legacy": {"clip": "LegacyMaterialExpressionClip",
+                                         "range": "LegacyMaterialRangeExpression", "mode": "LegacyMode2018"},
+                              "rate": 60.0},
+                 "primitive": {"types": {"TypeBillboard3DMaterial": 593234971, "TypePolygonMaterial": 4262750862,
+                                         "TypeRibbonFollowMaterial": 546259274,
+                                         "TypeRibbonLengthMaterial": 3099278572,
+                                         "TypeRibbonChainMaterial": 2997017080,
+                                         "TypeRibbonFixEndMaterial": 1134201529,
+                                         "TypeRibbonParticleMaterial": 57482077,
+                                         "TypeRibbonLightweightMaterial": 92346992,
+                                         "TypeStrainRibbonMaterial": 2378200200,
+                                         "TypeLightning3DMaterial": 1572011198,
+                                         "TypePolygonTrailMaterial": 4262750862},
+                               "path": "materialPath", "rows": "materialParameters", "solve": "particle",
+                               "per_slot": "material.enableParticleMaterial",
+                               "random": "material.enableParticleRandom", "clipped": ["114", 11],
+                               "expressed": ["110", 7], "found": [],
+                               "expression": {"item": "Expression", "rows": "variadicParameterExpressions"},
+                               "clip": {"item": "Clip", "rows": "parameters", "bound": null, "loop": "loop",
+                                        "last": "maxFrame", "float": 5},
+                               "legacy": {"clip": "LegacyMaterialExpressionClip",
+                                          "range": "LegacyMaterialRangeExpression", "mode": "LegacyMode2018"},
+                               "rate": 60.0},
+                 "gpu": {
+                   "TypeGpuMesh": {
+                     "types": ["TypeGpuMesh"], "item": "TypeGpuMesh", "path": "materialHandle", "rows": "parameters",
+                     "salt": 2090457167, "found": [], "clipped": ["TypeGpuMeshClip", "parameters"],
+                     "expressed": ["TypeGpuMeshExpression", "variadicParameterExpressions"],
+                     "expression": {"item": "TypeGpuMeshExpression", "rows": "variadicParameterExpressions"},
+                     "clip": {"item": "TypeGpuMeshClip", "rows": "parameters", "loop": "loop", "last": "maxFrame",
+                              "float": 5},
+                     "legacy": {"clip": "LegacyMaterialExpressionClip", "range": "LegacyMaterialRangeExpression"},
+                     "rate": 60.0
+                   },
+                   "TypeGpuMeshTrail": {
+                     "types": ["TypeGpuMeshTrail"], "item": "TypeGpuMeshTrail", "path": "materialHandle",
+                     "rows": "parameters", "salt": 2090457167, "found": [], "clipped": [null, "parameters"],
+                     "expressed": ["TypeGpuMeshTrailExpression", "variadicParameterExpressions"],
+                     "expression": {"item": "TypeGpuMeshTrailExpression", "rows": "variadicParameterExpressions"},
+                     "clip": {"item": null, "rows": "parameters", "loop": "loop", "last": "maxFrame", "float": 5},
+                     "legacy": {"clip": "LegacyMaterialExpressionClip", "range": "LegacyMaterialRangeExpression"},
+                     "rate": 60.0
+                   }
+                 }},
+        "members": {
+          "count": "maxPartsNum", "start": "partsStartNo", "speed": "playSpeed", "coef": "playSpeedCoef",
+          "play": "playType", "order": "playOrder", "in_order": "startNoInOrder", "color": "enableColorRange"
+        },
+        "turn": "before",
+        "gpu": {
+          "TypeGpuMesh": {"model": "mesh", "mask": 3, "kill": "request", "fresh": false, "skipped": 8,
+                          "counter": false, "floor": true, "capped": true, "speed": "span", "direction": "ordered",
+                          "kept": true, "when": []},
+          "TypeGpuMeshTrail": {"model": "trail", "mask": 4294967295, "kill": "request", "fresh": true, "skipped": 3,
+                               "start": "draw", "pairs": "bounds", "row": false, "when": []}
+        },
+        "assign": {"item": "AssignCSV", "color": "colorList", "range": "useTableRange", "start": "tableRange.s",
+                   "count": "tableRange.r",
+                   "lists": {"positionList": 3, "rotationList": 3, "velocityList": 3, "colorList": 4}},
+        "destination": {"item": "DestinationCSV",
+                        "lists": {"positionList": 3, "rotationList": 3, "scaleList": 3, "colorList": 4}},
+        "anim": {"item": "PtMeshPartsAnim", "pin": "usePartsNoClip", "keep": "usePlaySpeedClip", "part": "partsNo",
+                 "speed": "playSpeed",
+                 "clip": {"item": "PtMeshPartsAnimClip", "members": {"part": ["partsNo", "U32"],
+                                                                     "speed": ["playSpeed", "F32"]}}},
+        "lone_clip_faults": true
+      },
+      "path": {
+        "item": "PtPathTranslate", "salt": 1741721059,
+        "members": {"type": "pathTranslateType", "length": "pathLength", "speed": "speed", "coef": "coef",
+                    "start": "startPoint", "points": "paths", "placing": "pathPositionType"},
+        "parts": {"speed": ["x", "y"], "coef": ["x", "y"], "start": ["s", "r"]},
+        "ends": {"4": "fade", "5": "fade", "6": "kill"}
+      },
+      "launch": {
+        "status": "status",
+        "action": "actionIndex",
+        "follow": ["followPosition", "followRotation", "followScale"],
+        "finish": "terminateEmission",
+        "nested": "effectData",
+        "file": "resourceHandle",
+        "staged": true
+      },
+      "listener": {"item": "Listener", "target": "emitterIndex", "action": "actionType", "births": 2, "deaths": 3},
+      "draws": {
+        "masked": ["EmitMask", "maskBit"],
+        "gpu": [
+          "TypeGpuBillboard", "TypeGpuPolygon", "TypeGpuRibbonFollow", "TypeGpuMesh", "TypeGpuMeshTrail",
+          "TypeGpuLightning3D", "TypeGpuRibbonLength"
+        ],
+        "typed": [
+          "TypeBillboard2D", "TypeBillboard3D", "TypeBillboard3DMaterial", "TypeMesh", "TypeRibbonFollow",
+          "TypeRibbonLength", "TypeRibbonChain", "TypeRibbonFixEnd", "TypeRibbonLightweight", "TypeRibbonParticle",
+          "TypeRibbonFollowMaterial", "TypeRibbonLengthMaterial", "TypeRibbonChainMaterial", "TypeRibbonFixEndMaterial",
+          "TypeRibbonLightweightMaterial", "TypeStrainRibbonMaterial", "TypeRibbonParticleMaterial", "TypePolygon",
+          "TypePolygonMaterial", "TypeRibbonTrail", "TypePolygonTrail", "TypePolygonTrailMaterial", "TypeNoDraw",
+          "TypeStrainRibbon", "TypeLightning3D", "TypeLightning3DMaterial", "TypeLightningExpensive",
+          "TypeNodeBillboard", "TypeGpuBillboard", "TypeGpuPolygon", "TypeGpuRibbonFollow", "TypeGpuRibbonLength",
+          "TypeGpuMesh", "TypeGpuMeshTrail", "TypeGpuLightning3D", "FluidEmitter2D", "FluidSimulator3D",
+          "FluidEmitter3D"
+        ],
+        "lasting": ["TypeNodeBillboard"],
+        "setup": [
+          "TypeGpuBillboard", "TypeGpuPolygon", "TypeGpuRibbonFollow", "TypeGpuMesh", "TypeGpuMeshTrail",
+          "TypeGpuLightning3D", "TypeGpuRibbonLength"
+        ],
+        "spatial": []
+      },
+      "bolt": {"item": "TypeLightningExpensive", "member": "lightningType", "waits": [0, 2], "starts": [2]},
+      "branch": {
+        "item": "PtLightningBranchAction", "salt": 1443428944, "count": ["spawnActionNum.s", "spawnActionNum.r"],
+        "range": ["spawnPositionRange.s", "spawnPositionRange.r"], "threshold": "invokeAlphaThreshold",
+        "least": 5.960464477539063e-08, "type": "TypeLightningExpensive", "mode": "lightningType", "strikes": [1],
+        "points": ["divNum.s", "divNum.r"], "fewest": 2, "margin": 8,
+        "blink": {"item": "Blink", "mode": "curveType", "clamps": [0], "adds": [1], "rates": ["minRate", "maxRate"],
+                  "most": 9.223372036854776e18}
+      },
+      "gpu": {
+        "model": "stages",
+        "first": ["Spawn", "MeshEmitter", "ParentOptions", "PointCloudEmitter", "PtColor", "ScreenSpaceEmitter"],
+        "unguarded": [], "absent": ["EmitterShape3D"], "shared": {"Velocity2D": ["Velocity3D", "always"]},
+        "blocks": {"AngularVelocity3D": 64, "AssignCSV": 4, "Attractor": 36, "Blink": 24, "DestinationCSV": 116,
+                   "DirectionalFieldParameter": 20, "GlobalVectorField": 8, "GpuPhysics": 4, "Life": 8,
+                   "Listener": 52, "Noise": 32, "ParentOptions": 16, "PlaneCollider": 32, "PointCloudEmitter": 4,
+                   "PtColor": 4, "PtColorMixer": 12, "PtFreezer": 36, "PtPathTranslate": 88, "PtVortexelPhysics": 36,
+                   "PtVortexelPhysicsSimple": 4, "PtVortexelWind": 8, "RgbCommon": 16, "RgbWater": 12,
+                   "RotateAnim": 32, "ScaleAnim": 24, "ShaderSettings": 44, "Spawn": 8, "TerrainSnap": 24,
+                   "TexelChannelOperator": 8, "Trigger": 8, "TypeGpuMesh": 16, "TypeGpuMeshTrail": 44,
+                   "UVScroll": 12, "UVSequence": 12, "UVSequenceModifier": 16, "Velocity3D": 40,
+                   "VolumeBufferInfluence": 52, "VolumeBufferOperator": 16, "WaterFloat": 12, "WindInfluence3D": 24},
+        "overflow": {"item": "DepthOperator", "member": "operator", "range": [3, 4], "when": ["drip", 1],
+                     "block": 80, "row": [76, 12]},
+        "frozen": null,
+        "overrun": {"Life": ["life", [[0, 8, [0, null]]]], "RgbCommon": ["lives", [[0, 16, [0, 1, null, null]]]],
+                    "RgbWater": ["lives", [[0, 12, [0, 1, 2]]]], "TexelChannelOperator": ["lives", [[0, 8, [0, null]]]],
+                    "UVSequence": ["sequence", [[0, 12, ["time", "speed", "pattern"]]]],
+                    "UVSequenceModifier": ["sequence", [[0, 16, ["held.0", "held.1", "held.2", "held.3"]]]],
+                    "PtFreezer": ["freezer", [[0, 16, ["delta", "frames", "delay", "left"]],
+                                              [16, 16, ["whole", "run", "rest", "span"]], [32, 4, ["carry"]]]],
+                    "TypeGpuMesh": ["parts", [[0, 16, ["part", "speed", "coef", null]]]]},
+        "capacity": "particleNum",
+        "ring": {"claim": "only", "restart": true}, "bounded": [], "spill": false, "wipe": false,
+        "idle_emits": [],
+        "frames": 7,
+        "group": 64, "whole": false,
+        "endless": 16383,
+        "second": 0.01666666753590107,
+        "kinds": {"1": 3, "2": 4},
+        "spans": [65535, 65535, 65535, 8191],
+        "holds": true,
+        "rearm": true,
+        "positive": false, "lifeless": 0,
+        "freezer": true, "freeze_record": true,
+        "last_loop": true,
+        "spawn_time": false,
+        "bound_time": false,
+        "saved": {"stages": [1, 3, 4, 6], "hold": 3}
+      },
+      "chain": {
+        "AssignCSV": {"part": "first", "terms": [[1, "randomizeIndexOrder"]]},
+        "DestinationCSV": {"part": "first", "terms": [[2], [1, "randomizeIndexOrder"]]},
+        "EmitterShape3D": {"part": "first", "by": "shapeType", "cases": {
+          "0": [[2], [2, "!rangeDivideNum"]],
+          "1": [[1], [1, "!rangeDivideHorizontalNum"], [1, "!rangeDivideVerticalNum"],
+                [1, "!rangeDivideHorizontalNum", "!rangeDivideVerticalNum", "!useExtension"]],
+          "2": [[1], [1, "!rangeDivideHorizontalNum"], [1, "!rangeDivideVerticalNum"],
+                [1, "!rangeDivideHorizontalNum", "!useExtension", "!divideEquidistant"]]
+        }},
+        "MeshEmitter": {"part": "first", "terms": [[3]], "unbuilt": ["useGeometryProcessing"], "device": true},
+        "ParentOptions": {"part": "first", "terms": [[3, "particleUseLocal"]]},
+        "Attractor": {"part": "first", "terms": [[5], [4, "attractShapeType", "attractPosType!=3"]]},
+        "TypeGpuBillboard": {"part": "local", "terms": [[5]]},
+        "TypeGpuPolygon": {"part": "local", "terms": [[7]]},
+        "TypeGpuRibbonFollow": {"part": "local", "terms": [[2], [1, "stretchDistance[0]"]]},
+        "TypeGpuRibbonLength": {"part": "local", "terms": [[4], [3, "!orientDirection"]]},
+        "TypeGpuMesh": {"part": "local", "terms": [[9], [-1, "startNoInOrder"], [2, "playType&3"],
+                                                   [1, "playType&3", "playOrder&3=2"]]},
+        "TypeGpuMeshTrail": {"part": "local", "terms": [[10], [1, "playType"], [1, "playType", "playOrder=2"]]},
+        "TypeGpuLightning3D": {"part": "local", "terms": [[1]]},
+        "PtColorMixer": {"part": "local", "terms": [[1], [1, "!gradationMode"]]},
+        "ScreenSpaceEmitter": {"part": "local", "terms": [[0]]},
+        "PtVortexelPhysics": {"part": "local"},
+        "PtVortexelPhysicsSimple": {"part": "local"},
+        "PtVortexelSnap": {"part": "local"},
+        "Noise": {"part": "saved", "terms": [[12]]},
+        "PtVortexelWind": {"part": "saved"},
+        "RgbCommon": {"part": "saved", "lives": [
+          {"use": "useGreenChLife", "stages": ["greenChAppearFrame", "greenChKeepFrame", "greenChVanishFrame"],
+           "kind": "greenChLifeType", "off": "ones"},
+          {"use": "useRedChLife", "stages": ["redChAppearFrame", "redChKeepFrame", "redChVanishFrame"],
+           "kind": "redChLifeType", "off": "ones"}
+        ], "terms": [[2]]},
+        "RgbWater": {"part": "saved", "lives": [
+          {"use": "useSpecularLife", "stages": ["specularAppearFrame", "specularKeepFrame", "specularVanishFrame"],
+           "kind": "specularLifeType", "off": "ones"},
+          {"use": "useSheetLife", "stages": ["sheetAppearFrame", "sheetKeepFrame", "sheetVanishFrame"],
+           "kind": "sheetLifeType", "off": "ones"},
+          {"use": "useGtoBLife", "stages": ["gtoBAppearFrame", "gtoBKeepFrame", "gtoBVanishFrame"],
+           "kind": "gtoBLifeType", "off": "ones"}
+        ]},
+        "PtPathTranslate": {"part": "saved", "terms": [[3]]},
+        "AngularVelocity3D": {"part": "saved", "terms": [[10]]},
+        "PointCloudEmitter": {"part": "first", "terms": [[1]], "steps": [[1]]},
+        "TexelChannelOperator": {"part": "saved", "lives": [
+          {"use": "useIntEnvelope", "ranges": ["appear", "keep", "vanish"], "off": "zero"}
+        ]},
+        "ScaleAnim": {"part": "late", "terms": [[9]]},
+        "RotateAnim": {"part": "late", "terms": [[7], [3, "enableReverseRandom"]]},
+        "Velocity3D": {"part": "late", "waits": [["speedDelayFrame[0]", "speedDelayFrame[1]"],
+                                                 ["gravityDelayFrame[0]", "gravityDelayFrame[1]"]],
+                       "terms": [[2, "@0"], [1, "@1"], [3, "@0", "velocityType=0"],
+                                 [3, "@0", "velocityType=4", "!+ScreenSpaceEmitter"],
+                                 [2, "@0", "velocityType=4", "+ScreenSpaceEmitter", "spread[0]"],
+                                 [2, "@0", "velocityType=4", "+ScreenSpaceEmitter", "!spread[0]", "spread[1]"],
+                                 [2, "@0", "velocityType=3", "spread[0]"],
+                                 [2, "@0", "velocityType=3", "!spread[0]", "spread[1]"]],
+                       "zero": [[2, "@0"], [1, "@1"]]}
+      },
+      "limits": [
+        {"item": "TypeRibbonLength", "member": "releaseFixEnd", "when": ["TypeRibbonLength", "fixEnd", 1],
+         "held": true, "part": "lives", "why": "motion", "moved": true},
+        {"item": "TypeRibbonLengthMaterial", "member": "ribbon.releaseFixEnd",
+         "when": ["TypeRibbonLengthMaterial", "ribbon.fixEnd", 1], "held": true, "part": "lives", "why": "motion",
+         "moved": true},
+        {"item": "PointCloudEmitter", "member": "useSpawnNumFromPointCloud", "range": [1, null], "part": "spawns",
+         "why": "cloud"},
+        {"item": "TypeLightningExpensive", "member": "lightningType", "range": [0, 0], "part": "lives",
+         "why": "collide", "moved": true},
+        {"item": "VanishArea3D", "part": "lives", "why": "motion", "moved": true, "device": true},
+        {"item": "PtProjection", "cpu": true, "part": "lives", "why": "projected", "moved": true},
+        {"item": "Listener", "member": "actionType", "range": [1, 1], "gpu": true, "bound": "Listener",
+         "part": "spawns", "why": "collide"},
+        {"item": "Spawn", "member": "useSpawnFrame", "range": [1, null], "when": ["Listener", "actionType", 2],
+         "gpu": true, "bound": "Listener", "part": "spawns", "why": "moving"},
+        {"item": "Spawn", "member": "emitterDelayFrame.s", "range": [1, null], "when": ["Listener", "actionType", 2],
+         "gpu": true, "bound": "Listener", "part": "spawns", "why": "moving"},
+        {"item": "Spawn", "member": "emitterDelayFrame.r", "range": [1, null], "when": ["Listener", "actionType", 2],
+         "gpu": true, "bound": "Listener", "part": "spawns", "why": "moving"},
+        {"item": "Spawn", "member": "loopNum.s", "range": [0, 0], "when": ["Listener", "actionType", 2],
+         "gpu": true, "bound": "Listener", "part": "spawns", "why": "moving"},
+        {"item": "Spawn", "member": "loopNum.s", "range": [2, null], "when": ["Listener", "actionType", 2],
+         "gpu": true, "bound": "Listener", "part": "spawns", "why": "moving"},
+        {"item": "Spawn", "member": "loopNum.r", "range": [1, null], "when": ["Listener", "actionType", 2],
+         "gpu": true, "bound": "Listener", "part": "spawns", "why": "moving"},
+        {"item": "ShapeOperator", "gpu": true, "part": "lives", "why": "motion"},
+        {"item": "PtVortexelSnap", "gpu": true, "part": "lives", "why": "surface"},
+        {"item": "DirectionalFieldParameter", "with": "MeshEmitter", "gpu": true, "part": "lives", "why": "later"},
+        {"item": "TerrainSnap", "gpu": true, "part": "lives", "why": "surface", "device": true},
+        {"item": "ScreenSpaceEmitter", "gpu": true, "part": "lives", "why": "surface", "device": true},
+        {"item": "PlaneCollider", "gpu": true, "part": "lives", "why": "motion", "device": true},
+        {"item": "DepthOperator", "member": "vanishOnCollision", "range": [1, null], "gpu": true, "part": "lives",
+         "why": "surface", "device": true},
+        {"item": "MeshEmitter", "member": "isYNormalEmission", "range": [1, null], "gpu": true, "part": "lives",
+         "why": "later", "device": true},
+        {"item": "MeshEmitter", "member": "enableEmissionMaskMap", "range": [1, null], "gpu": true, "part": "lives",
+         "why": "later", "device": true},
+        {"item": "MeshEmitter", "member": "enableDynamicEmissionMaskMap", "range": [1, null], "gpu": true,
+         "part": "lives", "why": "later"},
+        {"item": "MeshEmitter", "member": "useVertexColor", "range": [1, null], "gpu": true, "part": "lives",
+         "why": "later", "device": true},
+        {"item": "MeshEmitter", "member": "maskVertexColorOperator", "range": [1, null], "gpu": true, "part": "lives",
+         "why": "later", "device": true},
+        {"item": "MeshEmitter", "member": "syncEmissionWithPartsEnabled", "range": [1, null], "gpu": true,
+         "part": "lives", "why": "later", "device": true},
+        {"item": "MeshEmitter", "member": "useTargetGameObjectMesh", "range": [1, null], "gpu": true, "part": "lives",
+         "why": "later"}
+      ],
+      "notes": {
+        "EmitMask": "mask",
+        "PtCollision": "collide",
+        "PtColliderAction": "collide",
+        "PtLightningColliderAction": "collide",
+        "Spawn.interpolate": "moving"
+      }
+    },
+    "dmc5": {
+      "options": {
+        "LegacyMode2018": true,
+        "FixedSpawnNum": true,
+        "LegacyTerminateChild": false,
+        "FixTypeMeshPlayspeedCoef": false
+      },
+      "player": {"still_start": false, "pause_start": false, "finish_wakes": true, "step_starts": true},
+      "seed": {
+        "count": "useRandomSeedTableCount",
+        "table": "randomSeedTable",
+        "bits": 15,
+        "signed": true,
+        "random_from": 2147483648
+      },
+      "fluids": {
+        "kinds": ["FluidSimulator2D", "FluidEmitter2D"], "timed": "FluidSimulator2D",
+        "slotted": [], "unbuilt": [],
+        "delay": ["emitterDelayFrame[0]", "emitterDelayFrame[1]"], "counted": [], "salt": 74, "by": "slot",
+        "second": 0.01666666753590107, "ends": [], "spawnless_late": true
+      },
+      "spawn": {
+        "salt": 1,
+        "externs": false,
+        "slots": "maxParticles",
+        "burst": ["spawnNum[0]", "spawnNum[1]"],
+        "interval": ["intervalFrame[0]", "intervalFrame[1]"],
+        "delay": ["emitterdelayFrame[0]", "emitterdelayFrame[1]"],
+        "loops": ["loopNum[0]", "loopNum[1]"],
+        "bounds": true,
+        "reload": true,
+        "quiet_delay": true
+      },
+      "life": {
+        "salt": 41,
+        "states": {"initialize": 2, "appear": 3, "keep": 5, "holding": 6, "vanish": 8, "terminate": 9},
+        "events": {"initialize": 1, "appear": 2, "keep": 3, "holding": 4, "held": 5, "vanish": 6, "terminate": 7},
+        "counted": [1, 1, 0, 0, 0, 1, 1, 1, 2, 2],
+        "kinds": {"self_timer": 0, "keep_hold": 1, "finish_keep": 2}, "forever": 32767,
+        "externs": false,
+        "appear": ["appearFrame[0]", "appearFrame[1]"],
+        "keep": ["keepFrame[0]", "keepFrame[1]"],
+        "vanish": ["vanishFrame[0]", "vanishFrame[1]"],
+        "hold": ["keepHoldFrame[0]", "keepHoldFrame[1]"],
+        "event": "vanishEvent",
+        "low_hold": true,
+        "player_release": true,
+        "linger_counts": true,
+        "by_slot": true
+      },
+      "formula": {
+        "solver": "dmc5",
+        "indexed": true,
+        "tokens": ["constant", "operator", "unary", "function", "variable"],
+        "identifiers": {"constant": 1, "override": 2},
+        "calls": {
+          "operator": ["pow", "multiply", "divide", "modulo", "add", "subtract"],
+          "unary": ["negate"],
+          "function": [
+            "sin", "cos", "asin", "acos", "floor", "ceil", "log", "log10", "exp", "abs", "saturate"
+          ]
+        },
+        "variables": {
+          "TIMER": "timer",
+          "PLAY_SPEED": "play_speed",
+          "EM_INIRAND": "start_random"
+        },
+        "spawn": {
+          "burst": ["spawnNum", "spawnNumRange"],
+          "interval": ["intervalFrame", "intervalFrameRange"]
+        },
+        "life": {"appear": "appear", "keep": "keep", "vanish": "vanish"},
+        "uv": {
+          "speed": ["playSpeed", "playSpeedRange"], "sequence": ["sequenceNo", "sequenceNoRange"],
+          "pattern": ["patternNo", "patternNoRange"], "once": [], "unread": ["sequence", "pattern"]
+        },
+        "divides": {"members": {"rangeDivideNum": "rangeDivideNum"}, "rebuilt": true, "float": true,
+                    "reads": "instance", "zeroed": false,
+                    "kept": []},
+        "parts": {"speed": ["playSpeed", "playSpeedRange"], "coef": [], "start": [], "zeroed": false}
+      },
+      "sequence": {
+        "item": "UVSequence", "salt": 43, "ending": 2, "stills": [],
+        "members": {
+          "sequence": "sequenceNo", "pattern": "patternNo", "speed": "playSpeed", "play": "playType",
+          "order": "playOrder", "path": "path"
+        },
+        "attributes": ["flip_h", "flip_v", "playOrder"],
+        "unguarded": ["TypeGpuBillboard", "TypeGpuRibbonFollow", "TypeNodeBillboard"],
+        "strict": true, "clamp": false, "wide": false, "flat_ends": true,
+        "own": {
+          "item": "PtUvSequence", "salt": 88, "clamped": false,
+          "members": {"sequence": ["enableSequenceNo", "sequenceNo"], "pattern": ["enablePatternNo", "patternNo"],
+                      "speed": ["enablePlaySpeed", "playSpeed"]},
+          "clip": {"item": "PtUvSequenceClip", "salt": 89, "form": "track",
+                   "members": {"sequence": ["sequenceNo", "U32"], "pattern": ["patternNo", "U32"],
+                               "speed": ["playSpeed", "F32"]}}
+        },
+        "gpu": {"attributes": ["rotate", "flip_v", "flip_h", "playOrder"], "first": -1.0, "modifier": false,
+                "start": "range", "count": "grid"}
+      },
+      "parts": {
+        "item": "TypeMesh", "salt": 17, "ending": 2, "skipped": 7, "epsilon": 0.999969482421875, "draw": null,
+        "members": {
+          "count": "maxPartsNum", "start": "partsStartNo", "speed": "playSpeed", "play": "playType",
+          "order": "playOrder", "color": "enableColorRange", "mesh": "meshHandle"
+        },
+        "turn": "before"
+      },
+      "launch": {
+        "status": "status",
+        "action": "actionIndex",
+        "follow": ["follow"],
+        "finish": "terminateEmission",
+        "nested": "effectData",
+        "file": "resourceHandle",
+        "mute": true,
+        "spare": true,
+        "tethered": true,
+        "lingers": true
+      },
+      "draws": {
+        "gpu": [
+          "TypeGpuBillboard", "TypeGpuRibbonFollow"
+        ],
+        "typed": [
+          "TypeBillboard2D", "TypeBillboard3D", "TypeMesh", "TypeRibbonFollow", "TypeRibbonLength", "TypeRibbonChain",
+          "TypeRibbonFixEnd", "TypeRibbonLightweight", "TypePolygon", "TypeRibbonTrail", "TypePolygonTrail",
+          "TypeNoDraw", "TypeStrainRibbon", "TypeLightning3D", "TypeNodeBillboard", "TypeGpuBillboard",
+          "TypeGpuRibbonFollow", "FluidEmitter2D"
+        ],
+        "lasting": ["TypeNodeBillboard"],
+        "setup": ["TypeNodeBillboard"],
+        "spatial": []
+      },
+      "gpu": {
+        "model": "time", "overflow": null,
+        "frozen": null,
+        "first": [], "unguarded": ["Spawn"], "absent": ["EmitterShape3D", "MeshEmitter"], "shared": {},
+        "capacity": "particleNum",
+        "bounded": [], "spill": false,
+        "second": 0.01666666753590107,
+        "idle_emits": ["TypeGpuBillboard", "TypeGpuRibbonFollow"],
+        "unsigned": false,
+        "holds": false,
+        "rearm": false,
+        "positive": true, "lifeless": 3.4028234663852886e+38,
+        "freezer": false,
+        "last_loop": false,
+        "spawn_time": true,
+        "bound_time": true
+      },
+      "chain": {
+        "EmitterShape3D": {"part": "first", "by": "shapeType", "cases": {
+          "0": [[3], [1, "!rangeDivideNum"], [1, "rangeDivideNum", "divideAxis!=0", "divideAxis!=1", "divideAxis!=2"]],
+          "1": [[4]],
+          "2": [[2], [2, "!rangeDivideNum"]]
+        }},
+        "MeshEmitter": {"part": "first", "terms": [[3]], "replaces": ["EmitterShape3D"]},
+        "TypeGpuBillboard": {"part": "local", "terms": [[3]]},
+        "TypeGpuRibbonFollow": {"part": "local", "terms": [[2]]},
+        "RotateAnim": {"part": "local", "terms": [[2], [1, "enableReverseRandom"]]},
+        "ScaleAnim": {"part": "local", "terms": [[2]]}
+      },
+      "limits": [
+        {"item": "FluidEmitter2D", "with": "Spawn", "cpu": true, "part": "lives", "why": "later"},
+        {"item": "PtCollision", "member": "useProjection", "range": [1, null], "cpu": true, "part": "lives",
+         "why": "projected"},
+        {"item": "TypeRibbonLength", "member": "releaseFixEnd", "when": ["TypeRibbonLength", "fixEnd", 1],
+         "held": true, "part": "lives", "why": "motion"},
+        {"item": "MeshEmitter", "member": "isYNormalEmission", "range": [1, null], "gpu": true, "part": "lives",
+         "why": "later"},
+        {"item": "MeshEmitter", "member": "enableEmissionMaskMap", "range": [1, null], "gpu": true, "part": "lives",
+         "why": "later"},
+        {"item": "ShapeOperator", "gpu": true, "part": "lives", "why": "motion"}
+      ],
+      "notes": {
+        "PtCollision": "collide",
+        "PtColliderAction": "collide"
+      }
+    },
+    "re2": {
+      "extends": "dmc5",
+      "player": {"still_start": true},
+      "spawn": {"eager": true}
+    },
+    "re3": {
+      "options": {
+        "LegacyMode2018": false,
+        "FixedSpawnNum": true,
+        "LegacyTerminateChild": false,
+        "FixTypeMeshPlayspeedCoef": false
+      },
+      "player": {"still_start": true, "pause_start": false, "finish_wakes": true, "step_starts": true},
+      "seed": {
+        "count": "useRandomSeedTableCount",
+        "table": "randomSeedTable",
+        "group": "tableSelectionGroup",
+        "bits": 15,
+        "signed": true,
+        "random_from": 4294967295
+      },
+      "fluids": {
+        "kinds": ["FluidSimulator2D", "FluidEmitter2D"], "timed": "FluidSimulator2D",
+        "slotted": [], "unbuilt": [],
+        "delay": ["emitterDelayFrame[0]", "emitterDelayFrame[1]"], "counted": ["FluidSimulator2D"], "salt": 74,
+         "by": "counter",
+        "second": 0.01666666753590107, "ends": [], "spawnless_late": false
+      },
+      "spawn": {
+        "salt": 1,
+        "externs": false,
+        "slots": "maxParticles",
+        "burst": ["spawnNum[0]", "spawnNum[1]"],
+        "interval": ["intervalFrame[0]", "intervalFrame[1]"],
+        "delay": ["emitterdelayFrame[0]", "emitterdelayFrame[1]"],
+        "loops": ["loopNum[0]", "loopNum[1]"],
+        "bounds": true,
+        "reload": true
+      },
+      "life": {
+        "salt": 41,
+        "states": {"initialize": 2, "appear": 3, "keep": 5, "holding": 6, "vanish": 8, "terminate": 9},
+        "events": {"initialize": 1, "appear": 2, "keep": 3, "holding": 4, "held": 5, "vanish": 6, "terminate": 7},
+        "counted": [1, 1, 0, 0, 0, 1, 1, 1, 2, 2],
+        "kinds": {"self_timer": 0, "keep_hold": 1, "finish_keep": 2}, "forever": 32767,
+        "externs": false,
+        "appear": ["appearFrame[0]", "appearFrame[1]"],
+        "keep": ["keepFrame[0]", "keepFrame[1]"],
+        "vanish": ["vanishFrame[0]", "vanishFrame[1]"],
+        "hold": ["keepHoldFrame[0]", "keepHoldFrame[1]"],
+        "event": "vanishEvent",
+        "low_hold": true,
+        "player_release": true,
+        "linger_counts": true
+      },
+      "formula": {
+        "solver": "dmc5",
+        "indexed": true,
+        "tokens": ["constant", "operator", "unary", "function", "variable"],
+        "identifiers": {"constant": 1, "override": 2},
+        "calls": {
+          "operator": ["pow", "multiply", "divide", "modulo", "add", "subtract"],
+          "unary": ["negate"],
+          "function": [
+            "sin", "cos", "asin", "acos", "floor", "ceil", "log", "log10", "exp", "abs", "saturate", "sin_degrees",
+            "cos_degrees", "asin_degrees", "acos_degrees"
+          ]
+        },
+        "variables": {
+          "TIMER": "timer",
+          "PLAY_SPEED": "play_speed",
+          "EM_INIRAND": "start_random",
+          "EM_INIRAND_SHARED": "shared_random"
+        },
+        "spawn": {
+          "burst": ["spawnNum", "spawnNumRange"],
+          "interval": ["intervalFrame", "intervalFrameRange"],
+          "delay": ["emitterDelayFrame", "emitterDelayFrameRange"]
+        },
+        "life": {"appear": "appear", "keep": "keep", "vanish": "vanish"},
+        "uv": {
+          "speed": ["playSpeed", "playSpeedRange"], "sequence": ["sequenceNo", "sequenceNoRange"],
+          "pattern": ["patternNo", "patternNoRange"], "once": [], "unread": ["sequence", "pattern"]
+        },
+        "divides": {"members": {"rangeDivideNum": "rangeDivideNum"}, "rebuilt": true, "float": true,
+                    "reads": "instance", "zeroed": false,
+                    "kept": []},
+        "parts": {"speed": ["playSpeed", "playSpeedRange"], "coef": [], "start": [], "zeroed": false}
+      },
+      "sequence": {
+        "item": "UVSequence", "salt": 43, "ending": 2, "stills": [],
+        "members": {
+          "sequence": "sequenceNo", "pattern": "patternNo", "speed": "playSpeed", "play": "playType",
+          "order": "playOrder", "path": "path"
+        },
+        "attributes": ["flip_h", "flip_v", "playOrder"],
+        "unguarded": ["TypeGpuBillboard", "TypeGpuLightning3D", "TypeGpuMesh", "TypeGpuPolygon", "TypeGpuRibbonFollow",
+                      "TypeGpuRibbonLength", "TypeNodeBillboard"],
+        "modifier": {
+          "item": "UVSequenceModifier", "salt": 3805178014,
+          "members": {
+            "use": "usePlaySpeedModifier", "coef": "usePlaySpeedModifierCoef", "init": "playSpeedInit",
+            "final": "playSpeedFinal", "change": "playSpeedChangeTimeCoef"
+          },
+          "keep_nan": true, "playing": 4294967295
+        },
+        "strict": true, "clamp": false, "wide": false, "flat_ends": true,
+        "own": {
+          "item": "PtUvSequence", "salt": 88, "clamped": true,
+          "members": {"sequence": ["enableSequenceNo", "sequenceNo"], "pattern": ["enablePatternNo", "patternNo"],
+                      "speed": ["enablePlaySpeed", "playSpeed"]},
+          "clip": {"item": "PtUvSequenceClip", "salt": 89, "form": "track",
+                   "members": {"sequence": ["sequenceNo", "U32"], "pattern": ["patternNo", "U32"],
+                               "speed": ["playSpeed", "F32"]}}
+        },
+        "gpu": {"attributes": ["rotate", "flip_v", "flip_h", "playOrder"], "first": -1.0, "modifier": false,
+                "start": "range", "count": "grid"}
+      },
+      "parts": {
+        "item": "TypeMesh", "salt": 17, "ending": 2, "skipped": 7, "epsilon": 0.999969482421875, "draw": null,
+        "members": {
+          "count": "maxPartsNum", "start": "partsStartNo", "speed": "playSpeed", "play": "playType",
+          "order": "playOrder", "color": "enableColorRange", "mesh": "meshHandle"
+        },
+        "turn": "before"
+      },
+      "launch": {
+        "status": "status",
+        "action": "actionIndex",
+        "follow": ["follow"],
+        "finish": "terminateEmission",
+        "nested": "effectData",
+        "file": "resourceHandle",
+        "mute": true,
+        "spare": true,
+        "tethered": true,
+        "lingers": true
+      },
+      "draws": {
+        "gpu": [
+          "TypeGpuBillboard", "TypeGpuPolygon", "TypeGpuRibbonFollow", "TypeGpuMesh", "TypeGpuLightning3D",
+          "TypeGpuRibbonLength"
+        ],
+        "typed": [
+          "TypeBillboard2D", "TypeBillboard3D", "TypeBillboard3DMaterial", "TypeMesh", "TypeRibbonFollow",
+          "TypeRibbonLength", "TypeRibbonChain", "TypeRibbonFixEnd", "TypeRibbonLightweight", "TypePolygon",
+          "TypeRibbonTrail", "TypePolygonTrail", "TypeNoDraw", "TypeStrainRibbon", "TypeLightning3D",
+          "TypeNodeBillboard", "TypeGpuBillboard", "TypeGpuPolygon", "TypeGpuRibbonFollow", "TypeGpuRibbonLength",
+          "TypeGpuMesh", "TypeGpuLightning3D", "FluidEmitter2D"
+        ],
+        "lasting": ["TypeNodeBillboard"],
+        "setup": ["TypeNodeBillboard"],
+        "spatial": []
+      },
+      "gpu": {
+        "custom": {"item": "CustomComputeShader", "paths": "assetPathTbl"},
+        "model": "time", "overflow": null,
+        "frozen": null,
+        "first": [], "unguarded": ["Spawn"], "absent": ["EmitterShape3D", "MeshEmitter"], "shared": {},
+        "capacity": "particleNum",
+        "bounded": [], "spill": false,
+        "second": 0.01666666753590107,
+        "idle_emits": [
+          "TypeGpuBillboard", "TypeGpuPolygon", "TypeGpuRibbonFollow", "TypeGpuMesh", "TypeGpuLightning3D",
+          "TypeGpuRibbonLength"
+        ],
+        "unsigned": false,
+        "holds": false,
+        "rearm": false,
+        "positive": true, "lifeless": 3.4028234663852886e+38,
+        "freezer": false,
+        "last_loop": false,
+        "spawn_time": true,
+        "bound_time": true
+      },
+      "chain": {
+        "EmitterShape3D": {"part": "first", "by": "shapeType", "cases": {
+          "0": [[3], [1, "!rangeDivideNum"], [1, "rangeDivideNum", "divideAxis!=0", "divideAxis!=1", "divideAxis!=2"]],
+          "1": [[3], [1, "!useExtention"]],
+          "2": [[2], [1, "!rangeDivideNum"], [1, "!rangeDivideNum", "!useExtention"]]
+        }},
+        "MeshEmitter": {"part": "first", "terms": [[3]], "replaces": ["EmitterShape3D"]},
+        "TypeGpuBillboard": {"part": "local", "terms": [[3]]},
+        "TypeGpuRibbonFollow": {"part": "local", "terms": [[3]]},
+        "TypeGpuPolygon": {"part": "local", "terms": [[7]]},
+        "TypeGpuMesh": {"part": "local", "terms": [[8]]},
+        "TypeGpuRibbonLength": {"part": "local", "terms": [[4], [3, "!orientDirection"]]},
+        "TypeGpuLightning3D": {"part": "local", "terms": [[1]]},
+        "RotateAnim": {"part": "local", "terms": [[6], [3, "enableReverseRandom"]]},
+        "ScaleAnim": {"part": "local", "terms": [[8]]}
+      },
+      "limits": [
+        {"item": "PtCollision", "member": "useProjection", "range": [1, null], "cpu": true, "part": "lives",
+         "why": "projected"},
+        {"item": "TypeRibbonLength", "member": "releaseFixEnd", "when": ["TypeRibbonLength", "fixEnd", 1],
+         "held": true, "part": "lives", "why": "motion"},
+        {"item": "VanishArea3D", "part": "lives", "why": "motion", "moved": true},
+        {"item": "PlaneCollider", "gpu": true, "part": "lives", "why": "motion"},
+        {"item": "MeshEmitter", "member": "isYNormalEmission", "range": [1, null], "gpu": true, "part": "lives",
+         "why": "later"},
+        {"item": "MeshEmitter", "member": "enableEmissionMaskMap", "range": [1, null], "gpu": true, "part": "lives",
+         "why": "later"},
+        {"item": "ShapeOperator", "gpu": true, "part": "lives", "why": "motion"}
+      ],
+      "notes": {
+        "PtCollision": "collide",
+        "PtColliderAction": "collide"
+      }
+    },
+    "re8": {
+      "options": {
+        "LegacyMode2018": false,
+        "FixedSpawnNum": true,
+        "LegacyTerminateChild": false,
+        "FixTypeMeshPlayspeedCoef": true
+      },
+      "player": {"still_start": true, "pause_start": false, "finish_wakes": true, "step_starts": true},
+      "seed": {
+        "count": "useRandomSeedTableCount",
+        "table": "randomSeedTable",
+        "group": "tableSelectionGroup",
+        "bits": 15,
+        "signed": true,
+        "random_from": 4294967295
+      },
+      "groups": {
+        "form": "count", "size": ["rawMaxParticles", "maxParticles"], "ribbon": {},
+        "kills": ["TypeRibbonParticle"]
+      },
+      "fluids": {
+        "kinds": ["FluidSimulator2D", "FluidEmitter2D"], "timed": "FluidSimulator2D",
+        "slotted": [], "unbuilt": [],
+        "delay": ["emitterDelayFrame[0]", "emitterDelayFrame[1]"], "counted": ["FluidSimulator2D"], "salt": 74,
+         "by": "counter",
+        "second": 0.01666666753590107, "ends": ["FluidEmitter2D"], "spawnless_late": false
+      },
+      "spawn": {
+        "salt": 1,
+        "ring": "ringBufferMode",
+        "externs": false,
+        "slots": "maxParticles",
+        "burst": ["spawnNum[0]", "spawnNum[1]"],
+        "interval": ["intervalFrame[0]", "intervalFrame[1]"],
+        "delay": ["emitterdelayFrame[0]", "emitterdelayFrame[1]"],
+        "loops": ["loopNum.s", "loopNum.r"],
+        "frames": ["spawnFrame.s", "spawnFrame.r"],
+        "by_frames": "useSpawnFrame",
+        "frames_held": true,
+        "reload": true
+      },
+      "life": {
+        "salt": 41,
+        "states": {"initialize": 2, "appear": 3, "keep": 5, "holding": 6, "vanish": 8, "terminate": 9},
+        "events": {"initialize": 1, "appear": 2, "keep": 3, "holding": 4, "held": 5, "vanish": 6, "terminate": 7},
+        "counted": [1, 1, 0, 0, 0, 1, 1, 1, 2, 2],
+        "kinds": {"self_timer": 0, "keep_hold": 1, "finish_keep": 2}, "forever": 32767,
+        "externs": false,
+        "appear": ["appearFrame[0]", "appearFrame[1]"],
+        "keep": ["keepFrame[0]", "keepFrame[1]"],
+        "vanish": ["vanishFrame[0]", "vanishFrame[1]"],
+        "hold": ["keepHoldFrame[0]", "keepHoldFrame[1]"],
+        "event": "vanishEvent",
+        "low_hold": true,
+        "player_release": true,
+        "opaque": [["TypeLightning3D", "appearVisualType", 2, 3], ["TypeLightning3D", "vanishVisualType", 2, 8],
+                   ["TypeLightning3DMaterial", "appearVisualType", 2, 3],
+                   ["TypeLightning3DMaterial", "vanishVisualType", 2, 8]]
+      },
+      "formula": {
+        "solver": "re8",
+        "indexed": true,
+        "tokens": ["constant", "operator", "unary", "function", "variable"],
+        "identifiers": {"constant": 1, "override": 2},
+        "calls": {
+          "operator": ["pow", "multiply", "divide", "modulo", "add", "subtract"],
+          "unary": ["negate"],
+          "function": [
+            "sin", "cos", "asin", "acos", "floor", "ceil", "log", "log10", "exp", "abs", "saturate", "sin_degrees",
+            "cos_degrees", "asin_degrees", "acos_degrees", "lerp", "clamp", "smoothstep", "min", "max", "pow"
+          ]
+        },
+        "variables": {
+          "TIMER": "timer",
+          "PLAY_SPEED": "play_speed",
+          "EM_INIRAND": "start_random",
+          "EM_INIRAND_SHARED": "shared_random",
+          "#3CA4D5D1": "first_random",
+          "RAND": "random",
+          "SRAND": "signed_random"
+        },
+        "spawn": {
+          "burst": ["spawnNum", "spawnNumRange"],
+          "interval": ["intervalFrame", "intervalFrameRange"],
+          "delay": ["emitterDelayFrame", "emitterDelayFrameRange"]
+        },
+        "life": {"appear": "appear", "keep": "keep", "vanish": "vanish"},
+        "uv": {
+          "speed": ["playSpeed", "playSpeedRange"], "sequence": ["sequenceNo", "sequenceNoRange"],
+          "pattern": ["patternNo", "patternNoRange"], "once": ["sequence"], "unread": []
+        },
+        "divides": {"members": {"rangeDivideNum": "rangeDivideNum",
+                                "rangeDivideHorizontalNum": "rangeDivideHorizontalNum",
+                                "rangeDivideVerticalNum": "rangeDivideVerticalNum"},
+                    "rebuilt": true, "float": true, "reads": "item", "zeroed": true,
+                    "kept": ["rangeDivideHorizontalNum", "rangeDivideVerticalNum"]},
+        "parts": {"speed": ["playSpeed", "playSpeedRange"], "coef": ["playSpeedCoef", "playSpeedCoefRange"],
+                  "start": [], "zeroed": true}
+      },
+      "freeze": {
+        "salt": 4013809971,
+        "bits": 31,
+        "delay": ["frozenFrame.s", "frozenFrame.r"],
+        "thaw": ["unFreezeFrame.s", "unFreezeFrame.r"],
+        "run": ["reFreezeFrame.s", "reFreezeFrame.r"],
+        "freeze": ["freezeFrame.s", "freezeFrame.r"],
+        "step": "incrementFrozenFrame",
+        "every": "incrementPerIndex"
+      },
+      "sequence": {
+        "item": "UVSequence", "salt": 43, "ending": 2, "stills": [],
+        "members": {
+          "sequence": "sequenceNo", "pattern": "patternNo", "speed": "playSpeed", "play": "playType",
+          "order": "playOrder", "path": "path"
+        },
+        "attributes": ["flip_h", "flip_v", "playOrder"],
+        "unguarded": ["TypeGpuBillboard", "TypeGpuLightning3D", "TypeGpuMesh", "TypeGpuMeshTrail", "TypeGpuPolygon",
+                      "TypeGpuRibbonFollow", "TypeGpuRibbonLength", "TypeNodeBillboard"],
+        "modifier": {
+          "item": "UVSequenceModifier", "salt": 3805178014,
+          "members": {
+            "use": "usePlaySpeedModifier", "coef": "usePlaySpeedModifierCoef", "init": "playSpeedInit",
+            "final": "playSpeedFinal", "change": "playSpeedChangeTimeCoef"
+          },
+          "keep_nan": true, "playing": 4294967295
+        },
+        "strict": false, "clamp": true, "wide": false, "flat_ends": true,
+        "own": {
+          "item": "PtUvSequence", "salt": 88, "clamped": true,
+          "members": {"pattern": ["enablePatternNo", "patternNo"], "speed": ["enablePlaySpeed", "playSpeed"]},
+          "clip": {"item": "PtUvSequenceClip", "salt": 89, "form": "current",
+                   "members": {"pattern": ["patternNo", "U32"], "speed": ["playSpeed", "F32"]}}
+        },
+        "gpu": {"attributes": ["rotate", "flip_v", "flip_h", "playOrder"], "first": -1.0, "modifier": false,
+                "start": "range", "count": "grid", "when": "bufferType&2"}
+      },
+      "parts": {
+        "item": "TypeMesh", "salt": 17, "ending": 2, "skipped": 7, "epsilon": 0.999969482421875, "draw": null,
+        "members": {
+          "count": "maxPartsNum", "start": "partsStartNo", "speed": "playSpeed", "coef": "playSpeedCoef",
+          "play": "playType", "order": "playOrder", "in_order": "startNoInOrder", "color": "enableColorRange",
+          "mesh": "meshHandle"
+        },
+        "turn": "after",
+        "gpu": {
+          "TypeGpuMeshTrail": {"model": "trail", "mask": 4294967295, "kill": "request", "fresh": false, "skipped": 6,
+                               "start": "span", "pairs": "range", "row": true, "when": []}
+        },
+        "assign": {"item": "AssignCSV", "color": "colorList", "range": "useTableRange", "start": "tableRange.s",
+                   "count": "tableRange.r",
+                   "lists": {"positionList": 3, "rotationList": 3, "velocityList": 3, "colorList": 4}}
+      },
+      "launch": {
+        "status": "status",
+        "action": "actionIndex",
+        "follow": ["follow"],
+        "finish": "terminateEmission",
+        "nested": "effectData",
+        "file": "resourceHandle",
+        "mute": true,
+        "mute_ends": true,
+        "spare": true
+      },
+      "draws": {
+        "masked": ["EmitMask", "maskBit"],
+        "gpu": [
+          "TypeGpuBillboard", "TypeGpuPolygon", "TypeGpuRibbonFollow", "TypeGpuMesh", "TypeGpuMeshTrail",
+          "TypeGpuLightning3D", "TypeGpuRibbonLength", "TypeModularBillboard", "TypeModularRibbonFollow",
+          "TypeModularRibbonLength", "TypeModularPolygon", "TypeModularMesh"
+        ],
+        "typed": [
+          "TypeBillboard2D", "TypeBillboard3D", "TypeBillboard3DMaterial", "TypeMesh", "TypeRibbonFollow",
+          "TypeRibbonLength", "TypeRibbonChain", "TypeRibbonFixEnd", "TypeRibbonLightweight", "TypeRibbonParticle",
+          "TypeRibbonFollowMaterial", "TypeRibbonLengthMaterial", "TypeRibbonChainMaterial", "TypeRibbonFixEndMaterial",
+          "TypeRibbonLightweightMaterial", "TypeStrainRibbonMaterial", "TypePolygon", "TypePolygonMaterial",
+          "TypeRibbonTrail", "TypePolygonTrail", "TypePolygonTrailMaterial", "TypeNoDraw", "TypeStrainRibbon",
+          "TypeLightning3D", "TypeLightning3DMaterial", "TypeNodeBillboard", "TypeGpuBillboard", "TypeGpuPolygon",
+          "TypeGpuRibbonFollow", "TypeGpuRibbonLength", "TypeGpuMesh", "TypeGpuMeshTrail", "TypeGpuLightning3D",
+          "TypeModularBillboard", "TypeModularRibbonFollow", "TypeModularRibbonLength", "TypeModularPolygon",
+          "TypeModularMesh", "FluidEmitter2D"
+        ],
+        "lasting": ["TypeNodeBillboard"],
+        "setup": [
+          "TypeGpuBillboard", "TypeGpuPolygon", "TypeGpuRibbonFollow", "TypeGpuMesh", "TypeGpuMeshTrail",
+          "TypeGpuLightning3D", "TypeGpuRibbonLength"
+        ],
+        "spatial": [
+          "TypeModularBillboard", "TypeModularRibbonFollow", "TypeModularRibbonLength", "TypeModularPolygon",
+          "TypeModularMesh"
+        ]
+      },
+      "gpu": {
+        "custom": {"item": "CustomComputeShader", "paths": "assetPathTbl"},
+        "model": "time", "overflow": null,
+        "frozen": {"types": ["TypeGpuLightning3D"], "bound": ["GlobalVectorField"],
+                   "field": {"item": "VectorFieldParameter", "index": "fieldIndex", "path": "path",
+                             "kinds": ["VectorField", "VolumeField"]}},
+        "first": [], "unguarded": ["Spawn"], "absent": ["EmitterShape3D", "MeshEmitter"], "shared": {},
+        "capacity": "particleNum",
+        "ring": {"claim": "ring", "restart": false}, "bounded": ["TypeGpuMesh"], "spill": true,
+        "second": 0.01666666753590107,
+        "idle_emits": [
+          "TypeGpuBillboard", "TypeGpuPolygon", "TypeGpuRibbonFollow", "TypeGpuMesh", "TypeGpuMeshTrail",
+          "TypeGpuLightning3D", "TypeGpuRibbonLength"
+        ],
+        "unsigned": false,
+        "holds": false,
+        "rearm": false,
+        "positive": true, "lifeless": 0,
+        "freezer": false,
+        "last_loop": true,
+        "spawn_time": false,
+        "bound_time": true,
+        "implied": [{"item": "PhysicalProperty", "when": "bufferType&1", "types": [
+          "TypeGpuBillboard", "TypeGpuPolygon", "TypeGpuRibbonFollow", "TypeGpuMesh", "TypeGpuRibbonLength",
+          "TypeGpuMeshTrail", "TypeGpuLightning3D"
+        ]}]
+      },
+      "modular": {
+        "types": ["TypeModularBillboard", "TypeModularRibbonFollow", "TypeModularRibbonLength", "TypeModularPolygon",
+                  "TypeModularMesh"],
+        "bits": "moduleBits", "group": 128, "modules": {"Spawn": 5, "Life": 6, "UVSequence": 8}
+      },
+      "chain": {
+        "EmitterShape3D": {"part": "first", "by": "shapeType", "cases": {
+          "0": [[3], [1, "!rangeDivideNum"], [1, "rangeDivideNum", "divideAxis!=0", "divideAxis!=1", "divideAxis!=2"]],
+          "1": [[1], [1, "!rangeDivideHorizontalNum"], [1, "!rangeDivideVerticalNum"],
+                [1, "!rangeDivideHorizontalNum", "!rangeDivideVerticalNum", "!useExtention"]],
+          "2": [[1], [1, "!rangeDivideHorizontalNum"], [1, "!rangeDivideVerticalNum"],
+                [1, "!rangeDivideHorizontalNum", "!useExtention"]]
+        }},
+        "MeshEmitter": {"part": "first", "terms": [[3]], "replaces": ["EmitterShape3D"]},
+        "VanishArea3D": {"part": "late", "terms": [[1]]},
+        "PhysicalProperty": {"part": "late", "terms": [[1]], "inner": ["ScaleAnim", "RotateAnim", "Velocity3D"],
+                             "after": [[1]]},
+        "ScaleAnim": {"part": "late", "terms": [[8]]},
+        "RotateAnim": {"part": "late", "terms": [[6], [3, "enableReverseRandom"]]},
+        "Velocity3D": {"part": "late", "terms": [[3], [3, "velocityType=0"],
+                                                 [3, "!+EmitterShape3D", "!+EmitterShape2D", "!+MeshEmitter",
+                                                  "velocityType!=0", "velocityType!=3"],
+                                                 [2, "velocityType=3", "spread[0]"],
+                                                 [2, "velocityType=3", "!spread[0]", "spread[1]"]],
+                       "zero": [[3]]},
+        "TypeGpuBillboard": {"part": "local", "terms": [[3]]},
+        "TypeGpuPolygon": {"part": "local", "terms": [[7]]},
+        "TypeGpuRibbonFollow": {"part": "local", "terms": [[3]]},
+        "TypeGpuRibbonLength": {"part": "local", "terms": [[4], [3, "!orientDirection"]]},
+        "TypeGpuMesh": {"part": "local", "terms": [[8]]},
+        "TypeGpuMeshTrail": {"part": "local", "terms": [[8], [1, "playType", "playOrder=2"]]},
+        "TypeGpuLightning3D": {"part": "local", "terms": [[1]]}
+      },
+      "limits": [
+        {"item": "PtCollision", "member": "useProjection", "range": [1, null], "cpu": true, "part": "lives",
+         "why": "projected"},
+        {"item": "TypeRibbonLength", "member": "releaseFixEnd", "when": ["TypeRibbonLength", "fixEnd", 1],
+         "held": true, "part": "lives", "why": "motion"},
+        {"item": "TypeRibbonLengthMaterial", "member": "ribbon.releaseFixEnd",
+         "when": ["TypeRibbonLengthMaterial", "ribbon.fixEnd", 1], "held": true, "part": "lives", "why": "motion"},
+        {"item": "VanishArea3D", "part": "lives", "why": "motion", "moved": true},
+        {"item": "Velocity2D", "with": "Velocity3D", "shares": "Velocity3D", "sequenced": true, "gpu": true,
+         "part": "lives", "why": "later"},
+        {"item": "PlaneCollider", "gpu": true, "part": "lives", "why": "motion"},
+        {"item": "DirectionalFieldParameter", "with": "MeshEmitter", "gpu": true, "part": "lives", "why": "later"},
+        {"item": "MeshEmitter", "member": "isYNormalEmission", "range": [1, null], "gpu": true, "part": "lives",
+         "why": "later"},
+        {"item": "MeshEmitter", "member": "enableEmissionMaskMap", "range": [1, null], "gpu": true, "part": "lives",
+         "why": "later"},
+        {"item": "ScreenSpaceEmitter", "gpu": true, "part": "lives", "why": "surface"},
+        {"item": "ShapeOperator", "gpu": true, "part": "lives", "why": "motion"}
+      ],
+      "notes": {
+        "EmitMask": "mask",
+        "PtCollision": "collide",
+        "PtColliderAction": "collide"
+      }
+    },
+    "rt": {
+      "options": {
+        "LegacyMode2018": false,
+        "FixedSpawnNum": true,
+        "LegacyTerminateChild": true,
+        "FixTypeMeshPlayspeedCoef": true
+      },
+      "player": {"still_start": true, "pause_start": true, "finish_wakes": true, "step_starts": true},
+      "seed": {
+        "count": "useRandomSeedTableCount",
+        "table": "randomSeedTable",
+        "group": "tableSelectionGroup",
+        "bits": 32,
+        "random_from": 4294967295
+      },
+      "groups": {
+        "form": "count", "size": ["rawMaxParticles", "maxParticles"], "ribbon": {},
+        "kills": ["TypeRibbonParticle"]
+      },
+      "fluids": {
+        "kinds": ["FluidSimulator2D", "FluidEmitter2D"], "timed": "FluidSimulator2D",
+        "slotted": [], "unbuilt": [],
+        "delay": ["emitterDelayFrame[0]", "emitterDelayFrame[1]"], "counted": ["FluidSimulator2D"], "salt": 74,
+         "by": "particle",
+        "second": 0.01666666753590107, "ends": ["FluidEmitter2D"], "spawnless_late": false
+      },
+      "spawn": {
+        "salt": 1,
+        "ring": "ringBufferMode",
+        "externs": false,
+        "slots": "maxParticles",
+        "burst": ["spawnNum[0]", "spawnNum[1]"],
+        "interval": ["intervalFrame[0]", "intervalFrame[1]"],
+        "delay": ["emitterdelayFrame[0]", "emitterdelayFrame[1]"],
+        "loops": ["loopNum.s", "loopNum.r"],
+        "frames": ["spawnFrame.s", "spawnFrame.r"],
+        "by_frames": "useSpawnFrame",
+        "frames_held": true,
+        "prime": true,
+        "ratio": "useLoopNumRatio"
+      },
+      "life": {
+        "salt": 41,
+        "states": {"initialize": 2, "appear": 3, "keep": 5, "holding": 6, "vanish": 8, "terminate": 9},
+        "events": {"initialize": 1, "appear": 2, "keep": 3, "holding": 4, "held": 5, "vanish": 6, "terminate": 7},
+        "counted": [1, 1, 0, 0, 0, 1, 1, 1, 2, 2],
+        "kinds": {"self_timer": 0, "keep_hold": 1, "finish_keep": 2}, "forever": 32767,
+        "externs": false,
+        "appear": ["appearFrame[0]", "appearFrame[1]"],
+        "keep": ["keepFrame[0]", "keepFrame[1]"],
+        "vanish": ["vanishFrame[0]", "vanishFrame[1]"],
+        "hold": ["keepHoldFrame[0]", "keepHoldFrame[1]"],
+        "event": "vanishEvent",
+        "low_hold": true
+      },
+      "formula": {
+        "solver": "rt",
+        "indexed": false,
+        "tokens": ["constant", "operator", "unary", "function", "variable"],
+        "identifiers": {"constant": 1, "override": 2},
+        "calls": {
+          "operator": ["pow", "multiply", "divide", "modulo", "add", "subtract"],
+          "unary": ["negate"],
+          "function": [
+            "sin", "cos", "asin", "acos", "floor", "ceil", "log", "log10", "exp", "abs", "saturate", "sin_degrees",
+            "cos_degrees", "asin_degrees", "acos_degrees", "lerp", "clamp", "smoothstep", "min", "max", "pow"
+          ]
+        },
+        "variables": {
+          "TIMER": "timer",
+          "PLAY_SPEED": "play_speed",
+          "EM_INIRAND": "start_random",
+          "EM_INIRAND_SHARED": "shared_random",
+          "#3CA4D5D1": "first_random",
+          "RAND": "random",
+          "SRAND": "signed_random",
+          "WIND_SPEED": "scene"
+        },
+        "spawn": {
+          "burst": ["spawnNum", "spawnNumRange"],
+          "interval": ["intervalFrame", "intervalFrameRange"],
+          "delay": ["emitterDelayFrame", "emitterDelayFrameRange"],
+          "ratio": "loopNumRatio"
+        },
+        "life": {"appear": "appear", "keep": "keep", "vanish": "vanish"},
+        "uv": {
+          "speed": ["playSpeed", "playSpeedRange"], "sequence": ["sequenceNo", "sequenceNoRange"],
+          "pattern": ["patternNo", "patternNoRange"], "once": ["sequence"], "unread": []
+        },
+        "divides": {"members": {"rangeDivideNum": "rangeDivideNum",
+                                "rangeDivideHorizontalNum": "rangeDivideHorizontalNum",
+                                "rangeDivideVerticalNum": "rangeDivideVerticalNum"},
+                    "rebuilt": true, "float": true, "reads": "item", "zeroed": true,
+                    "kept": ["rangeDivideHorizontalNum", "rangeDivideVerticalNum"]},
+        "parts": {"speed": ["playSpeed", "playSpeedRange"], "coef": ["playSpeedCoef", "playSpeedCoefRange"],
+                  "start": [], "zeroed": true}
+      },
+      "freeze": {
+        "salt": 4013809971,
+        "bits": 32,
+        "delay": ["frozenFrame.s", "frozenFrame.r"],
+        "thaw": ["unFreezeFrame.s", "unFreezeFrame.r"],
+        "run": ["reFreezeFrame.s", "reFreezeFrame.r"],
+        "freeze": ["freezeFrame.s", "freezeFrame.r"],
+        "step": "incrementFrozenFrame",
+        "every": "incrementPerIndex"
+      },
+      "sequence": {
+        "item": "UVSequence", "salt": 43, "ending": 2, "stills": [],
+        "members": {
+          "sequence": "sequenceNo", "pattern": "patternNo", "speed": "playSpeed", "play": "playType",
+          "order": "playOrder", "path": "path"
+        },
+        "attributes": ["flip_h", "flip_v", "playOrder"],
+        "unguarded": ["TypeGpuBillboard", "TypeGpuLightning3D", "TypeGpuMesh", "TypeGpuMeshTrail", "TypeGpuPolygon",
+                      "TypeGpuRibbonFollow", "TypeGpuRibbonLength", "TypeNodeBillboard"],
+        "modifier": {
+          "item": "UVSequenceModifier", "salt": 3805178014,
+          "members": {
+            "use": "usePlaySpeedModifier", "coef": "usePlaySpeedModifierCoef", "init": "playSpeedInit",
+            "final": "playSpeedFinal", "change": "playSpeedChangeTimeCoef"
+          },
+          "keep_nan": false, "playing": 4294967295
+        },
+        "strict": false, "clamp": true, "wide": false, "flat_ends": true,
+        "own": {
+          "item": "PtUvSequence", "salt": 88, "clamped": true,
+          "members": {"pattern": ["enablePatternNo", "patternNo"], "speed": ["enablePlaySpeed", "playSpeed"]},
+          "clip": {"item": "PtUvSequenceClip", "salt": 89, "form": "current",
+                   "members": {"pattern": ["patternNo", "U32"], "speed": ["playSpeed", "F32"]}}
+        },
+        "gpu": {"attributes": ["rotate", "flip_v", "flip_h", "playOrder"], "first": -1.0, "modifier": false,
+                "start": "range", "count": "sequence", "when": "bufferType&2"}
+      },
+      "parts": {
+        "item": "TypeMesh", "salt": 17, "ending": 2, "skipped": 7, "epsilon": 0.999969482421875, "draw": null,
+        "members": {
+          "count": "maxPartsNum", "start": "partsStartNo", "speed": "playSpeed", "coef": "playSpeedCoef",
+          "play": "playType", "order": "playOrder", "in_order": "startNoInOrder", "color": "enableColorRange",
+          "mesh": "meshHandle"
+        },
+        "turn": "after",
+        "gpu": {
+          "TypeGpuMesh": {"model": "mesh", "mask": 3, "kill": "alive", "fresh": false, "skipped": 8, "counter": true,
+                          "floor": false, "capped": false, "speed": "draw", "direction": "always", "kept": false,
+                          "when": ["bufferType&16"]},
+          "TypeGpuMeshTrail": {"model": "trail", "mask": 4294967295, "kill": "request", "fresh": false, "skipped": 3,
+                               "start": "span", "pairs": "bounds", "row": true, "when": []}
+        },
+        "assign": {"item": "AssignCSV", "color": "colorList", "range": "useTableRange", "start": "tableRange.s",
+                   "count": "tableRange.r",
+                   "lists": {"positionList": 3, "rotationList": 3, "velocityList": 3, "colorList": 4}}
+      },
+      "launch": {
+        "status": "status",
+        "action": "actionIndex",
+        "follow": ["follow"],
+        "finish": "terminateEmission",
+        "nested": "effectData",
+        "file": "resourceHandle"
+      },
+      "draws": {
+        "masked": ["EmitMask", "maskBit"],
+        "gpu": [
+          "TypeGpuBillboard", "TypeGpuPolygon", "TypeGpuRibbonFollow", "TypeGpuMesh", "TypeGpuMeshTrail",
+          "TypeGpuLightning3D", "TypeGpuRibbonLength", "TypeModularBillboard", "TypeModularRibbonFollow",
+          "TypeModularRibbonLength", "TypeModularPolygon", "TypeModularMesh"
+        ],
+        "typed": [
+          "TypeBillboard2D", "TypeBillboard3D", "TypeBillboard3DMaterial", "TypeMesh", "TypeRibbonFollow",
+          "TypeRibbonLength", "TypeRibbonChain", "TypeRibbonFixEnd", "TypeRibbonLightweight", "TypeRibbonParticle",
+          "TypeRibbonFollowMaterial", "TypeRibbonLengthMaterial", "TypeRibbonChainMaterial", "TypeRibbonFixEndMaterial",
+          "TypeRibbonLightweightMaterial", "TypeStrainRibbonMaterial", "TypePolygon", "TypePolygonMaterial",
+          "TypeRibbonTrail", "TypePolygonTrail", "TypePolygonTrailMaterial", "TypeNoDraw", "TypeStrainRibbon",
+          "TypeLightning3D", "TypeLightning3DMaterial", "TypeNodeBillboard", "TypeModularBillboard",
+          "TypeModularRibbonFollow", "TypeModularRibbonLength", "TypeModularPolygon", "TypeModularMesh",
+          "TypeGpuBillboard", "TypeGpuPolygon", "TypeGpuRibbonFollow", "TypeGpuRibbonLength", "TypeGpuMesh",
+          "TypeGpuMeshTrail", "TypeGpuLightning3D", "FluidEmitter2D"
+        ],
+        "lasting": ["TypeNodeBillboard"],
+        "setup": [
+          "TypeGpuBillboard", "TypeGpuPolygon", "TypeGpuRibbonFollow", "TypeGpuMesh", "TypeGpuMeshTrail",
+          "TypeGpuLightning3D", "TypeGpuRibbonLength", "TypeNodeBillboard"
+        ],
+        "spatial": [
+          "TypeModularBillboard", "TypeModularRibbonFollow", "TypeModularRibbonLength", "TypeModularPolygon",
+          "TypeModularMesh"
+        ]
+      },
+      "gpu": {
+        "custom": {"item": "CustomComputeShader", "paths": "assetPathTbl"},
+        "model": "time", "overflow": null, "endless": 16383,
+        "frozen": {"types": ["TypeGpuLightning3D"], "bound": ["GlobalVectorField"],
+                   "field": {"item": "VectorFieldParameter", "index": "fieldIndex", "path": "path",
+                             "kinds": ["VectorField", "VolumeField"]}},
+        "first": [], "unguarded": ["Spawn"], "absent": ["EmitterShape3D", "MeshEmitter"],
+        "shared": {"Velocity2D": ["Velocity3D", "alone"]},
+        "capacity": "particleNum",
+        "ring": {"claim": "dead", "restart": false}, "bounded": ["TypeGpuMesh"], "spill": false,
+        "second": 0.01666666753590107,
+        "idle_emits": ["TypeGpuLightning3D"],
+        "unsigned": true,
+        "holds": false,
+        "rearm": false,
+        "positive": true, "lifeless": 3.4028234663852886e+38,
+        "freezer": false,
+        "last_loop": true,
+        "spawn_time": false,
+        "bound_time": true,
+        "implied": [{"item": "PhysicalProperty", "when": "bufferType&1", "types": [
+          "TypeGpuBillboard", "TypeGpuPolygon", "TypeGpuRibbonFollow", "TypeGpuMeshTrail", "TypeGpuRibbonLength",
+          "TypeGpuLightning3D"
+        ]}]
+      },
+      "modular": {
+        "types": ["TypeModularBillboard", "TypeModularRibbonFollow", "TypeModularRibbonLength", "TypeModularPolygon",
+                  "TypeModularMesh"],
+        "bits": "moduleBits", "group": 128, "modules": {"Spawn": 5, "Life": 6, "UVSequence": 8}
+      },
+      "chain": {
+        "EmitterShape3D": {"part": "first", "by": "shapeType", "cases": {
+          "0": [[3], [1, "!rangeDivideNum"], [1, "rangeDivideNum", "divideAxis!=0", "divideAxis!=1", "divideAxis!=2"]],
+          "1": [[1], [1, "!rangeDivideHorizontalNum"], [1, "!rangeDivideVerticalNum"],
+                [1, "!rangeDivideHorizontalNum", "!rangeDivideVerticalNum", "!useExtention"]],
+          "2": [[1], [1, "!rangeDivideHorizontalNum"], [1, "!rangeDivideVerticalNum"],
+                [1, "!rangeDivideHorizontalNum", "!useExtention"]]
+        }},
+        "MeshEmitter": {"part": "first", "terms": [[3]]},
+        "ParentOptions": {"part": "first", "terms": [[3, "particleUseLocal"]]},
+        "VanishArea3D": {"part": "late", "terms": [[1]]},
+        "PhysicalProperty": {"part": "late", "terms": [[1]], "inner": ["ScaleAnim", "RotateAnim", "Velocity3D"],
+                             "after": [[1]]},
+        "ScaleAnim": {"part": "late", "terms": [[8]]},
+        "RotateAnim": {"part": "late", "terms": [[6], [3, "enableReverseRandom"]]},
+        "Velocity3D": {"part": "late", "terms": [[3], [3, "velocityType=0"],
+                                                 [3, "!+EmitterShape3D", "!+EmitterShape2D", "!+MeshEmitter",
+                                                  "velocityType!=0", "velocityType!=3"],
+                                                 [2, "velocityType=3", "spread[0]"],
+                                                 [2, "velocityType=3", "!spread[0]", "spread[1]"]],
+                       "zero": [[3]]},
+        "TypeGpuBillboard": {"part": "local", "terms": [[5]]},
+        "TypeGpuPolygon": {"part": "local", "terms": [[7]]},
+        "TypeGpuRibbonFollow": {"part": "local", "terms": [[3]]},
+        "TypeGpuRibbonLength": {"part": "local", "terms": [[4], [3, "!orientDirection"]]},
+        "TypeGpuLightning3D": {"part": "local", "terms": [[1]]},
+        "TypeGpuMesh": {"part": "local", "terms": [[8], [1, "bufferType&16", "!startNoInOrder"],
+                                                   [3, "bufferType&16", "playType&3"]]},
+        "TypeGpuMeshTrail": {"part": "local", "terms": [[5], [1, "playType", "playOrder=2"]]},
+        "Noise": {"part": "saved", "terms": [[8]]},
+        "PtVortexelWind": {"part": "saved", "terms": [[1]]},
+        "RgbCommon": {"part": "saved", "lives": [
+          {"use": "useGreenChLife", "stages": ["greenChAppearFrame", "greenChKeepFrame", "greenChVanishFrame"],
+           "kind": "greenChLifeType", "off": "ones", "spans": [16383, 65535, 65535], "kinds": {"1": 1}, "shift": 30},
+          {"use": "useRedChLife", "stages": ["redChAppearFrame", "redChKeepFrame", "redChVanishFrame"],
+           "kind": "redChLifeType", "off": "ones", "spans": [16383, 65535, 65535], "kinds": {"1": 1}, "shift": 30}
+        ]},
+        "RgbWater": {"part": "saved", "lives": [
+          {"use": "useSpecularLife", "stages": ["specularAppearFrame", "specularKeepFrame", "specularVanishFrame"],
+           "kind": "specularLifeType", "off": "ones", "spans": [16383, 65535, 65535], "kinds": {"1": 1}, "shift": 30},
+          {"use": "useSheetLife", "stages": ["sheetAppearFrame", "sheetKeepFrame", "sheetVanishFrame"],
+           "kind": "sheetLifeType", "off": "ones", "spans": [16383, 65535, 65535], "kinds": {"1": 1}, "shift": 30},
+          {"use": "useGtoBLife", "stages": ["gtoBAppearFrame", "gtoBKeepFrame", "gtoBVanishFrame"],
+           "kind": "gtoBLifeType", "off": "ones", "spans": [16383, 65535, 65535], "kinds": {"1": 1}, "shift": 30}
+        ]}
+      },
+      "limits": [
+        {"item": "PtCollision", "member": "useProjection", "range": [1, null], "cpu": true, "part": "lives",
+         "why": "projected"},
+        {"item": "TypeRibbonLength", "member": "releaseFixEnd", "when": ["TypeRibbonLength", "fixEnd", 1],
+         "held": true, "part": "lives", "why": "motion"},
+        {"item": "TypeRibbonLengthMaterial", "member": "ribbon.releaseFixEnd",
+         "when": ["TypeRibbonLengthMaterial", "ribbon.fixEnd", 1], "held": true, "part": "lives", "why": "motion"},
+        {"item": "VanishArea3D", "part": "lives", "why": "motion", "moved": true},
+        {"item": "Velocity2D", "with": "Velocity3D", "shares": "Velocity3D", "sequenced": true, "gpu": true,
+         "part": "lives", "why": "later"},
+        {"item": "TypeGpuMesh", "member": "startNoInOrder", "claims": 2, "part": "lives", "why": "later"},
+        {"item": "PlaneCollider", "gpu": true, "part": "lives", "why": "motion"},
+        {"item": "DirectionalFieldParameter", "with": "MeshEmitter", "gpu": true, "part": "lives", "why": "later"},
+        {"item": "MeshEmitter", "member": "isYNormalEmission", "range": [1, null], "gpu": true, "part": "lives",
+         "why": "later"},
+        {"item": "MeshEmitter", "member": "enableEmissionMaskMap", "range": [1, null], "gpu": true, "part": "lives",
+         "why": "later"},
+        {"item": "ScreenSpaceEmitter", "gpu": true, "part": "lives", "why": "surface"},
+        {"item": "ShapeOperator", "gpu": true, "part": "lives", "why": "motion"}
+      ],
+      "notes": {
+        "EmitMask": "mask",
+        "PtCollision": "collide",
+        "PtColliderAction": "collide"
+      }
+    },
+    "re4": {
+      "options": {
+        "LegacyMode2018": false,
+        "FixedSpawnNum": true,
+        "LegacyTerminateChild": true,
+        "FixTypeMeshPlayspeedCoef": true
+      },
+      "player": {"still_start": true, "pause_start": true, "finish_wakes": true, "step_starts": true},
+      "seed": {
+        "count": "useRandomSeedTableCount",
+        "table": "randomSeedTable",
+        "group": "tableSelectionGroup",
+        "bits": 32,
+        "random_from": 4294967295
+      },
+      "groups": {
+        "form": "count", "size": ["rawMaxParticles", "maxParticles"], "ribbon": {},
+        "kills": ["TypeRibbonParticle", "TypeRibbonParticleMaterial"]
+      },
+      "fluids": {
+        "kinds": ["FluidSimulator2D", "FluidEmitter2D"], "timed": "FluidSimulator2D",
+        "slotted": [], "unbuilt": [],
+        "delay": ["emitterDelayFrame[0]", "emitterDelayFrame[1]"], "counted": ["FluidSimulator2D"], "salt": 74,
+         "by": "particle",
+        "second": 0.01666666753590107, "ends": ["FluidEmitter2D"], "spawnless_late": false
+      },
+      "spawn": {
+        "salt": 1,
+        "ring": "ringBufferMode",
+        "revival_salt": 3837575582,
+        "externs": false,
+        "slots": "maxParticles",
+        "burst": ["spawnNum[0]", "spawnNum[1]"],
+        "interval": ["intervalFrame[0]", "intervalFrame[1]"],
+        "delay": ["emitterdelayFrame[0]", "emitterdelayFrame[1]"],
+        "loops": ["loopNum.s", "loopNum.r"],
+        "frames": ["spawnFrame.s", "spawnFrame.r"],
+        "by_frames": "useSpawnFrame",
+        "revive": "useRevival",
+        "revivals": ["revivalNum.s", "revivalNum.r"],
+        "revival_wait": ["revivalInterval.s", "revivalInterval.r"],
+        "prime": true,
+        "by_time": "interpolate",
+        "ratio": "useLoopNumRatio"
+      },
+      "life": {
+        "salt": 41,
+        "states": {"initialize": 2, "appear": 3, "keep": 5, "holding": 6, "vanish": 8, "terminate": 9},
+        "events": {"initialize": 1, "appear": 2, "keep": 3, "holding": 4, "held": 5, "vanish": 6, "terminate": 7},
+        "counted": [1, 1, 0, 0, 0, 1, 1, 1, 2, 2],
+        "kinds": {"self_timer": 0, "keep_hold": 1, "finish_keep": 2}, "forever": 32767,
+        "externs": false,
+        "appear": ["appearFrame[0]", "appearFrame[1]"],
+        "keep": ["keepFrame[0]", "keepFrame[1]"],
+        "vanish": ["vanishFrame[0]", "vanishFrame[1]"],
+        "hold": ["keepHoldFrame[0]", "keepHoldFrame[1]"],
+        "event": "vanishEvent"
+      },
+      "formula": {
+        "solver": "rt",
+        "indexed": false,
+        "tokens": ["constant", "operator", "unary", "function", "variable"],
+        "identifiers": {"constant": 1, "override": 2},
+        "calls": {
+          "operator": ["pow", "multiply", "divide", "modulo", "add", "subtract"],
+          "unary": ["negate"],
+          "function": [
+            "sin", "cos", "asin", "acos", "floor", "ceil", "log", "log10", "exp", "abs", "saturate", "sin_degrees",
+            "cos_degrees", "asin_degrees", "acos_degrees", "lerp", "clamp", "smoothstep", "min", "max", "pow"
+          ]
+        },
+        "variables": {
+          "TIMER": "timer",
+          "PLAY_SPEED": "play_speed",
+          "EM_INIRAND": "start_random",
+          "EM_INIRAND_SHARED": "shared_random",
+          "#3CA4D5D1": "first_random",
+          "RAND": "random",
+          "SRAND": "signed_random",
+          "WIND_SPEED": "scene",
+          "EM_SPEED": "scene"
+        },
+        "spawn": {
+          "burst": ["spawnNum", "spawnNumRange"],
+          "interval": ["intervalFrame", "intervalFrameRange"],
+          "delay": ["emitterDelayFrame", "emitterDelayFrameRange"],
+          "ratio": "loopNumRatio"
+        },
+        "life": {"appear": "appear", "keep": "keep", "vanish": "vanish"},
+        "uv": {
+          "speed": ["playSpeed", "playSpeedRange"], "sequence": ["sequenceNo", "sequenceNoRange"],
+          "pattern": ["patternNo", "patternNoRange"], "once": ["sequence"], "unread": []
+        },
+        "divides": {"members": {"rangeDivideNum": "rangeDivideNum",
+                                "rangeDivideHorizontalNum": "rangeDivideHorizontalNum",
+                                "rangeDivideVerticalNum": "rangeDivideVerticalNum"},
+                    "rebuilt": false, "float": true, "reads": "item", "zeroed": true,
+                    "kept": ["rangeDivideNum", "rangeDivideHorizontalNum", "rangeDivideVerticalNum"]},
+        "parts": {"speed": ["typeMesh.playSpeed", "typeMesh.playSpeedRange"],
+                  "coef": ["typeMesh.playSpeedCoef", "typeMesh.playSpeedCoefRange"],
+                  "start": ["typeMesh.partStartNo", "typeMesh.partStartNoRange"], "zeroed": false},
+        "channels": {
+          "RgbCommonExpression": {"item": "RgbCommon", "slots": {
+            "greenChAppearFrame": ["rgbCommon.greenChAppearFrameMin", "rgbCommon.greenChAppearFrameMax"],
+            "greenChKeepFrame": ["rgbCommon.greenChKeepFrameMin", "rgbCommon.greenChKeepFrameMax"],
+            "greenChVanishFrame": ["rgbCommon.greenChVanishFrameMin", "rgbCommon.greenChVanishFrameMax"],
+            "redChAppearFrame": ["rgbCommon.redChAppearFrameMin", "rgbCommon.redChAppearFrameMax"],
+            "redChKeepFrame": ["rgbCommon.redChKeepFrameMin", "rgbCommon.redChKeepFrameMax"],
+            "redChVanishFrame": ["rgbCommon.redChVanishFrameMin", "rgbCommon.redChVanishFrameMax"]
+          }},
+          "RgbWaterExpression": {"item": "RgbWater", "slots": {
+            "specularAppearFrame": ["rgbWater.specularAppearFrameMin", "rgbWater.specularAppearFrameMax"],
+            "specularKeepFrame": ["rgbWater.specularKeepFrameMin", "rgbWater.specularKeepFrameMax"],
+            "specularVanishFrame": ["rgbWater.specularVanishFrameMin", "rgbWater.specularVanishFrameMax"],
+            "sheetAppearFrame": ["rgbWater.sheetAppearFrameMin", "rgbWater.sheetAppearFrameMax"],
+            "sheetKeepFrame": ["rgbWater.sheetKeepFrameMin", "rgbWater.sheetKeepFrameMax"],
+            "sheetVanishFrame": ["rgbWater.sheetVanishFrameMin", "rgbWater.sheetVanishFrameMax"],
+            "gtoBAppearFrame": ["rgbWater.gtoBAppearFrameMin", "rgbWater.gtoBAppearFrameMax"],
+            "gtoBKeepFrame": ["rgbWater.gtoBKeepFrameMin", "rgbWater.gtoBKeepFrameMax"],
+            "gtoBVanishFrame": ["rgbWater.gtoBVanishFrameMin", "rgbWater.gtoBVanishFrameMax"]
+          }}
+        }
+      },
+      "freeze": {
+        "salt": 4013809971,
+        "bits": 32,
+        "delay": ["frozenFrame.s", "frozenFrame.r"],
+        "thaw": ["unFreezeFrame.s", "unFreezeFrame.r"],
+        "run": ["reFreezeFrame.s", "reFreezeFrame.r"],
+        "freeze": ["freezeFrame.s", "freezeFrame.r"],
+        "step": "incrementFrozenFrame",
+        "every": "incrementPerIndex"
+      },
+      "sequence": {
+        "item": "UVSequence", "salt": 43, "ending": 2, "stills": [],
+        "members": {
+          "sequence": "sequenceNo", "pattern": "patternNo", "speed": "playSpeed", "play": "playType",
+          "order": "playOrder", "path": "path"
+        },
+        "attributes": ["flip_h", "flip_v", "playOrder"],
+        "unguarded": ["TypeGpuBillboard", "TypeGpuLightning3D", "TypeGpuMesh", "TypeGpuMeshTrail", "TypeGpuPolygon",
+                      "TypeGpuRibbonFollow", "TypeGpuRibbonLength", "TypeNodeBillboard"],
+        "modifier": {
+          "item": "UVSequenceModifier", "salt": 3805178014,
+          "members": {
+            "use": "usePlaySpeedModifier", "coef": "usePlaySpeedModifierCoef", "init": "playSpeedInit",
+            "final": "playSpeedFinal", "change": "playSpeedChangeTimeCoef"
+          },
+          "keep_nan": false, "playing": 4294967295
+        },
+        "strict": false, "clamp": true, "wide": false, "flat_ends": true,
+        "own": {
+          "item": "PtUvSequence", "salt": 88, "clamped": true,
+          "members": {"pattern": ["enablePatternNo", "patternNo"], "speed": ["enablePlaySpeed", "playSpeed"]},
+          "clip": {"item": "PtUvSequenceClip", "salt": 89, "form": "current",
+                   "members": {"pattern": ["patternNo", "U32"], "speed": ["playSpeed", "F32"]}}
+        },
+        "gpu": {"attributes": ["rotate", "flip_v", "flip_h", "playOrder"], "first": -1.0, "modifier": false,
+                "start": "floor", "count": "sequence"}
+      },
+      "parts": {
+        "item": "TypeMesh", "salt": 17, "ending": 2, "skipped": 7, "epsilon": 0.999969482421875, "draw": null,
+        "members": {
+          "count": "maxPartsNum", "start": "partsStartNo", "speed": "playSpeed", "coef": "playSpeedCoef",
+          "play": "playType", "order": "playOrder", "in_order": "startNoInOrder", "color": "enableColorRange",
+          "mesh": "meshHandle"
+        },
+        "turn": "after",
+        "gpu": {
+          "TypeGpuMesh": {"model": "mesh", "mask": 3, "kill": "alive", "fresh": false, "skipped": 8, "counter": true,
+                          "floor": false, "capped": false, "speed": "draw", "direction": "always", "kept": false,
+                          "when": []},
+          "TypeGpuMeshTrail": {"model": "trail", "mask": 4294967295, "kill": "request", "fresh": false, "skipped": 3,
+                               "start": "span", "pairs": "bounds", "row": false, "when": []}
+        },
+        "assign": {"item": "AssignCSV", "color": "colorList", "range": "useTableRange", "start": "tableRange.s",
+                   "count": "tableRange.r",
+                   "lists": {"positionList": 3, "rotationList": 3, "velocityList": 3, "colorList": 4}}
+      },
+      "launch": {
+        "status": "status",
+        "action": "actionIndex",
+        "follow": ["followPosition", "followRotation", "followScale"],
+        "finish": "terminateEmission",
+        "nested": "effectData",
+        "file": "resourceHandle"
+      },
+      "branch": {
+        "item": "PtLightningBranchAction", "salt": 1443428944, "count": ["spawnActionNum.s", "spawnActionNum.r"],
+        "range": ["spawnPositionRange.s", "spawnPositionRange.r"], "threshold": "invokeAlphaThreshold",
+        "least": 5.960464477539063e-08, "type": "TypeLightningExpensive", "mode": "lightningType", "strikes": [1],
+        "points": ["divNum.s", "divNum.r"], "fewest": 2, "margin": 8,
+        "blink": {"item": "Blink", "rates": ["minRate", "maxRate"], "most": 9.223372036854776e18}
+      },
+      "listener": {
+        "item": "Listener", "target": "emitterIndex", "action": "actionType", "reaction": "reactionType", "reacts": 1,
+        "collides": 1, "targets": ["TypeGpuBillboard", "TypeGpuPolygon", "TypeGpuRibbonFollow", "TypeGpuMesh",
+                                   "TypeGpuMeshTrail", "TypeGpuLightning3D", "TypeGpuRibbonLength"]
+      },
+      "draws": {
+        "masked": ["EmitMask", "maskBit"],
+        "gpu": [
+          "TypeGpuBillboard", "TypeGpuPolygon", "TypeGpuRibbonFollow", "TypeGpuMesh", "TypeGpuMeshTrail",
+          "TypeGpuLightning3D", "TypeGpuRibbonLength", "TypeModularBillboard", "TypeModularRibbonFollow",
+          "TypeModularRibbonLength", "TypeModularPolygon", "TypeModularMesh"
+        ],
+        "typed": [
+          "TypeBillboard2D", "TypeBillboard3D", "TypeBillboard3DMaterial", "TypeMesh", "TypeRibbonFollow",
+          "TypeRibbonLength", "TypeRibbonChain", "TypeRibbonFixEnd", "TypeRibbonLightweight", "TypeRibbonParticle",
+          "TypeRibbonFollowMaterial", "TypeRibbonLengthMaterial", "TypeRibbonChainMaterial", "TypeRibbonFixEndMaterial",
+          "TypeRibbonLightweightMaterial", "TypeStrainRibbonMaterial", "TypeRibbonParticleMaterial", "TypePolygon",
+          "TypePolygonMaterial", "TypeRibbonTrail", "TypePolygonTrail", "TypePolygonTrailMaterial", "TypeNoDraw",
+          "TypeStrainRibbon", "TypeLightning3D", "TypeLightning3DMaterial", "TypeLightningExpensive",
+          "TypeNodeBillboard", "TypeModularBillboard", "TypeModularRibbonFollow", "TypeModularRibbonLength",
+          "TypeModularPolygon", "TypeModularMesh", "TypeGpuBillboard", "TypeGpuPolygon", "TypeGpuRibbonFollow",
+          "TypeGpuRibbonLength", "TypeGpuMesh", "TypeGpuMeshTrail", "TypeGpuLightning3D", "FluidEmitter2D"
+        ],
+        "lasting": ["TypeNodeBillboard"],
+        "setup": [
+          "TypeGpuBillboard", "TypeGpuPolygon", "TypeGpuRibbonFollow", "TypeGpuMesh", "TypeGpuMeshTrail",
+          "TypeGpuLightning3D", "TypeGpuRibbonLength"
+        ],
+        "spatial": [
+          "TypeModularBillboard", "TypeModularRibbonFollow", "TypeModularRibbonLength", "TypeModularPolygon",
+          "TypeModularMesh"
+        ]
+      },
+      "gpu": {
+        "model": "stages", "overflow": null,
+        "frozen": {"types": ["TypeGpuLightning3D"], "bound": ["GlobalVectorField"],
+                   "field": {"item": "VectorFieldParameter", "index": "fieldIndex", "path": "path",
+                             "kinds": ["VectorField", "VolumeField"]}},
+        "first": ["Spawn", "PointCloudEmitter", "ScreenSpaceEmitter"], "unguarded": [],
+        "absent": ["EmitterShape3D", "MeshEmitter"], "shared": {"Velocity2D": ["Velocity3D", "always"]},
+        "capacity": "particleNum",
+        "ring": {"claim": "dead", "restart": false}, "bounded": ["TypeGpuMesh"], "spill": false, "wipe": false,
+        "idle_emits": ["TypeGpuLightning3D"],
+        "frames": 7,
+        "group": 64, "whole": true,
+        "endless": 16383,
+        "second": 0.01666666753590107,
+        "kinds": {"1": 3, "2": 4},
+        "spans": [65535, 65535, 65535, 8191],
+        "holds": true,
+        "rearm": true,
+        "positive": false, "lifeless": 3.4028234663852886e+38,
+        "freezer": true, "freeze_record": true,
+        "last_loop": true,
+        "spawn_time": false,
+        "bound_time": false,
+        "implied": [{"item": "PhysicalProperty", "when": "bufferType&1", "types": [
+          "TypeGpuBillboard", "TypeGpuPolygon", "TypeGpuRibbonFollow", "TypeGpuMesh", "TypeGpuMeshTrail",
+          "TypeGpuLightning3D", "TypeGpuRibbonLength"
+        ]}]
+      },
+      "modular": {
+        "types": ["TypeModularBillboard", "TypeModularRibbonFollow", "TypeModularRibbonLength", "TypeModularPolygon",
+                  "TypeModularMesh"],
+        "bits": "moduleBits", "group": 128, "modules": {"Spawn": 5, "Life": 6, "UVSequence": 8}
+      },
+      "chain": {
+        "EmitterShape3D": {"part": "first", "by": "shapeType", "cases": {
+          "0": [[3], [1, "!rangeDivideNum"]],
+          "1": [[1], [1, "!rangeDivideHorizontalNum"], [1, "!rangeDivideVerticalNum"],
+                [1, "!rangeDivideHorizontalNum", "!rangeDivideVerticalNum", "!useExtension"]],
+          "2": [[1], [1, "!rangeDivideHorizontalNum"], [1, "!rangeDivideVerticalNum"],
+                [1, "!rangeDivideHorizontalNum", "!useExtension", "!divideEquidistant"]]
+        }},
+        "MeshEmitter": {"part": "first", "terms": [[3]], "unbuilt": ["useGeometryProcessing"]},
+        "ParentOptions": {"part": "first", "terms": [[3, "particleUseLocal"]]},
+        "PhysicalProperty": {"part": "late", "terms": [[1]], "inner": ["ScaleAnim", "RotateAnim", "Velocity3D"],
+                             "after": [[1]]},
+        "ScaleAnim": {"part": "late", "terms": [[8]]},
+        "RotateAnim": {"part": "late", "terms": [[6], [3, "enableReverseRandom"]]},
+        "Velocity3D": {"part": "late", "waits": [["speedDelayFrame[0]", "speedDelayFrame[1]"],
+                                                  ["gravityDelayFrame[0]", "gravityDelayFrame[1]"]],
+                       "terms": [[2, "@0"], [1, "@1"], [3, "@0", "velocityType=0"],
+                                 [3, "@0", "!+EmitterShape3D", "!+EmitterShape2D", "!+MeshEmitter", "velocityType!=0",
+                                  "velocityType!=2", "velocityType!=3"],
+                                 [3, "@0", "!+EmitterShape3D", "!+EmitterShape2D", "!+MeshEmitter", "velocityType=2",
+                                  "!enableDelayFrameSpeed", "!enableDelayFrameGravity"],
+                                 [2, "@0", "velocityType=3", "spread[0]"],
+                                 [2, "@0", "velocityType=3", "!spread[0]", "spread[1]"]],
+                       "zero": [[2, "@0"], [1, "@1"]]},
+        "TypeGpuBillboard": {"part": "local", "terms": [[5]]},
+        "TypeGpuPolygon": {"part": "local", "terms": [[7]]},
+        "TypeGpuRibbonFollow": {"part": "local", "terms": [[3]]},
+        "TypeGpuRibbonLength": {"part": "local", "terms": [[4], [3, "!orientDirection"]]},
+        "TypeGpuMesh": {"part": "local", "terms": [[9], [-1, "startNoInOrder"], [3, "playType&3"]]},
+        "TypeGpuMeshTrail": {"part": "local", "terms": [[5], [1, "playType", "playOrder=2"]]},
+        "TypeGpuLightning3D": {"part": "local", "terms": [[1]]},
+        "PtColorMixer": {"part": "local", "terms": [[1], [1, "!gradationMode"]]},
+        "ScreenSpaceEmitter": {"part": "local"},
+        "Noise": {"part": "saved", "terms": [[8]]},
+        "PtVortexelWind": {"part": "saved"},
+        "RgbCommon": {"part": "saved", "lives": [
+          {"use": "useGreenChLife", "stages": ["greenChAppearFrame", "greenChKeepFrame", "greenChVanishFrame"],
+           "kind": "greenChLifeType", "off": "ones"},
+          {"use": "useRedChLife", "stages": ["redChAppearFrame", "redChKeepFrame", "redChVanishFrame"],
+           "kind": "redChLifeType", "off": "ones"}
+        ], "terms": [[2]]},
+        "RgbWater": {"part": "saved", "lives": [
+          {"use": "useSpecularLife", "stages": ["specularAppearFrame", "specularKeepFrame", "specularVanishFrame"],
+           "kind": "specularLifeType", "off": "ones"},
+          {"use": "useSheetLife", "stages": ["sheetAppearFrame", "sheetKeepFrame", "sheetVanishFrame"],
+           "kind": "sheetLifeType", "off": "ones"},
+          {"use": "useGtoBLife", "stages": ["gtoBAppearFrame", "gtoBKeepFrame", "gtoBVanishFrame"],
+           "kind": "gtoBLifeType", "off": "ones"}
+        ]},
+        "PtPathTranslate": {"part": "saved", "terms": [[3]]},
+        "AngularVelocity3D": {"part": "saved", "terms": [[10]]},
+        "PointCloudEmitter": {"part": "first", "terms": [[1]], "steps": [[1]]},
+        "TexelChannelOperator": {"part": "saved", "lives": [
+          {"use": "useIntEnvelope", "ranges": ["appear", "keep", "vanish"], "off": "zero"}
+        ]}
+      },
+      "limits": [
+        {"item": "PtCollision", "member": "useProjection", "range": [1, null], "cpu": true, "part": "lives",
+         "why": "projected"},
+        {"item": "TypeRibbonLength", "member": "releaseFixEnd", "when": ["TypeRibbonLength", "fixEnd", 1],
+         "held": true, "part": "lives", "why": "motion"},
+        {"item": "TypeRibbonLengthMaterial", "member": "ribbon.releaseFixEnd",
+         "when": ["TypeRibbonLengthMaterial", "ribbon.fixEnd", 1], "held": true, "part": "lives", "why": "motion"},
+        {"item": "VanishArea3D", "part": "lives", "why": "motion", "moved": true},
+        {"item": "TypeGpuMesh", "member": "startNoInOrder", "claims": 2, "part": "lives", "why": "later"},
+        {"item": "TypeLightningExpensive", "member": "lightningType", "range": [0, 0], "with": "PtLightningBranchAction",
+         "part": "lives", "why": "collide"},
+        {"item": "TypeLightningExpensive", "member": "lightningType", "range": [2, 2], "with": "PtLightningBranchAction",
+         "part": "lives", "why": "later"},
+        {"item": "PlaneCollider", "gpu": true, "part": "lives", "why": "motion"},
+        {"item": "DepthOperator", "member": "vanishOnCollision", "range": [1, null], "gpu": true, "part": "lives",
+         "why": "surface"},
+        {"item": "DirectionalFieldParameter", "with": "MeshEmitter", "gpu": true, "part": "lives", "why": "later"},
+        {"item": "ShapeOperator", "gpu": true, "part": "lives", "why": "motion"},
+        {"item": "MeshEmitter", "member": "isYNormalEmission", "range": [1, null], "gpu": true, "part": "lives",
+         "why": "later"},
+        {"item": "MeshEmitter", "member": "enableEmissionMaskMap", "range": [1, null], "gpu": true, "part": "lives",
+         "why": "later"},
+        {"item": "MeshEmitter", "member": "enableDynamicEmissionMaskMap", "range": [1, null], "gpu": true,
+         "part": "lives", "why": "later"},
+        {"item": "MeshEmitter", "member": "useVertexColor", "range": [1, null], "gpu": true, "part": "lives",
+         "why": "later"},
+        {"item": "MeshEmitter", "member": "maskVertexColorOperator", "range": [1, null], "gpu": true, "part": "lives",
+         "why": "later"},
+        {"item": "MeshEmitter", "member": "syncEmissionWithPartsEnabled", "range": [1, null], "gpu": true,
+         "part": "lives", "why": "later"},
+        {"item": "MeshEmitter", "member": "useTargetGameObjectMesh", "range": [1, null], "gpu": true, "part": "lives",
+         "why": "later"}
+      ],
+      "notes": {
+        "EmitMask": "mask",
+        "PtCollision": "collide",
+        "PtColliderAction": "collide",
+        "PtLightningColliderAction": "collide",
+        "Spawn.interpolate": "moving"
+      }
+    },
+    "mhws": {
+      "extends": "dd2",
+      "draws": {
+        "typed": [
+          "TypeBillboard2D", "TypeBillboard3D", "TypeBillboard3DMaterial", "TypeMesh", "TypeRibbonFollow",
+          "TypeRibbonLength", "TypeRibbonChain", "TypeRibbonFixEnd", "TypeRibbonLightweight", "TypeRibbonParticle",
+          "TypeRibbonFollowMaterial", "TypeRibbonLengthMaterial", "TypeRibbonChainMaterial", "TypeRibbonFixEndMaterial",
+          "TypeRibbonLightweightMaterial", "TypeStrainRibbonMaterial", "TypeRibbonParticleMaterial", "TypePolygon",
+          "TypePolygonMaterial", "TypeRibbonTrail", "TypePolygonTrail", "TypePolygonTrailMaterial", "TypeNoDraw",
+          "TypeStrainRibbon", "TypeLightning3D", "TypeLightning3DMaterial", "TypeLightningExpensive",
+          "TypeNodeBillboard", "TypeGpuBillboard", "TypeGpuPolygon", "TypeGpuRibbonFollow", "TypeGpuRibbonLength",
+          "TypeGpuMesh", "TypeGpuMeshTrail", "TypeGpuLightning3D", "FluidEmitter2D"
+        ],
+        "spatial": []
+      },
+      "fluids": {"kinds": ["FluidSimulator2D", "FluidParticle2DSimulator", "FluidEmitter2D"], "once": [], "slotted": [],
+                 "unbuilt": []},
+      "launch": {"untested": true},
+      "gpu": {"first": ["Spawn", "MeshEmitter", "ParentOptions", "PointCloudEmitter", "ScreenSpaceEmitter"],
+              "wipe": true,
+              "blocks": {"AngularVelocity3D": 64, "AssignCSV": 4, "Attractor": 36, "Blink": 24,
+                          "DestinationCSV": 116, "DirectionalFieldParameter": 20, "GlobalVectorField": 8,
+                          "GpuPhysics": 4, "Life": 8, "Listener": 52, "Noise": 16, "ParentOptions": 16,
+                          "PlaneCollider": 32, "PointCloudEmitter": 4, "PtColorMixer": 12, "PtFreezer": 36,
+                          "PtPathTranslate": 88, "PtVortexelPhysics": 28, "PtVortexelPhysicsSimple": 4,
+                          "PtVortexelWind": 8, "RgbCommon": 16, "RgbWater": 12, "RotateAnim": 32, "ScaleAnim": 24,
+                          "ShaderSettings": 44, "Spawn": 8, "TerrainSnap": 24, "TexelChannelOperator": 8,
+                          "Trigger": 8, "TypeGpuMesh": 16, "TypeGpuMeshTrail": 44, "UVScroll": 12, "UVSequence": 12,
+                          "UVSequenceModifier": 16, "Velocity3D": 40, "VolumeBufferInfluence": 52,
+                          "WindInfluence3D": 24}},
+      "sequence": {
+        "gpu": {"attributes": ["rotate", "flip_v", "flip_h", "playOrder"], "first": -1.0, "modifier": true,
+                "start": "floor", "count": "sequence"}
+      },
+      "chain": {"Noise": {"part": "saved", "terms": [[8]]}},
+      "spawn": {"externs": false},
+      "life": {"externs": false},
+      "formula": {
+        "variables": {
+          "TIMER": "timer",
+          "PLAY_SPEED": "play_speed",
+          "EM_INIRAND": "start_random",
+          "EM_INIRAND_SHARED": "shared_random",
+          "#3CA4D5D1": "first_random_once",
+          "RAND": "random",
+          "SRAND": "signed_random",
+          "WIND_SPEED": "scene",
+          "EM_SPEED": "scene"
+        },
+        "life": {
+          "appear": ["life.appear", "life.appearRange"],
+          "keep": ["life.keep", "life.keepRange"],
+          "vanish": ["life.vanish", "life.vanishRange"]
+        }
+      },
+      "parts": {
+        "gpu": {
+          "TypeGpuMesh": {"model": "mesh", "mask": 3, "kill": "request", "fresh": false, "skipped": 8,
+                          "counter": false, "floor": true, "capped": false, "speed": "span", "direction": "ordered",
+                          "kept": false, "when": []},
+          "TypeGpuMeshTrail": {"model": "trail", "mask": 4294967295, "kill": "request", "fresh": true, "skipped": 3,
+                               "start": "draw", "pairs": "bounds", "row": false, "when": []}
+        },
+        "anim": null
+      }
+    },
+    "sf6": {
+      "extends": "re4",
+      "life": {
+        "opaque": [["TypeLightning3D", "appearVisualType", 2, 3], ["TypeLightning3D", "vanishVisualType", 2, 8],
+                   ["TypeLightning3DMaterial", "appearVisualType", 2, 3],
+                   ["TypeLightning3DMaterial", "vanishVisualType", 2, 8]]
+      },
+      "draws": {
+        "typed": [
+          "TypeBillboard2D", "TypeBillboard3D", "TypeBillboard3DMaterial", "TypeMesh", "TypeRibbonFollow",
+          "TypeRibbonLength", "TypeRibbonChain", "TypeRibbonFixEnd", "TypeRibbonLightweight", "TypeRibbonParticle",
+          "TypeRibbonFollowMaterial", "TypeRibbonLengthMaterial", "TypeRibbonChainMaterial", "TypeRibbonFixEndMaterial",
+          "TypeRibbonLightweightMaterial", "TypeStrainRibbonMaterial", "TypePolygon", "TypePolygonMaterial",
+          "TypeRibbonTrail", "TypePolygonTrail", "TypePolygonTrailMaterial", "TypeNoDraw", "TypeStrainRibbon",
+          "TypeLightning3D", "TypeLightning3DMaterial", "TypeLightningExpensive", "TypeNodeBillboard",
+          "TypeModularBillboard", "TypeModularRibbonFollow", "TypeModularRibbonLength", "TypeModularPolygon",
+          "TypeModularMesh", "TypeGpuBillboard", "TypeGpuPolygon", "TypeGpuRibbonFollow", "TypeGpuRibbonLength",
+          "TypeGpuMesh", "TypeGpuMeshTrail", "TypeGpuLightning3D", "FluidEmitter2D"
+        ],
+        "spatial": [
+          "TypeModularBillboard", "TypeModularRibbonFollow", "TypeModularRibbonLength", "TypeModularPolygon",
+          "TypeModularMesh"
+        ]
+      },
+      "gpu": {"freeze_record": false},
+      "formula": {
+        "parts": {"speed": ["playSpeed", "playSpeedRange"], "coef": ["playSpeedCoef", "playSpeedCoefRange"],
+                  "start": [], "zeroed": true}
+      }
+    },
+    "wots": {
+      "extends": "dd2",
+      "gpu": {"ring": {"claim": "only", "restart": false}, "bounded": []},
+      "parts": {"lone_clip_faults": false}
+    },
+    "dd2_game": {
+      "extends": "dd2",
+      "options": {"ChangeTypeItemsUpdateOrder": true, "Velocity3DExpressionTreatDirectionAsAngle": true,
+                  "LegacyVelocity3DTypeNormalCondition": true, "LegacyRibbonLengthScaling": false,
+                  "LegacyAngularVelocity3DSpeed": false, "LegacyRibbonChainVariableFPS2024": false,
+                  "EnableRibbonChainInterpolation": false, "LegacyLightning3DCalcTransform": true,
+                  "LegacyPolygonLocalTransform": true, "LegacyPolygonMaterialLocalTransform": false,
+                  "LegacyPolygonIgnoreScale": false, "LegacyOrientDirection2022": false, "LegacyOrientDirection": false,
+                  "LegacyStrainRibbonBase30FPSCompability": false, "LegacyPointCloudEmitterLocal": false,
+                  "LegacyAttractorRegist": false, "LegacyPtTransformExpressionLocalRotate": false,
+                  "LegacyGpuVelocityInherit": false, "LegacyMode2016": false, "LegacyPtLifeTransform": false,
+                  "LegacyPtLifeFollowRotation": false, "LegacyPtLifeCalculateRotation": false,
+                  "LegacyPtProjectionRotation": false, "DisableIntensityScaleMesh": false,
+                  "LegacyTextureUnitUV": false},
+      "sequence": {"wide": true, "attributes": ["flip_h", "flip_v", "playOrder", "rotate"], "hold": 3,
+                   "flips": ["flip_h", "flip_v"], "rotate": "rotate", "stills": ["TextureUnit"],
+                   "tail": {"sequence": 10, "pattern": 18, "u": 26, "v": 27, "reverse": 7, "rotate": 8, "ended": 10,
+                            "cutout": [19, 12]}},
+      "parts": {"lone_clip_faults": false},
+      "collider": {"item": "PtColliderAction"},
+      "life": {"node": {"item": "TypeNodeBillboard", "flag": "finishInFinalNode",
+                        "speed": ["speed[0]", "speed[1]"], "loops": "loopCount[1]", "scale": [60.0, 3.0]}},
+      "formula": {
+        "lanes": {"color": ["1"], "plain": ["0", "2"], "scaled": {"3": "boolValue"}},
+        "degrees": [57.2957763671875, 0.0055555556900799274, 3.1415927410125732],
+        "variables": {
+          "TIMER": "timer", "PLAY_SPEED": "play_speed", "EM_INIRAND": "start_random",
+          "EM_INIRAND_SHARED": "shared_random", "#3CA4D5D1": "first_random", "RAND": "random", "SRAND": "signed_random",
+          "WIND_SPEED": "scene", "EM_SPEED": "emitter_speed"
+        },
+        "passes": {
+          "TypeNodeBillboardExpression": {"owner": "TypeNodeBillboard", "node": true},
+          "Transform2DExpression": {"owner": "Transform2DExpression", "slots": [
+            ["raw", "transform2D.localPositionX", "position_x"], ["raw", "transform2D.localPositionY", "position_y"],
+            ["raw", "transform2D.localRotation", "rotation"], ["raw", "transform2D.localScaleX", "scale_x"],
+            ["raw", "transform2D.localScaleY", "scale_y"]
+          ]},
+          "TypeBillboard2DExpression": {"owner": "TypeBillboard2D", "slots": [
+            ["float", "billboard.sizeScalar", "scalar", 0, "bound"],
+            ["float", "billboard.sizeScalarRange", "scalar", 1, "bound"],
+            ["float", "billboard.sizeX", "x", 0, "bound"], ["float", "billboard.sizeXRange", "x", 1, "bound"],
+            ["float", "billboard.sizeY", "y", 0, "bound"], ["float", "billboard.sizeYRange", "y", 1, "bound"],
+            ["float", "billboard.alphaRate", "alpha", 0, "item"],
+            ["color", "blendType.color", "color", 0, "item"], ["alpha", "blendType.colorAlpha", "color", 0, "item"],
+            ["color", "blendType.colorRange", "range", 0, "item"],
+            ["alpha", "blendType.colorRangeAlpha", "range", 0, "item"],
+            ["float", "blendType.colorRate_EmissionRate_ContrastRate_InnerIntensity_MultiplyColorRate", "rate", 0,
+             "item"],
+            ["float", "blendType.backIntensity_OuterIntensity_MultiplyBlackRate", "intensity", 0, "item"]
+          ]},
+          "Velocity2DExpression": {"owner": "Velocity2D", "slots": [
+            ["float", "velocityCommon.speed", "speed", 0, "item"],
+            ["float", "velocityCommon.speedRange", "speed", 1, "item"],
+            ["float", "velocityCommon.speedCoef", "drag", 0, "item"],
+            ["float", "velocityCommon.speedCoefRange", "drag", 1, "item"],
+            ["float", "velocityCommon.gravity", "fall", 0, "item"],
+            ["float", "velocityCommon.gravityRange", "fall", 1, "item"],
+            ["rotation", "velocity2D.angle", "angle", 0, "item"],
+            ["rotation", "velocity2D.angleRange", "angle", 1, "item"],
+            ["float", "velocity2D.offsetX", "offset", 0, "item"], ["float", "velocity2D.offsetY", "offset", 1, "item"],
+            ["float", "velocity2D.sizeX", "size", 0, "item"], ["float", "velocity2D.sizeY", "size", 1, "item"],
+            ["type", "velocity2D.velocityType", "kind", "item", [0, 1, 2]]
+          ]},
+          "EmitterShape2DExpression": {"owner": "EmitterShape2D", "slots": [
+            ["float", "emitterShape2D.rangeX", "x", 0, "item"], ["float", "emitterShape2D.rangeXRange", "x", 1, "item"],
+            ["float", "emitterShape2D.rangeY", "y", 0, "item"], ["float", "emitterShape2D.rangeYRange", "y", 1, "item"],
+            ["zeroed", "emitterShape2D.rangeDivideNum", "count", 0, "item"]
+          ]},
+          "PtAngularVelocity2DExpression": {"owner": "PtAngularVelocity2D", "slots": [
+            ["float", "ptAngularVelocity2D.rotationScaleRateX", "rate_x", 0, "item"],
+            ["float", "ptAngularVelocity2D.rotationScaleRateY", "rate_y", 0, "item"],
+            ["float", "ptAngularVelocity2D.rotationSpeed", "speed", 0, "item"],
+            ["float", "ptAngularVelocity2D.rotationSpeedCoef", "speed_coef", 0, "item"],
+            ["float", "ptAngularVelocity2D.addRadius", "grow", 0, "item"],
+            ["float", "ptAngularVelocity2D.addRadiusCoef", "grow_coef", 0, "item"]
+          ]},
+          "TypeBillboard3DExpression": {"owner": "TypeBillboard3D", "slots": [
+            ["float", "billboard.sizeScalar", "scalar", 0, "bound"],
+            ["float", "billboard.sizeScalarRange", "scalar", 1, "bound"],
+            ["float", "billboard.sizeX", "x", 0, "bound"], ["float", "billboard.sizeXRange", "x", 1, "bound"],
+            ["float", "billboard.sizeY", "y", 0, "bound"], ["float", "billboard.sizeYRange", "y", 1, "bound"],
+            ["float", "billboard.alphaRate", "alpha", 0, "item"],
+            ["color", "blendType.color", "color", 0, "resolved"], ["alpha", "blendType.colorAlpha", "color", 0, "resolved"],
+            ["color", "blendType.colorRange", "range", 0, "item"], ["alpha", "blendType.colorRangeAlpha", "range", 0, "item"],
+            ["float", "blendType.colorRate_EmissionRate_ContrastRate_InnerIntensity_MultiplyColorRate", "rate", 0, "item"],
+            ["float", "blendType.backIntensity_OuterIntensity_MultiplyBlackRate", "intensity", 0, "item"]
+          ]},
+          "TypeGpuBillboardExpression": {"owner": "TypeGpuBillboard", "slots": [
+            ["float", "gpuBillboard.sizeScalar", "scalar", 0, "bound"],
+            ["float", "gpuBillboard.sizeScalarRange", "scalar", 1, "bound"],
+            ["float", "gpuBillboard.sizeX", "x", 0, "bound"], ["float", "gpuBillboard.sizeXRange", "x", 1, "bound"],
+            ["float", "gpuBillboard.sizeY", "y", 0, "bound"], ["float", "gpuBillboard.sizeYRange", "y", 1, "bound"],
+            ["float", "gpuBillboard.offsetX", "offset", 0, "item"], ["float", "gpuBillboard.offsetY", "offset", 1, "item"],
+            ["color", "blendType.color", "color", 0, "resolved"], ["alpha", "blendType.colorAlpha", "color", 0, "resolved"],
+            ["color", "blendType.colorRange", "range", 0, "item"], ["alpha", "blendType.colorRangeAlpha", "range", 0, "item"],
+            ["float", "blendType.colorRate_EmissionRate_ContrastRate_InnerIntensity_MultiplyColorRate", "rate", 0, "item"],
+            ["float", "blendType.backIntensity_OuterIntensity_MultiplyBlackRate", "intensity", 0, "item"]
+          ]},
+          "TypeGpuPolygonExpression": {"owner": "TypeGpuPolygon", "slots": [
+            ["float", "typeGpuPolygon.alphaRate", "alpha", 0, "item"],
+            ["rotation", "typeGpuPolygon.rotationX", "turn_x", 0, "bound"],
+            ["rotation", "typeGpuPolygon.rotationXRange", "turn_x", 1, "bound"],
+            ["rotation", "typeGpuPolygon.rotationY", "turn_y", 0, "bound"],
+            ["rotation", "typeGpuPolygon.rotationYRange", "turn_y", 1, "bound"],
+            ["rotation", "typeGpuPolygon.rotationZ", "turn_z", 0, "bound"],
+            ["rotation", "typeGpuPolygon.rotationZRange", "turn_z", 1, "bound"],
+            ["float", "typeGpuPolygon.sizeScalar", "scalar", 0, "bound"],
+            ["float", "typeGpuPolygon.sizeScalarRange", "scalar", 1, "bound"],
+            ["float", "typeGpuPolygon.widthScale", "x", 0, "bound"],
+            ["float", "typeGpuPolygon.widthScaleRange", "x", 1, "bound"],
+            ["float", "typeGpuPolygon.heightScale", "y", 0, "bound"],
+            ["float", "typeGpuPolygon.heightScaleRange", "y", 1, "bound"],
+            ["color", "blendType.color", "color", 0, "resolved"],
+            ["alpha", "blendType.colorAlpha", "color", 0, "resolved"],
+            ["color", "blendType.colorRange", "range", 0, "item"],
+            ["alpha", "blendType.colorRangeAlpha", "range", 0, "item"],
+            ["float", "blendType.colorRate_EmissionRate_ContrastRate_InnerIntensity_MultiplyColorRate", "rate", 0, "item"],
+            ["float", "blendType.backIntensity_OuterIntensity_MultiplyBlackRate", "intensity", 0, "item"]
+          ]},
+          "TypeGpuRibbonLengthExpression": {"owner": "TypeGpuRibbonLength", "slots": [
+            ["float", "typeGpuRibbonLength.alphaRate", "alpha", 0, "item"],
+            ["float", "typeGpuRibbonLength.sizeScalar", "scalar", 0, "bound"],
+            ["float", "typeGpuRibbonLength.sizeScalarRange", "scalar", 1, "bound"],
+            ["float", "typeGpuRibbonLength.width", "width", 0, "bound"],
+            ["float", "typeGpuRibbonLength.widthRange", "width", 1, "bound"],
+            ["float", "typeGpuRibbonLength.length", "length", 0, "item"],
+            ["float", "typeGpuRibbonLength.lengthRange", "length", 1, "item"],
+            ["color", "blendType.color", "color", 0, "resolved"],
+            ["alpha", "blendType.colorAlpha", "color", 0, "resolved"],
+            ["color", "blendType.colorRange", "range", 0, "item"],
+            ["alpha", "blendType.colorRangeAlpha", "range", 0, "item"],
+            ["float", "blendType.colorRate_EmissionRate_ContrastRate_InnerIntensity_MultiplyColorRate", "rate", 0, "item"],
+            ["float", "blendType.backIntensity_OuterIntensity_MultiplyBlackRate", "intensity", 0, "item"]
+          ]},
+          "TypeGpuRibbonFollowExpression": {"owner": "TypeGpuRibbonFollow", "slots": [
+            ["float", "typeGpuRibbonFollow.alphaRate", "alpha", 0, "item"],
+            ["float", "typeGpuRibbonFollow.sizeScalar", "scalar", 0, "bound"],
+            ["float", "typeGpuRibbonFollow.sizeScalarRange", "scalar", 1, "bound"],
+            ["color", "blendType.color", "color", 0, "resolved"], ["alpha", "blendType.colorAlpha", "color", 0, "resolved"],
+            ["color", "blendType.colorRange", "range", 0, "item"], ["alpha", "blendType.colorRangeAlpha", "range", 0, "item"],
+            ["float", "blendType.colorRate_EmissionRate_ContrastRate_InnerIntensity_MultiplyColorRate", "rate", 0, "item"],
+            ["float", "blendType.backIntensity_OuterIntensity_MultiplyBlackRate", "intensity", 0, "item"]
+          ]},
+          "ShaderSettingsExpression": {"owner": "ShaderSettings", "slots": [
+            ["float", "shaderSettings.depthBias", "depth", 0, "item"],
+            ["float", "shaderSettings.softParticleDistance", "soft", 0, "item"],
+            ["float", "shaderSettings.alphaCoverage", "coverage", 0, "item"],
+            ["float", "shaderSettings.lightShadowRatio", "shadow", 0, "item"],
+            ["scaled", "shaderSettings.backfaceLightRatio", "backface", 0, "item", 8.0],
+            ["float", "shaderSettings.lightingGrayscaleRatio", "gray", 0, "item"],
+            ["float", "shaderSettings.lightingOffsetX", "offset", 0, "item"],
+            ["float", "shaderSettings.lightingOffsetY", "offset", 1, "item"],
+            ["float", "shaderSettings.lightingOffsetZ", "offset", 2, "item"],
+            ["float", "shaderSettings.lightingVelocityOffset", "velocity", 0, "item"],
+            ["float", "shaderSettings.distanceBias", "distance", 0, "item"],
+            ["count", "shaderSettings.priorityBias", "priority", 0, "item"],
+            ["count", "shaderSettings.stencilTarget", "stencil", 0, "item"]
+          ]},
+          "VectorFieldParameterExpression": {"owner": "VectorFieldParameter", "slots": [
+            ["float", "vectorFieldParameter.frequency", "parameter", 0, "current"],
+            ["float", "vectorFieldParameter.amplitude", "parameter", 1, "current"],
+            ["float", "vectorFieldParameter.lacunarity", "lacunarity", 0, "current"],
+            ["float", "vectorFieldParameter.gain", "gain", 0, "current"],
+            ["float", "vectorFieldParameter.velocityBlend", "blend", 0, "current"],
+            ["float", "vectorFieldParameter.oscillationRange", "lfo_range", 0, "current"],
+            ["float", "vectorFieldParameter.oscillationTime", "lfo_time", 0, "current"],
+            ["float", "vectorFieldParameter.coefficientScalar", "coefficient", 0, "current"],
+            ["float", "vectorFieldParameter.coefficientRange", "coefficient", 1, "current"],
+            ["float", "vectorFieldParameter.range", "parameter", 0, "current"],
+            ["float", "vectorFieldParameter.detail", "parameter", 1, "current"],
+            ["if", "overrideRotation", [1], [
+              ["rotation", "vectorFieldParameter.rotationX", "rotation", 0, "current"],
+              ["rotation", "vectorFieldParameter.rotationY", "rotation", 1, "current"],
+              ["rotation", "vectorFieldParameter.rotationZ", "rotation", 2, "current"]
+            ]],
+            ["if", "overrideScale", [1], [
+              ["float", "vectorFieldParameter.scaleX", "scale", 0, "current"],
+              ["float", "vectorFieldParameter.scaleY", "scale", 1, "current"],
+              ["float", "vectorFieldParameter.scaleZ", "scale", 2, "current"]
+            ]],
+            ["float", "vectorFieldParameter.edgeOffset", "edge", 0, "current"],
+            ["float", "vectorFieldParameter.falloff", "falloff", 0, "current"],
+            ["float", "vectorFieldParameter.smoothBlend", "parameter", 2, "current"]
+          ]},
+          "TypeMeshExpression": {"owner": "TypeMesh", "slots": [
+            ["color", "typeMesh.color", "color", 0, "bound"], ["color", "typeMesh.colorRange", "range", 0, "item"],
+            ["alpha", "typeMesh.alpha", "color", 0, "item"], ["alpha", "typeMesh.alphaRange", "range", 0, "item"],
+            ["float", "typeMesh.colorRate", "rate", 0, "item"],
+            ["parts", "typeMesh.playSpeed", "speed", 0, "item"], ["parts", "typeMesh.playSpeedRange", "speed", 1, "item"],
+            ["parts", "typeMesh.playSpeedCoef", "coef", 0, "item"],
+            ["parts", "typeMesh.playSpeedCoefRange", "coef", 1, "item"],
+            ["rotation", "typeMesh.rotationX", "turn_x", 0, "item"],
+            ["rotation", "typeMesh.rotationXRange", "turn_x", 1, "item"],
+            ["rotation", "typeMesh.rotationY", "turn_y", 0, "item"],
+            ["rotation", "typeMesh.rotationYRange", "turn_y", 1, "item"],
+            ["rotation", "typeMesh.rotationZ", "turn_z", 0, "item"],
+            ["rotation", "typeMesh.rotationZRange", "turn_z", 1, "item"],
+            ["float", "typeMesh.sizeScalar", "scalar", 0, "bound"], ["float", "typeMesh.sizeScalarRange", "scalar", 1, "bound"],
+            ["float", "typeMesh.sizeX", "x", 0, "bound"], ["float", "typeMesh.sizeXRange", "x", 1, "bound"],
+            ["float", "typeMesh.sizeY", "y", 0, "bound"], ["float", "typeMesh.sizeYRange", "y", 1, "bound"],
+            ["float", "typeMesh.sizeZ", "z", 0, "bound"], ["float", "typeMesh.sizeZRange", "z", 1, "bound"],
+            ["start"]
+          ]},
+          "Velocity3DExpression": {"owner": "Velocity3D", "slots": [
+            ["float", "velocityCommon.speed", "speed", 0, "item"], ["float", "velocityCommon.speedRange", "speed", 1, "item"],
+            ["float", "velocityCommon.speedCoef", "drag", 0, "item"],
+            ["float", "velocityCommon.speedCoefRange", "drag", 1, "item"],
+            ["float", "velocityCommon.gravity", "fall", 0, "item"], ["float", "velocityCommon.gravityRange", "fall", 1, "item"],
+            ["angles", ["velocity3D.directionX", "velocity3D.directionXRange", "velocity3D.directionY",
+                        "velocity3D.directionYRange", "velocity3D.directionZ", "velocity3D.directionZRange"],
+             ["directionX", "directionY", "directionZ"], ["axisType", "rotationOrder"], ["x", "y", "z"]],
+            ["float", "velocity3D.offsetX", "offset", 0, "item"], ["float", "velocity3D.offsetY", "offset", 1, "item"],
+            ["float", "velocity3D.offsetZ", "offset", 2, "item"], ["float", "velocity3D.sizeX", "size", 0, "item"],
+            ["float", "velocity3D.sizeY", "size", 1, "item"], ["float", "velocity3D.sizeZ", "size", 2, "item"],
+            ["type", "velocity3D.velocityType", "kind", "item", [0, 1, 2, 3]]
+          ]},
+          "TypeRibbonLengthExpression": {"owner": "TypeRibbonLength", "slots": [
+            ["float", "ribbonBase.sizeScalar", "scalar", 0, "bound"],
+            ["float", "ribbonBase.sizeScalarRange", "scalar", 1, "bound"],
+            ["float", "ribbonBase.alphaRate", "alpha", 0, "item"],
+            ["float", "ribbonBase.width", "width", 0, "bound"], ["float", "ribbonBase.widthRange", "width", 1, "bound"],
+            ["color", "blendType.color", "color", 0, "resolved"], ["alpha", "blendType.colorAlpha", "color", 0, "resolved"],
+            ["color", "blendType.colorRange", "range", 0, "item"], ["alpha", "blendType.colorRangeAlpha", "range", 0, "item"],
+            ["float", "blendType.colorRate_EmissionRate_ContrastRate_InnerIntensity_MultiplyColorRate", "rate", 0, "item"],
+            ["float", "blendType.backIntensity_OuterIntensity_MultiplyBlackRate", "intensity", 0, "item"],
+            ["if", "colorPlaceType", [1, 2, 3], [
+              ["color", "colorPlace.headColor", "color_head", 0, "item"],
+              ["alpha", "colorPlace.headAlpha", "color_head", 0, "item"],
+              ["color", "colorPlace.place1Color", "color_1", 0, "item"],
+              ["alpha", "colorPlace.place1Alpha", "color_1", 0, "item"],
+              ["color", "colorPlace.place2Color", "color_2", 0, "item"],
+              ["alpha", "colorPlace.place2Alpha", "color_2", 0, "item"],
+              ["if", "colorPlaceType", [1], [["copy", "color_2", "color_1"]]]
+            ]],
+            ["float", "ribbonLength.length", "length", 0, "item"], ["float", "ribbonLength.lengthRange", "length", 1, "item"]
+          ]},
+          "TypeRibbonFollowExpression": {"owner": "TypeRibbonFollow", "slots": [
+            ["float", "ribbonBase.sizeScalar", "scalar", 0, "bound"],
+            ["float", "ribbonBase.sizeScalarRange", "scalar", 1, "bound"],
+            ["float", "ribbonBase.alphaRate", "alpha", 0, "item"],
+            ["float", "ribbonBase.width", "width", 0, "bound"], ["float", "ribbonBase.widthRange", "width", 1, "bound"],
+            ["color", "blendType.color", "color", 0, "resolved"], ["alpha", "blendType.colorAlpha", "color", 0, "resolved"],
+            ["color", "blendType.colorRange", "range", 0, "item"], ["alpha", "blendType.colorRangeAlpha", "range", 0, "item"],
+            ["float", "blendType.colorRate_EmissionRate_ContrastRate_InnerIntensity_MultiplyColorRate", "rate", 0, "item"],
+            ["float", "blendType.backIntensity_OuterIntensity_MultiplyBlackRate", "intensity", 0, "item"],
+            ["if", "colorPlaceType", [1, 2, 3], [
+              ["color", "colorPlace.headColor", "color_head", 0, "item"],
+              ["alpha", "colorPlace.headAlpha", "color_head", 0, "item"],
+              ["color", "colorPlace.place1Color", "color_1", 0, "item"],
+              ["alpha", "colorPlace.place1Alpha", "color_1", 0, "item"],
+              ["color", "colorPlace.place2Color", "color_2", 0, "item"],
+              ["alpha", "colorPlace.place2Alpha", "color_2", 0, "item"],
+              ["if", "colorPlaceType", [1], [["copy", "color_2", "color_1"]]]
+            ]]
+          ]},
+          "TypeRibbonParticleExpression": {"owner": "TypeRibbonParticle", "slots": [
+            ["float", "ribbonBase.sizeScalar", "scalar", 0, "bound"],
+            ["float", "ribbonBase.sizeScalarRange", "scalar", 1, "bound"],
+            ["float", "ribbonBase.width", "width", 0, "bound"], ["float", "ribbonBase.widthRange", "width", 1, "bound"],
+            ["color", "blendType.color", "color", 0, "resolved"], ["alpha", "blendType.colorAlpha", "color", 0, "resolved"],
+            ["color", "blendType.colorRange", "range", 0, "item"], ["alpha", "blendType.colorRangeAlpha", "range", 0, "item"],
+            ["if", "colorPlaceType", [1, 2, 3], [
+              ["color", "colorPlace.headColor", "color_head", 0, "item"],
+              ["alpha", "colorPlace.headAlpha", "color_head", 0, "item"],
+              ["color", "colorPlace.place1Color", "color_1", 0, "item"],
+              ["alpha", "colorPlace.place1Alpha", "color_1", 0, "item"],
+              ["color", "colorPlace.place2Color", "color_2", 0, "item"],
+              ["alpha", "colorPlace.place2Alpha", "color_2", 0, "item"],
+              ["if", "colorPlaceType", [1], [["copy", "color_2", "color_1"]]]
+            ]]
+          ]},
+          "PtPathTranslateExpression": {"owner": "PtPathTranslate", "slots": [
+            ["float", "ptPathTranslate.speed", "speed", 0, "item"],
+            ["float", "ptPathTranslate.speedRange", "speed", 1, "item"],
+            ["float", "ptPathTranslate.coef", "coef", 0, "item"],
+            ["float", "ptPathTranslate.coefRange", "coef", 1, "item"]
+          ]},
+          "RgbWaterExpression": {"owner": "RgbWater", "slots": [
+            ["color", "rgbWater.specularColor", "specular_color", 0, "item"],
+            ["alpha", "rgbWater.specularAlpha", "specular_color", 0, "item"],
+            ["limited", "rgbWater.specularIntensity", "specular_intensity", 0, "item", 65535.0],
+            ["float", "rgbWater.specularCurve", "specular_curve", 0, "item"],
+            ["color", "rgbWater.sheetColor", "sheet_color", 0, "item"],
+            ["alpha", "rgbWater.sheetAlpha", "sheet_color", 0, "item"],
+            ["limited", "rgbWater.sheetIntensity", "sheet_intensity", 0, "item", 65535.0],
+            ["float", "rgbWater.gtoB", "scale", 0, "item"],
+            ["float", "rgbWater.alpha", "alpha", 0, "item"],
+            ["stage", "rgbWater.specularAppearFrameMin", "rgbWater.specularAppearFrameMax", "specular_appear", "item"],
+            ["stage", "rgbWater.specularKeepFrameMin", "rgbWater.specularKeepFrameMax", "specular_keep", "item"],
+            ["stage", "rgbWater.specularVanishFrameMin", "rgbWater.specularVanishFrameMax", "specular_vanish", "item"],
+            ["stage", "rgbWater.sheetAppearFrameMin", "rgbWater.sheetAppearFrameMax", "sheet_appear", "item"],
+            ["stage", "rgbWater.sheetKeepFrameMin", "rgbWater.sheetKeepFrameMax", "sheet_keep", "item"],
+            ["stage", "rgbWater.sheetVanishFrameMin", "rgbWater.sheetVanishFrameMax", "sheet_vanish", "item"],
+            ["stage", "rgbWater.gtoBAppearFrameMin", "rgbWater.gtoBAppearFrameMax", "gtob_appear", "item"],
+            ["stage", "rgbWater.gtoBKeepFrameMin", "rgbWater.gtoBKeepFrameMax", "gtob_keep", "item"],
+            ["stage", "rgbWater.gtoBVanishFrameMin", "rgbWater.gtoBVanishFrameMax", "gtob_vanish", "item"]
+          ]},
+          "TypeRibbonLightweightExpression": {"owner": "TypeRibbonLightweight", "slots": [
+            ["float", "typeRibbonLightweight.sizeScalar", "scalar", 0, "bound"],
+            ["float", "typeRibbonLightweight.sizeScalarRange", "scalar", 1, "bound"],
+            ["float", "typeRibbonLightweight.width", "width", 0, "bound"],
+            ["float", "typeRibbonLightweight.widthRange", "width", 1, "bound"],
+            ["color", "blendType.color", "color", 0, "resolved"], ["alpha", "blendType.colorAlpha", "color", 0, "resolved"],
+            ["color", "blendType.colorRange", "range", 0, "item"], ["alpha", "blendType.colorRangeAlpha", "range", 0, "item"]
+          ]},
+          "TypeRibbonChainExpression": {"owner": "TypeRibbonChain", "slots": [
+            ["float", "ribbonBase.sizeScalar", "scalar", 0, "bound"],
+            ["float", "ribbonBase.sizeScalarRange", "scalar", 1, "bound"],
+            ["float", "ribbonBase.alphaRate", "alpha", 0, "item"],
+            ["float", "ribbonBase.width", "width", 0, "bound"], ["float", "ribbonBase.widthRange", "width", 1, "bound"],
+            ["color", "blendType.color", "color", 0, "resolved"], ["alpha", "blendType.colorAlpha", "color", 0, "resolved"],
+            ["color", "blendType.colorRange", "range", 0, "item"], ["alpha", "blendType.colorRangeAlpha", "range", 0, "item"],
+            ["float", "blendType.colorRate_EmissionRate_ContrastRate_InnerIntensity_MultiplyColorRate", "rate", 0, "item"],
+            ["float", "blendType.backIntensity_OuterIntensity_MultiplyBlackRate", "intensity", 0, "item"],
+            ["if", "colorPlaceType", [1, 2, 3], [
+              ["color", "colorPlace.headColor", "color_head", 0, "item"],
+              ["alpha", "colorPlace.headAlpha", "color_head", 0, "item"],
+              ["color", "colorPlace.place1Color", "color_1", 0, "item"],
+              ["alpha", "colorPlace.place1Alpha", "color_1", 0, "item"],
+              ["color", "colorPlace.place2Color", "color_2", 0, "item"],
+              ["alpha", "colorPlace.place2Alpha", "color_2", 0, "item"],
+              ["if", "colorPlaceType", [1], [["copy", "color_2", "color_1"]]]
+            ]]
+          ]},
+          "EmitterShape3DExpression": {"owner": "EmitterShape3D", "cpu": true, "slots": [
+            ["float", "emitterShape3D.rangeX", "x", 0, "item"], ["float", "emitterShape3D.rangeXRange", "x", 1, "item"],
+            ["float", "emitterShape3D.rangeY", "y", 0, "item"], ["float", "emitterShape3D.rangeYRange", "y", 1, "item"],
+            ["float", "emitterShape3D.rangeZ", "z", 0, "item"], ["float", "emitterShape3D.rangeZRange", "z", 1, "item"],
+            ["count", "emitterShape3D.rangeDivideNum", "count", 0, "item"],
+            ["count", "emitterShape3D.rangeDivideHorizontalNum", "around", 0, "item"],
+            ["count", "emitterShape3D.rangeDivideVerticalNum", "along", 0, "item"]
+          ]},
+          "Transform3DExpression": {"owner": "Transform3DExpression", "slots": [
+            ["raw", "transform3D.localPositionX", "position_x"], ["raw", "transform3D.localPositionY", "position_y"],
+            ["raw", "transform3D.localPositionZ", "position_z"], ["raw", "transform3D.localRotationX", "rotation_x"],
+            ["raw", "transform3D.localRotationY", "rotation_y"], ["raw", "transform3D.localRotationZ", "rotation_z"],
+            ["raw", "transform3D.localScaleX", "scale_x"], ["raw", "transform3D.localScaleY", "scale_y"],
+            ["raw", "transform3D.localScaleZ", "scale_z"]
+          ]},
+          "ScaleAnimExpression": {"owner": "ScaleAnim", "slots": [
+            ["float", "scaleAnim.sizeScalarAdd", "scalar", 0, "bound"],
+            ["float", "scaleAnim.sizeScalarAddRange", "scalar", 1, "bound"],
+            ["float", "scaleAnim.sizeXAdd", "x", 0, "bound"], ["float", "scaleAnim.sizeXAddRange", "x", 1, "bound"],
+            ["float", "scaleAnim.sizeYAdd", "y", 0, "bound"], ["float", "scaleAnim.sizeYAddRange", "y", 1, "bound"],
+            ["float", "scaleAnim.sizeZAdd", "z", 0, "bound"], ["float", "scaleAnim.sizeZAddRange", "z", 1, "bound"]
+          ]},
+          "RotateAnimExpression": {"owner": "RotateAnim", "slots": [
+            ["rotation", "rotateAnim.rotationAddX", "x", 0, "item"],
+            ["rotation", "rotateAnim.rotationAddXRange", "x", 1, "item"],
+            ["rotation", "rotateAnim.rotationAddY", "y", 0, "item"],
+            ["rotation", "rotateAnim.rotationAddYRange", "y", 1, "item"],
+            ["rotation", "rotateAnim.rotationAddZ", "z", 0, "item"],
+            ["rotation", "rotateAnim.rotationAddZRange", "z", 1, "item"],
+            ["float", "rotateAnim.rotationCoefX", "x_coef", 0, "item"],
+            ["float", "rotateAnim.rotationCoefXRange", "x_coef", 1, "item"],
+            ["float", "rotateAnim.rotationCoefY", "y_coef", 0, "item"],
+            ["float", "rotateAnim.rotationCoefYRange", "y_coef", 1, "item"],
+            ["float", "rotateAnim.rotationCoefZ", "z_coef", 0, "item"],
+            ["float", "rotateAnim.rotationCoefZRange", "z_coef", 1, "item"]
+          ]},
+          "PtAngularVelocity3DExpression": {"owner": "PtAngularVelocity3D", "slots": [
+            ["float", "ptAngularVelocity3D.addRotationAxisX", "axis_x", 0, "item"],
+            ["float", "ptAngularVelocity3D.addRotationAxisY", "axis_y", 0, "item"],
+            ["float", "ptAngularVelocity3D.addRotationAxisZ", "axis_z", 0, "item"],
+            ["float", "ptAngularVelocity3D.addRotationRate", "rate", 0, "item"],
+            ["float", "ptAngularVelocity3D.addRotationCoef", "rate_coef", 0, "item"],
+            ["float", "ptAngularVelocity3D.addRadius", "grow", 0, "item"],
+            ["float", "ptAngularVelocity3D.addRadiusCoef", "grow_coef", 0, "item"]
+          ]},
+          "TextureUnitExpression": {"owner": "TextureUnit", "slots": [
+            ["unit", "blendT0", "params[{}].enableColor", [["color", "params[0].color", "color0", 0, "item"]]],
+            ["unit", "blendT0", "params[{}].enableColorRate", [["float", "params[0].colorRate", "rate0", 0, "item"]]],
+            ["unit", "blendT0", "params[{}].enableUVScroll", [
+              ["float", "params[0].uScrollOffset", "u_offset0", 0, "item"],
+              ["float", "params[0].uScrollOffsetRange", "u_offset0", 1, "item"],
+              ["float", "params[0].vScrollOffset", "v_offset0", 0, "item"],
+              ["float", "params[0].vScrollOffsetRange", "v_offset0", 1, "item"],
+              ["float", "params[0].uScrollAdd", "u_add0", 0, "item"],
+              ["float", "params[0].uScrollAddRange", "u_add0", 1, "item"],
+              ["float", "params[0].vScrollAdd", "v_add0", 0, "item"],
+              ["float", "params[0].vScrollAddRange", "v_add0", 1, "item"],
+              ["float", "params[0].uScrollAddCoef", "u_coef0", 0, "item"],
+              ["float", "params[0].uScrollAddCoefRange", "u_coef0", 1, "item"],
+              ["float", "params[0].vScrollAddCoef", "v_coef0", 0, "item"],
+              ["float", "params[0].vScrollAddCoefRange", "v_coef0", 1, "item"]]],
+            ["unit", "blendT0", "params[{}].enableUVRotation", [
+              ["float", "params[0].uvRotationOffset", "turn_offset0", 0, "item"],
+              ["float", "params[0].uvRotationOffsetRange", "turn_offset0", 1, "item"],
+              ["float", "params[0].uvRotationAdd", "turn_add0", 0, "item"],
+              ["float", "params[0].uvRotationAddRange", "turn_add0", 1, "item"],
+              ["float", "params[0].uvRotationAddCoef", "turn_coef0", 0, "item"],
+              ["float", "params[0].uvRotationAddCoefRange", "turn_coef0", 1, "item"]]],
+            ["unit", "blendT0", "params[{}].enableUVScale", [
+              ["float", "params[0].uScaleOffset", "u_size0", 0, "item"],
+              ["float", "params[0].uScaleOffsetRange", "u_size0", 1, "item"],
+              ["float", "params[0].vScaleOffset", "v_size0", 0, "item"],
+              ["float", "params[0].vScaleOffsetRange", "v_size0", 1, "item"],
+              ["float", "params[0].uScaleAdd", "u_size_add0", 0, "item"],
+              ["float", "params[0].uScaleAddRange", "u_size_add0", 1, "item"],
+              ["float", "params[0].vScaleAdd", "v_size_add0", 0, "item"],
+              ["float", "params[0].vScaleAddRange", "v_size_add0", 1, "item"],
+              ["float", "params[0].uScaleAddCoef", "u_size_coef0", 0, "item"],
+              ["float", "params[0].uScaleAddCoefRange", "u_size_coef0", 1, "item"],
+              ["float", "params[0].vScaleAddCoef", "v_size_coef0", 0, "item"],
+              ["float", "params[0].vScaleAddCoefRange", "v_size_coef0", 1, "item"]]],
+            ["int", "params[0].sequenceNo", "sequence0", 0, "item"],
+            ["int", "params[0].sequenceNoRange", "sequence0", 1, "item"],
+            ["int", "params[0].patternIndex", "pattern0", 0, "item"],
+            ["int", "params[0].patternIndexRange", "pattern0", 1, "item"],
+            ["float", "params[0].playSpeed", "speed0", 0, "item"],
+            ["float", "params[0].playSpeedRange", "speed0", 1, "item"],
+            ["unit", "blendT1", "params[{}].enableColor", [["color", "params[1].color", "color1", 0, "item"]]],
+            ["unit", "blendT1", "params[{}].enableColorRate", [["float", "params[1].colorRate", "rate1", 0, "item"]]],
+            ["unit", "blendT1", "params[{}].enableUVScroll", [
+              ["float", "params[1].uScrollOffset", "u_offset1", 0, "item"],
+              ["float", "params[1].uScrollOffsetRange", "u_offset1", 1, "item"],
+              ["float", "params[1].vScrollOffset", "v_offset1", 0, "item"],
+              ["float", "params[1].vScrollOffsetRange", "v_offset1", 1, "item"],
+              ["float", "params[1].uScrollAdd", "u_add1", 0, "item"],
+              ["float", "params[1].uScrollAddRange", "u_add1", 1, "item"],
+              ["float", "params[1].vScrollAdd", "v_add1", 0, "item"],
+              ["float", "params[1].vScrollAddRange", "v_add1", 1, "item"],
+              ["float", "params[1].uScrollAddCoef", "u_coef1", 0, "item"],
+              ["float", "params[1].uScrollAddCoefRange", "u_coef1", 1, "item"],
+              ["float", "params[1].vScrollAddCoef", "v_coef1", 0, "item"],
+              ["float", "params[1].vScrollAddCoefRange", "v_coef1", 1, "item"]]],
+            ["unit", "blendT1", "params[{}].enableUVRotation", [
+              ["float", "params[1].uvRotationOffset", "turn_offset1", 0, "item"],
+              ["float", "params[1].uvRotationOffsetRange", "turn_offset1", 1, "item"],
+              ["float", "params[1].uvRotationAdd", "turn_add1", 0, "item"],
+              ["float", "params[1].uvRotationAddRange", "turn_add1", 1, "item"],
+              ["float", "params[1].uvRotationAddCoef", "turn_coef1", 0, "item"],
+              ["float", "params[1].uvRotationAddCoefRange", "turn_coef1", 1, "item"]]],
+            ["unit", "blendT1", "params[{}].enableUVScale", [
+              ["float", "params[1].uScaleOffset", "u_size1", 0, "item"],
+              ["float", "params[1].uScaleOffsetRange", "u_size1", 1, "item"],
+              ["float", "params[1].vScaleOffset", "v_size1", 0, "item"],
+              ["float", "params[1].vScaleOffsetRange", "v_size1", 1, "item"],
+              ["float", "params[1].uScaleAdd", "u_size_add1", 0, "item"],
+              ["float", "params[1].uScaleAddRange", "u_size_add1", 1, "item"],
+              ["float", "params[1].vScaleAdd", "v_size_add1", 0, "item"],
+              ["float", "params[1].vScaleAddRange", "v_size_add1", 1, "item"],
+              ["float", "params[1].uScaleAddCoef", "u_size_coef1", 0, "item"],
+              ["float", "params[1].uScaleAddCoefRange", "u_size_coef1", 1, "item"],
+              ["float", "params[1].vScaleAddCoef", "v_size_coef1", 0, "item"],
+              ["float", "params[1].vScaleAddCoefRange", "v_size_coef1", 1, "item"]]],
+            ["int", "params[1].sequenceNo", "sequence1", 0, "item"],
+            ["int", "params[1].sequenceNoRange", "sequence1", 1, "item"],
+            ["int", "params[1].patternIndex", "pattern1", 0, "item"],
+            ["int", "params[1].patternIndexRange", "pattern1", 1, "item"],
+            ["float", "params[1].playSpeed", "speed1", 0, "item"],
+            ["float", "params[1].playSpeedRange", "speed1", 1, "item"],
+            ["unit", "blendT2", "params[{}].enableColor", [["color", "params[2].color", "color2", 0, "item"]]],
+            ["unit", "blendT2", "params[{}].enableColorRate", [["float", "params[2].colorRate", "rate2", 0, "item"]]],
+            ["unit", "blendT2", "params[{}].enableUVScroll", [
+              ["float", "params[2].uScrollOffset", "u_offset2", 0, "item"],
+              ["float", "params[2].uScrollOffsetRange", "u_offset2", 1, "item"],
+              ["float", "params[2].vScrollOffset", "v_offset2", 0, "item"],
+              ["float", "params[2].vScrollOffsetRange", "v_offset2", 1, "item"],
+              ["float", "params[2].uScrollAdd", "u_add2", 0, "item"],
+              ["float", "params[2].uScrollAddRange", "u_add2", 1, "item"],
+              ["float", "params[2].vScrollAdd", "v_add2", 0, "item"],
+              ["float", "params[2].vScrollAddRange", "v_add2", 1, "item"],
+              ["float", "params[2].uScrollAddCoef", "u_coef2", 0, "item"],
+              ["float", "params[2].uScrollAddCoefRange", "u_coef2", 1, "item"],
+              ["float", "params[2].vScrollAddCoef", "v_coef2", 0, "item"],
+              ["float", "params[2].vScrollAddCoefRange", "v_coef2", 1, "item"]]],
+            ["unit", "blendT2", "params[{}].enableUVRotation", [
+              ["float", "params[2].uvRotationOffset", "turn_offset2", 0, "item"],
+              ["float", "params[2].uvRotationOffsetRange", "turn_offset2", 1, "item"],
+              ["float", "params[2].uvRotationAdd", "turn_add2", 0, "item"],
+              ["float", "params[2].uvRotationAddRange", "turn_add2", 1, "item"],
+              ["float", "params[2].uvRotationAddCoef", "turn_coef2", 0, "item"],
+              ["float", "params[2].uvRotationAddCoefRange", "turn_coef2", 1, "item"]]],
+            ["unit", "blendT2", "params[{}].enableUVScale", [
+              ["float", "params[2].uScaleOffset", "u_size2", 0, "item"],
+              ["float", "params[2].uScaleOffsetRange", "u_size2", 1, "item"],
+              ["float", "params[2].vScaleOffset", "v_size2", 0, "item"],
+              ["float", "params[2].vScaleOffsetRange", "v_size2", 1, "item"],
+              ["float", "params[2].uScaleAdd", "u_size_add2", 0, "item"],
+              ["float", "params[2].uScaleAddRange", "u_size_add2", 1, "item"],
+              ["float", "params[2].vScaleAdd", "v_size_add2", 0, "item"],
+              ["float", "params[2].vScaleAddRange", "v_size_add2", 1, "item"],
+              ["float", "params[2].uScaleAddCoef", "u_size_coef2", 0, "item"],
+              ["float", "params[2].uScaleAddCoefRange", "u_size_coef2", 1, "item"],
+              ["float", "params[2].vScaleAddCoef", "v_size_coef2", 0, "item"],
+              ["float", "params[2].vScaleAddCoefRange", "v_size_coef2", 1, "item"]]],
+            ["int", "params[2].sequenceNo", "sequence2", 0, "item"],
+            ["int", "params[2].sequenceNoRange", "sequence2", 1, "item"],
+            ["int", "params[2].patternIndex", "pattern2", 0, "item"],
+            ["int", "params[2].patternIndexRange", "pattern2", 1, "item"],
+            ["float", "params[2].playSpeed", "speed2", 0, "item"],
+            ["float", "params[2].playSpeedRange", "speed2", 1, "item"]
+          ]},
+          "NoiseExpression": {"owner": "Noise", "slots": [
+            ["float", "noise.lowFrequency", "low", 0, "item"], ["float", "noise.lowFrequencyRange", "low", 1, "item"],
+            ["float", "noise.lowFrequencyWidth", "low_width", 0, "item"],
+            ["float", "noise.lowFrequencyWidthRange", "low_width", 1, "item"],
+            ["float", "noise.highFrequency", "high", 0, "item"], ["float", "noise.highFrequencyRange", "high", 1, "item"],
+            ["float", "noise.highFrequencyWidth", "high_width", 0, "item"],
+            ["float", "noise.highFrequencyWidthRange", "high_width", 1, "item"]
+          ]},
+          "ParentOptionsExpression": {"owner": "ParentOptions", "slots": [
+            ["float", "parentOptions.constInheritRate", "rate", 0, "bound"],
+            ["float", "parentOptions.constInheritRateRange", "rate", 1, "bound"],
+            ["span", "parentOptions.minConstFrame", "parentOptions.maxConstFrame", "wait", "bound"],
+            ["span", "parentOptions.minConstReleaseFrame", "parentOptions.maxConstReleaseFrame", "fade", "bound"],
+            ["float", "parentOptions.constInheritReleaseRate", "release", 0, "bound"]
+          ]},
+          "TypeBillboard3DMaterialExpression": {"owner": "TypeBillboard3DMaterial", "slots": [
+            ["color", "billboard3DMaterial.color", "color", 0, "bound"],
+            ["alpha", "billboard3DMaterial.alpha", "color", 0, "resolved"],
+            ["color", "billboard3DMaterial.colorRange", "range", 0, "item"],
+            ["alpha", "billboard3DMaterial.alphaRange", "range", 0, "item"],
+            ["rotation", "billboard3DMaterial.rotation", "turn", 0, "resolved"],
+            ["rotation", "billboard3DMaterial.rotationRange", "turn", 1, "resolved"],
+            ["float", "billboard3DMaterial.sizeScalar", "scalar", 0, "bound"],
+            ["float", "billboard3DMaterial.sizeScalarRange", "scalar", 1, "bound"],
+            ["float", "billboard3DMaterial.sizeX", "x", 0, "bound"],
+            ["float", "billboard3DMaterial.sizeXRange", "x", 1, "bound"],
+            ["float", "billboard3DMaterial.sizeY", "y", 0, "bound"],
+            ["float", "billboard3DMaterial.sizeYRange", "y", 1, "bound"]
+          ]},
+          "TypeLightning3DExpression": {"owner": "TypeLightning3D", "slots": [
+            ["float", "lightning3D.initialPositionX", "position", 0, "item"],
+            ["float", "lightning3D.initialPositionY", "position", 1, "item"],
+            ["float", "lightning3D.initialPositionZ", "position", 2, "item"],
+            ["float", "lightning3D.initialWidth", "head_width", 0, "item"],
+            ["float", "lightning3D.initialWidthRange", "head_width", 1, "item"],
+            ["float", "lightning3D.betweenWidth", "middle_width", 0, "item"],
+            ["float", "lightning3D.betweenWidthRange", "middle_width", 1, "item"],
+            ["float", "lightning3D.terminalWidth", "tail_width", 0, "item"],
+            ["float", "lightning3D.terminalWidthRange", "tail_width", 1, "item"],
+            ["float", "lightning3D.widthScale", "width", 0, "bound"],
+            ["float", "lightning3D.widthScaleRange", "width", 1, "bound"],
+            ["float", "lightning3D.addVelocity", "speed", 0, "item"],
+            ["float", "lightning3D.addVelocityRange", "speed", 1, "item"],
+            ["float", "lightning3D.addVelocityCoef", "coef", 0, "item"],
+            ["float", "lightning3D.addVelocityCoefRange", "coef", 1, "item"],
+            ["float", "lightning3D.rotationX", "turn_x", 0, "bound"],
+            ["float", "lightning3D.rotationXRange", "turn_x", 1, "bound"],
+            ["float", "lightning3D.rotationY", "turn_y", 0, "bound"],
+            ["float", "lightning3D.rotationYRange", "turn_y", 1, "bound"],
+            ["float", "lightning3D.rotationZ", "turn_z", 0, "bound"],
+            ["float", "lightning3D.rotationZRange", "turn_z", 1, "bound"],
+            ["if", "shapeType", [1], [
+              ["float", "lightning3D.ringRadius", "ring_radius", 0, "item"],
+              ["float", "lightning3D.ringRadiusRange", "ring_radius", 1, "item"],
+              ["float", "lightning3D.ringStartAngle", "ring_start", 0, "item"],
+              ["float", "lightning3D.ringStartAngleRange", "ring_start", 1, "item"]
+            ]],
+            ["if", "shapeType", [0], [
+              ["float", "lightning3D.ringRadius", "attract_at", 0, "item", "ring_radius"],
+              ["float", "lightning3D.ringRadiusRange", "attract_at", 1, "item", "ring_radius"],
+              ["float", "lightning3D.ringStartAngle", "attract_angle", 0, "item", "ring_start"],
+              ["float", "lightning3D.ringStartAngleRange", "attract_angle", 1, "item", "ring_start"]
+            ]],
+            ["if", "divideType", [0], [
+              ["capped", "sections", "int", "lightning3D.sectionDivideNum", "lightning3D.sectionDivideNumRange"],
+              ["float", "lightning3D.sectionSinScale", "section_sin", 0, "item"],
+              ["float", "lightning3D.sectionSinScaleRange", "section_sin", 1, "item"],
+              ["float", "lightning3D.sectionCosScale", "section_cos", 0, "item"],
+              ["float", "lightning3D.sectionCosScaleRange", "section_cos", 1, "item"],
+              ["float", "lightning3D.sectionHeightScale", "section_height", 0, "item"],
+              ["float", "lightning3D.sectionHeightScaleRange", "section_height", 1, "item"],
+              ["capped", "subsections", "bits", "lightning3D.subSectionDivideNum",
+               "lightning3D.subSectionDivideNumRange"],
+              ["float", "lightning3D.subSectionSinScale", "sub_sin", 0, "item"],
+              ["float", "lightning3D.subSectionSinScaleRange", "sub_sin", 1, "item"],
+              ["float", "lightning3D.subSectionCosScale", "sub_cos", 0, "item"],
+              ["float", "lightning3D.subSectionCosScaleRange", "sub_cos", 1, "item"],
+              ["float", "lightning3D.subSectionHeightScale", "sub_height", 0, "item"],
+              ["float", "lightning3D.subSectionHeightScaleRange", "sub_height", 1, "item"]
+            ]],
+            ["float", "lightning3D.textureRepeatNum", "repeat", 0, "item"],
+            ["color", "blendType.color", "color", 0, "resolved"], ["alpha", "blendType.colorAlpha", "color", 0, "resolved"],
+            ["color", "blendType.colorRange", "range", 0, "item"], ["alpha", "blendType.colorRangeAlpha", "range", 0, "item"],
+            ["float", "blendType.colorRate_EmissionRate_ContrastRate_InnerIntensity_MultiplyColorRate", "rate", 0, "item"],
+            ["float", "blendType.backIntensity_OuterIntensity_MultiplyBlackRate", "intensity", 0, "item"]
+          ]},
+          "TypeLightning3DMaterialExpression": {"owner": "TypeLightning3DMaterial", "slots": [
+            ["float", "lightning3DMaterial.initialPositionX", "position", 0, "item"],
+            ["float", "lightning3DMaterial.initialPositionY", "position", 1, "item"],
+            ["float", "lightning3DMaterial.initialPositionZ", "position", 2, "item"],
+            ["float", "lightning3DMaterial.initialWidth", "head_width", 0, "item"],
+            ["float", "lightning3DMaterial.initialWidthRange", "head_width", 1, "item"],
+            ["float", "lightning3DMaterial.betweenWidth", "middle_width", 0, "item"],
+            ["float", "lightning3DMaterial.betweenWidthRange", "middle_width", 1, "item"],
+            ["float", "lightning3DMaterial.terminalWidth", "tail_width", 0, "item"],
+            ["float", "lightning3DMaterial.terminalWidthRange", "tail_width", 1, "item"],
+            ["float", "lightning3DMaterial.widthScale", "width", 0, "bound"],
+            ["float", "lightning3DMaterial.widthScaleRange", "width", 1, "bound"],
+            ["float", "lightning3DMaterial.addVelocity", "speed", 0, "item"],
+            ["float", "lightning3DMaterial.addVelocityRange", "speed", 1, "item"],
+            ["float", "lightning3DMaterial.addVelocityCoef", "coef", 0, "item"],
+            ["float", "lightning3DMaterial.addVelocityCoefRange", "coef", 1, "item"],
+            ["float", "lightning3DMaterial.rotationX", "turn_x", 0, "bound"],
+            ["float", "lightning3DMaterial.rotationXRange", "turn_x", 1, "bound"],
+            ["float", "lightning3DMaterial.rotationY", "turn_y", 0, "bound"],
+            ["float", "lightning3DMaterial.rotationYRange", "turn_y", 1, "bound"],
+            ["float", "lightning3DMaterial.rotationZ", "turn_z", 0, "bound"],
+            ["float", "lightning3DMaterial.rotationZRange", "turn_z", 1, "bound"],
+            ["if", "shapeType", [1], [
+              ["float", "lightning3DMaterial.ringRadius", "ring_radius", 0, "item"],
+              ["float", "lightning3DMaterial.ringRadiusRange", "ring_radius", 1, "item"],
+              ["float", "lightning3DMaterial.ringStartAngle", "ring_start", 0, "item"],
+              ["float", "lightning3DMaterial.ringStartAngleRange", "ring_start", 1, "item"]
+            ]],
+            ["if", "shapeType", [0], [
+              ["float", "lightning3DMaterial.ringRadius", "attract_at", 0, "item", "ring_radius"],
+              ["float", "lightning3DMaterial.ringRadiusRange", "attract_at", 1, "item", "ring_radius"],
+              ["float", "lightning3DMaterial.ringStartAngle", "attract_angle", 0, "item", "ring_start"],
+              ["float", "lightning3DMaterial.ringStartAngleRange", "attract_angle", 1, "item", "ring_start"]
+            ]],
+            ["if", "divideType", [0], [
+              ["capped", "sections", "int", "lightning3DMaterial.sectionDivideNum", "lightning3DMaterial.sectionDivideNumRange"],
+              ["float", "lightning3DMaterial.sectionSinScale", "section_sin", 0, "item"],
+              ["float", "lightning3DMaterial.sectionSinScaleRange", "section_sin", 1, "item"],
+              ["float", "lightning3DMaterial.sectionCosScale", "section_cos", 0, "item"],
+              ["float", "lightning3DMaterial.sectionCosScaleRange", "section_cos", 1, "item"],
+              ["float", "lightning3DMaterial.sectionHeightScale", "section_height", 0, "item"],
+              ["float", "lightning3DMaterial.sectionHeightScaleRange", "section_height", 1, "item"],
+              ["capped", "subsections", "bits", "lightning3DMaterial.subSectionDivideNum",
+               "lightning3DMaterial.subSectionDivideNumRange"],
+              ["float", "lightning3DMaterial.subSectionSinScale", "sub_sin", 0, "item"],
+              ["float", "lightning3DMaterial.subSectionSinScaleRange", "sub_sin", 1, "item"],
+              ["float", "lightning3DMaterial.subSectionCosScale", "sub_cos", 0, "item"],
+              ["float", "lightning3DMaterial.subSectionCosScaleRange", "sub_cos", 1, "item"],
+              ["float", "lightning3DMaterial.subSectionHeightScale", "sub_height", 0, "item"],
+              ["float", "lightning3DMaterial.subSectionHeightScaleRange", "sub_height", 1, "item"]
+            ]],
+            ["float", "lightning3DMaterial.textureRepeatNum", "repeat", 0, "item"]
+          ]},
+          "TypeRibbonFollowMaterialExpression": {"owner": "TypeRibbonFollowMaterial", "slots": [
+            ["color", "ribbonMaterial.color", "color", 0, "bound"],
+            ["color", "ribbonMaterial.colorRange", "range", 0, "item"],
+            ["alpha", "ribbonMaterial.alpha", "color", 0, "item"],
+            ["alpha", "ribbonMaterial.alphaRange", "range", 0, "item"],
+            ["float", "ribbonMaterial.sizeScalar", "scalar", 0, "bound"],
+            ["float", "ribbonMaterial.sizeScalarRange", "scalar", 1, "bound"],
+            ["float", "ribbonMaterial.width", "width", 0, "bound"],
+            ["float", "ribbonMaterial.widthRange", "width", 1, "bound"],
+            ["if", "ribbon.colorPlaceType", [1, 2, 3], [
+              ["color", "colorPlace.headColor", "color_head", 0, "item"],
+              ["alpha", "colorPlace.headAlpha", "color_head", 0, "item"],
+              ["color", "colorPlace.place1Color", "color_1", 0, "item"],
+              ["alpha", "colorPlace.place1Alpha", "color_1", 0, "item"],
+              ["color", "colorPlace.place2Color", "color_2", 0, "item"],
+              ["alpha", "colorPlace.place2Alpha", "color_2", 0, "item"],
+              ["if", "ribbon.colorPlaceType", [1], [["copy", "color_2", "color_1"]]]
+            ]]
+          ]},
+          "TypeRibbonChainMaterialExpression": {"owner": "TypeRibbonChainMaterial", "slots": [
+            ["color", "ribbonMaterial.color", "color", 0, "bound"],
+            ["color", "ribbonMaterial.colorRange", "range", 0, "item"],
+            ["alpha", "ribbonMaterial.alpha", "color", 0, "item"],
+            ["alpha", "ribbonMaterial.alphaRange", "range", 0, "item"],
+            ["float", "ribbonMaterial.sizeScalar", "scalar", 0, "bound"],
+            ["float", "ribbonMaterial.sizeScalarRange", "scalar", 1, "bound"],
+            ["float", "ribbonMaterial.width", "width", 0, "bound"],
+            ["float", "ribbonMaterial.widthRange", "width", 1, "bound"],
+            ["if", "ribbon.colorPlaceType", [1, 2, 3], [
+              ["color", "colorPlace.headColor", "color_head", 0, "item"],
+              ["alpha", "colorPlace.headAlpha", "color_head", 0, "item"],
+              ["color", "colorPlace.place1Color", "color_1", 0, "item"],
+              ["alpha", "colorPlace.place1Alpha", "color_1", 0, "item"],
+              ["color", "colorPlace.place2Color", "color_2", 0, "item"],
+              ["alpha", "colorPlace.place2Alpha", "color_2", 0, "item"],
+              ["if", "ribbon.colorPlaceType", [1], [["copy", "color_2", "color_1"]]]
+            ]]
+          ]},
+          "PtColorExpression": {"owner": "PtColor", "anywhere": true,
+                                "slots": [["color", "ptColor.color", "color", 0, "item"]]},
+          "TypePolygonTrailExpression": {"owner": "TypePolygonTrail", "anywhere": true, "slots": [
+            ["float", "typePolygonTrail.length", "length", 0, "item"],
+            ["float", "typePolygonTrail.lengthRange", "length", 1, "item"],
+            ["float", "typePolygonTrail.alphaRate", "alpha", 0, "item"],
+            ["color", "blendType.color", "color", 0, "resolved"],
+            ["alpha", "blendType.colorAlpha", "color", 0, "resolved"],
+            ["color", "blendType.colorRange", "range", 0, "item"],
+            ["alpha", "blendType.colorRangeAlpha", "range", 0, "item"],
+            ["float", "blendType.colorRate_EmissionRate_ContrastRate_InnerIntensity_MultiplyColorRate", "rate", 0,
+             "item"],
+            ["float", "blendType.backIntensity_OuterIntensity_MultiplyBlackRate", "intensity", 0, "item"]
+          ]},
+          "TypePolygonTrailMaterialExpression": {"owner": "TypePolygonTrailMaterial", "anywhere": true, "slots": [
+            ["color", "expression.color", "color", 0, "item"], ["alpha", "expression.alpha", "color", 0, "item"],
+            ["color", "expression.colorRange", "range", 0, "item"],
+            ["alpha", "expression.alphaRange", "range", 0, "item"],
+            ["float", "expression.length", "length", 0, "item"],
+            ["float", "expression.lengthRange", "length", 1, "item"]
+          ]},
+          "TypeRibbonLengthMaterialExpression": {"owner": "TypeRibbonLengthMaterial", "slots": [
+            ["color", "ribbonMaterial.color", "color", 0, "bound"],
+            ["color", "ribbonMaterial.colorRange", "range", 0, "item"],
+            ["alpha", "ribbonMaterial.alpha", "color", 0, "item"],
+            ["alpha", "ribbonMaterial.alphaRange", "range", 0, "item"],
+            ["float", "ribbonMaterial.sizeScalar", "scalar", 0, "bound"],
+            ["float", "ribbonMaterial.sizeScalarRange", "scalar", 1, "bound"],
+            ["float", "ribbonMaterial.width", "width", 0, "bound"],
+            ["float", "ribbonMaterial.widthRange", "width", 1, "bound"],
+            ["if", "ribbon.colorPlaceType", [1, 2, 3], [
+              ["color", "colorPlace.headColor", "color_head", 0, "item"],
+              ["alpha", "colorPlace.headAlpha", "color_head", 0, "item"],
+              ["color", "colorPlace.place1Color", "color_1", 0, "item"],
+              ["alpha", "colorPlace.place1Alpha", "color_1", 0, "item"],
+              ["color", "colorPlace.place2Color", "color_2", 0, "item"],
+              ["alpha", "colorPlace.place2Alpha", "color_2", 0, "item"],
+              ["if", "ribbon.colorPlaceType", [1], [["copy", "color_2", "color_1"]]]
+            ]]
+          ]},
+          "TypeRibbonFixEndExpression": {"owner": "TypeRibbonFixEnd", "slots": [
+            ["float", "ribbonBase.sizeScalar", "scalar", 0, "bound"],
+            ["float", "ribbonBase.sizeScalarRange", "scalar", 1, "bound"],
+            ["float", "ribbonBase.alphaRate", "alpha", 0, "item"],
+            ["float", "ribbonBase.width", "width", 0, "bound"], ["float", "ribbonBase.widthRange", "width", 1, "bound"],
+            ["color", "blendType.color", "color", 0, "resolved"], ["alpha", "blendType.colorAlpha", "color", 0, "resolved"],
+            ["color", "blendType.colorRange", "range", 0, "item"], ["alpha", "blendType.colorRangeAlpha", "range", 0, "item"],
+            ["float", "blendType.colorRate_EmissionRate_ContrastRate_InnerIntensity_MultiplyColorRate", "rate", 0, "item"],
+            ["float", "blendType.backIntensity_OuterIntensity_MultiplyBlackRate", "intensity", 0, "item"],
+            ["if", "colorPlaceType", [1, 2, 3], [
+              ["color", "colorPlace.headColor", "color_head", 0, "item"],
+              ["alpha", "colorPlace.headAlpha", "color_head", 0, "item"],
+              ["color", "colorPlace.place1Color", "color_1", 0, "item"],
+              ["alpha", "colorPlace.place1Alpha", "color_1", 0, "item"],
+              ["color", "colorPlace.place2Color", "color_2", 0, "item"],
+              ["alpha", "colorPlace.place2Alpha", "color_2", 0, "item"],
+              ["if", "colorPlaceType", [1], [["copy", "color_2", "color_1"]]]
+            ]]
+          ]},
+          "TypeRibbonFixEndMaterialExpression": {"owner": "TypeRibbonFixEndMaterial", "slots": [
+            ["color", "ribbonMaterial.color", "color", 0, "bound"],
+            ["color", "ribbonMaterial.colorRange", "range", 0, "item"],
+            ["alpha", "ribbonMaterial.alpha", "color", 0, "item"],
+            ["alpha", "ribbonMaterial.alphaRange", "range", 0, "item"],
+            ["float", "ribbonMaterial.sizeScalar", "scalar", 0, "bound"],
+            ["float", "ribbonMaterial.sizeScalarRange", "scalar", 1, "bound"],
+            ["float", "ribbonMaterial.width", "width", 0, "bound"],
+            ["float", "ribbonMaterial.widthRange", "width", 1, "bound"],
+            ["if", "ribbon.colorPlaceType", [1, 2, 3], [
+              ["color", "colorPlace.headColor", "color_head", 0, "item"],
+              ["alpha", "colorPlace.headAlpha", "color_head", 0, "item"],
+              ["color", "colorPlace.place1Color", "color_1", 0, "item"],
+              ["alpha", "colorPlace.place1Alpha", "color_1", 0, "item"],
+              ["color", "colorPlace.place2Color", "color_2", 0, "item"],
+              ["alpha", "colorPlace.place2Alpha", "color_2", 0, "item"],
+              ["if", "ribbon.colorPlaceType", [1], [["copy", "color_2", "color_1"]]]
+            ]]
+          ]},
+          "TypeStrainRibbonExpression": {"owner": "TypeStrainRibbon", "slots": [
+            ["color", "blendType.color", "color", 0, "resolved"], ["alpha", "blendType.colorAlpha", "color", 0, "resolved"],
+            ["color", "blendType.colorRange", "range", 0, "item"], ["alpha", "blendType.colorRangeAlpha", "range", 0, "item"],
+            ["float", "blendType.colorRate_EmissionRate_ContrastRate_InnerIntensity_MultiplyColorRate", "rate", 0, "item"],
+            ["float", "blendType.backIntensity_OuterIntensity_MultiplyBlackRate", "intensity", 0, "item"],
+            ["if", "colorPlaceType", [1, 2, 3], [
+              ["color", "colorPlace.headColor", "color_head", 0, "item"],
+              ["alpha", "colorPlace.headAlpha", "color_head", 0, "item"],
+              ["color", "colorPlace.place1Color", "color_1", 0, "item"],
+              ["alpha", "colorPlace.place1Alpha", "color_1", 0, "item"],
+              ["color", "colorPlace.place2Color", "color_2", 0, "item"],
+              ["alpha", "colorPlace.place2Alpha", "color_2", 0, "item"],
+              ["if", "colorPlaceType", [1], [["copy", "color_2", "color_1"]]]
+            ]],
+            ["float", "strainRibbon.initialPositionX", "initial", 0, "item"],
+            ["float", "strainRibbon.initialPositionY", "initial", 1, "item"],
+            ["float", "strainRibbon.initialPositionZ", "initial", 2, "item"],
+            ["float", "strainRibbon.terminalPositionX", "terminal", 0, "item"],
+            ["float", "strainRibbon.terminalPositionY", "terminal", 1, "item"],
+            ["float", "strainRibbon.terminalPositionZ", "terminal", 2, "item"],
+            ["float", "strainRibbon.width", "width", 0, "item"],
+            ["float", "strainRibbon.widthRange", "width", 1, "item"],
+            ["float", "strainRibbon.length", "length", 0, "item"],
+            ["float", "strainRibbon.lengthRange", "length", 1, "item"],
+            ["float", "strainRibbon.alphaRate", "alpha", 0, "item"]
+          ]},
+          "TypeStrainRibbonMaterialExpression": {"owner": "TypeStrainRibbonMaterial", "slots": [
+            ["color", "expression.color", "color", 0, "bound"], ["color", "expression.colorRange", "range", 0, "item"],
+            ["alpha", "expression.alpha", "color", 0, "item"], ["alpha", "expression.alphaRange", "range", 0, "item"],
+            ["float", "expression.initialPositionX", "initial", 0, "item"],
+            ["float", "expression.initialPositionY", "initial", 1, "item"],
+            ["float", "expression.initialPositionZ", "initial", 2, "item"],
+            ["float", "expression.terminalPositionX", "terminal", 0, "item"],
+            ["float", "expression.terminalPositionY", "terminal", 1, "item"],
+            ["float", "expression.terminalPositionZ", "terminal", 2, "item"],
+            ["float", "expression.width", "width", 0, "item"],
+            ["float", "expression.widthRange", "width", 1, "item"],
+            ["float", "expression.length", "length", 0, "item"],
+            ["float", "expression.lengthRange", "length", 1, "item"],
+            ["if", "strainRibbon.colorPlaceType", [1, 2, 3], [
+              ["color", "colorPlace.headColor", "color_head", 0, "item"],
+              ["alpha", "colorPlace.headAlpha", "color_head", 0, "item"],
+              ["color", "colorPlace.place1Color", "color_1", 0, "item"],
+              ["alpha", "colorPlace.place1Alpha", "color_1", 0, "item"],
+              ["color", "colorPlace.place2Color", "color_2", 0, "item"],
+              ["alpha", "colorPlace.place2Alpha", "color_2", 0, "item"],
+              ["if", "strainRibbon.colorPlaceType", [1], [["copy", "color_2", "color_1"]]]
+            ]]
+          ]},
+          "AttractorExpression": {"owner": "Attractor", "slots": [
+            ["if", "attractPosType", [2], [
+              ["float", "attractor.attractPositionX", "position", 0, "item"],
+              ["float", "attractor.attractPositionY", "position", 1, "item"],
+              ["float", "attractor.attractPositionZ", "position", 2, "item"]
+            ]],
+            ["if", "attractPosType", [0], [
+              ["float", "attractor.attractOffsetX", "offset", 0, "item"],
+              ["float", "attractor.attractOffsetY", "offset", 1, "item"],
+              ["float", "attractor.attractOffsetZ", "offset", 2, "item"]
+            ]],
+            ["float", "attractor.forceScale", "force", 0, "item"],
+            ["float", "attractor.forceScaleRange", "force_range", 0, "item"],
+            ["float", "attractor.reversalForceScale", "reversal", 0, "item"],
+            ["float", "attractor.reversalDistance", "distance", 0, "item"],
+            ["float", "attractor.forceResist", "resist", 0, "item"],
+            ["least", "influenceRadius", 0.0, [["float", "attractor.influenceRadius", "radius", 0, "item"]]]
+          ]},
+          "VanishArea3DExpression": {"owner": "VanishArea3D", "slots": [
+            ["if", "areaPosType", [0], [
+              ["float", "vanishArea3D.areaOffsetX", "offset", 0, "item"],
+              ["float", "vanishArea3D.areaOffsetY", "offset", 1, "item"],
+              ["float", "vanishArea3D.areaOffsetZ", "offset", 2, "item"]
+            ]],
+            ["if", "areaPosType", [2], [
+              ["float", "vanishArea3D.areaPosX", "position", 0, "item"],
+              ["float", "vanishArea3D.areaPosY", "position", 1, "item"],
+              ["float", "vanishArea3D.areaPosZ", "position", 2, "item"]
+            ]],
+            ["float", "vanishArea3D.areaScaleX", "scale", 0, "item"],
+            ["float", "vanishArea3D.areaScaleY", "scale", 1, "item"],
+            ["float", "vanishArea3D.areaScaleZ", "scale", 2, "item"],
+            ["rotation", "vanishArea3D.areaAngleX", "angle", 0, "item"],
+            ["rotation", "vanishArea3D.areaAngleY", "angle", 1, "item"],
+            ["rotation", "vanishArea3D.areaAngleZ", "angle", 2, "item"],
+            ["float", "vanishArea3D.vanishFrame", "frames", 0, "item"],
+            ["float", "vanishArea3D.vanishFrameRange", "frames", 1, "item"]
+          ]},
+          "TypePolygonExpression": {"owner": "TypePolygon", "slots": [
+            ["rotation", "polygon.rotationX", "turn_x", 0, "bound"],
+            ["rotation", "polygon.rotationXRange", "turn_x", 1, "bound"],
+            ["rotation", "polygon.rotationY", "turn_y", 0, "bound"],
+            ["rotation", "polygon.rotationYRange", "turn_y", 1, "bound"],
+            ["rotation", "polygon.rotationZ", "turn_z", 0, "bound"],
+            ["rotation", "polygon.rotationZRange", "turn_z", 1, "bound"],
+            ["float", "polygon.sizeScalar", "scalar", 0, "bound"], ["float", "polygon.sizeScalarRange", "scalar", 1, "bound"],
+            ["float", "polygon.widthScale", "x", 0, "bound"], ["float", "polygon.widthScaleRange", "x", 1, "bound"],
+            ["float", "polygon.heightScale", "y", 0, "bound"], ["float", "polygon.heightScaleRange", "y", 1, "bound"],
+            ["float", "polygon.alphaRate", "alpha", 0, "item"],
+            ["color", "blendType.color", "color", 0, "resolved"], ["alpha", "blendType.colorAlpha", "color", 0, "resolved"],
+            ["color", "blendType.colorRange", "range", 0, "item"], ["alpha", "blendType.colorRangeAlpha", "range", 0, "item"],
+            ["float", "blendType.colorRate_EmissionRate_ContrastRate_InnerIntensity_MultiplyColorRate", "rate", 0, "item"],
+            ["float", "blendType.backIntensity_OuterIntensity_MultiplyBlackRate", "intensity", 0, "item"]
+          ]},
+          "TypeNoDrawExpression": {"owner": "TypeNoDraw", "slots": [
+            ["color", "noDraw.color", "color", 0, "item"], ["color", "noDraw.colorRange", "range", 0, "item"],
+            ["alpha", "noDraw.alpha", "color", 0, "item"], ["alpha", "noDraw.alphaRange", "range", 0, "item"],
+            ["float", "noDraw.sizeX", "x", 0, "bound"], ["float", "noDraw.sizeXRange", "x", 1, "bound"],
+            ["float", "noDraw.sizeY", "y", 0, "bound"], ["float", "noDraw.sizeYRange", "y", 1, "bound"],
+            ["float", "noDraw.sizeZ", "z", 0, "bound"], ["float", "noDraw.sizeZRange", "z", 1, "bound"],
+            ["float", "noDraw.sizeScalar", "scalar", 0, "bound"], ["float", "noDraw.sizeScalarRange", "scalar", 1, "bound"],
+            ["rotation", "noDraw.rotationX", "turn_x", 0, "bound"],
+            ["rotation", "noDraw.rotationXRange", "turn_x", 1, "bound"],
+            ["rotation", "noDraw.rotationY", "turn_y", 0, "bound"],
+            ["rotation", "noDraw.rotationYRange", "turn_y", 1, "bound"],
+            ["rotation", "noDraw.rotationZ", "turn_z", 0, "bound"],
+            ["rotation", "noDraw.rotationZRange", "turn_z", 1, "bound"]
+          ]},
+          "TypeGpuMeshExpression": {"owner": "TypeGpuMesh", "slots": [
+            ["color", "typeGpuMesh.color", "color", 0, "bound"],
+            ["color", "typeGpuMesh.colorRange", "range", 0, "item"], ["alpha", "typeGpuMesh.alpha", "color", 0, "item"],
+            ["alpha", "typeGpuMesh.alphaRange", "range", 0, "item"],
+            ["float", "typeGpuMesh.colorRate", "rate", 0, "item"],
+            ["rotation", "typeGpuMesh.rotationX", "turn_x", 0, "item"],
+            ["rotation", "typeGpuMesh.rotationXRange", "turn_x", 1, "item"],
+            ["rotation", "typeGpuMesh.rotationY", "turn_y", 0, "item"],
+            ["rotation", "typeGpuMesh.rotationYRange", "turn_y", 1, "item"],
+            ["rotation", "typeGpuMesh.rotationZ", "turn_z", 0, "item"],
+            ["rotation", "typeGpuMesh.rotationZRange", "turn_z", 1, "item"],
+            ["float", "typeGpuMesh.sizeScalar", "scalar", 0, "bound"],
+            ["float", "typeGpuMesh.sizeScalarRange", "scalar", 1, "bound"],
+            ["float", "typeGpuMesh.sizeX", "x", 0, "bound"], ["float", "typeGpuMesh.sizeXRange", "x", 1, "bound"],
+            ["float", "typeGpuMesh.sizeY", "y", 0, "bound"], ["float", "typeGpuMesh.sizeYRange", "y", 1, "bound"],
+            ["float", "typeGpuMesh.sizeZ", "z", 0, "bound"], ["float", "typeGpuMesh.sizeZRange", "z", 1, "bound"]
+          ]},
+          "TypeGpuMeshTrailExpression": {"owner": "TypeGpuMeshTrail", "slots": [
+            ["reset", [
+              "trail_turn", "head_turn", "place1_turn", "place2_turn", "tail_turn", "trail_scale", "head_scale",
+              "place1_scale", "place2_scale", "tail_scale", "head_offset", "tail_offset"
+            ]],
+            ["color", "typeGpuMeshTrail.color", "color", 0, "bound"],
+            ["alpha", "typeGpuMeshTrail.alpha", "color", 0, "bound"],
+            ["color", "typeGpuMeshTrail.colorRange", "range", 0, "item"],
+            ["alpha", "typeGpuMeshTrail.alphaRange", "range", 0, "item"],
+            ["float", "typeGpuMeshTrail.transPlace1Ratio", "ratio", 0, "held"],
+            ["float", "typeGpuMeshTrail.transPlace2Ratio", "ratio2", 0, "held"],
+            ["rotation", "typeGpuMeshTrail.trailRotation", "trail_turn", 0, "item"],
+            ["rotation", "typeGpuMeshTrail.headRotation", "head_turn", 0, "item"],
+            ["rotation", "typeGpuMeshTrail.place1Rotation", "place1_turn", 0, "item"],
+            ["rotation", "typeGpuMeshTrail.place2Rotation", "place2_turn", 0, "item"],
+            ["rotation", "typeGpuMeshTrail.tailRotation", "tail_turn", 0, "item"],
+            ["float", "typeGpuMeshTrail.trailScale", "trail_scale", 0, "item"],
+            ["float", "typeGpuMeshTrail.headScale", "head_scale", 0, "item"],
+            ["float", "typeGpuMeshTrail.place1Scale", "place1_scale", 0, "item"],
+            ["float", "typeGpuMeshTrail.place2Scale", "place2_scale", 0, "item"],
+            ["float", "typeGpuMeshTrail.tailScale", "tail_scale", 0, "item"],
+            ["rotation", "typeGpuMeshTrail.trailRotationRandom", "trail_turn", 1, "item"],
+            ["rotation", "typeGpuMeshTrail.headRotationRandom", "head_turn", 1, "item"],
+            ["rotation", "typeGpuMeshTrail.tailRotationRandom", "tail_turn", 1, "item"],
+            ["float", "typeGpuMeshTrail.trailScaleRandom", "trail_scale", 1, "item"],
+            ["float", "typeGpuMeshTrail.headScaleRandom", "head_scale", 1, "item"],
+            ["float", "typeGpuMeshTrail.tailScaleRandom", "tail_scale", 1, "item"],
+            ["float", "typeGpuMeshTrail.headDirectionOffsetX", "head_offset", 0, "item"],
+            ["float", "typeGpuMeshTrail.headDirectionOffsetY", "head_offset", 1, "item"],
+            ["float", "typeGpuMeshTrail.tailDirectionOffsetX", "tail_offset", 0, "item"],
+            ["float", "typeGpuMeshTrail.tailDirectionOffsetY", "tail_offset", 1, "item"]
+          ]},
+          "RgbCommonExpression": {"owner": "RgbCommon", "slots": [
+            ["color", "rgbCommon.greenChColor", "green", 0, "item"],
+            ["alpha", "rgbCommon.greenChAlpha", "green", 0, "item"],
+            ["limited", "rgbCommon.greenChIntensity", "green_intensity", 0, "item", 65535.0],
+            ["float", "rgbCommon.greenChSaturate", "green_saturate", 0, "item"],
+            ["float", "rgbCommon.greenChCurve", "green_curve", 0, "item"],
+            ["color", "rgbCommon.redChColor", "red", 0, "item"],
+            ["alpha", "rgbCommon.redChAlpha", "red", 0, "item"],
+            ["limited", "rgbCommon.redChIntensity", "red_intensity", 0, "item", 65535.0],
+            ["float", "rgbCommon.redChAlphaToB", "ratio", 0, "item"],
+            ["float", "rgbCommon.alpha", "alpha", 0, "item"],
+            ["stage", "rgbCommon.greenChAppearFrameMin", "rgbCommon.greenChAppearFrameMax", "green_appear", "item"],
+            ["stage", "rgbCommon.greenChKeepFrameMin", "rgbCommon.greenChKeepFrameMax", "green_keep", "item"],
+            ["stage", "rgbCommon.greenChVanishFrameMin", "rgbCommon.greenChVanishFrameMax", "green_vanish", "item"],
+            ["stage", "rgbCommon.redChAppearFrameMin", "rgbCommon.redChAppearFrameMax", "red_appear", "item"],
+            ["stage", "rgbCommon.redChKeepFrameMin", "rgbCommon.redChKeepFrameMax", "red_keep", "item"],
+            ["stage", "rgbCommon.redChVanishFrameMin", "rgbCommon.redChVanishFrameMax", "red_vanish", "item"]]},
+          "DistortionExpression": {"owner": "Distortion", "slots": [
+            ["reset", ["influence", "specular_power", "specular_intensity", "specular_color"]],
+            ["float", "distortion.influence", "influence", 0, "item"],
+            ["float", "distortion.specularPower", "specular_power", 0, "item"],
+            ["float", "distortion.specularIntensity", "specular_intensity", 0, "item"],
+            ["color", "distortion.specularColor", "specular_color", 0, "item"],
+            ["alpha", "distortion.specularAlpha", "specular_color", 0, "item"]]},
+          "FadeByDepthExpression": {"owner": "FadeByDepth", "slots": [
+            ["float", "fadeByDepth.nearStart", "near_start", 0, "item"],
+            ["float", "fadeByDepth.nearEnd", "near_end", 0, "item"],
+            ["float", "fadeByDepth.farStart", "far_start", 0, "item"],
+            ["float", "fadeByDepth.farEnd", "far_end", 0, "item"]]},
+          "FadeByAngleExpression": {"owner": "FadeByAngle", "slots": [
+            ["rotation", "fadeByAngle.cone", "cone", 0, "item"],
+            ["rotation", "fadeByAngle.spread", "spread", 0, "item"]]},
+          "FadeByOcclusionExpression": {"owner": "FadeByOcclusion", "slots": [
+            ["float", "fadeByOcclusion.cullingRadius", "radius", 0, "item"],
+            ["float", "fadeByOcclusion.minSize", "minSize", 0, "item"],
+            ["float", "fadeByOcclusion.sphereOffsetX", "offset", 0, "item"],
+            ["float", "fadeByOcclusion.sphereOffsetX", "offset", 0, "item"]]},
+          "ScaleByDepthExpression": {"owner": "ScaleByDepth", "slots": [
+            ["float", "scaleByDepth.nearStart", "nearStart", 0, "item"],
+            ["float", "scaleByDepth.nearEnd", "nearEnd", 0, "item"],
+            ["float", "scaleByDepth.nearScale", "nearScale", 0, "item"],
+            ["float", "scaleByDepth.farStart", "farStart", 0, "item"],
+            ["float", "scaleByDepth.farEnd", "farEnd", 0, "item"],
+            ["float", "scaleByDepth.farScale", "farScale", 0, "item"]]},
+          "ProceduralDistortionExpression": {"owner": "ProceduralDistortion", "slots": [
+            ["float", "proceduralDistortion.uScale", "u_scale", 0, "item"],
+            ["float", "proceduralDistortion.vScale", "v_scale", 0, "item"],
+            ["float", "proceduralDistortion.spinMax", "spin_max", 0, "item"],
+            ["float", "proceduralDistortion.spinTimerCoef", "spin_coef", 0, "item"],
+            ["float", "proceduralDistortion.radialOscillationFrequency", "radial_frequency", 0, "item"],
+            ["float", "proceduralDistortion.radialOscillationAmplitude", "radial_amplitude", 0, "item"],
+            ["float", "proceduralDistortion.radialOscillationFrequencyNoiseFrequency", "radial_frequency_noise_frequency", 0, "item"],
+            ["float", "proceduralDistortion.radialOscillationFrequencyNoiseAmplitude", "radial_frequency_noise_amplitude", 0, "item"],
+            ["float", "proceduralDistortion.radialOscillationAmplitudeNoiseFrequency", "radial_amplitude_noise_frequency", 0, "item"],
+            ["float", "proceduralDistortion.radialOscillationAmplitudeNoiseAmplitude", "radial_amplitude_noise_amplitude", 0, "item"],
+            ["float", "proceduralDistortion.radialOscillationTimer", "radial_timer", 0, "item"]]}
+        }
+      }
+    }
+  }
+}

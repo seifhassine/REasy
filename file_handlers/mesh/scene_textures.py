@@ -117,6 +117,10 @@ class SceneTexturesDrawer(TexturesDrawer):
         # The view's batch of each part drawn, and of its depth prepass.
         self._batches: dict[tuple[int, DrawStates], ViewBatch] = {}
 
+    def close(self) -> None:
+        super().close()
+        self._scenes = None
+
     def _leave(self) -> None:
         super()._leave()
         self._scenes.forget()

@@ -1,0 +1,3410 @@
+{
+ "format": 1,
+ "containers": {
+  "1769669": {
+   "header": {
+    "size": 36,
+    "fields": [
+     {
+      "at": 0,
+      "type": "u32",
+      "const": 1920493157,
+      "what": "efxr magic"
+     },
+     {
+      "at": 4,
+      "type": "u32",
+      "name": "rootDimension",
+      "enum": "via.effect.detail.EmitterDimType"
+     },
+     [
+      8,
+      "u32",
+      "emitterNum"
+     ],
+     [
+      12,
+      "u32",
+      "stringTableSize"
+     ],
+     [
+      16,
+      "u32",
+      "actionNum"
+     ],
+     [
+      20,
+      "u32",
+      "fieldNum"
+     ],
+     [
+      24,
+      "u32",
+      "externParamNum"
+     ],
+     [
+      28,
+      "u32",
+      "groupNum"
+     ],
+     [
+      32,
+      "u32",
+      "groupDataSize"
+     ]
+    ]
+   },
+   "extern_parameter": {
+    "size": 24,
+    "fields": [
+     [
+      0,
+      "u32",
+      "hash"
+     ],
+     [
+      4,
+      "u32",
+      "hashMB"
+     ],
+     {
+      "at": 8,
+      "type": "u32",
+      "name": "type",
+      "enum": "via.effect.detail.ExternType"
+     },
+     [
+      12,
+      "f32",
+      "value"
+     ],
+     [
+      16,
+      "f32",
+      "minValue"
+     ],
+     [
+      20,
+      "f32",
+      "maxValue"
+     ]
+    ],
+    "variants": [
+     {
+      "by": "type",
+      "cases": {
+       "1": {
+        "at": 12,
+        "size": 4,
+        "fields": [
+         {
+          "at": 12,
+          "type": "u32",
+          "name": "color.rgba",
+          "bits": [
+           [
+            0,
+            8,
+            "color.r"
+           ],
+           [
+            8,
+            8,
+            "color.g"
+           ],
+           [
+            16,
+            8,
+            "color.b"
+           ],
+           [
+            24,
+            8,
+            "color.a"
+           ]
+          ]
+         }
+        ]
+       },
+       "3": {
+        "at": 12,
+        "size": 4,
+        "fields": [
+         [
+          12,
+          "f32",
+          "boolValue"
+         ]
+        ]
+       }
+      }
+     }
+    ]
+   },
+   "action": {
+    "size": 12,
+    "fields": [
+     [
+      0,
+      "u32",
+      "uniqueID"
+     ],
+     [
+      4,
+      "u32",
+      "hashID"
+     ],
+     [
+      8,
+      "u32",
+      "itemNum"
+     ]
+    ]
+   },
+   "field": {
+    "size": 12,
+    "fields": [
+     [
+      0,
+      "u32",
+      "uniqueID"
+     ],
+     [
+      4,
+      "u32",
+      "hashID"
+     ],
+     [
+      8,
+      "u32",
+      "itemNum"
+     ]
+    ]
+   },
+   "emitter": {
+    "size": 16,
+    "fields": [
+     [
+      0,
+      "u32",
+      "uniqueID"
+     ],
+     [
+      4,
+      "u32",
+      "hashID"
+     ],
+     {
+      "at": 8,
+      "type": "u32",
+      "bits": [
+       [
+        0,
+        1,
+        "root"
+       ],
+       [
+        1,
+        1,
+        "ungrouped"
+       ],
+       [
+        2,
+        30,
+        "unused"
+       ]
+      ]
+     },
+     [
+      12,
+      "u32",
+      "itemNum"
+     ]
+    ]
+   },
+   "group": {
+    "size": 12,
+    "fields": [
+     [
+      0,
+      "u32",
+      "hash"
+     ],
+     [
+      4,
+      "u32",
+      "hashMB"
+     ],
+     [
+      8,
+      "u32",
+      "childNum"
+     ]
+    ]
+   },
+   "group_levels": 0,
+   "item_size": false,
+   "solver_header": {
+    "size": 8,
+    "fields": [
+     [
+      0,
+      "u32",
+      "varNum"
+     ],
+     [
+      4,
+      "u32",
+      "tokenNum"
+     ]
+    ]
+   },
+   "clip_property": {
+    "size": 8,
+    "fields": [
+     [
+      0,
+      "u32",
+      "keyNum"
+     ],
+     {
+      "at": 4,
+      "type": "u32",
+      "name": "type",
+      "enum": "via.effect.detail.ClipKeyType"
+     }
+    ]
+   },
+   "clip_key": {
+    "size": 8,
+    "fields": [
+     [
+      0,
+      "f32",
+      "frame"
+     ],
+     {
+      "at": 4,
+      "type": "u32",
+      "name": "interpolatorType",
+      "enum": "via.InterpolationType"
+     }
+    ]
+   },
+   "clip_values": [
+    {
+     "size": 4,
+     "fields": [
+      [
+       0,
+       "u32",
+       "value"
+      ]
+     ]
+    },
+    {
+     "size": 4,
+     "fields": [
+      [
+       0,
+       "i32",
+       "value"
+      ]
+     ]
+    },
+    {
+     "size": 8,
+     "fields": [
+      [
+       0,
+       "i64",
+       "value"
+      ]
+     ]
+    },
+    {
+     "size": 4,
+     "fields": [
+      [
+       0,
+       "u32",
+       "value"
+      ]
+     ]
+    },
+    {
+     "size": 8,
+     "fields": [
+      [
+       0,
+       "u64",
+       "value"
+      ]
+     ]
+    },
+    {
+     "size": 4,
+     "fields": [
+      [
+       0,
+       "f32",
+       "value"
+      ]
+     ]
+    },
+    {
+     "size": 8,
+     "fields": [
+      [
+       0,
+       "f64",
+       "value"
+      ]
+     ]
+    }
+   ],
+   "hermite": {
+    "size": 16,
+    "fields": [
+     [
+      0,
+      "f32",
+      "startX"
+     ],
+     [
+      4,
+      "f32",
+      "startY"
+     ],
+     [
+      8,
+      "f32",
+      "endX"
+     ],
+     [
+      12,
+      "f32",
+      "endY"
+     ]
+    ]
+   },
+   "solver_variable": {
+    "size": 12,
+    "fields": [
+     [
+      0,
+      "u32",
+      "hashID"
+     ],
+     [
+      4,
+      "f32",
+      "value"
+     ],
+     {
+      "at": 8,
+      "type": "u32",
+      "name": "identifier",
+      "enum": "via.eq.Var.Identifier"
+     }
+    ]
+   },
+   "solver_token": {
+    "size": 8,
+    "fields": [
+     {
+      "at": 0,
+      "type": "u32",
+      "name": "type",
+      "enum": "via.eq.Token.Type"
+     },
+     [
+      4,
+      "u32",
+      "value"
+     ]
+    ],
+    "variants": [
+     {
+      "by": "type",
+      "cases": {
+       "0": {
+        "at": 4,
+        "size": 4,
+        "fields": [
+         [
+          4,
+          "f32",
+          "value"
+         ]
+        ]
+       },
+       "1": {
+        "at": 4,
+        "size": 4,
+        "fields": [
+         {
+          "at": 4,
+          "type": "u32",
+          "name": "value",
+          "enum": "via.eq.Operator.Type"
+         }
+        ]
+       },
+       "2": {
+        "at": 4,
+        "size": 4,
+        "fields": [
+         {
+          "at": 4,
+          "type": "u32",
+          "name": "value",
+          "enum": "via.eq.UnaryOperator.Type"
+         }
+        ]
+       },
+       "3": {
+        "at": 4,
+        "size": 4,
+        "fields": [
+         {
+          "at": 4,
+          "type": "u32",
+          "name": "value",
+          "enum": "via.eq.Function.Type"
+         }
+        ]
+       }
+      }
+     }
+    ]
+   },
+   "behavior_values": [
+    {
+     "name": "Int64",
+     "size": 8,
+     "fields": [
+      [
+       0,
+       "i64",
+       "value"
+      ]
+     ]
+    },
+    {
+     "name": "UInt64",
+     "size": 8,
+     "fields": [
+      [
+       0,
+       "u64",
+       "value"
+      ]
+     ]
+    },
+    {
+     "name": "Int32",
+     "size": 4,
+     "fields": [
+      [
+       0,
+       "i32",
+       "value"
+      ]
+     ]
+    },
+    {
+     "name": "UInt32",
+     "size": 4,
+     "fields": [
+      [
+       0,
+       "u32",
+       "value"
+      ]
+     ]
+    },
+    {
+     "name": "Int16",
+     "size": 2,
+     "fields": [
+      [
+       0,
+       "i16",
+       "value"
+      ]
+     ]
+    },
+    {
+     "name": "UInt16",
+     "size": 2,
+     "fields": [
+      [
+       0,
+       "u16",
+       "value"
+      ]
+     ]
+    },
+    {
+     "name": "Int8",
+     "size": 1,
+     "fields": [
+      [
+       0,
+       "i8",
+       "value"
+      ]
+     ]
+    },
+    {
+     "name": "UInt8",
+     "size": 1,
+     "fields": [
+      [
+       0,
+       "u8",
+       "value"
+      ]
+     ]
+    },
+    {
+     "name": "Float",
+     "size": 4,
+     "fields": [
+      [
+       0,
+       "f32",
+       "value"
+      ]
+     ]
+    },
+    {
+     "name": "Float2",
+     "size": 8,
+     "fields": [
+      [
+       0,
+       "f32",
+       "x"
+      ],
+      [
+       4,
+       "f32",
+       "y"
+      ]
+     ]
+    },
+    {
+     "name": "Float3",
+     "size": 12,
+     "fields": [
+      [
+       0,
+       "f32",
+       "x"
+      ],
+      [
+       4,
+       "f32",
+       "y"
+      ],
+      [
+       8,
+       "f32",
+       "z"
+      ]
+     ]
+    },
+    {
+     "name": "Float4",
+     "size": 16,
+     "fields": [
+      [
+       0,
+       "f32",
+       "x"
+      ],
+      [
+       4,
+       "f32",
+       "y"
+      ],
+      [
+       8,
+       "f32",
+       "z"
+      ],
+      [
+       12,
+       "f32",
+       "w"
+      ]
+     ]
+    },
+    {
+     "name": "Double",
+     "size": 8,
+     "fields": [
+      [
+       0,
+       "f64",
+       "value"
+      ]
+     ]
+    },
+    {
+     "name": "Bool",
+     "size": 4,
+     "fields": [
+      {
+       "at": 0,
+       "type": "u32",
+       "name": "value",
+       "bool": true
+      }
+     ]
+    },
+    {
+     "name": "Color",
+     "size": 4,
+     "fields": [
+      [
+       0,
+       "u32",
+       "rgba"
+      ]
+     ]
+    },
+    {
+     "name": "String",
+     "texts": [
+      [
+       "utf-16",
+       "text"
+      ]
+     ]
+    },
+    {
+     "name": "Prefab",
+     "texts": [
+      [
+       "utf-16",
+       "path"
+      ]
+     ]
+    },
+    {
+     "name": "Enum",
+     "size": 4,
+     "fields": [
+      [
+       0,
+       "i32",
+       "value"
+      ]
+     ]
+    },
+    {
+     "name": "Range",
+     "element": 2,
+     "size": 8,
+     "fields": [
+      [
+       0,
+       "f32",
+       "s"
+      ],
+      [
+       4,
+       "f32",
+       "r"
+      ]
+     ]
+    },
+    {
+     "name": "RangeI",
+     "element": 2,
+     "size": 8,
+     "fields": [
+      [
+       0,
+       "i32",
+       "s"
+      ],
+      [
+       4,
+       "i32",
+       "r"
+      ]
+     ]
+    },
+    {
+     "name": "Resource",
+     "texts": [
+      [
+       "utf-16",
+       "path"
+      ]
+     ]
+    },
+    {
+     "name": "EnumU32",
+     "size": 4,
+     "fields": [
+      [
+       0,
+       "u32",
+       "value"
+      ]
+     ]
+    },
+    {
+     "name": "UserData",
+     "texts": [
+      [
+       "utf-16",
+       "path"
+      ],
+      [
+       "utf-8",
+       "typeName"
+      ]
+     ]
+    }
+   ]
+  },
+  "2228526": {
+   "header": {
+    "size": 48,
+    "fields": [
+     {
+      "at": 0,
+      "type": "u32",
+      "const": 1920493157,
+      "what": "efxr magic"
+     },
+     {
+      "at": 4,
+      "type": "u32",
+      "name": "rootDimension",
+      "enum": "via.effect.detail.EmitterDimType"
+     },
+     [
+      8,
+      "u32",
+      "emitterNum"
+     ],
+     [
+      12,
+      "u32",
+      "stringTableSize"
+     ],
+     [
+      16,
+      "u32",
+      "actionNum"
+     ],
+     [
+      20,
+      "u32",
+      "fieldNum"
+     ],
+     [
+      24,
+      "u32",
+      "externParamNum"
+     ],
+     [
+      28,
+      "u32",
+      "groupNum"
+     ],
+     [
+      32,
+      "u32",
+      "groupDataSize"
+     ],
+     [
+      36,
+      "u32",
+      "bindingParamNum"
+     ],
+     [
+      40,
+      "u32",
+      "propertyBindingIndexNum"
+     ],
+     [
+      44,
+      "u32",
+      "itemSettings"
+     ]
+    ]
+   },
+   "extern_parameter": {
+    "size": 24,
+    "fields": [
+     [
+      0,
+      "u32",
+      "hash"
+     ],
+     [
+      4,
+      "u32",
+      "hashMB"
+     ],
+     {
+      "at": 8,
+      "type": "u32",
+      "name": "type",
+      "enum": "via.effect.detail.ExternType"
+     },
+     [
+      12,
+      "f32",
+      "value"
+     ],
+     [
+      16,
+      "f32",
+      "minValue"
+     ],
+     [
+      20,
+      "f32",
+      "maxValue"
+     ]
+    ],
+    "variants": [
+     {
+      "by": "type",
+      "cases": {
+       "1": {
+        "at": 12,
+        "size": 4,
+        "fields": [
+         {
+          "at": 12,
+          "type": "u32",
+          "name": "color.rgba",
+          "bits": [
+           [
+            0,
+            8,
+            "color.r"
+           ],
+           [
+            8,
+            8,
+            "color.g"
+           ],
+           [
+            16,
+            8,
+            "color.b"
+           ],
+           [
+            24,
+            8,
+            "color.a"
+           ]
+          ]
+         }
+        ]
+       },
+       "3": {
+        "at": 12,
+        "size": 4,
+        "fields": [
+         [
+          12,
+          "f32",
+          "boolValue"
+         ]
+        ]
+       }
+      }
+     }
+    ]
+   },
+   "binding_parameter": {
+    "size": 8,
+    "fields": [
+     [
+      0,
+      "u32",
+      "hash"
+     ],
+     {
+      "at": 4,
+      "type": "u32",
+      "name": "type",
+      "enum": "via.effect.BindingType"
+     }
+    ]
+   },
+   "action": {
+    "size": 12,
+    "fields": [
+     [
+      0,
+      "u32",
+      "uniqueID"
+     ],
+     [
+      4,
+      "u32",
+      "hashID"
+     ],
+     [
+      8,
+      "u32",
+      "itemNum"
+     ]
+    ]
+   },
+   "field": {
+    "size": 12,
+    "fields": [
+     [
+      0,
+      "u32",
+      "uniqueID"
+     ],
+     [
+      4,
+      "u32",
+      "hashID"
+     ],
+     [
+      8,
+      "u32",
+      "itemNum"
+     ]
+    ]
+   },
+   "emitter": {
+    "size": 16,
+    "fields": [
+     [
+      0,
+      "u32",
+      "uniqueID"
+     ],
+     [
+      4,
+      "u32",
+      "hashID"
+     ],
+     {
+      "at": 8,
+      "type": "u32",
+      "bits": [
+       [
+        0,
+        1,
+        "root"
+       ],
+       [
+        1,
+        1,
+        "ungrouped"
+       ],
+       [
+        2,
+        30,
+        "unused"
+       ]
+      ]
+     },
+     [
+      12,
+      "u32",
+      "itemNum"
+     ]
+    ]
+   },
+   "group": {
+    "size": 12,
+    "fields": [
+     [
+      0,
+      "u32",
+      "hash"
+     ],
+     [
+      4,
+      "u32",
+      "hashMB"
+     ],
+     [
+      8,
+      "u32",
+      "childNum"
+     ]
+    ]
+   },
+   "group_levels": 2,
+   "item_size": false,
+   "solver_header": {
+    "size": 8,
+    "fields": [
+     [
+      0,
+      "u32",
+      "varNum"
+     ],
+     [
+      4,
+      "u32",
+      "tokenNum"
+     ]
+    ]
+   },
+   "clip_property": {
+    "size": 8,
+    "fields": [
+     [
+      0,
+      "u32",
+      "keyNum"
+     ],
+     {
+      "at": 4,
+      "type": "u32",
+      "name": "type",
+      "enum": "via.effect.detail.ClipKeyType"
+     }
+    ]
+   },
+   "clip_key": {
+    "size": 8,
+    "fields": [
+     [
+      0,
+      "f32",
+      "frame"
+     ],
+     {
+      "at": 4,
+      "type": "u32",
+      "name": "interpolatorType",
+      "enum": "via.InterpolationType"
+     }
+    ]
+   },
+   "clip_values": [
+    {
+     "size": 4,
+     "fields": [
+      [
+       0,
+       "u32",
+       "value"
+      ]
+     ]
+    },
+    {
+     "size": 4,
+     "fields": [
+      [
+       0,
+       "i32",
+       "value"
+      ]
+     ]
+    },
+    {
+     "size": 8,
+     "fields": [
+      [
+       0,
+       "i64",
+       "value"
+      ]
+     ]
+    },
+    {
+     "size": 4,
+     "fields": [
+      [
+       0,
+       "u32",
+       "value"
+      ]
+     ]
+    },
+    {
+     "size": 8,
+     "fields": [
+      [
+       0,
+       "u64",
+       "value"
+      ]
+     ]
+    },
+    {
+     "size": 4,
+     "fields": [
+      [
+       0,
+       "f32",
+       "value"
+      ]
+     ]
+    },
+    {
+     "size": 8,
+     "fields": [
+      [
+       0,
+       "f64",
+       "value"
+      ]
+     ]
+    }
+   ],
+   "hermite": {
+    "size": 16,
+    "fields": [
+     [
+      0,
+      "f32",
+      "startX"
+     ],
+     [
+      4,
+      "f32",
+      "startY"
+     ],
+     [
+      8,
+      "f32",
+      "endX"
+     ],
+     [
+      12,
+      "f32",
+      "endY"
+     ]
+    ]
+   },
+   "solver_variable": {
+    "size": 12,
+    "fields": [
+     [
+      0,
+      "u32",
+      "hashID"
+     ],
+     [
+      4,
+      "f32",
+      "value"
+     ],
+     {
+      "at": 8,
+      "type": "u32",
+      "name": "identifier",
+      "enum": "via.eq.Var.Identifier"
+     }
+    ]
+   },
+   "solver_token": {
+    "size": 8,
+    "fields": [
+     {
+      "at": 0,
+      "type": "u32",
+      "name": "type",
+      "enum": "via.eq.Token.Type"
+     },
+     [
+      4,
+      "u32",
+      "value"
+     ]
+    ],
+    "variants": [
+     {
+      "by": "type",
+      "cases": {
+       "0": {
+        "at": 4,
+        "size": 4,
+        "fields": [
+         [
+          4,
+          "f32",
+          "value"
+         ]
+        ]
+       },
+       "1": {
+        "at": 4,
+        "size": 4,
+        "fields": [
+         {
+          "at": 4,
+          "type": "u32",
+          "name": "value",
+          "enum": "via.eq.Operator.Type"
+         }
+        ]
+       },
+       "2": {
+        "at": 4,
+        "size": 4,
+        "fields": [
+         {
+          "at": 4,
+          "type": "u32",
+          "name": "value",
+          "enum": "via.eq.UnaryOperator.Type"
+         }
+        ]
+       },
+       "3": {
+        "at": 4,
+        "size": 4,
+        "fields": [
+         {
+          "at": 4,
+          "type": "u32",
+          "name": "value",
+          "enum": "via.eq.Function.Type"
+         }
+        ]
+       }
+      }
+     }
+    ]
+   },
+   "behavior_values": [
+    {
+     "name": "Int64",
+     "size": 8,
+     "fields": [
+      [
+       0,
+       "i64",
+       "value"
+      ]
+     ]
+    },
+    {
+     "name": "UInt64",
+     "size": 8,
+     "fields": [
+      [
+       0,
+       "u64",
+       "value"
+      ]
+     ]
+    },
+    {
+     "name": "Int32",
+     "size": 4,
+     "fields": [
+      [
+       0,
+       "i32",
+       "value"
+      ]
+     ]
+    },
+    {
+     "name": "UInt32",
+     "size": 4,
+     "fields": [
+      [
+       0,
+       "u32",
+       "value"
+      ]
+     ]
+    },
+    {
+     "name": "Int16",
+     "size": 2,
+     "fields": [
+      [
+       0,
+       "i16",
+       "value"
+      ]
+     ]
+    },
+    {
+     "name": "UInt16",
+     "size": 2,
+     "fields": [
+      [
+       0,
+       "u16",
+       "value"
+      ]
+     ]
+    },
+    {
+     "name": "Int8",
+     "size": 1,
+     "fields": [
+      [
+       0,
+       "i8",
+       "value"
+      ]
+     ]
+    },
+    {
+     "name": "UInt8",
+     "size": 1,
+     "fields": [
+      [
+       0,
+       "u8",
+       "value"
+      ]
+     ]
+    },
+    {
+     "name": "Float",
+     "size": 4,
+     "fields": [
+      [
+       0,
+       "f32",
+       "value"
+      ]
+     ]
+    },
+    {
+     "name": "Float2",
+     "size": 8,
+     "fields": [
+      [
+       0,
+       "f32",
+       "x"
+      ],
+      [
+       4,
+       "f32",
+       "y"
+      ]
+     ]
+    },
+    {
+     "name": "Float3",
+     "size": 12,
+     "fields": [
+      [
+       0,
+       "f32",
+       "x"
+      ],
+      [
+       4,
+       "f32",
+       "y"
+      ],
+      [
+       8,
+       "f32",
+       "z"
+      ]
+     ]
+    },
+    {
+     "name": "Float4",
+     "size": 16,
+     "fields": [
+      [
+       0,
+       "f32",
+       "x"
+      ],
+      [
+       4,
+       "f32",
+       "y"
+      ],
+      [
+       8,
+       "f32",
+       "z"
+      ],
+      [
+       12,
+       "f32",
+       "w"
+      ]
+     ]
+    },
+    {
+     "name": "Double",
+     "size": 8,
+     "fields": [
+      [
+       0,
+       "f64",
+       "value"
+      ]
+     ]
+    },
+    {
+     "name": "Bool",
+     "size": 4,
+     "fields": [
+      {
+       "at": 0,
+       "type": "u32",
+       "name": "value",
+       "bool": true
+      }
+     ]
+    },
+    {
+     "name": "Color",
+     "size": 4,
+     "fields": [
+      [
+       0,
+       "u32",
+       "rgba"
+      ]
+     ]
+    },
+    {
+     "name": "String",
+     "texts": [
+      [
+       "utf-16",
+       "text"
+      ]
+     ]
+    },
+    {
+     "name": "Prefab",
+     "texts": [
+      [
+       "utf-16",
+       "path"
+      ]
+     ]
+    },
+    {
+     "name": "Enum",
+     "size": 4,
+     "fields": [
+      [
+       0,
+       "i32",
+       "value"
+      ]
+     ]
+    },
+    {
+     "name": "Range",
+     "element": 2,
+     "size": 8,
+     "fields": [
+      [
+       0,
+       "f32",
+       "s"
+      ],
+      [
+       4,
+       "f32",
+       "r"
+      ]
+     ]
+    },
+    {
+     "name": "RangeI",
+     "element": 2,
+     "size": 8,
+     "fields": [
+      [
+       0,
+       "i32",
+       "s"
+      ],
+      [
+       4,
+       "i32",
+       "r"
+      ]
+     ]
+    },
+    {
+     "name": "Resource",
+     "texts": [
+      [
+       "utf-16",
+       "path"
+      ]
+     ]
+    },
+    {
+     "name": "EnumU32",
+     "size": 4,
+     "fields": [
+      [
+       0,
+       "u32",
+       "value"
+      ]
+     ]
+    },
+    {
+     "name": "UserData",
+     "texts": [
+      [
+       "utf-16",
+       "path"
+      ],
+      [
+       "utf-8",
+       "typeName"
+      ]
+     ]
+    },
+    {
+     "name": "OBB",
+     "element": 9,
+     "size": 36,
+     "fields": [
+      [
+       0,
+       "f32x3",
+       "position"
+      ],
+      [
+       12,
+       "f32x3",
+       "rotation"
+      ],
+      [
+       24,
+       "f32x3",
+       "extent"
+      ]
+     ]
+    },
+    {
+     "name": "Object",
+     "members": true,
+     "texts": [
+      [
+       "utf-8",
+       "typeName"
+      ]
+     ]
+    },
+    {
+     "name": "Array",
+     "members": true,
+     "texts": [
+      [
+       "utf-8",
+       "typeName"
+      ]
+     ]
+    }
+   ]
+  },
+  "5571972": {
+   "header": {
+    "size": 48,
+    "fields": [
+     {
+      "at": 0,
+      "type": "u32",
+      "const": 1920493157,
+      "what": "efxr magic"
+     },
+     {
+      "at": 4,
+      "type": "u32",
+      "name": "rootDimension",
+      "enum": "via.effect.detail.EmitterDimType"
+     },
+     [
+      8,
+      "u32",
+      "emitterNum"
+     ],
+     [
+      12,
+      "u32",
+      "stringTableSize"
+     ],
+     [
+      16,
+      "u32",
+      "actionNum"
+     ],
+     [
+      20,
+      "u32",
+      "fieldNum"
+     ],
+     [
+      24,
+      "u32",
+      "externParamNum"
+     ],
+     [
+      28,
+      "u32",
+      "groupNum"
+     ],
+     [
+      32,
+      "u32",
+      "groupDataSize"
+     ],
+     [
+      36,
+      "u32",
+      "bindingParamNum"
+     ],
+     [
+      40,
+      "u32",
+      "propertyBindingIndexNum"
+     ],
+     [
+      44,
+      "u32",
+      "itemSettings"
+     ]
+    ]
+   },
+   "extern_parameter": {
+    "size": 24,
+    "fields": [
+     [
+      0,
+      "u32",
+      "hash"
+     ],
+     [
+      4,
+      "u32",
+      "hashMB"
+     ],
+     {
+      "at": 8,
+      "type": "u32",
+      "name": "type",
+      "enum": "via.effect.detail.ExternType"
+     },
+     [
+      12,
+      "f32",
+      "value"
+     ],
+     [
+      16,
+      "f32",
+      "minValue"
+     ],
+     [
+      20,
+      "f32",
+      "maxValue"
+     ]
+    ],
+    "variants": [
+     {
+      "by": "type",
+      "cases": {
+       "1": {
+        "at": 12,
+        "size": 4,
+        "fields": [
+         {
+          "at": 12,
+          "type": "u32",
+          "name": "color.rgba",
+          "bits": [
+           [
+            0,
+            8,
+            "color.r"
+           ],
+           [
+            8,
+            8,
+            "color.g"
+           ],
+           [
+            16,
+            8,
+            "color.b"
+           ],
+           [
+            24,
+            8,
+            "color.a"
+           ]
+          ]
+         }
+        ]
+       },
+       "3": {
+        "at": 12,
+        "size": 4,
+        "fields": [
+         [
+          12,
+          "f32",
+          "boolValue"
+         ]
+        ]
+       },
+       "4": {
+        "at": 12,
+        "size": 4,
+        "fields": [
+         [
+          12,
+          "u32",
+          "stringValueHash"
+         ]
+        ]
+       }
+      }
+     }
+    ]
+   },
+   "binding_parameter": {
+    "size": 8,
+    "fields": [
+     [
+      0,
+      "u32",
+      "hash"
+     ],
+     {
+      "at": 4,
+      "type": "u32",
+      "name": "type",
+      "enum": "via.effect.BindingType"
+     }
+    ]
+   },
+   "action": {
+    "size": 12,
+    "fields": [
+     [
+      0,
+      "u32",
+      "uniqueID"
+     ],
+     [
+      4,
+      "u32",
+      "hashID"
+     ],
+     [
+      8,
+      "u32",
+      "itemNum"
+     ]
+    ]
+   },
+   "field": {
+    "size": 12,
+    "fields": [
+     [
+      0,
+      "u32",
+      "uniqueID"
+     ],
+     [
+      4,
+      "u32",
+      "hashID"
+     ],
+     [
+      8,
+      "u32",
+      "itemNum"
+     ]
+    ]
+   },
+   "emitter": {
+    "size": 16,
+    "fields": [
+     [
+      0,
+      "u32",
+      "uniqueID"
+     ],
+     [
+      4,
+      "u32",
+      "hashID"
+     ],
+     {
+      "at": 8,
+      "type": "u32",
+      "bits": [
+       [
+        0,
+        1,
+        "root"
+       ],
+       [
+        1,
+        1,
+        "ungrouped"
+       ],
+       [
+        2,
+        30,
+        "unused"
+       ]
+      ]
+     },
+     [
+      12,
+      "u32",
+      "itemNum"
+     ]
+    ]
+   },
+   "group": {
+    "size": 12,
+    "fields": [
+     [
+      0,
+      "u32",
+      "hash"
+     ],
+     [
+      4,
+      "u32",
+      "hashMB"
+     ],
+     [
+      8,
+      "u32",
+      "childNum"
+     ]
+    ]
+   },
+   "group_levels": 2,
+   "item_size": true,
+   "string_token": {
+    "size": 4,
+    "fields": [
+     {
+      "at": 0,
+      "type": "u32",
+      "name": "type",
+      "enum": "via.eq.StringTokenType"
+     }
+    ]
+   },
+   "solver_header": {
+    "size": 12,
+    "fields": [
+     [
+      0,
+      "u32",
+      "varNum"
+     ],
+     [
+      4,
+      "u32",
+      "tokenNum"
+     ],
+     {
+      "at": 8,
+      "type": "u32",
+      "name": "flags",
+      "bits": [
+       [
+        0,
+        1,
+        "solverType"
+       ],
+       [
+        1,
+        31,
+        "unused"
+       ]
+      ],
+      "enums": {
+       "solverType": "via.eq.SolverType"
+      }
+     }
+    ]
+   },
+   "clip_property": {
+    "size": 8,
+    "fields": [
+     [
+      0,
+      "u32",
+      "keyNum"
+     ],
+     {
+      "at": 4,
+      "type": "u32",
+      "name": "type",
+      "enum": "via.effect.detail.ClipKeyType"
+     }
+    ]
+   },
+   "clip_key": {
+    "size": 8,
+    "fields": [
+     [
+      0,
+      "f32",
+      "frame"
+     ],
+     {
+      "at": 4,
+      "type": "u32",
+      "name": "interpolatorType",
+      "enum": "via.InterpolationType"
+     }
+    ]
+   },
+   "clip_values": [
+    {
+     "size": 4,
+     "fields": [
+      [
+       0,
+       "u32",
+       "value"
+      ]
+     ]
+    },
+    {
+     "size": 4,
+     "fields": [
+      [
+       0,
+       "i32",
+       "value"
+      ]
+     ]
+    },
+    {
+     "size": 8,
+     "fields": [
+      [
+       0,
+       "i64",
+       "value"
+      ]
+     ]
+    },
+    {
+     "size": 4,
+     "fields": [
+      [
+       0,
+       "u32",
+       "value"
+      ]
+     ]
+    },
+    {
+     "size": 8,
+     "fields": [
+      [
+       0,
+       "u64",
+       "value"
+      ]
+     ]
+    },
+    {
+     "size": 4,
+     "fields": [
+      [
+       0,
+       "f32",
+       "value"
+      ]
+     ]
+    },
+    {
+     "size": 8,
+     "fields": [
+      [
+       0,
+       "f64",
+       "value"
+      ]
+     ]
+    }
+   ],
+   "hermite": {
+    "size": 16,
+    "fields": [
+     [
+      0,
+      "f32",
+      "startX"
+     ],
+     [
+      4,
+      "f32",
+      "startY"
+     ],
+     [
+      8,
+      "f32",
+      "endX"
+     ],
+     [
+      12,
+      "f32",
+      "endY"
+     ]
+    ]
+   },
+   "solver_variable": {
+    "size": 12,
+    "fields": [
+     [
+      0,
+      "u32",
+      "hashID"
+     ],
+     [
+      4,
+      "f32",
+      "value"
+     ],
+     {
+      "at": 8,
+      "type": "u32",
+      "name": "identifier",
+      "enum": "via.eq.Var.Identifier"
+     }
+    ]
+   },
+   "solver_token": {
+    "size": 8,
+    "fields": [
+     {
+      "at": 0,
+      "type": "u32",
+      "name": "type",
+      "enum": "via.eq.Token.Type"
+     },
+     [
+      4,
+      "u32",
+      "value"
+     ]
+    ],
+    "variants": [
+     {
+      "by": "type",
+      "cases": {
+       "0": {
+        "at": 4,
+        "size": 4,
+        "fields": [
+         [
+          4,
+          "f32",
+          "value"
+         ]
+        ]
+       },
+       "1": {
+        "at": 4,
+        "size": 4,
+        "fields": [
+         {
+          "at": 4,
+          "type": "u32",
+          "name": "value",
+          "enum": "via.eq.Operator.Type"
+         }
+        ]
+       },
+       "2": {
+        "at": 4,
+        "size": 4,
+        "fields": [
+         {
+          "at": 4,
+          "type": "u32",
+          "name": "value",
+          "enum": "via.eq.UnaryOperator.Type"
+         }
+        ]
+       },
+       "3": {
+        "at": 4,
+        "size": 4,
+        "fields": [
+         {
+          "at": 4,
+          "type": "u32",
+          "name": "value",
+          "enum": "via.eq.Function.Type"
+         }
+        ]
+       }
+      }
+     }
+    ]
+   },
+   "behavior_values": [
+    {
+     "name": "Int64",
+     "size": 8,
+     "fields": [
+      [
+       0,
+       "i64",
+       "value"
+      ]
+     ]
+    },
+    {
+     "name": "UInt64",
+     "size": 8,
+     "fields": [
+      [
+       0,
+       "u64",
+       "value"
+      ]
+     ]
+    },
+    {
+     "name": "Int32",
+     "size": 4,
+     "fields": [
+      [
+       0,
+       "i32",
+       "value"
+      ]
+     ]
+    },
+    {
+     "name": "UInt32",
+     "size": 4,
+     "fields": [
+      [
+       0,
+       "u32",
+       "value"
+      ]
+     ]
+    },
+    {
+     "name": "Int16",
+     "size": 2,
+     "fields": [
+      [
+       0,
+       "i16",
+       "value"
+      ]
+     ]
+    },
+    {
+     "name": "UInt16",
+     "size": 2,
+     "fields": [
+      [
+       0,
+       "u16",
+       "value"
+      ]
+     ]
+    },
+    {
+     "name": "Int8",
+     "size": 1,
+     "fields": [
+      [
+       0,
+       "i8",
+       "value"
+      ]
+     ]
+    },
+    {
+     "name": "UInt8",
+     "size": 1,
+     "fields": [
+      [
+       0,
+       "u8",
+       "value"
+      ]
+     ]
+    },
+    {
+     "name": "Float",
+     "size": 4,
+     "fields": [
+      [
+       0,
+       "f32",
+       "value"
+      ]
+     ]
+    },
+    {
+     "name": "Float2",
+     "size": 8,
+     "fields": [
+      [
+       0,
+       "f32",
+       "x"
+      ],
+      [
+       4,
+       "f32",
+       "y"
+      ]
+     ]
+    },
+    {
+     "name": "Float3",
+     "size": 12,
+     "fields": [
+      [
+       0,
+       "f32",
+       "x"
+      ],
+      [
+       4,
+       "f32",
+       "y"
+      ],
+      [
+       8,
+       "f32",
+       "z"
+      ]
+     ]
+    },
+    {
+     "name": "Float4",
+     "size": 16,
+     "fields": [
+      [
+       0,
+       "f32",
+       "x"
+      ],
+      [
+       4,
+       "f32",
+       "y"
+      ],
+      [
+       8,
+       "f32",
+       "z"
+      ],
+      [
+       12,
+       "f32",
+       "w"
+      ]
+     ]
+    },
+    {
+     "name": "Double",
+     "size": 8,
+     "fields": [
+      [
+       0,
+       "f64",
+       "value"
+      ]
+     ]
+    },
+    {
+     "name": "Bool",
+     "size": 4,
+     "fields": [
+      {
+       "at": 0,
+       "type": "u32",
+       "name": "value",
+       "bool": true
+      }
+     ]
+    },
+    {
+     "name": "Color",
+     "size": 4,
+     "fields": [
+      [
+       0,
+       "u32",
+       "rgba"
+      ]
+     ]
+    },
+    {
+     "name": "String",
+     "texts": [
+      [
+       "utf-16",
+       "text"
+      ]
+     ]
+    },
+    {
+     "name": "Prefab",
+     "texts": [
+      [
+       "utf-16",
+       "path"
+      ]
+     ]
+    },
+    {
+     "name": "Enum",
+     "size": 4,
+     "fields": [
+      [
+       0,
+       "i32",
+       "value"
+      ]
+     ]
+    },
+    {
+     "name": "Range",
+     "element": 2,
+     "size": 8,
+     "fields": [
+      [
+       0,
+       "f32",
+       "s"
+      ],
+      [
+       4,
+       "f32",
+       "r"
+      ]
+     ]
+    },
+    {
+     "name": "RangeI",
+     "element": 2,
+     "size": 8,
+     "fields": [
+      [
+       0,
+       "i32",
+       "s"
+      ],
+      [
+       4,
+       "i32",
+       "r"
+      ]
+     ]
+    },
+    {
+     "name": "Resource",
+     "texts": [
+      [
+       "utf-16",
+       "path"
+      ]
+     ]
+    },
+    {
+     "name": "EnumU32",
+     "size": 4,
+     "fields": [
+      [
+       0,
+       "u32",
+       "value"
+      ]
+     ]
+    },
+    {
+     "name": "UserData",
+     "texts": [
+      [
+       "utf-16",
+       "path"
+      ],
+      [
+       "utf-8",
+       "typeName"
+      ]
+     ]
+    },
+    {
+     "name": "OBB",
+     "element": 9,
+     "size": 36,
+     "fields": [
+      [
+       0,
+       "f32x3",
+       "position"
+      ],
+      [
+       12,
+       "f32x3",
+       "rotation"
+      ],
+      [
+       24,
+       "f32x3",
+       "extent"
+      ]
+     ]
+    },
+    {
+     "name": "Object",
+     "members": true,
+     "texts": [
+      [
+       "utf-8",
+       "typeName"
+      ]
+     ]
+    },
+    {
+     "name": "Array",
+     "members": true,
+     "texts": [
+      [
+       "utf-8",
+       "typeName"
+      ]
+     ]
+    }
+   ]
+  },
+  "5965310": {
+   "header": {
+    "size": 48,
+    "fields": [
+     {
+      "at": 0,
+      "type": "u32",
+      "const": 1920493157,
+      "what": "efxr magic"
+     },
+     {
+      "at": 4,
+      "type": "u32",
+      "name": "rootDimension",
+      "enum": "via.effect.detail.EmitterDimType"
+     },
+     [
+      8,
+      "u32",
+      "emitterNum"
+     ],
+     [
+      12,
+      "u32",
+      "stringTableSize"
+     ],
+     [
+      16,
+      "u32",
+      "actionNum"
+     ],
+     [
+      20,
+      "u32",
+      "fieldNum"
+     ],
+     [
+      24,
+      "u32",
+      "externParamNum"
+     ],
+     [
+      28,
+      "u32",
+      "groupNum"
+     ],
+     [
+      32,
+      "u32",
+      "groupDataSize"
+     ],
+     [
+      36,
+      "u32",
+      "bindingParamNum"
+     ],
+     [
+      40,
+      "u32",
+      "propertyBindingIndexNum"
+     ],
+     [
+      44,
+      "u32",
+      "itemSettings"
+     ]
+    ]
+   },
+   "extern_parameter": {
+    "size": 24,
+    "fields": [
+     [
+      0,
+      "u32",
+      "hash"
+     ],
+     [
+      4,
+      "u32",
+      "hashMB"
+     ],
+     {
+      "at": 8,
+      "type": "u32",
+      "name": "type",
+      "enum": "via.effect.detail.ExternType"
+     },
+     [
+      12,
+      "f32",
+      "value"
+     ],
+     [
+      16,
+      "f32",
+      "minValue"
+     ],
+     [
+      20,
+      "f32",
+      "maxValue"
+     ]
+    ],
+    "variants": [
+     {
+      "by": "type",
+      "cases": {
+       "1": {
+        "at": 12,
+        "size": 4,
+        "fields": [
+         {
+          "at": 12,
+          "type": "u32",
+          "name": "color.rgba",
+          "bits": [
+           [
+            0,
+            8,
+            "color.r"
+           ],
+           [
+            8,
+            8,
+            "color.g"
+           ],
+           [
+            16,
+            8,
+            "color.b"
+           ],
+           [
+            24,
+            8,
+            "color.a"
+           ]
+          ]
+         }
+        ]
+       },
+       "3": {
+        "at": 12,
+        "size": 4,
+        "fields": [
+         [
+          12,
+          "f32",
+          "boolValue"
+         ]
+        ]
+       },
+       "4": {
+        "at": 12,
+        "size": 4,
+        "fields": [
+         [
+          12,
+          "u32",
+          "stringValueHash"
+         ]
+        ]
+       }
+      }
+     }
+    ]
+   },
+   "binding_parameter": {
+    "size": 8,
+    "fields": [
+     [
+      0,
+      "u32",
+      "hash"
+     ],
+     {
+      "at": 4,
+      "type": "u32",
+      "name": "type",
+      "enum": "via.effect.BindingType"
+     }
+    ]
+   },
+   "action": {
+    "size": 16,
+    "fields": [
+     [
+      0,
+      "u32",
+      "uniqueID"
+     ],
+     [
+      4,
+      "u32",
+      "order"
+     ],
+     [
+      8,
+      "u32",
+      "hashID"
+     ],
+     [
+      12,
+      "u32",
+      "itemNum"
+     ]
+    ]
+   },
+   "field": {
+    "size": 12,
+    "fields": [
+     [
+      0,
+      "u32",
+      "uniqueID"
+     ],
+     [
+      4,
+      "u32",
+      "hashID"
+     ],
+     [
+      8,
+      "u32",
+      "itemNum"
+     ]
+    ]
+   },
+   "emitter": {
+    "size": 20,
+    "fields": [
+     [
+      0,
+      "u32",
+      "uniqueID"
+     ],
+     [
+      4,
+      "u32",
+      "order"
+     ],
+     [
+      8,
+      "u32",
+      "hashID"
+     ],
+     {
+      "at": 12,
+      "type": "u32",
+      "bits": [
+       [
+        0,
+        1,
+        "root"
+       ],
+       [
+        1,
+        1,
+        "ungrouped"
+       ],
+       [
+        2,
+        30,
+        "unused"
+       ]
+      ]
+     },
+     [
+      16,
+      "u32",
+      "itemNum"
+     ]
+    ]
+   },
+   "group": {
+    "size": 12,
+    "fields": [
+     [
+      0,
+      "u32",
+      "hash"
+     ],
+     [
+      4,
+      "u32",
+      "hashMB"
+     ],
+     [
+      8,
+      "u32",
+      "childNum"
+     ]
+    ]
+   },
+   "group_levels": 2,
+   "item_size": true,
+   "string_token": {
+    "size": 4,
+    "fields": [
+     {
+      "at": 0,
+      "type": "u32",
+      "name": "type",
+      "enum": "via.eq.StringTokenType"
+     }
+    ]
+   },
+   "solver_header": {
+    "size": 12,
+    "fields": [
+     [
+      0,
+      "u32",
+      "varNum"
+     ],
+     [
+      4,
+      "u32",
+      "tokenNum"
+     ],
+     {
+      "at": 8,
+      "type": "u32",
+      "name": "flags",
+      "bits": [
+       [
+        0,
+        1,
+        "solverType"
+       ],
+       [
+        1,
+        31,
+        "unused"
+       ]
+      ],
+      "enums": {
+       "solverType": "via.eq.SolverType"
+      }
+     }
+    ]
+   },
+   "clip_property": {
+    "size": 8,
+    "fields": [
+     [
+      0,
+      "u32",
+      "keyNum"
+     ],
+     {
+      "at": 4,
+      "type": "u32",
+      "name": "type",
+      "enum": "via.effect.detail.ClipKeyType"
+     }
+    ]
+   },
+   "clip_key": {
+    "size": 8,
+    "fields": [
+     [
+      0,
+      "f32",
+      "frame"
+     ],
+     {
+      "at": 4,
+      "type": "u32",
+      "name": "interpolatorType",
+      "enum": "via.InterpolationType"
+     }
+    ]
+   },
+   "clip_values": [
+    {
+     "size": 4,
+     "fields": [
+      [
+       0,
+       "u32",
+       "value"
+      ]
+     ]
+    },
+    {
+     "size": 4,
+     "fields": [
+      [
+       0,
+       "i32",
+       "value"
+      ]
+     ]
+    },
+    {
+     "size": 8,
+     "fields": [
+      [
+       0,
+       "i64",
+       "value"
+      ]
+     ]
+    },
+    {
+     "size": 4,
+     "fields": [
+      [
+       0,
+       "u32",
+       "value"
+      ]
+     ]
+    },
+    {
+     "size": 8,
+     "fields": [
+      [
+       0,
+       "u64",
+       "value"
+      ]
+     ]
+    },
+    {
+     "size": 4,
+     "fields": [
+      [
+       0,
+       "f32",
+       "value"
+      ]
+     ]
+    },
+    {
+     "size": 8,
+     "fields": [
+      [
+       0,
+       "f64",
+       "value"
+      ]
+     ]
+    }
+   ],
+   "hermite": {
+    "size": 16,
+    "fields": [
+     [
+      0,
+      "f32",
+      "startX"
+     ],
+     [
+      4,
+      "f32",
+      "startY"
+     ],
+     [
+      8,
+      "f32",
+      "endX"
+     ],
+     [
+      12,
+      "f32",
+      "endY"
+     ]
+    ]
+   },
+   "solver_variable": {
+    "size": 12,
+    "fields": [
+     [
+      0,
+      "u32",
+      "hashID"
+     ],
+     [
+      4,
+      "f32",
+      "value"
+     ],
+     {
+      "at": 8,
+      "type": "u32",
+      "name": "identifier",
+      "enum": "via.eq.Var.Identifier"
+     }
+    ]
+   },
+   "solver_token": {
+    "size": 8,
+    "fields": [
+     {
+      "at": 0,
+      "type": "u32",
+      "name": "type",
+      "enum": "via.eq.Token.Type"
+     },
+     [
+      4,
+      "u32",
+      "value"
+     ]
+    ],
+    "variants": [
+     {
+      "by": "type",
+      "cases": {
+       "0": {
+        "at": 4,
+        "size": 4,
+        "fields": [
+         [
+          4,
+          "f32",
+          "value"
+         ]
+        ]
+       },
+       "1": {
+        "at": 4,
+        "size": 4,
+        "fields": [
+         {
+          "at": 4,
+          "type": "u32",
+          "name": "value",
+          "enum": "via.eq.Operator.Type"
+         }
+        ]
+       },
+       "2": {
+        "at": 4,
+        "size": 4,
+        "fields": [
+         {
+          "at": 4,
+          "type": "u32",
+          "name": "value",
+          "enum": "via.eq.UnaryOperator.Type"
+         }
+        ]
+       },
+       "3": {
+        "at": 4,
+        "size": 4,
+        "fields": [
+         {
+          "at": 4,
+          "type": "u32",
+          "name": "value",
+          "enum": "via.eq.Function.Type"
+         }
+        ]
+       }
+      }
+     }
+    ]
+   },
+   "behavior_values": [
+    {
+     "name": "Int64",
+     "size": 8,
+     "fields": [
+      [
+       0,
+       "i64",
+       "value"
+      ]
+     ]
+    },
+    {
+     "name": "UInt64",
+     "size": 8,
+     "fields": [
+      [
+       0,
+       "u64",
+       "value"
+      ]
+     ]
+    },
+    {
+     "name": "Int32",
+     "size": 4,
+     "fields": [
+      [
+       0,
+       "i32",
+       "value"
+      ]
+     ]
+    },
+    {
+     "name": "UInt32",
+     "size": 4,
+     "fields": [
+      [
+       0,
+       "u32",
+       "value"
+      ]
+     ]
+    },
+    {
+     "name": "Int16",
+     "size": 2,
+     "fields": [
+      [
+       0,
+       "i16",
+       "value"
+      ]
+     ]
+    },
+    {
+     "name": "UInt16",
+     "size": 2,
+     "fields": [
+      [
+       0,
+       "u16",
+       "value"
+      ]
+     ]
+    },
+    {
+     "name": "Int8",
+     "size": 1,
+     "fields": [
+      [
+       0,
+       "i8",
+       "value"
+      ]
+     ]
+    },
+    {
+     "name": "UInt8",
+     "size": 1,
+     "fields": [
+      [
+       0,
+       "u8",
+       "value"
+      ]
+     ]
+    },
+    {
+     "name": "Float",
+     "size": 4,
+     "fields": [
+      [
+       0,
+       "f32",
+       "value"
+      ]
+     ]
+    },
+    {
+     "name": "Float2",
+     "size": 8,
+     "fields": [
+      [
+       0,
+       "f32",
+       "x"
+      ],
+      [
+       4,
+       "f32",
+       "y"
+      ]
+     ]
+    },
+    {
+     "name": "Float3",
+     "size": 12,
+     "fields": [
+      [
+       0,
+       "f32",
+       "x"
+      ],
+      [
+       4,
+       "f32",
+       "y"
+      ],
+      [
+       8,
+       "f32",
+       "z"
+      ]
+     ]
+    },
+    {
+     "name": "Float4",
+     "size": 16,
+     "fields": [
+      [
+       0,
+       "f32",
+       "x"
+      ],
+      [
+       4,
+       "f32",
+       "y"
+      ],
+      [
+       8,
+       "f32",
+       "z"
+      ],
+      [
+       12,
+       "f32",
+       "w"
+      ]
+     ]
+    },
+    {
+     "name": "Double",
+     "size": 8,
+     "fields": [
+      [
+       0,
+       "f64",
+       "value"
+      ]
+     ]
+    },
+    {
+     "name": "Bool",
+     "size": 4,
+     "fields": [
+      {
+       "at": 0,
+       "type": "u32",
+       "name": "value",
+       "bool": true
+      }
+     ]
+    },
+    {
+     "name": "Color",
+     "size": 4,
+     "fields": [
+      [
+       0,
+       "u32",
+       "rgba"
+      ]
+     ]
+    },
+    {
+     "name": "String",
+     "texts": [
+      [
+       "utf-16",
+       "text"
+      ]
+     ]
+    },
+    {
+     "name": "Prefab",
+     "texts": [
+      [
+       "utf-16",
+       "path"
+      ]
+     ]
+    },
+    {
+     "name": "Enum",
+     "size": 4,
+     "fields": [
+      [
+       0,
+       "i32",
+       "value"
+      ]
+     ]
+    },
+    {
+     "name": "Range",
+     "element": 2,
+     "size": 8,
+     "fields": [
+      [
+       0,
+       "f32",
+       "s"
+      ],
+      [
+       4,
+       "f32",
+       "r"
+      ]
+     ]
+    },
+    {
+     "name": "RangeI",
+     "element": 2,
+     "size": 8,
+     "fields": [
+      [
+       0,
+       "i32",
+       "s"
+      ],
+      [
+       4,
+       "i32",
+       "r"
+      ]
+     ]
+    },
+    {
+     "name": "Resource",
+     "texts": [
+      [
+       "utf-16",
+       "path"
+      ]
+     ]
+    },
+    {
+     "name": "EnumU32",
+     "size": 4,
+     "fields": [
+      [
+       0,
+       "u32",
+       "value"
+      ]
+     ]
+    },
+    {
+     "name": "UserData",
+     "texts": [
+      [
+       "utf-16",
+       "path"
+      ],
+      [
+       "utf-8",
+       "typeName"
+      ]
+     ]
+    },
+    {
+     "name": "OBB",
+     "element": 9,
+     "size": 36,
+     "fields": [
+      [
+       0,
+       "f32x3",
+       "position"
+      ],
+      [
+       12,
+       "f32x3",
+       "rotation"
+      ],
+      [
+       24,
+       "f32x3",
+       "extent"
+      ]
+     ]
+    },
+    {
+     "name": "Object",
+     "members": true,
+     "texts": [
+      [
+       "utf-8",
+       "typeName"
+      ]
+     ]
+    },
+    {
+     "name": "Array",
+     "members": true,
+     "texts": [
+      [
+       "utf-8",
+       "typeName"
+      ]
+     ]
+    }
+   ]
+  }
+ }
+}

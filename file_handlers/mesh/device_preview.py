@@ -386,8 +386,8 @@ class DevicePreview(QObject):
         if self._thread is None:
             self._drawer = self._make_drawer()
             self._drawer.place(self._placed())
-            thread = RenderThread(self._drawer, lambda request, result: self._finished.emit(thread, request, result),
-                                  lambda image: self._read_back.emit(thread, preview_image(image)))
+            thread = RenderThread(self._drawer, self._finished.emit,
+                                  lambda sender, image: self._read_back.emit(sender, preview_image(image)))
             self._thread = thread
             thread.start()
         self._thread.ask(self._request())

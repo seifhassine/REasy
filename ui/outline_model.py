@@ -2,15 +2,21 @@
 
 from __future__ import annotations
 
+from weakref import ref
+
 from PySide6.QtCore import QAbstractItemModel, QModelIndex, QObject, Qt
 
 
 class OutlineRow:
-    __slots__ = ("item", "parent", "row", "children")
+    __slots__ = ("item", "_parent", "row", "children", "__weakref__")
 
     def __init__(self, item, parent: OutlineRow | None, row: int):
-        self.item, self.parent, self.row = item, parent, row
+        self.item, self._parent, self.row = item, None if parent is None else ref(parent), row
         self.children: list[OutlineRow] | None = None
+
+    @property
+    def parent(self) -> OutlineRow | None:
+        return None if self._parent is None else self._parent()
 
 
 class OutlineModel(QAbstractItemModel):

@@ -70,14 +70,17 @@ class SystemPrograms:
         self._documents: dict[str, object] = {}
         self._programs: dict[tuple[int, SystemProgram], tuple[bytes, object]] = {}
 
-    def program(self, target: int, system: SystemProgram):
-        if system.file not in self._documents:
-            data = self.load_file(system.file)
+    def document(self, file: str):
+        if file not in self._documents:
+            data = self.load_file(file)
             if data is None:
                 raise MaterialPreviewError(QT_TRANSLATE_NOOP(
-                    "MaterialPreview", "The game's shader file {path} was not found."), {"path": system.file})
-            self._documents[system.file] = self.pass_file(system.file, data)
-        found = self._documents[system.file].targets[target]
+                    "MaterialPreview", "The game's shader file {path} was not found."), {"path": file})
+            self._documents[file] = self.pass_file(file, data)
+        return self._documents[file]
+
+    def program(self, target: int, system: SystemProgram):
+        found = self.document(system.file).targets[target]
         names = program_names(found)
         return found.programs[names.index(system.name)] if system.name in names else None
 
@@ -207,6 +210,12 @@ class ChainPasses:
             if step.material is not None and level.blend is not None and not level.system and deformed.skinning is None:
                 deformed.skinning = len(deformed.steps)
             deformed.steps.append(self._dispatch(deformed, step) if step.material is None else skin(step, held))
+
+    def made(self, owner: int, deformation: Deformation,
+             skin: Callable[[ChainStep, Mapping[str, int]], int]) -> list[int]:
+        deformed = replace(self._objects[owner], deformation=deformation, steps=[], blends=[], skinning=None)
+        self._made(deformed, skin)
+        return deformed.steps
 
     def system(self, owner: int, step: ChainStep, held: Mapping[str, int], texture: Callable[[object], tuple | None],
                sampler: Callable[[str], tuple]) -> int:

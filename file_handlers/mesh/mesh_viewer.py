@@ -27,6 +27,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
+lazy from file_handlers.mmtr.game_light import game_light_for
 from file_handlers.mmtr.light_passes import light_pass_catalog_for
 from file_handlers.mmtr.overlay_scene import ALL_EDGES, VISIBLE_EDGES, SceneShown
 from file_handlers.mmtr.profiles import mmtr_profile_for_game
@@ -220,6 +221,9 @@ class MeshViewer(QWidget):
         if self.viewport is not None:
             self.shader_preview.shading_shown.connect(self.viewport.set_shading_controls)
             self.viewport.set_shading_controls(self.shader_preview.shading())
+            self.viewport.game_light_changed.connect(self.lit_preview.set_game_light)
+            if (profile := self._lit_profile()) is not None:
+                self.viewport.set_game_light_defaults(game_light_for(profile))
             self.viewport.camera_changed.connect(self._refuse_game_lighting)
             self.viewport.geometry_changed.connect(self._refuse_game_lighting)
             self._refuse_game_lighting()
@@ -508,9 +512,12 @@ class MeshViewer(QWidget):
         self.handler.mesh.deviations.clear()
         self._show_deviations()
 
-    def _game_lighting(self) -> bool:
+    def _lit_profile(self):
         material = MeshMaterialResolver.material_profile(self.handler)
-        profile = None if material is None else mmtr_profile_for_game(material.game)
+        return None if material is None else mmtr_profile_for_game(material.game)
+
+    def _game_lighting(self) -> bool:
+        profile = self._lit_profile()
         return profile is not None and light_pass_catalog_for(profile) is not None
 
     def _refuse_game_lighting(self, *_told) -> None:

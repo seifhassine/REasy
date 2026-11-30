@@ -170,7 +170,7 @@ class MeshSceneRenderTargets:
                     "MaterialPreview", "The program {name} reads {buffer}, which no capture shows the renderer giving "
                                        "a render target modifier."), {"name": name, "buffer": resource.name})
             return engine_buffer(contract, resource, self.camera, placement, self.frame, self.captured,
-                                 clock=self.clock)
+                                 clock=self.clock, exposure=self.exposure)
         shaders = {role: (contracts[role], bytes(program.shader(role).payload)) for role in roles}
         tables, heap, missing = shader_bindings(
             document, shaders, target.material, self.load_file, buffer, self._sampler,

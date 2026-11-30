@@ -367,7 +367,8 @@ class MeshSceneWrinkles:
         item = self.objects[owner]
         placement = item.placement
         posed = Placement(placement.world, proxy_bones(item.wrinkle, placement.world, placement.bones))
-        return engine_buffer(contract, resource, self.camera, posed, self.frame, self.captured, clock=self.clock)
+        return engine_buffer(contract, resource, self.camera, posed, self.frame, self.captured, clock=self.clock,
+                             exposure=self.exposure)
 
 
 __all__ = [

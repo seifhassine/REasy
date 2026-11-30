@@ -1963,6 +1963,12 @@
     }
    ],
    "constants": {
+    "CheckerBoardInfo": {
+     "cbr": [
+      1065353216,
+      1065353216
+     ]
+    },
     "EnvironmentInfo": {
      "breakingPBRIBLIntensity": [
       1065353216

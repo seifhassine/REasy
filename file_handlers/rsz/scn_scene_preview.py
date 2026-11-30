@@ -102,6 +102,7 @@ class _RenderableQueueItem:
 class ScnLoadedMesh:
     renderable: ScnRenderableMesh
     handler: MeshHandler
+    drawn: SceneDrawMesh
 
     @property
     def key(self) -> str:
@@ -422,6 +423,8 @@ class ScnScenePreviewWidget(QWidget, ScnSceneTimePreview):
         self.idle_scene = None
         self._clear_runtime_state()
         self.preview.cleanup()
+        self.preview.time_step = self.preview.time_running = self.preview.stepped_time = None
+        self.preview.component_sources.clear()
         self._sources_getter = self._graphs_changed_callback = None
         self.handler = None
         self.loader = ScnSceneLoader()
@@ -546,7 +549,7 @@ class ScnScenePreviewWidget(QWidget, ScnSceneTimePreview):
                 continue
             handler, bind_mesh = cached
             if handler is not None and bind_mesh is not None:
-                result.append(ScnLoadedMesh(renderable, handler))
+                result.append(ScnLoadedMesh(renderable, handler, draw_mesh))
         return tuple(result)
 
     def _sync_preview_materials(self) -> None:
@@ -946,10 +949,13 @@ class ScnScenePreviewWidget(QWidget, ScnSceneTimePreview):
         self._show_device_frames()
 
     def _shown_meshes(self) -> list[SceneDrawMesh]:
-        idle = not self._draw_meshes and self.idle_scene is not None
+        self.idle_lighting()
+        return self.idle_scene() if not self._draw_meshes and self.idle_scene is not None else self._draw_meshes
+
+    def idle_lighting(self) -> None:
         if self.idle_scene is not None:
+            idle = not self._draw_meshes and not self.preview.device_components("effects")
             self.preview.refuse_game_lighting(self.tr("Game lighting needs a loaded mesh.") if idle else "")
-        return self.idle_scene() if idle else self._draw_meshes
 
     def _pose_started_meshes(self) -> None:
         drawn = {mesh.key for mesh in self._draw_meshes}

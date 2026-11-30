@@ -4,6 +4,7 @@ import time
 from collections.abc import Callable, Iterable
 from contextlib import suppress
 from dataclasses import dataclass, fields, is_dataclass, replace
+from functools import partial
 
 import numpy as np
 from PySide6.QtCore import QElapsedTimer, QEvent, QSize, QTimer, Qt, Signal
@@ -26,6 +27,7 @@ from PySide6.QtWidgets import (
 lazy from file_handlers.mesh.lit_preview import LitOverlays, engine_camera, free_camera
 lazy from file_handlers.mesh.scene_pick import ScenePicker
 lazy from file_handlers.mmtr.engine_buffers import Camera
+lazy from file_handlers.mmtr.game_light import GameLight
 lazy from file_handlers.mmtr.overlay import GRID, project_points
 lazy from file_handlers.mmtr.overlay_scene import ALL_EDGES, NO_EDGES, VISIBLE_EDGES, SceneShown
 lazy from file_handlers.mmtr.textures_view import ProbeLight, VertexLight, ViewLight, ViewProbes
@@ -103,6 +105,10 @@ class ScenePreviewWidget(OrbitCameraMixin, QWidget):
     device_image_wanted = Signal()
     fps_limit_changed = Signal(int)
     strands_stepped = Signal(object)
+    game_light_changed = Signal(object)
+    sun_spin = exposure_spin = sky_spin = None
+    game_light: GameLight | None = None
+    _game_light_defaults: GameLight | None = None
 
     SETTINGS_DEFAULTS = {
         "mesh_viewer_fps_limit": 60,
@@ -204,6 +210,7 @@ class ScenePreviewWidget(OrbitCameraMixin, QWidget):
         self._time_textures: dict[str, dict[str, str]] = {}
         self._time_decals: dict[str, dict[str, tuple[float, ...]]] = {}
         self._time_buffers: dict[str, dict[int, float]] = {}
+        self._time_effects: dict[str, int] = {}
         self._strands_gravity: Callable | None = None
         self._hidden_keys: set[str] = set()
         self._hidden_parts: dict[str, frozenset[int]] = {}
@@ -508,6 +515,51 @@ class ScenePreviewWidget(OrbitCameraMixin, QWidget):
             self.texture_light,
         )
         self._shown_under("textures", self._add_control_row(layout, self.tr("Light"), self.scene_light_combo))
+        self._add_game_light_control(layout)
+
+    def _add_game_light_control(self, layout: QVBoxLayout):
+        self.sun_spin = self._float_spin(0.0, 1000.0, 0.5, 0.0, partial(self._set_game_light, "sun"))
+        self.sun_spin.setToolTip(self.tr(
+            "Game lighting: the sun's intensity in the game's units (its directional light's DL_Color), lighting from "
+            "the camera. Starts at the game's own where REasy holds it for the build."))
+        self.exposure_spin = self._float_spin(0.01, 100.0, 0.05, 1.0, partial(self._set_game_light, "exposure"))
+        self.exposure_spin.setDecimals(3)
+        self.exposure_spin.setToolTip(self.tr(
+            "Game lighting: the exposure the game's tonemap applies (Tonemap's exposureAdjustment; REasy runs no "
+            "automatic exposure). Starts at the game's own where REasy holds it for the build; Scene: the build's "
+            "camera scene sets it."))
+        self.sky_spin = self._float_spin(0.0, 10.0, 0.05, 0.0, partial(self._set_game_light, "sky"))
+        self.sky_spin.setToolTip(self.tr(
+            "Game lighting: how strongly the sky lights effects (the game's outdoor light probes, their "
+            "OutdoorDiffuseBoost); 0 turns it off. None: REasy holds no sky for the build."))
+        self._shown_under("game", self._add_control_row(layout, self.tr("Sun"), self.sun_spin, self.tr("Exp"),
+                                                        self.exposure_spin, self.tr("Sky"), self.sky_spin))
+        self._show_game_light()
+
+    def _show_game_light(self) -> None:
+        light = self.game_light
+        for spin, part, unset in ((self.sun_spin, "sun", ""), (self.exposure_spin, "exposure", self.tr("Scene")),
+                                  (self.sky_spin, "sky", self.tr("None"))):
+            value = None if light is None else getattr(light, part)
+            spin.blockSignals(True)
+            spin.setSpecialValueText("" if value is not None else unset)
+            spin.setValue(spin.minimum() if value is None else value)
+            spin.setEnabled(value is not None)
+            spin.blockSignals(False)
+
+    def set_game_light_defaults(self, defaults: GameLight) -> None:
+        if defaults == self._game_light_defaults:
+            return
+        self._game_light_defaults = self.game_light = defaults
+        if self.sun_spin is not None:
+            self._show_game_light()
+        self.game_light_changed.emit(defaults)
+        self.update()
+
+    def _set_game_light(self, part: str, value: float) -> None:
+        self.game_light = replace(self.game_light, **{part: float(value)})
+        self.game_light_changed.emit(self.game_light)
+        self.update()
 
     def _build_rcol_controls(self, layout: QVBoxLayout):
         self._add_scene_mode_control(layout)
@@ -684,6 +736,7 @@ class ScenePreviewWidget(OrbitCameraMixin, QWidget):
         self._shown_under("textures", self._add_control_row(
             layout, self.tr("Light"), self.light_combo, self.tr("Amb"), self.amb_spin, self.tr("Diff"),
             self.diff_spin))
+        self._add_game_light_control(layout)
         mesh = getattr(self, "mesh", None)
         if getattr(mesh, "streaming_buffer_count", 0):
             stream_status = (
@@ -1094,6 +1147,15 @@ class ScenePreviewWidget(OrbitCameraMixin, QWidget):
 
     def device_buffers(self) -> dict[str, dict[int, float]]:
         return self._time_buffers
+
+    def set_time_effects(self, values: dict[str, int]) -> None:
+        if values != self._time_effects:
+            self._time_effects = dict(values)
+            self._device_moved(())
+            self.update()
+
+    def device_effects(self) -> dict[str, int]:
+        return self._time_effects
 
     def set_strands_gravity(self, gravity: Callable | None) -> None:
         if gravity != self._strands_gravity:
@@ -1847,7 +1909,7 @@ class ScenePreviewWidget(OrbitCameraMixin, QWidget):
         view = SceneView.through(self._device_camera(self._device_window.pixels()), light, background,
                                  self._device_content, self._device_motion, frozenset(hidden), hidden_parts,
                                  game=game, strands_only=game and self.strands_only,
-                                 antialiased=game and self.antialiasing)
+                                 antialiased=game and self.antialiasing, game_light=self.game_light)
         return view, self._device_overlays(geometries, meshes, background, view)
 
     def _device_probes(self) -> ViewProbes | None:

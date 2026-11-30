@@ -20,8 +20,8 @@ from file_handlers.sdf.sdf_file import (
 )
 
 lazy from .engine_buffers import (
-    CAMERA_BUFFERS, PLACEMENT_BUFFERS, Camera, EngineConstant, InstanceInput, Placement, TransitionBuffer,
-    TransitionInput, engine_buffer, scene_values,
+    CAMERA_BUFFERS, FRAME_BUFFERS, PLACEMENT_BUFFERS, Camera, EngineConstant, InstanceInput, Placement,
+    TransitionBuffer, TransitionInput, engine_buffer, scene_values,
 )
 lazy from .draw_order import SORTED_ORDERS, draw_order_for
 lazy from .draw_rules import MESH_DECAL_RECEIVE, drawing_rules, program_flags
@@ -490,8 +490,8 @@ def _program_draw(part: MeshPart, program, geometry: dict, targets: int, stencil
                   heap_start: int, engine_heap: Callable | None = None,
                   shared: SharedMaterials | None = None, streamed: Callable[[str], bool] | None = None,
                   resident_file: Callable | None = None,
-                  made_texture: Callable[[str], tuple] | None = None,
-                  own: Collection[str] = frozenset()) -> tuple[dict, tuple[str, ...], list[tuple]]:
+                  made_texture: Callable[[str], tuple] | None = None, own: Collection[str] = frozenset(),
+                  uavs: Mapping[str, int] = frozendict()) -> tuple[dict, tuple[str, ...], list[tuple]]:
     """Targets, depth and MDF textures are left for the caller to bind."""
     document = part.document
     shaders = {stage: (contract, bytes(program.shader(stage).payload))
@@ -500,7 +500,7 @@ def _program_draw(part: MeshPart, program, geometry: dict, targets: int, stencil
                                            engine_texture=texture, read_textures=read_textures,
                                            read_buffers=read_buffers, heap_start=heap_start,
                                            engine_heap=engine_heap, shared=shared, streamed=streamed,
-                                           resident_file=resident_file, made_texture=made_texture)
+                                           resident_file=resident_file, made_texture=made_texture, uavs=uavs)
     engine = _engine_bound(document, tables, (contract for contract, _shader in shaders.values()), own)
     return {"vertex_shader": shaders["vertex"][1], "pixel_shader": shaders.get("pixel", (None, b""))[1],
             **{f"{stage}_shader": shaders[stage][1] for stage in ("hull", "domain") if stage in shaders},
@@ -571,17 +571,14 @@ class MeshScene(MeshSceneGBufferOrder, MeshSceneShells, MeshSceneWater, MeshScen
     raises the parts refused while the frame's draws were made."""
 
     def __init__(self, objects: Sequence[MeshObject], load_file: Callable[[str], bytes | None], camera: Camera, *,
-                 shader_target: int, hardware: bool = False, phases: Collection[PhaseKey] = (),
-                 pass_file: Callable[[str, bytes], object] | None = None,
+                 profile, shader_target: int, hardware: bool = False, phases: Collection[PhaseKey] = (),
+                 pass_file: Callable[[str, bytes], object] | None = None, covered: bool = False,
                  captured: Mapping[str, Mapping[str, Sequence[int]]] = frozendict(),
                  forget_file: Callable[[str], None] | None = None, clock: FrameClock | None = None,
                  prefetch: Callable[[Iterable[str]], None] | None = None):
-        parts = [part for item in objects for part in (*item.parts, *item.skins)]
-        if not parts:
-            raise MaterialPreviewError(QT_TRANSLATE_NOOP("MaterialPreview", "The mesh has no submesh to draw."))
         if any(bool(masters) == (name in PHASES) for name, masters in phases):
             raise ValueError(f"the phases {sorted(phases)} tell one of {PHASES} by its masters, or another by none")
-        self.profile = parts[0].document.profile
+        self.profile = profile
         self.catalog, self.samplers = surface_output_catalog_for(self.profile), sampler_catalog_for(self.profile)
         if self.catalog is None or self.samplers is None:
             raise MaterialPreviewError(QT_TRANSLATE_NOOP(
@@ -593,7 +590,8 @@ class MeshScene(MeshSceneGBufferOrder, MeshSceneShells, MeshSceneWater, MeshScen
         self.load_file, self.camera, self.objects = load_file, camera, []
         constants = frame_constants_for(self.profile)
         self.frame = {} if constants is None else constants.fields()
-        self.captured, self.clock = captured, clock
+        self.captured, self.clock, self._covered = captured, clock, covered
+        self.exposure = 1.0
         self.clocked = False
         self._running: dict[int, bool] = {}
         self._forward_order = draw_order_for(self.profile)
@@ -685,6 +683,8 @@ class MeshScene(MeshSceneGBufferOrder, MeshSceneShells, MeshSceneWater, MeshScen
         self._shells: dict[int, tuple[int, list[int]]] = {}
         self._shells_drawn: dict[int, tuple[int, ...]] = {}
         self._user_steps: list[int] = []
+        self.uavs: dict[str, int] = {}
+        self.first: list[int] = []
         self._shallow_held: dict[str, tuple[int, int, int, int, int]] = {}
         self._stale: set[int] = set()
         self._ran: list[int] = []
@@ -998,7 +998,7 @@ class MeshScene(MeshSceneGBufferOrder, MeshSceneShells, MeshSceneWater, MeshScen
             self._hidden_parts, self._left_out, self._owner_table = hidden, None, None
 
     def follows(self, name: str) -> bool:
-        return name in CAMERA_BUFFERS or follows_clock(self.clock, name)
+        return name in CAMERA_BUFFERS or name in FRAME_BUFFERS or follows_clock(self.clock, name)
 
     def _read_clock(self, program) -> None:
         if self.clock is None or self.clocked:
@@ -1015,7 +1015,7 @@ class MeshScene(MeshSceneGBufferOrder, MeshSceneShells, MeshSceneWater, MeshScen
             layout = contract.structured_buffer(name)
             return self._placed_buffer(owner, (name, layout.byte_size, layout.variables, None, None), make,
                                        layout.byte_size)
-        if constant and follows_clock(self.clock, name):
+        if constant and (follows_clock(self.clock, name) or name in FRAME_BUFFERS):
             layout = contract.buffer(name)
             return self.device.following(("clock", name, layout.byte_size, layout.variables), partial(make, owner))
         if constant and name not in PLACEMENT_BUFFERS and name not in CAMERA_BUFFERS:
@@ -1078,7 +1078,7 @@ class MeshScene(MeshSceneGBufferOrder, MeshSceneShells, MeshSceneWater, MeshScen
                 and resource.register_class == "b":
             return emitter_constants(contract.buffer(resource.name), self._effects)
         return own if own is not None else engine_buffer(contract, resource, self.camera, item.placement, self.frame,
-                                                         self.captured, decals, self.clock)
+                                                         self.captured, decals, self.clock, self.exposure)
 
     def _placed_by(self, owner: int, name: str) -> bool:
         own = self.objects[owner].engine.get(name)
@@ -1524,7 +1524,7 @@ class MeshScene(MeshSceneGBufferOrder, MeshSceneShells, MeshSceneWater, MeshScen
                 heap_start=self._heap_start,
                 engine_heap=partial(self._geometry_heap, owners=list(dict.fromkeys(item.owner for item in groups))),
                 shared=self._shared(dict.fromkeys(item.record for item in groups)), streamed=self._streamed,
-                resident_file=self._resident, made_texture=self.made_texture)
+                resident_file=self._resident, made_texture=self.made_texture, uavs=self.uavs)
         self._took(job["heap"], missing)
         self._read_clock(program)
         job, _placed = self._kept(job, self._not_held(engine), buffer, group.owner, answered, constant_buffer)
@@ -1783,14 +1783,18 @@ class MeshScene(MeshSceneGBufferOrder, MeshSceneShells, MeshSceneWater, MeshScen
                 content.release()
 
     def close(self) -> None:
-        """The chains hold the scene's callbacks, so the scene waits for the cyclic GC: its device and the bytes of
-        the textures it read go now."""
+        """Its device, the bytes of the textures it read and the callbacks it holds go now: closed with its passes,
+        the scene frees by refcount."""
         self.read_textures.stop()
         self.device.close()
         for (content, *_shape), found in self.read_textures.contents.items():
             content.release()
             if found is not None:
                 found[-1].release()
+        self.read_textures = self.read_buffers = self._system = self._water_read = None
+        self.load_file = self._forget_file = self._prefetch = None
+        self._reads.clear()
+        self._jobs.clear()
 
     def _sampler(self, name: str) -> tuple:
         state = self.samplers.states.get(name)
@@ -1895,7 +1899,7 @@ class MeshScene(MeshSceneGBufferOrder, MeshSceneShells, MeshSceneWater, MeshScen
                 item.part, program, self._geometry[id(item.part), id(program)], targets, drawn.stencil_reference,
                 self.load_file, buffer, self._sampler, texture, self.read_textures, read_buffers=self.read_buffers,
                 heap_start=self._heap_start, streamed=self._streamed, resident_file=self._resident,
-                made_texture=self.made_texture,
+                made_texture=self.made_texture, uavs=self.uavs,
                 own=frozenset(name for name, own in drawn.engine.items() if isinstance(own, TransitionBuffer)))
         self._took(job["heap"], missing, item.part)
         self._read_clock(program)
@@ -1931,8 +1935,8 @@ class MeshScene(MeshSceneGBufferOrder, MeshSceneShells, MeshSceneWater, MeshScen
         return job, kept
 
     def _step(self, job: dict, targets: Sequence[tuple[int, int]], depth: int | None,
-              depth_format: int | None = None) -> int:
-        width, height = self.size
+              depth_format: int | None = None, size: tuple[int, int] | None = None) -> int:
+        width, height = size or self.size
         try:
             return self.device.scene.draw(job | {
                 "size": (width, height), "viewport": (0.0, 0.0, float(width), float(height), 0.0, 1.0),
@@ -1991,7 +1995,7 @@ class MeshScene(MeshSceneGBufferOrder, MeshSceneShells, MeshSceneWater, MeshScen
         steps.append(self._step(job, targets, own_depth if own_depth is not None else self.depth if bound else None))
         state = program.depth_stencil_state
         coverage = _COVERAGE.get(state.depth_function_id if bound and state.depth_enable else COMPARE_ALWAYS)
-        if (coverage is not None and item.prepass is None
+        if (self._covered and coverage is not None and item.prepass is None
                 and not (bound and state.depth_enable and state.depth_write_mask_id)):
             start, function, comparison = coverage
             texture = self._covering(start, function, comparison)
@@ -2006,7 +2010,7 @@ class MeshScene(MeshSceneGBufferOrder, MeshSceneShells, MeshSceneWater, MeshScen
         self._water_copied = False
         self._stream()
         self.device.refresh()
-        self.device.pending += self._user_steps
+        self.device.pending += self.first + self._user_steps
         self.device.pending += [start for _texture, start, _comparison, _source in self._coverage.values()]
         if self._unplaced:
             # Only the draws of owners a frame draws (``_seen_steps``) read their placed buffers.
@@ -2246,18 +2250,33 @@ class MeshScene(MeshSceneGBufferOrder, MeshSceneShells, MeshSceneWater, MeshScen
                     for row, given, spare in zip(bound, onto, self.scratch(row.format for row in bound))]
         return onto
 
-    def drawn_steps(self, program, job: dict, targets: Sequence[tuple[int, int]]) -> list[int]:
-        return self._made_steps_of(_Draw(-1, None, "", program, None), program, job, targets, True)
+    def drawn_steps(self, program, job: dict, targets: Sequence[tuple[int, int]],
+                    depth: int | None = None) -> list[int]:
+        return self._made_steps_of(_Draw(-1, None, "", program, None), program, job, targets, True, depth)
 
-    def gbuffer(self, apart: bool = False) -> list[int]:
+    def target_steps(self, job: dict, targets: Sequence[tuple[int, int]], size: tuple[int, int]) -> list[int]:
+        return [self._step(job, targets, None, size=size)]
+
+    def gbuffer_targets(self) -> list[tuple[int, int]]:
+        return self._gbuffer_onto(False, False)
+
+    def gbuffer(self, apart: bool = False, vfx: Sequence[int] = ()) -> list[int]:
         if self._order is not None:
+            if vfx:
+                raise MaterialPreviewError(QT_TRANSLATE_NOOP(
+                    "MaterialPreview", "REasy's G-buffer order of this game build does not place effect depth "
+                                       "pre-passes."))
             listing = self._ordered.get(apart)
             if listing is None or listing.listed != len(self._draws):
                 listing = self._listed_ordered(apart)
             return listing.frame(self._prepass_first())
         listing = self._gbuffer.get(apart)
-        if listing is not None and listing.listed == len(self._draws):
-            return listing.steps
+        if listing is None or listing.listed != len(self._draws):
+            listing = self._listed_gbuffer(apart, listing)
+        at = len(listing.slots[0][0]) + len(listing.slots[1][0])
+        return [*listing.steps[:at], *vfx, *listing.steps[at:]] if vfx else listing.steps
+
+    def _listed_gbuffer(self, apart: bool, listing: _Listing | None) -> _Listing:
         scene = self.device.scene
         unblended = _bound_targets(self.catalog, False)
         textures = {row.target: (row.format, self.targets[row.target]) for row in unblended}
@@ -2298,7 +2317,7 @@ class MeshScene(MeshSceneGBufferOrder, MeshSceneShells, MeshSceneWater, MeshScen
                         made += self._steps(item, item.program, partial(
                             self._job, item, item.program, len(onto), self._engine_texture(GBUFFER_PURPOSE)), onto)
         self._gbuffer[apart] = listing = listing.extended(slots, (), len(self._draws))
-        return listing.steps
+        return listing
 
     def draw_phase(self, phase: PhaseKey, targets: Sequence[tuple[int, int | None]], depth: str,
                    texture: Callable[[str, object, int], tuple | None],
@@ -2487,9 +2506,11 @@ def _not_drawn(exc: RuntimeError) -> MaterialPreviewError:
 def render_gbuffer(parts: Sequence[MeshPart], load_file: Callable[[str], bytes | None], camera: Camera,
                    placement: Placement, *, skinned: bool, shader_target: int, stencil_reference: int = 0,
                    hardware: bool = False) -> GBufferImage:
+    if not parts:
+        raise MaterialPreviewError(QT_TRANSLATE_NOOP("MaterialPreview", "The mesh has no submesh to draw."))
     try:
         scene = MeshScene([MeshObject(parts, placement, skinned, stencil_reference)], load_file, camera,
-                          shader_target=shader_target, hardware=hardware)
+                          profile=parts[0].document.profile, shader_target=shader_target, hardware=hardware)
         scene.begin()
         scene.device.pending += scene.gbuffer(apart=True)
         formats = scene.target_formats

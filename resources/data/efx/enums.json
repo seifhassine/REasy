@@ -1,0 +1,2422 @@
+{
+ "format": 1,
+ "enums": {
+  "reasy.CustomCSParameterType": {
+   "1769669": {
+    "versions": [
+     1769669,
+     1769672,
+     2228526,
+     2621998,
+     2818689,
+     3474371,
+     3539837,
+     5571972,
+     5834247,
+     5899767,
+     5965300,
+     5965310
+    ],
+    "members": [
+     {
+      "name": "Float",
+      "value": 0
+     },
+     {
+      "name": "Float2",
+      "value": 1
+     },
+     {
+      "name": "Float3",
+      "value": 2
+     },
+     {
+      "name": "Float4",
+      "value": 3
+     },
+     {
+      "name": "Int",
+      "value": 4
+     },
+     {
+      "name": "Int2",
+      "value": 5
+     },
+     {
+      "name": "Int3",
+      "value": 6
+     },
+     {
+      "name": "Int4",
+      "value": 7
+     }
+    ]
+   }
+  },
+  "reasy.MieLifeDecay": {
+   "1769669": {
+    "versions": [
+     1769669,
+     1769672,
+     2228526,
+     2621998,
+     2818689,
+     3474371,
+     3539837,
+     5571972,
+     5834247,
+     5899767,
+     5965300,
+     5965310
+    ],
+    "members": [
+     {
+      "name": "ShadowByAlpha",
+      "value": 0
+     },
+     {
+      "name": "None",
+      "value": 1
+     }
+    ]
+   }
+  },
+  "reasy.TextureBlendOp": {
+   "1769669": {
+    "versions": [
+     1769669,
+     1769672,
+     2228526,
+     2621998,
+     2818689,
+     3474371,
+     3539837,
+     5571972,
+     5834247,
+     5899767,
+     5965300,
+     5965310
+    ],
+    "members": [
+     {
+      "name": "Add",
+      "value": 0
+     },
+     {
+      "name": "Subtract",
+      "value": 1
+     },
+     {
+      "name": "Multiply",
+      "value": 2
+     }
+    ]
+   }
+  },
+  "reasy.TextureWrap": {
+   "1769669": {
+    "versions": [
+     1769669,
+     1769672,
+     2228526,
+     2621998,
+     2818689,
+     3474371,
+     3539837,
+     5571972,
+     5834247,
+     5899767,
+     5965300,
+     5965310
+    ],
+    "members": [
+     {
+      "name": "Mirror",
+      "value": 0
+     },
+     {
+      "name": "Repeat",
+      "value": 1
+     },
+     {
+      "name": "Clamp",
+      "value": 2
+     }
+    ]
+   }
+  },
+  "via.effect.MaterialParameterExpression.ParameterType": {
+   "1769669": {
+    "versions": [
+     1769669,
+     1769672,
+     2228526,
+     2621998,
+     2818689,
+     3474371,
+     3539837,
+     5571972,
+     5834247,
+     5899767,
+     5965300,
+     5965310
+    ],
+    "members": [
+     {
+      "name": "Float",
+      "value": 0
+     },
+     {
+      "name": "Color",
+      "value": 1
+     }
+    ]
+   }
+  },
+  "via.effect.PlaceType": {
+   "1769669": {
+    "versions": [
+     1769669,
+     1769672,
+     2228526,
+     2621998,
+     2818689,
+     3474371,
+     3539837,
+     5571972,
+     5834247,
+     5899767,
+     5965300,
+     5965310
+    ],
+    "members": [
+     {
+      "name": "NONE",
+      "value": 0
+     },
+     {
+      "name": "HP",
+      "value": 1
+     },
+     {
+      "name": "HPP",
+      "value": 2
+     }
+    ]
+   }
+  },
+  "via.effect.detail.BlendType": {
+   "1769669": {
+    "versions": [
+     1769669,
+     1769672,
+     2228526
+    ],
+    "members": [
+     {
+      "name": "AlphaBlend",
+      "value": 0
+     },
+     {
+      "name": "Physical",
+      "value": 1
+     },
+     {
+      "name": "AddContrast",
+      "value": 2
+     },
+     {
+      "name": "EdgeBlend",
+      "value": 3
+     },
+     {
+      "name": "Multiply",
+      "value": 4
+     }
+    ]
+   }
+  },
+  "via.effect.detail.MaterialType": {
+   "1769669": {
+    "versions": [
+     1769669,
+     1769672,
+     2228526,
+     2621998
+    ],
+    "members": [
+     {
+      "name": "Default",
+      "value": 0
+     },
+     {
+      "name": "VertexAnimation",
+      "value": 1
+     }
+    ]
+   }
+  },
+  "via.effect.detail.VanishEvent": {
+   "1769669": {
+    "versions": [
+     1769669,
+     1769672,
+     2228526,
+     2621998,
+     2818689,
+     3474371,
+     3539837,
+     5571972,
+     5834247,
+     5899767,
+     5965300,
+     5965310
+    ],
+    "members": [
+     {
+      "name": "SelfTimer",
+      "value": 0
+     },
+     {
+      "name": "KeepHold",
+      "value": 1
+     },
+     {
+      "name": "FinishKeep",
+      "value": 2
+     }
+    ]
+   }
+  },
+  "via.effect.graph.DepthOperator.Operator": {
+   "1769669": {
+    "versions": [
+     1769669,
+     1769672,
+     2228526,
+     2621998,
+     2818689
+    ],
+    "members": [
+     {
+      "name": "EmitOnSurface",
+      "value": 0
+     },
+     {
+      "name": "BounceOnSurface",
+      "value": 1
+     }
+    ]
+   },
+   "3474371": {
+    "versions": [
+     3474371,
+     3539837,
+     5571972,
+     5834247,
+     5899767,
+     5965300,
+     5965310
+    ],
+    "members": [
+     {
+      "name": "EmitOnSurface",
+      "value": 0
+     },
+     {
+      "name": "BounceOnSurface",
+      "value": 1
+     },
+     {
+      "name": "StickToSurface",
+      "value": 2
+     },
+     {
+      "name": "StickToSurfaceHighQuality",
+      "value": 3
+     },
+     {
+      "name": "EmitOnSurfaceHighQuality",
+      "value": 4
+     }
+    ]
+   }
+  },
+  "via.effect.graph.Lightning3D.DivideType": {
+   "1769669": {
+    "versions": [
+     1769669,
+     1769672,
+     2228526,
+     2621998,
+     2818689,
+     3474371,
+     3539837,
+     5571972,
+     5834247,
+     5899767,
+     5965300,
+     5965310
+    ],
+    "members": [
+     {
+      "name": "Standard",
+      "value": 0
+     },
+     {
+      "name": "Fractal",
+      "value": 1
+     }
+    ]
+   }
+  },
+  "via.effect.graph.Lightning3D.ShapeType": {
+   "1769669": {
+    "versions": [
+     1769669,
+     1769672,
+     2228526,
+     2621998,
+     2818689,
+     3474371,
+     3539837,
+     5571972,
+     5834247,
+     5899767,
+     5965300,
+     5965310
+    ],
+    "members": [
+     {
+      "name": "Line",
+      "value": 0
+     },
+     {
+      "name": "Ring",
+      "value": 1
+     }
+    ]
+   }
+  },
+  "via.effect.graph.Lightning3D.VisualType": {
+   "1769669": {
+    "versions": [
+     1769669,
+     1769672,
+     2228526,
+     2621998,
+     2818689,
+     3474371,
+     3539837,
+     5571972,
+     5834247,
+     5899767,
+     5965300,
+     5965310
+    ],
+    "members": [
+     {
+      "name": "Fixed",
+      "value": 0
+     },
+     {
+      "name": "LifeLinkage",
+      "value": 1
+     },
+     {
+      "name": "LifeLinkageFixAlpha",
+      "value": 2
+     }
+    ]
+   }
+  },
+  "via.effect.graph.NodeBillboard.BlendType": {
+   "1769669": {
+    "versions": [
+     1769669,
+     1769672,
+     2228526,
+     2621998,
+     2818689,
+     3474371,
+     3539837,
+     5571972,
+     5834247,
+     5899767,
+     5965300,
+     5965310
+    ],
+    "members": [
+     {
+      "name": "AlphaBlend",
+      "value": 0
+     },
+     {
+      "name": "Physical",
+      "value": 1
+     },
+     {
+      "name": "AddContrast",
+      "value": 2
+     },
+     {
+      "name": "EdgeBlend",
+      "value": 3
+     },
+     {
+      "name": "Multiply",
+      "value": 4
+     }
+    ]
+   }
+  },
+  "via.effect.graph.ParentOptions.ParentConstraint": {
+   "1769669": {
+    "versions": [
+     1769669,
+     1769672,
+     2228526,
+     2621998,
+     2818689,
+     3474371,
+     3539837,
+     5571972,
+     5834247,
+     5899767,
+     5965300,
+     5965310
+    ],
+    "members": [
+     {
+      "name": "None",
+      "value": 0
+     },
+     {
+      "name": "Follow",
+      "value": 1
+     },
+     {
+      "name": "Initialization",
+      "value": 2
+     },
+     {
+      "name": "ForceWord",
+      "value": -1
+     }
+    ]
+   }
+  },
+  "via.effect.graph.PtBehavior.PtBehaviorPropType": {
+   "1769669": {
+    "versions": [
+     1769669,
+     1769672,
+     2228526,
+     2621998,
+     2818689
+    ],
+    "members": [
+     {
+      "name": "Unknown",
+      "value": 0
+     },
+     {
+      "name": "Int64",
+      "value": 1
+     },
+     {
+      "name": "UInt64",
+      "value": 2
+     },
+     {
+      "name": "Int32",
+      "value": 3
+     },
+     {
+      "name": "UInt32",
+      "value": 4
+     },
+     {
+      "name": "Int16",
+      "value": 5
+     },
+     {
+      "name": "UInt16",
+      "value": 6
+     },
+     {
+      "name": "Int8",
+      "value": 7
+     },
+     {
+      "name": "UInt8",
+      "value": 8
+     },
+     {
+      "name": "Float",
+      "value": 9
+     },
+     {
+      "name": "Float2",
+      "value": 10
+     },
+     {
+      "name": "Float3",
+      "value": 11
+     },
+     {
+      "name": "Float4",
+      "value": 12
+     },
+     {
+      "name": "Double",
+      "value": 13
+     },
+     {
+      "name": "Bool",
+      "value": 14
+     },
+     {
+      "name": "Color",
+      "value": 15
+     },
+     {
+      "name": "String",
+      "value": 16
+     },
+     {
+      "name": "Prefab",
+      "value": 17
+     },
+     {
+      "name": "Enum",
+      "value": 18
+     },
+     {
+      "name": "Range",
+      "value": 19
+     },
+     {
+      "name": "RangeI",
+      "value": 20
+     },
+     {
+      "name": "Resource",
+      "value": 21
+     },
+     {
+      "name": "EnumU32",
+      "value": 22
+     },
+     {
+      "name": "UserData",
+      "value": 23
+     },
+     {
+      "name": "ForceWord",
+      "value": -1
+     }
+    ]
+   }
+  },
+  "via.effect.graph.PtCollision.Finish": {
+   "1769669": {
+    "versions": [
+     1769669,
+     1769672,
+     2228526,
+     2621998,
+     2818689,
+     3474371,
+     3539837,
+     5571972,
+     5834247,
+     5899767,
+     5965300,
+     5965310
+    ],
+    "members": [
+     {
+      "name": "None",
+      "value": 0
+     },
+     {
+      "name": "Kill",
+      "value": 1
+     },
+     {
+      "name": "Freeze",
+      "value": 2
+     }
+    ]
+   }
+  },
+  "via.effect.graph.PtCollision.ProjectionDirType": {
+   "1769669": {
+    "versions": [
+     1769669,
+     1769672,
+     2228526,
+     2621998,
+     2818689,
+     3474371,
+     3539837,
+     5571972,
+     5834247,
+     5899767,
+     5965300,
+     5965310
+    ],
+    "members": [
+     {
+      "name": "Local",
+      "value": 0
+     },
+     {
+      "name": "World",
+      "value": 1
+     },
+     {
+      "name": "Normal",
+      "value": 2
+     }
+    ]
+   }
+  },
+  "via.effect.graph.UVScroll.WrapTypes": {
+   "1769669": {
+    "versions": [
+     1769669,
+     1769672,
+     2228526,
+     2621998,
+     2818689,
+     3474371,
+     3539837,
+     5571972,
+     5834247,
+     5899767,
+     5965300,
+     5965310
+    ],
+    "members": [
+     {
+      "name": "Repeat",
+      "value": 0
+     },
+     {
+      "name": "Clamp",
+      "value": 1
+     }
+    ]
+   }
+  },
+  "reasy.FacePlaneNormal": {
+   "2228526": {
+    "versions": [
+     2228526,
+     2621998,
+     2818689,
+     3474371,
+     3539837,
+     5571972,
+     5834247,
+     5899767,
+     5965300,
+     5965310
+    ],
+    "members": [
+     {
+      "name": "None",
+      "value": 0
+     },
+     {
+      "name": "ParticleY",
+      "value": 1
+     },
+     {
+      "name": "ParticleZ",
+      "value": 2
+     }
+    ]
+   }
+  },
+  "reasy.VanishAreaShape": {
+   "2228526": {
+    "versions": [
+     2228526,
+     2621998,
+     2818689,
+     3474371,
+     3539837,
+     5571972,
+     5834247,
+     5899767,
+     5965300,
+     5965310
+    ],
+    "members": [
+     {
+      "name": "Box",
+      "value": 0
+     },
+     {
+      "name": "Sphere",
+      "value": 1
+     },
+     {
+      "name": "Cylinder",
+      "value": 2
+     }
+    ]
+   }
+  },
+  "via.effect.graph.Attractor.AttractPositionType": {
+   "2228526": {
+    "versions": [
+     2228526,
+     2621998,
+     2818689
+    ],
+    "members": [
+     {
+      "name": "Offset",
+      "value": 0
+     },
+     {
+      "name": "Joint",
+      "value": 1
+     },
+     {
+      "name": "World",
+      "value": 2
+     }
+    ]
+   },
+   "3474371": {
+    "versions": [
+     3474371,
+     3539837,
+     5571972,
+     5834247,
+     5899767,
+     5965300,
+     5965310
+    ],
+    "members": [
+     {
+      "name": "Offset",
+      "value": 0
+     },
+     {
+      "name": "Joint",
+      "value": 1
+     },
+     {
+      "name": "World",
+      "value": 2
+     },
+     {
+      "name": "SpawnPos",
+      "value": 3
+     }
+    ]
+   }
+  },
+  "via.effect.graph.GpuLightning3D.VisualType": {
+   "2228526": {
+    "versions": [
+     2228526,
+     2621998,
+     2818689,
+     3474371,
+     3539837,
+     5571972,
+     5834247,
+     5899767,
+     5965300,
+     5965310
+    ],
+    "members": [
+     {
+      "name": "Fixed",
+      "value": 0
+     },
+     {
+      "name": "LifeLinkage",
+      "value": 1
+     },
+     {
+      "name": "LifeLinkageFixAlpha",
+      "value": 2
+     }
+    ]
+   }
+  },
+  "via.effect.graph.PlaneCollider.CollisionShape": {
+   "2228526": {
+    "versions": [
+     2228526,
+     2621998,
+     2818689,
+     3474371,
+     3539837,
+     5571972,
+     5834247,
+     5899767,
+     5965300,
+     5965310
+    ],
+    "members": [
+     {
+      "name": "Unused",
+      "value": 0
+     },
+     {
+      "name": "Card",
+      "value": 1
+     },
+     {
+      "name": "Sphere",
+      "value": 2
+     },
+     {
+      "name": "Cube",
+      "value": 3
+     }
+    ]
+   }
+  },
+  "via.effect.graph.PlaneCollider.Finish": {
+   "2228526": {
+    "versions": [
+     2228526,
+     2621998,
+     2818689,
+     3474371,
+     3539837,
+     5571972,
+     5834247,
+     5899767,
+     5965300,
+     5965310
+    ],
+    "members": [
+     {
+      "name": "None",
+      "value": 0
+     },
+     {
+      "name": "Kill",
+      "value": 1
+     },
+     {
+      "name": "Freeze",
+      "value": 2
+     }
+    ]
+   }
+  },
+  "via.effect.graph.VanishArea3D.AreaPositionType": {
+   "2228526": {
+    "versions": [
+     2228526,
+     2621998,
+     2818689,
+     3474371,
+     3539837,
+     5571972,
+     5834247,
+     5899767,
+     5965300,
+     5965310
+    ],
+    "members": [
+     {
+      "name": "Offset",
+      "value": 0
+     },
+     {
+      "name": "Joint",
+      "value": 1
+     },
+     {
+      "name": "World",
+      "value": 2
+     }
+    ]
+   }
+  },
+  "via.effect.graph.VanishArea3D.TargetDirection": {
+   "2228526": {
+    "versions": [
+     2228526,
+     2621998,
+     2818689,
+     3474371,
+     3539837,
+     5571972,
+     5834247,
+     5899767,
+     5965300,
+     5965310
+    ],
+    "members": [
+     {
+      "name": "Inside",
+      "value": 0
+     },
+     {
+      "name": "Outside",
+      "value": 1
+     }
+    ]
+   }
+  },
+  "reasy.GpuBufferMask": {
+   "2621998": {
+    "versions": [
+     2621998
+    ],
+    "members": [
+     {
+      "name": "PhysicalProps",
+      "value": 1
+     },
+     {
+      "name": "TextureProps",
+      "value": 2
+     },
+     {
+      "name": "ExtForceProps",
+      "value": 4
+     },
+     {
+      "name": "CollisionProps",
+      "value": 8
+     }
+    ]
+   },
+   "2818689": {
+    "versions": [
+     2818689
+    ],
+    "members": [
+     {
+      "name": "PhysicalProps",
+      "value": 1
+     },
+     {
+      "name": "TextureProps",
+      "value": 2
+     },
+     {
+      "name": "ExtForceProps",
+      "value": 4
+     },
+     {
+      "name": "CollisionProps",
+      "value": 8
+     },
+     {
+      "name": "AnimationProps",
+      "value": 16
+     }
+    ]
+   },
+   "3474371": {
+    "versions": [
+     3474371,
+     3539837
+    ],
+    "members": [
+     {
+      "name": "PhysicalProps",
+      "value": 1
+     }
+    ]
+   }
+  },
+  "reasy.ModuleMask": {
+   "2621998": {
+    "versions": [
+     2621998,
+     2818689,
+     3474371,
+     3539837
+    ],
+    "members": [
+     {
+      "name": "Billboard",
+      "value": 1
+     },
+     {
+      "name": "RibbonFollow",
+      "value": 2
+     },
+     {
+      "name": "RibbonLength",
+      "value": 4
+     },
+     {
+      "name": "Polygon",
+      "value": 8
+     },
+     {
+      "name": "Mesh",
+      "value": 16
+     },
+     {
+      "name": "Spawn",
+      "value": 32
+     },
+     {
+      "name": "Life",
+      "value": 64
+     },
+     {
+      "name": "Velocity",
+      "value": 128
+     },
+     {
+      "name": "UvSequence",
+      "value": 256
+     },
+     {
+      "name": "RotateAnimation",
+      "value": 512
+     },
+     {
+      "name": "ScaleAnimation",
+      "value": 1024
+     }
+    ]
+   }
+  },
+  "via.effect.detail.DistanceCullingType": {
+   "2621998": {
+    "versions": [
+     2621998,
+     2818689,
+     3474371,
+     3539837,
+     5571972,
+     5834247,
+     5899767,
+     5965300,
+     5965310
+    ],
+    "members": [
+     {
+      "name": "Default",
+      "value": 0
+     },
+     {
+      "name": "Manual",
+      "value": 1
+     },
+     {
+      "name": "Unlimited",
+      "value": 2
+     }
+    ]
+   }
+  },
+  "via.effect.detail.RotationCorrectType": {
+   "2621998": {
+    "versions": [
+     2621998,
+     2818689
+    ],
+    "members": [
+     {
+      "name": "None",
+      "value": 0
+     },
+     {
+      "name": "OrientCamera",
+      "value": 1
+     },
+     {
+      "name": "OrientCameraAxisY",
+      "value": 2
+     }
+    ]
+   },
+   "3474371": {
+    "versions": [
+     3474371,
+     3539837,
+     5571972,
+     5834247,
+     5899767,
+     5965300,
+     5965310
+    ],
+    "members": [
+     {
+      "name": "None",
+      "value": 0
+     },
+     {
+      "name": "ParallelCamera",
+      "value": 1
+     },
+     {
+      "name": "ParallelCameraAxisY",
+      "value": 2
+     },
+     {
+      "name": "ToCamera",
+      "value": 3
+     },
+     {
+      "name": "ToCameraAxisY",
+      "value": 4
+     }
+    ]
+   }
+  },
+  "via.effect.graph.ProceduralDistortion.DistortionType": {
+   "2621998": {
+    "versions": [
+     2621998,
+     2818689,
+     3474371,
+     3539837,
+     5571972,
+     5834247,
+     5899767,
+     5965300,
+     5965310
+    ],
+    "members": [
+     {
+      "name": "Linear",
+      "value": 0
+     },
+     {
+      "name": "Radial",
+      "value": 1
+     }
+    ]
+   }
+  },
+  "via.effect.graph.ProceduralDistortion.SpinType": {
+   "2621998": {
+    "versions": [
+     2621998,
+     2818689,
+     3474371,
+     3539837,
+     5571972,
+     5834247,
+     5899767,
+     5965300,
+     5965310
+    ],
+    "members": [
+     {
+      "name": "Reset",
+      "value": 0
+     },
+     {
+      "name": "Reverse",
+      "value": 1
+     }
+    ]
+   }
+  },
+  "via.effect.graph.PtSort.SortType": {
+   "2621998": {
+    "versions": [
+     2621998,
+     2818689,
+     3474371,
+     3539837,
+     5571972,
+     5834247,
+     5899767,
+     5965300,
+     5965310
+    ],
+    "members": [
+     {
+      "name": "ByPosition",
+      "value": 0
+     },
+     {
+      "name": "ByAlpha",
+      "value": 1
+     },
+     {
+      "name": "None",
+      "value": 2
+     }
+    ]
+   }
+  },
+  "via.effect.graph.TypeLightning3DMaterial.DivideType": {
+   "2621998": {
+    "versions": [
+     2621998,
+     2818689,
+     3474371,
+     3539837,
+     5571972,
+     5834247,
+     5899767,
+     5965300,
+     5965310
+    ],
+    "members": [
+     {
+      "name": "Standard",
+      "value": 0
+     },
+     {
+      "name": "Fractal",
+      "value": 1
+     }
+    ]
+   }
+  },
+  "via.effect.graph.TypeLightning3DMaterial.ShapeType": {
+   "2621998": {
+    "versions": [
+     2621998,
+     2818689,
+     3474371,
+     3539837,
+     5571972,
+     5834247,
+     5899767,
+     5965300,
+     5965310
+    ],
+    "members": [
+     {
+      "name": "Line",
+      "value": 0
+     },
+     {
+      "name": "Ring",
+      "value": 1
+     }
+    ]
+   }
+  },
+  "via.effect.graph.TypeLightning3DMaterial.VisualType": {
+   "2621998": {
+    "versions": [
+     2621998,
+     2818689,
+     3474371,
+     3539837,
+     5571972,
+     5834247,
+     5899767,
+     5965300,
+     5965310
+    ],
+    "members": [
+     {
+      "name": "Fixed",
+      "value": 0
+     },
+     {
+      "name": "LifeLinkage",
+      "value": 1
+     },
+     {
+      "name": "LifeLinkageFixAlpha",
+      "value": 2
+     }
+    ]
+   }
+  },
+  "reasy.RayTracingBillboardAxis": {
+   "2818689": {
+    "versions": [
+     2818689,
+     3474371,
+     3539837,
+     5571972,
+     5834247,
+     5899767,
+     5965300,
+     5965310
+    ],
+    "members": [
+     {
+      "name": "Vertical",
+      "value": 0
+     },
+     {
+      "name": "VerticalAndHorizontal",
+      "value": 1
+     },
+     {
+      "name": "Horizontal",
+      "value": 2
+     }
+    ]
+   }
+  },
+  "via.effect.VFXPrimitiveShadingRate": {
+   "2818689": {
+    "versions": [
+     2818689,
+     3474371,
+     3539837
+    ],
+    "members": [
+     {
+      "name": "Coarse1x1",
+      "value": 0
+     },
+     {
+      "name": "Coarse1x2",
+      "value": 1
+     },
+     {
+      "name": "Coarse2x1",
+      "value": 2
+     },
+     {
+      "name": "Coarse2x2",
+      "value": 3
+     },
+     {
+      "name": "Coarse2x4",
+      "value": 4
+     },
+     {
+      "name": "Coarse4x2",
+      "value": 5
+     },
+     {
+      "name": "Coarse4x4",
+      "value": 6
+     }
+    ]
+   }
+  },
+  "via.effect.detail.NormalFromEmitterType": {
+   "2818689": {
+    "versions": [
+     2818689,
+     3474371,
+     3539837,
+     5571972,
+     5834247,
+     5899767,
+     5965300,
+     5965310
+    ],
+    "members": [
+     {
+      "name": "None",
+      "value": 0
+     },
+     {
+      "name": "Sphere",
+      "value": 1
+     },
+     {
+      "name": "SphereInitOnly",
+      "value": 2
+     },
+     {
+      "name": "Cylinder",
+      "value": 3
+     },
+     {
+      "name": "CylinderInitOnly",
+      "value": 4
+     }
+    ]
+   }
+  },
+  "via.effect.graph.DestinationCSV.InterpolationType": {
+   "2818689": {
+    "versions": [
+     2818689,
+     3474371,
+     3539837,
+     5571972,
+     5834247,
+     5899767,
+     5965300,
+     5965310
+    ],
+    "members": [
+     {
+      "name": "Leap",
+      "value": 0
+     },
+     {
+      "name": "EaseIn",
+      "value": 1
+     },
+     {
+      "name": "EaseOut",
+      "value": 2
+     },
+     {
+      "name": "EaseInOut",
+      "value": 3
+     }
+    ]
+   }
+  },
+  "reasy.ColorChannel": {
+   "3474371": {
+    "versions": [
+     3474371,
+     3539837,
+     5571972,
+     5834247,
+     5899767,
+     5965300,
+     5965310
+    ],
+    "members": [
+     {
+      "name": "R",
+      "value": 0
+     },
+     {
+      "name": "G",
+      "value": 1
+     },
+     {
+      "name": "B",
+      "value": 2
+     },
+     {
+      "name": "A",
+      "value": 3
+     }
+    ]
+   }
+  },
+  "reasy.ListenerAction": {
+   "3474371": {
+    "versions": [
+     3474371,
+     3539837,
+     5571972,
+     5834247,
+     5899767,
+     5965300,
+     5965310
+    ],
+    "members": [
+     {
+      "name": "None",
+      "value": 0
+     },
+     {
+      "name": "Collision",
+      "value": 1
+     },
+     {
+      "name": "Birth",
+      "value": 2
+     },
+     {
+      "name": "Death",
+      "value": 3
+     }
+    ]
+   }
+  },
+  "reasy.ListenerReaction": {
+   "3474371": {
+    "versions": [
+     3474371,
+     3539837
+    ],
+    "members": [
+     {
+      "name": "None",
+      "value": 0
+     },
+     {
+      "name": "Spawn",
+      "value": 1
+     }
+    ]
+   }
+  },
+  "reasy.RibbonUVBasePoint": {
+   "3474371": {
+    "versions": [
+     3474371,
+     3539837,
+     5571972,
+     5834247,
+     5899767,
+     5965300,
+     5965310
+    ],
+    "members": [
+     {
+      "name": "First",
+      "value": 0
+     },
+     {
+      "name": "Last",
+      "value": 1
+     },
+     {
+      "name": "FirstCarried",
+      "value": 2
+     },
+     {
+      "name": "LastCarried",
+      "value": 3
+     },
+     {
+      "name": "PerParticle",
+      "value": 4
+     }
+    ]
+   }
+  },
+  "via.effect.detail.LightingType": {
+   "3474371": {
+    "versions": [
+     3474371,
+     3539837,
+     5571972,
+     5834247,
+     5899767,
+     5965300,
+     5965310
+    ],
+    "members": [
+     {
+      "name": "None",
+      "value": 0
+     },
+     {
+      "name": "Vertex",
+      "value": 1
+     },
+     {
+      "name": "Vertex2x2",
+      "value": 2
+     },
+     {
+      "name": "Vertex4x4",
+      "value": 3
+     },
+     {
+      "name": "Vertex8x8",
+      "value": 4
+     },
+     {
+      "name": "PerPixel",
+      "value": 5
+     },
+     {
+      "name": "ForceWord",
+      "value": -1
+     }
+    ]
+   }
+  },
+  "via.effect.detail.MieLightingType": {
+   "3474371": {
+    "versions": [
+     3474371,
+     5571972,
+     5834247,
+     5899767,
+     5965300,
+     5965310
+    ],
+    "members": [
+     {
+      "name": "None",
+      "value": 0
+     },
+     {
+      "name": "Vertex",
+      "value": 1
+     },
+     {
+      "name": "Vertex2x2",
+      "value": 2
+     },
+     {
+      "name": "Vertex4x4",
+      "value": 3
+     },
+     {
+      "name": "Vertex8x8",
+      "value": 4
+     },
+     {
+      "name": "Vertex16x16",
+      "value": 5
+     },
+     {
+      "name": "Vertex32x32",
+      "value": 6
+     },
+     {
+      "name": "ForceWord",
+      "value": -1
+     }
+    ]
+   }
+  },
+  "via.effect.detail.PathTranslateType": {
+   "3474371": {
+    "versions": [
+     3474371,
+     3539837,
+     5571972,
+     5834247,
+     5899767,
+     5965300,
+     5965310
+    ],
+    "members": [
+     {
+      "name": "Loop",
+      "value": 0
+     },
+     {
+      "name": "Freeze",
+      "value": 1
+     },
+     {
+      "name": "Turn",
+      "value": 2
+     },
+     {
+      "name": "Through",
+      "value": 3
+     },
+     {
+      "name": "FinishFreeze",
+      "value": 4
+     },
+     {
+      "name": "FinishThrough",
+      "value": 5
+     },
+     {
+      "name": "Kill",
+      "value": 6
+     }
+    ]
+   }
+  },
+  "via.effect.gpgpu.detail.NodeBillboardType": {
+   "3474371": {
+    "versions": [
+     3474371,
+     5571972,
+     5834247,
+     5899767,
+     5965300,
+     5965310
+    ],
+    "members": [
+     {
+      "name": "Bezier",
+      "value": 0
+     },
+     {
+      "name": "Spline",
+      "value": 1
+     },
+     {
+      "name": "Num",
+      "value": 2
+     }
+    ]
+   }
+  },
+  "via.effect.graph.BehaviorItem.PtBehaviorPropType": {
+   "3474371": {
+    "versions": [
+     3474371,
+     3539837,
+     5571972,
+     5834247,
+     5899767,
+     5965300,
+     5965310
+    ],
+    "members": [
+     {
+      "name": "Unknown",
+      "value": 0
+     },
+     {
+      "name": "Int64",
+      "value": 1
+     },
+     {
+      "name": "UInt64",
+      "value": 2
+     },
+     {
+      "name": "Int32",
+      "value": 3
+     },
+     {
+      "name": "UInt32",
+      "value": 4
+     },
+     {
+      "name": "Int16",
+      "value": 5
+     },
+     {
+      "name": "UInt16",
+      "value": 6
+     },
+     {
+      "name": "Int8",
+      "value": 7
+     },
+     {
+      "name": "UInt8",
+      "value": 8
+     },
+     {
+      "name": "Float",
+      "value": 9
+     },
+     {
+      "name": "Float2",
+      "value": 10
+     },
+     {
+      "name": "Float3",
+      "value": 11
+     },
+     {
+      "name": "Float4",
+      "value": 12
+     },
+     {
+      "name": "Double",
+      "value": 13
+     },
+     {
+      "name": "Bool",
+      "value": 14
+     },
+     {
+      "name": "Color",
+      "value": 15
+     },
+     {
+      "name": "String",
+      "value": 16
+     },
+     {
+      "name": "Prefab",
+      "value": 17
+     },
+     {
+      "name": "Enum",
+      "value": 18
+     },
+     {
+      "name": "Range",
+      "value": 19
+     },
+     {
+      "name": "RangeI",
+      "value": 20
+     },
+     {
+      "name": "Resource",
+      "value": 21
+     },
+     {
+      "name": "EnumU32",
+      "value": 22
+     },
+     {
+      "name": "UserData",
+      "value": 23
+     },
+     {
+      "name": "OBB",
+      "value": 24
+     },
+     {
+      "name": "Object",
+      "value": 25
+     },
+     {
+      "name": "Array",
+      "value": 26
+     },
+     {
+      "name": "ForceWord",
+      "value": -1
+     }
+    ]
+   }
+  },
+  "via.effect.graph.FluidEmitter2D.EmitType": {
+   "3474371": {
+    "versions": [
+     3474371,
+     3539837,
+     5571972,
+     5834247,
+     5899767,
+     5965300,
+     5965310
+    ],
+    "members": [
+     {
+      "name": "RadialLegacy",
+      "value": 0
+     },
+     {
+      "name": "Directional",
+      "value": 1
+     },
+     {
+      "name": "Radial",
+      "value": 2
+     }
+    ]
+   }
+  },
+  "via.effect.graph.LightningExpensive.LightningType": {
+   "3474371": {
+    "versions": [
+     3474371,
+     3539837,
+     5571972,
+     5834247,
+     5899767,
+     5965300,
+     5965310
+    ],
+    "members": [
+     {
+      "name": "Hit",
+      "value": 0
+     },
+     {
+      "name": "Strike",
+      "value": 1
+     },
+     {
+      "name": "Both",
+      "value": 2
+     }
+    ]
+   }
+  },
+  "via.effect.graph.MeshEmitter.MaskVertexColorOperator": {
+   "3474371": {
+    "versions": [
+     3474371,
+     3539837,
+     5571972,
+     5834247,
+     5899767,
+     5965300,
+     5965310
+    ],
+    "members": [
+     {
+      "name": "Union",
+      "value": 0
+     },
+     {
+      "name": "Difference",
+      "value": 1
+     },
+     {
+      "name": "Inclusion",
+      "value": 2
+     },
+     {
+      "name": "Exclusion",
+      "value": 3
+     }
+    ]
+   }
+  },
+  "via.effect.graph.PtColorMixer.GradationMode": {
+   "3474371": {
+    "versions": [
+     3474371,
+     3539837,
+     5571972,
+     5834247,
+     5899767,
+     5965300,
+     5965310
+    ],
+    "members": [
+     {
+      "name": "Linear",
+      "value": 0
+     },
+     {
+      "name": "Step",
+      "value": 1
+     }
+    ]
+   }
+  },
+  "via.effect.graph.TerrainSnap.TerrainSnapType": {
+   "3474371": {
+    "versions": [
+     3474371,
+     3539837,
+     5571972,
+     5834247,
+     5899767,
+     5965300,
+     5965310
+    ],
+    "members": [
+     {
+      "name": "UnderSnap",
+      "value": 0
+     },
+     {
+      "name": "AlwaysSnap",
+      "value": 1
+     }
+    ]
+   }
+  },
+  "via.effect.graph.AlphaCorrection.AlphaCorrectionMode": {
+   "3539837": {
+    "versions": [
+     3539837,
+     5571972,
+     5834247,
+     5899767,
+     5965300,
+     5965310
+    ],
+    "members": [
+     {
+      "name": "Disable",
+      "value": 0
+     },
+     {
+      "name": "AlphaCurve",
+      "value": 1
+     },
+     {
+      "name": "AlphaThreshold",
+      "value": 2
+     },
+     {
+      "name": "LifePower",
+      "value": 3
+     }
+    ]
+   }
+  },
+  "via.effect.graph.PlaneCollider.TransformSpace": {
+   "3539837": {
+    "versions": [
+     3539837,
+     5571972,
+     5834247,
+     5899767,
+     5965300,
+     5965310
+    ],
+    "members": [
+     {
+      "name": "World",
+      "value": 0
+     },
+     {
+      "name": "Emitter",
+      "value": 1
+     }
+    ]
+   }
+  },
+  "reasy.AttractShape": {
+   "5571972": {
+    "versions": [
+     5571972,
+     5834247,
+     5899767,
+     5965300,
+     5965310
+    ],
+    "members": [
+     {
+      "name": "None",
+      "value": 0
+     },
+     {
+      "name": "Box",
+      "value": 1
+     },
+     {
+      "name": "Sphere",
+      "value": 2
+     },
+     {
+      "name": "Cylinder",
+      "value": 3
+     }
+    ]
+   }
+  },
+  "reasy.ColliderActionRotation": {
+   "5571972": {
+    "versions": [
+     5571972,
+     5834247,
+     5899767,
+     5965300,
+     5965310
+    ],
+    "members": [
+     {
+      "name": "CollisionNormal",
+      "value": 0
+     },
+     {
+      "name": "EmitterAxis",
+      "value": 1
+     },
+     {
+      "name": "ParticleRotation",
+      "value": 2
+     }
+    ]
+   }
+  },
+  "reasy.PathPosition": {
+   "5571972": {
+    "versions": [
+     5571972,
+     5834247,
+     5899767,
+     5965300,
+     5965310
+    ],
+    "members": [
+     {
+      "name": "Point",
+      "value": 0
+     },
+     {
+      "name": "Joint",
+      "value": 1
+     }
+    ]
+   }
+  },
+  "reasy.VolumeBufferInfluence": {
+   "5571972": {
+    "versions": [
+     5571972,
+     5834247,
+     5899767,
+     5965300,
+     5965310
+    ],
+    "members": [
+     {
+      "name": "Bounce",
+      "value": 0
+     },
+     {
+      "name": "Stop",
+      "value": 1
+     },
+     {
+      "name": "Slide",
+      "value": 2
+     }
+    ]
+   }
+  },
+  "reasy.VolumeBufferOperator": {
+   "5571972": {
+    "versions": [
+     5571972,
+     5834247,
+     5899767,
+     5965300,
+     5965310
+    ],
+    "members": [
+     {
+      "name": "Surface",
+      "value": 0
+     },
+     {
+      "name": "Inside",
+      "value": 1
+     },
+     {
+      "name": "Outside",
+      "value": 2
+     }
+    ]
+   }
+  },
+  "reasy.VortexelSnapFailed": {
+   "5571972": {
+    "versions": [
+     5571972,
+     5834247,
+     5899767,
+     5965300,
+     5965310
+    ],
+    "members": [
+     {
+      "name": "None",
+      "value": 0
+     },
+     {
+      "name": "RayEnd",
+      "value": 1
+     },
+     {
+      "name": "Kill",
+      "value": 2
+     }
+    ]
+   }
+  },
+  "reasy.VortexelSnapRay": {
+   "5571972": {
+    "versions": [
+     5571972,
+     5834247,
+     5899767,
+     5965300,
+     5965310
+    ],
+    "members": [
+     {
+      "name": "Axis",
+      "value": 0
+     },
+     {
+      "name": "Velocity",
+      "value": 1
+     },
+     {
+      "name": "ToEmitter",
+      "value": 2
+     }
+    ]
+   }
+  },
+  "via.effect.detail.CurveType": {
+   "5571972": {
+    "versions": [
+     5571972,
+     5834247,
+     5899767,
+     5965300,
+     5965310
+    ],
+    "members": [
+     {
+      "name": "Clamp",
+      "value": 0
+     },
+     {
+      "name": "Rescale",
+      "value": 1
+     }
+    ]
+   }
+  },
+  "via.effect.detail.FadeBlend": {
+   "5571972": {
+    "versions": [
+     5571972,
+     5834247,
+     5899767,
+     5965300,
+     5965310
+    ],
+    "members": [
+     {
+      "name": "Max",
+      "value": 0
+     },
+     {
+      "name": "Min",
+      "value": 1
+     },
+     {
+      "name": "Mul",
+      "value": 2
+     }
+    ]
+   }
+  },
+  "via.effect.detail.LayoutLifeState": {
+   "5571972": {
+    "versions": [
+     5571972,
+     5834247,
+     5899767,
+     5965300,
+     5965310
+    ],
+    "members": [
+     {
+      "name": "Appear",
+      "value": 0
+     },
+     {
+      "name": "Keep",
+      "value": 1
+     },
+     {
+      "name": "KeepHold",
+      "value": 2
+     },
+     {
+      "name": "Vanish",
+      "value": 3
+     }
+    ]
+   }
+  },
+  "via.effect.detail.VortexelColliderShapeType": {
+   "5571972": {
+    "versions": [
+     5571972,
+     5834247,
+     5899767,
+     5965300,
+     5965310
+    ],
+    "members": [
+     {
+      "name": "Box",
+      "value": 0
+     },
+     {
+      "name": "Sphere",
+      "value": 1
+     },
+     {
+      "name": "Capsule",
+      "value": 2
+     }
+    ]
+   }
+  },
+  "via.effect.detail.VortexelIndoorMaskShapeType": {
+   "5571972": {
+    "versions": [
+     5571972,
+     5834247,
+     5899767,
+     5965300,
+     5965310
+    ],
+    "members": [
+     {
+      "name": "Box",
+      "value": 0
+     },
+     {
+      "name": "Sphere",
+      "value": 1
+     },
+     {
+      "name": "Capsule",
+      "value": 2
+     }
+    ]
+   }
+  },
+  "reasy.ShapeBasePosition": {
+   "5834247": {
+    "versions": [
+     5834247,
+     5899767,
+     5965300,
+     5965310
+    ],
+    "members": [
+     {
+      "name": "World",
+      "value": 0
+     },
+     {
+      "name": "Offset",
+      "value": 1
+     },
+     {
+      "name": "Joint",
+      "value": 2
+     }
+    ]
+   }
+  },
+  "reasy.VortexelShape": {
+   "5899767": {
+    "versions": [
+     5899767,
+     5965300,
+     5965310
+    ],
+    "members": [
+     {
+      "name": "Sphere",
+      "value": 0
+     },
+     {
+      "name": "Box",
+      "value": 1
+     },
+     {
+      "name": "Card",
+      "value": 2
+     },
+     {
+      "name": "Tetrahedron",
+      "value": 3
+     },
+     {
+      "name": "Capsule",
+      "value": 4
+     },
+     {
+      "name": "Mesh",
+      "value": 5
+     }
+    ]
+   }
+  }
+ },
+ "masks": [
+  "via.render.ShadowCastMode",
+  "via.effect.detail.Repeat",
+  "reasy.GpuBufferMask",
+  "reasy.ModuleMask"
+ ]
+}

@@ -1,12 +1,14 @@
 from utils.resource_file_utils import resource_version_from_path
 
+lazy from file_handlers.efx.rules import supported_versions as effect_versions
 lazy from file_handlers.gui.rules import supported_versions
 
 FAMILIES = {
     "mesh": ("cube", "#3fb6d6", "mesh stmesh"),
-    "tex": ("image", "#d6604f", "tex rtex sdftex dds uvs"),
+    "tex": ("image", "#d6604f", "tex rtex sdftex htex dds uvs"),
     "material": ("palette", "#5fbf5f", "mdf2 mmtr"),
     "shader": ("code", "#4fc1a6", "sdf vsdf csdf"),
+    "effect": ("wand", "#a9d64f", "efx efcsv"),
     "scene": ("layers", "#e09a3a", "scn fol"),
     "prefab": ("gameobject", "#e09a3a", "pfb"),
     "data": ("variable", "#b07fd6", "user uvar"),
@@ -37,5 +39,7 @@ def resource_extension(path: str) -> str:
 def asset_family(path: str) -> str | None:
     family = _FAMILY_BY_EXTENSION.get(resource_extension(path))
     if family == "gui" and resource_version_from_path(path, "gui") not in (None, *supported_versions()):
+        return None
+    if family == "effect" and resource_version_from_path(path, "efx") not in (None, *effect_versions()):
         return None
     return family

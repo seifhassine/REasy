@@ -143,6 +143,7 @@ struct Job {
     // In D3D_PRIMITIVE_TOPOLOGY numbering.
     UINT topology = 0;
     UINT index_format = 0, index_count = 0, instance_count = 0, first_index = 0, first_instance = 0;
+    UINT strip_cut = 0;
     INT base_vertex = 0;
     bool indexed = true;
     Indirect indirect;
@@ -476,6 +477,7 @@ bool parse_job(PyObject *object, Job &job) {
     job.indexed = value != Py_None;
     if (job.indexed && (!job_data(value, job.indices) || !(value = field(object, "index_format"))
                         || !unsigned_value(value, job.index_format))) return false;
+    if ((value = PyDict_GetItemString(object, "strip_cut")) && !unsigned_value(value, job.strip_cut)) return false;
     if (!(value = field(object, "topology")) || !unsigned_value(value, job.topology)) return false;
     if (!parse_indirect(object, job.indirect)) return false;
     if (job.indirect.buffer == NONE
@@ -2102,6 +2104,7 @@ struct Scene {
         pipeline_desc.RasterizerState = job.rasterizer;
         pipeline_desc.DepthStencilState = job.depth_stencil;
         pipeline_desc.InputLayout = {elements.data(), static_cast<UINT>(elements.size())};
+        pipeline_desc.IBStripCutValue = static_cast<D3D12_INDEX_BUFFER_STRIP_CUT_VALUE>(job.strip_cut);
         const D3D12_PRIMITIVE_TOPOLOGY_TYPE types[] = {
             D3D12_PRIMITIVE_TOPOLOGY_TYPE_UNDEFINED, D3D12_PRIMITIVE_TOPOLOGY_TYPE_POINT,
             D3D12_PRIMITIVE_TOPOLOGY_TYPE_LINE, D3D12_PRIMITIVE_TOPOLOGY_TYPE_LINE,
@@ -2133,6 +2136,7 @@ struct Scene {
             add_part(key, rest, sizeof rest);
         }
         add_part(key, &pipeline_desc.PrimitiveTopologyType, sizeof pipeline_desc.PrimitiveTopologyType);
+        add_part(key, &pipeline_desc.IBStripCutValue, sizeof pipeline_desc.IBStripCutValue);
         add_part(key, &pipeline_desc.NumRenderTargets, sizeof pipeline_desc.NumRenderTargets);
         add_part(key, pipeline_desc.RTVFormats, sizeof pipeline_desc.RTVFormats);
         add_part(key, &pipeline_desc.DSVFormat, sizeof pipeline_desc.DSVFormat);
@@ -2641,6 +2645,8 @@ const char *invalid_job(const Job &job, const Scene &scene) {
     }
     if (job.indexed && job.index_format != DXGI_FORMAT_R16_UINT && job.index_format != DXGI_FORMAT_R32_UINT)
         return "indices must be 16- or 32-bit";
+    if (job.strip_cut && (!job.indexed || job.strip_cut != (job.index_format == DXGI_FORMAT_R16_UINT ? 1u : 2u)))
+        return "a strip cut is the largest index of the draw's index format";
     UINT64 index_size = job.index_format == DXGI_FORMAT_R16_UINT ? 2 : 4;
     const bool patches = job.topology >= D3D_PRIMITIVE_TOPOLOGY_1_CONTROL_POINT_PATCHLIST
         && job.topology <= D3D_PRIMITIVE_TOPOLOGY_32_CONTROL_POINT_PATCHLIST;
@@ -3246,7 +3252,8 @@ PyMethodDef methods[] = {
      "format, slot, offset, per instance, instance step rate)],\n"
      "none for a vertex shader reading system values alone;\n"
      "indices, index_format\n"
-     "(R16_UINT or R32_UINT); topology (a list or strip of points, lines or triangles, or a list of patches, as\n"
+     "(R16_UINT or R32_UINT), optionally strip_cut (D3D12_INDEX_BUFFER_STRIP_CUT_VALUE: the index that restarts a\n"
+     "strip); topology (a list or strip of points, lines or triangles, or a list of patches, as\n"
      "D3D_PRIMITIVE_TOPOLOGY numbers it); draw (index count, instance count, first index, base vertex, first\n"
      "instance); size\n"
      "(width, height); viewport (x, y, width, height, min depth, max depth); scissor (left, top, right, bottom);\n"

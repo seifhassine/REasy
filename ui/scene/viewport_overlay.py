@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from weakref import ref
+
 lazy from PySide6.QtCore import QCoreApplication, QEvent, QSize, QTimer, Qt
 lazy from PySide6.QtWidgets import QHBoxLayout, QLabel, QWidget
 
@@ -59,13 +61,17 @@ class ViewportOverlayManager:
     )
 
     def __init__(self, view: QWidget, hover_key: Qt.Key | None = None):
-        self.view = view
+        self._view = ref(view)
         self.hover_key = hover_key
         self.drag_overlay = self.drag_offset = self.resize_overlay = None
         self._widgets: list[QWidget] = []
         self._place_timer = QTimer(view)
         self._place_timer.setSingleShot(True)
         self._place_timer.timeout.connect(self.place)
+
+    @property
+    def view(self) -> QWidget:
+        return self._view()
 
     def setup(
         self,
@@ -264,4 +270,7 @@ class ViewportOverlayManager:
         widget.raise_()
 
     def cleanup(self) -> None:
+        for widget in self._widgets:
+            del widget._viewport_drag_overlay
+            widget._viewport_body = widget._viewport_fold_button = None
         self._widgets.clear()

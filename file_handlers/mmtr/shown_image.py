@@ -67,13 +67,16 @@ def target_lanes(form: int) -> str:
     return "rgba"[:len(_CHANNELS.get(form, ()))]
 
 
-def _source(declarations: str, colour: str, comparisons: Sequence[str]) -> bytes:
-    reads = "".join(f"Texture2D<float> coverage{index} : register(t{index + 2});\n"
-                    for index in range(len(comparisons)))
-    tests = "".join(f"\n    bits = asuint(coverage{index}[at]);\n    drawn = drawn || {_COMPARISONS[comparison]};"
-                    for index, comparison in enumerate(comparisons))
+def _source(declarations: str, colour: str, comparisons: Sequence[str] | None) -> bytes:
+    reads, tests, alpha = "", "", "0xff000000u"
+    if comparisons is not None:
+        reads = "Texture2D<float> depth : register(t1);\n" + "".join(
+            f"Texture2D<float> coverage{index} : register(t{index + 2});\n" for index in range(len(comparisons)))
+        tests = f"\n    uint bits = asuint(depth[at]);\n    bool drawn = {_ABOVE};" + "".join(
+            f"\n    bits = asuint(coverage{index}[at]);\n    drawn = drawn || {_COMPARISONS[comparison]};"
+            for index, comparison in enumerate(comparisons))
+        alpha = "(drawn ? 0xff000000u : 0u)"
     source = f"""Texture2D<float4> image : register(t0);
-Texture2D<float> depth : register(t1);
 {reads}RWTexture2D<uint> shown : register(u0);
 {declarations}
 [numthreads({_GROUP}, {_GROUP}, 1)]
@@ -84,18 +87,16 @@ void main(uint3 id : SV_DispatchThreadID)
     if (id.x >= width || id.y >= height)
         return;
     uint2 at = id.xy;
-    uint3 colour = {colour};
-    uint bits = asuint(depth[at]);
-    bool drawn = {_ABOVE};{tests}
-    shown[at] = colour.r | colour.g << 8 | colour.b << 16 | (drawn ? 0xff000000u : 0u);
+    uint3 colour = {colour};{tests}
+    shown[at] = colour.r | colour.g << 8 | colour.b << 16 | {alpha};
 }}
 """
     return bytes(compile_hlsl_source(source, entry_point="main", target="cs_5_0"))
 
 
 @lru_cache
-def _shader(top: int, comparisons: tuple[str, ...]) -> bytes:
-    return _source("", f"(uint3(round(image[at].rgb * {top})) * 510u + {top}u) / {2 * top}u", comparisons)
+def _shader(top: int) -> bytes:
+    return _source("", f"(uint3(round(image[at].rgb * {top})) * 510u + {top}u) / {2 * top}u", None)
 
 
 @lru_cache
@@ -123,27 +124,24 @@ uint shade_{lane}(float value)
     return _source(declarations, colour, comparisons)
 
 
-def _step(scene: MeshScene, image: int, form: int, shader: Callable[[tuple[str, ...]], bytes]) -> tuple[int, int]:
-    device, coverage = scene.device, scene.coverage
+def _step(scene: MeshScene, reads: Sequence[tuple[int, int]], shader: bytes) -> tuple[int, int]:
+    device, view = scene.device, TEXTURE_2D
     shown = device.texture(DXGI_FORMAT_R32_UINT, scene.size, UNORDERED_ACCESS)
-    depth_view, view = DEPTH_VIEWS[scene.depth_format][1], TEXTURE_2D
-    reads = [(form, image), (depth_view, scene.depth), *((depth_view, texture) for texture, _comparison in coverage)]
     tables = [(RANGE_SRV, slot, 0, 1, view, 0, ((0, *read),)) for slot, read in enumerate(reads)]
     tables.append((RANGE_UAV, 0, 0, 1, view, 0, ((0, DXGI_FORMAT_R32_UINT, shown),)))
     width, height = scene.size
-    step = device.scene.dispatch({
-        "compute_shader": shader(tuple(comparison for _texture, comparison in coverage)),
-        "tables": tables, "heap": [], "groups": (-(-width // _GROUP), -(-height // _GROUP), 1)})
+    step = device.scene.dispatch({"compute_shader": shader, "tables": tables, "heap": [],
+                                  "groups": (-(-width // _GROUP), -(-height // _GROUP), 1)})
     return step, shown
 
 
 def shown_step(scene: MeshScene, image: int, form: int) -> tuple[int, int]:
-    """The shown texture is R32_UINT, red lowest. Make it after the frame's steps: it reads their coverage."""
+    """The shown texture is R32_UINT, red lowest, every texel marked drawn."""
     if form not in _TOPS:
         raise MaterialPreviewError(QT_TRANSLATE_NOOP(
             "MaterialPreview", "The game's display pass writes texture format {format}, which the viewer does not "
                                "show."), {"format": form})
-    return _step(scene, image, form, lambda comparisons: _shader(_TOPS[form], comparisons))
+    return _step(scene, [(form, image)], _shader(_TOPS[form]))
 
 
 def target_step(scene: MeshScene, target: int, channels: str) -> tuple[int, int]:
@@ -157,8 +155,10 @@ def target_step(scene: MeshScene, target: int, channels: str) -> tuple[int, int]
         raise MaterialPreviewError(QT_TRANSLATE_NOOP(
             "MaterialPreview", "G-buffer target {target}, of texture format {format}, has no channels {channels} "
                                "the viewer shows."), {"target": target, "format": form, "channels": channels})
-    return _step(scene, scene.targets[target], form,
-                 lambda comparisons: _target_shader(form, channels, comparisons))
+    depth_view, coverage = DEPTH_VIEWS[scene.depth_format][1], scene.coverage
+    return _step(scene, [(form, scene.targets[target]), (depth_view, scene.depth),
+                         *((depth_view, texture) for texture, _comparison in coverage)],
+                 _target_shader(form, channels, tuple(comparison for _texture, comparison in coverage)))
 
 
 class TargetImages:

@@ -147,7 +147,7 @@ class PrimitiveDraws:
                         ("primitive", resource.name, layout.byte_size, layout.variables),
                         lambda contract=contract, resource=resource: engine_buffer(
                             contract, resource, scene.camera, placement, scene.frame, scene.captured,
-                            clock=scene.clock))
+                            clock=scene.clock, exposure=scene.exposure))
                 elif resource.name == catalog.buffer:
                     held = device.buffer(material_constants(layout, catalog, primitive.fields), 1)
                 elif resource.name == WORLD_BUFFER:

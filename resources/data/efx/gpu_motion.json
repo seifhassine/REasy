@@ -1,0 +1,1173 @@
+{
+  "format": 1,
+  "versions": {"5965310": "dd2"},
+  "families": {
+    "dd2": {
+      "start": 152,
+      "life": "Life",
+      "lives": ["RgbCommon", "RgbWater"],
+      "layout": {
+        "AngularVelocity3D": [34, 76, 64], "AssignCSV": [47, 44, 4], "Attractor": [17, 144, 36], "Blink": [6, 44, 24],
+        "DepthOperator": [11, 60, 8], "DestinationCSV": [48, 60, 116], "DirectionalFieldParameter": [27, 48, 20],
+        "DumpGpuParticle": [41, 1, 0], "EmitterShape3D": [36, 8, 0], "FluidParticleEmitter": [44, 0, 0],
+        "FluidParticleEmitter3D": [57, 0, 0], "GlobalVectorField": [29, 552, 8], "GpuPhysics": [37, 24, 4],
+        "Layout": [50, 52, 0], "Life": [5, 16, 8], "Listener": [35, 84, 52], "MeshEmitter": [30, 84, 0],
+        "Noise": [22, 32, 32], "ParentOptions": [24, 64, 16], "PlaneCollider": [12, 80, 32],
+        "PointCloudEmitter": [42, 16, 4], "PtColor": [58, 12, 4], "PtColorMixer": [40, 48, 12],
+        "PtFreezer": [39, 20, 36], "PtPathTranslate": [31, 1860, 88], "PtVortexelPhysics": [45, 52, 36],
+        "PtVortexelPhysicsSimple": [46, 16, 4], "PtVortexelSnap": [51, 20, 0], "PtVortexelWind": [23, 24, 8],
+        "RepeatArea": [49, 32, 0], "RgbCommon": [25, 40, 16], "RgbWater": [26, 52, 12], "RotateAnim": [9, 64, 32],
+        "ScaleAnim": [10, 80, 24], "ScreenSpaceEmitter": [21, 80, 0], "ShaderSettings": [32, 40, 44],
+        "ShapeOperator": [14, 48, 0], "Spawn": [33, 0, 8], "TerrainSnap": [43, 28, 24],
+        "TexelChannelOperator": [38, 20, 8], "Trigger": [52, 12, 8], "TypeGpuBillboard": [0, 68, 0],
+        "TypeGpuLightning3D": [15, 600, 0], "TypeGpuMesh": [3, 132, 16], "TypeGpuMeshTrail": [4, 112, 44],
+        "TypeGpuPolygon": [1, 80, 0], "TypeGpuRibbonFollow": [2, 48, 0], "TypeGpuRibbonLength": [20, 96, 0],
+        "UVScroll": [16, 64, 12], "UVSequence": [7, 48, 12], "UVSequenceModifier": [55, 16, 16],
+        "VanishArea3D": [18, 76, 0], "VectorFieldParameter": [28, 84, 0], "Velocity3D": [8, 148, 40],
+        "VolumeBufferInfluence": [53, 16, 52], "VolumeBufferOperator": [54, 16, 16], "WaterFloat": [59, 0, 12],
+        "WindInfluence3D": [13, 64, 24]
+      },
+      "unbuilt": [
+        ["VanishArea3D", "areaType", [3]], ["PlaneCollider", "collisionShape", [0]],
+        ["MeshEmitter", "useTargetGameObjectMesh", [1]], ["MeshEmitter", "enableDynamicColorMap", [1]],
+        ["MeshEmitter", "enableDynamicEmissionMaskMap", [1]],
+        ["DepthOperator", "operator", [3, 4]],
+        ["DepthOperator", "ignoreStencilValue0", [1]], ["DepthOperator", "ignoreStencilValue1", [1]],
+        ["DepthOperator", "ignoreStencilValue2", [1]], ["DepthOperator", "ignoreStencilValue3", [1]],
+        ["DepthOperator", "ignoreStencilValue4", [1]], ["DepthOperator", "ignoreStencilValue5", [1]],
+        ["DepthOperator", "ignoreStencilValue6", [1]], ["DepthOperator", "ignoreStencilValue7", [1]],
+        ["DepthOperator", "ignoreStencilValue8", [1]], ["DepthOperator", "ignoreStencilValue9", [1]],
+        ["DepthOperator", "ignoreStencilValue10", [1]], ["DepthOperator", "ignoreStencilValue11", [1]],
+        ["DepthOperator", "ignoreStencilValue12", [1]], ["DepthOperator", "ignoreStencilValue13", [1]],
+        ["DepthOperator", "ignoreStencilValue14", [1]], ["DepthOperator", "ignoreStencilValue15", [1]],
+        ["ScreenSpaceEmitter", "useScreenAlbedoColor", [1]]
+      ],
+      "velocity": {
+        "item": "Velocity3D", "type": "velocityType", "shape": "EmitterShape3D", "codes": [3, null, null, 4, 5],
+        "shaped": 2, "bound": ["EmitterShape3D", "MeshEmitter", "AssignCSV"],
+        "delays": ["enableDelayFrameSpeed", "enableDelayFrameGravity"], "meshed": "MeshEmitter", "sized": "size"
+      },
+      "types": {
+        "TypeGpuBillboard": {
+          "unscaled": "particleIgnoreScale",
+          "ranged": "blendTypeParameter.enableColorRange",
+          "color": "blendTypeParameter.color",
+          "range": "blendTypeParameter.colorRange",
+          "writers": {
+            "RotateAnim": {"size": 64, "stack": [56], "fields": [
+              [16, "f32", "rotationAddX[0]"], [20, "f32", "rotationAddX[1]"], [24, "float", 1.0], [28, "float", 1.0],
+              [32, "float", 1.0], [36, "float", 1.0], [40, "f32", "rotationCoefX[0]"], [44, "f32", "rotationCoefX[1]"],
+              [48, "u32", "rotationDelayFrame.s"], [52, "u32", "rotationDelayFrame.r"],
+              [60, "bit", "enableReverseRandom", 0]
+            ]}
+          },
+          "kept": {"@range": "blendTypeParameter.colorRange"}
+        },
+        "TypeGpuRibbonFollow": {
+          "unscaled": "ignoreScale", "ranged": "blendTypeParams.enableColorRange", "color": "blendTypeParams.color",
+          "range": "blendTypeParams.colorRange"
+        },
+        "TypeGpuPolygon": {
+          "unscaled": "particleIgnoreScale",
+          "ranged": "blendTypeParams.enableColorRange",
+          "color": "blendTypeParams.color",
+          "range": "blendTypeParams.colorRange",
+          "kept": {"@range": "blendTypeParams.colorRange"}
+        },
+        "TypeGpuRibbonLength": {
+          "unscaled": "ignoreScale",
+          "ranged": "blendTypeParams.enableColorRange",
+          "color": "blendTypeParams.color",
+          "range": "blendTypeParams.colorRange",
+          "kept": {"@range": "blendTypeParams.colorRange"}
+        },
+        "TypeGpuLightning3D": {
+          "unscaled": "ignoreVisualScale", "ranged": "blendTypeParams.enableColorRange",
+          "color": "blendTypeParams.color", "range": "blendTypeParams.colorRange"
+        },
+        "TypeGpuMesh": {
+          "unscaled": "particleIgnoreScale", "ranged": "enableColorRange", "color": "color", "range": "colorRange"
+        },
+        "TypeGpuMeshTrail": {
+          "unscaled": "particleIgnoreScale", "ranged": "enableColorRange", "color": "color", "range": "colorRange"
+        }
+      },
+      "writers": {
+        "ParentOptions": {"size": 64, "fields": [
+          [0, "half2", "constInheritRate.s", "constInheritRate.r"], [4, "pair", "constFrame.s", "constFrame.r"],
+          [8, "pair", "constReleaseFrame.s", "constReleaseFrame.r"], [12, "f32", "constInheritReleaseRate"],
+          [16, "f32", "@previous[0]"], [20, "f32", "@previous[4]"], [24, "f32", "@previous[8]"],
+          [28, "f32", "@previous[12]"], [32, "f32", "@previous[1]"], [36, "f32", "@previous[5]"],
+          [40, "f32", "@previous[9]"], [44, "f32", "@previous[13]"], [48, "f32", "@previous[2]"],
+          [52, "f32", "@previous[6]"], [56, "f32", "@previous[10]"], [60, "f32", "@previous[14]"]
+        ]},
+        "Blink": {"size": 44, "fields": [
+          [0, "f32", "lowFrequency[0]"], [4, "f32", "lowFrequency[1]"], [8, "f32", "lowFrequencyWidth[0]"],
+          [12, "f32", "lowFrequencyWidth[1]"], [16, "f32", "highFrequency[0]"], [20, "f32", "highFrequency[1]"],
+          [24, "f32", "highFrequencyWidth[0]"], [28, "f32", "highFrequencyWidth[1]"], [32, "f32", "minRate"],
+          [36, "f32", "maxRate"], [40, "u32", "curveType"]
+        ]},
+        "ScaleAnim": {"size": 80, "stack": [72, 76], "fields": [
+          [0, "f32", "sizeScalarAdd[0]"], [4, "f32", "sizeScalarAdd[1]"], [8, "f32", "sizeScalarCoef[0]"],
+          [12, "f32", "sizeScalarCoef[1]"], [16, "f32", "sizeXAdd[0]"], [20, "f32", "sizeXAdd[1]"],
+          [24, "f32", "sizeYAdd[0]"], [28, "f32", "sizeYAdd[1]"], [32, "f32", "sizeZAdd[0]"],
+          [36, "f32", "sizeZAdd[1]"], [40, "f32", "sizeXAddCoef[0]"], [44, "f32", "sizeXAddCoef[1]"],
+          [48, "f32", "sizeYAddCoef[0]"], [52, "f32", "sizeYAddCoef[1]"], [56, "f32", "sizeZAddCoef[0]"],
+          [60, "f32", "sizeZAddCoef[1]"], [64, "u32", "sizeDelayFrame.s"], [68, "u32", "sizeDelayFrame.r"]
+        ]},
+        "Noise": {"size": 32, "fields": [
+          [0, "half2", "lowFrequency.s", "lowFrequency.r"], [4, "half2", "lowFrequencyCoef.s", "lowFrequencyCoef.r"],
+          [8, "half2", "lowFrequencyWidth.s", "lowFrequencyWidth.r"],
+          [12, "half2", "lowFrequencyWidthCoef.s", "lowFrequencyWidthCoef.r"],
+          [16, "half2", "highFrequency.s", "highFrequency.r"],
+          [20, "half2", "highFrequencyCoef.s", "highFrequencyCoef.r"],
+          [24, "half2", "highFrequencyWidth.s", "highFrequencyWidth.r"],
+          [28, "half2", "highFrequencyWidthCoef.s", "highFrequencyWidthCoef.r"]
+        ]},
+        "RotateAnim": {"size": 64, "stack": [56], "fields": [
+          [0, "f32", "rotationAddX[0]"], [4, "f32", "rotationAddX[1]"], [8, "f32", "rotationAddY[0]"],
+          [12, "f32", "rotationAddY[1]"], [16, "f32", "rotationAddZ[0]"], [20, "f32", "rotationAddZ[1]"],
+          [24, "f32", "rotationCoefX[0]"], [28, "f32", "rotationCoefX[1]"], [32, "f32", "rotationCoefY[0]"],
+          [36, "f32", "rotationCoefY[1]"], [40, "f32", "rotationCoefZ[0]"], [44, "f32", "rotationCoefZ[1]"],
+          [48, "u32", "rotationDelayFrame.s"], [52, "u32", "rotationDelayFrame.r"],
+          [60, "bit", "enableReverseRandom", 0]
+        ]},
+        "AngularVelocity3D": {"size": 76, "fields": [
+          [0, "f32", "radius.x"], [4, "f32", "radius.y"], [8, "f32", "addRadius.x"], [12, "f32", "addRadius.y"],
+          [16, "f32", "rotationAxisX.x"], [20, "f32", "rotationAxisX.y"], [24, "f32", "rotationAxisY.x"],
+          [28, "f32", "rotationAxisY.y"], [32, "f32", "rotationAxisZ.x"], [36, "f32", "rotationAxisZ.y"],
+          [40, "f32", "addRotationAxisX.x"], [44, "f32", "addRotationAxisX.y"], [48, "f32", "addRotationAxisY.x"],
+          [52, "f32", "addRotationAxisY.y"], [56, "f32", "addRotationAxisZ.x"], [60, "f32", "addRotationAxisZ.y"],
+          [64, "f32", "addRadiusCoef"], [68, "f32", "addRotationCoef"], [72, "bit", "randomReverseAddRadius", 3],
+          [72, "bit", "randomReverseAddRotation", 2], [72, "notbit", "offsetType", 0],
+          [72, "bit", "calcLocalRotation", 4]
+        ]},
+        "Attractor": {"size": 144, "fields": [
+          [0, "f32", "@base[0]"], [4, "f32", "@base[1]"], [8, "f32", "@base[2]"], [12, "f32", "@scale[0]"],
+          [16, "f32", "@force[0]"], [20, "f32", "@force_range[0]"], [24, "f32", "@reversal[0]"],
+          [28, "f32", "reversalForceScaleRandom"], [32, "f32", "@distance[0]"], [36, "f32", "reversalDistanceRandom"],
+          [40, "f32", "@resist[0]"], [44, "f32", "@radius[0]"], [60, "f32", "attenuationRadius"],
+          [80, "f32", "attractShapeSizeX.s"], [88, "f32", "attractShapeSizeY.s"], [96, "f32", "attractShapeSizeZ.s"],
+          [64, "diff", "attenuationRate.s", "attenuationRate.r"], [68, "sum", "attenuationRate.s", "attenuationRate.r"],
+          [72, "diff", "delayFrame.s", "delayFrame.r"], [76, "sum", "delayFrame.s", "delayFrame.r"],
+          [84, "sum", "attractShapeSizeX.s", "attractShapeSizeX.r"],
+          [92, "sum", "attractShapeSizeY.s", "attractShapeSizeY.r"],
+          [100, "sum", "attractShapeSizeZ.s", "attractShapeSizeZ.r"], [140, "field", "attractShapeType", 1, 3],
+          [140, "bit", "clampForceResist", 3], [48, "f32", "@final[12]"], [52, "f32", "@final[13]"],
+          [56, "f32", "@final[14]"], [104, "f32", "@turned[0]"], [108, "f32", "@turned[1]"], [112, "f32", "@turned[2]"],
+          [116, "f32", "@turned[4]"], [120, "f32", "@turned[5]"], [124, "f32", "@turned[6]"],
+          [128, "f32", "@turned[8]"], [132, "f32", "@turned[9]"], [136, "f32", "@turned[10]"],
+          [140, "is", "attractPosType", 3, 0]
+        ]},
+        "Velocity3D": {"size": 148, "fields": [
+          [0, "f32", "directionVectorX[0]"], [4, "f32", "directionVectorX[1]"], [8, "f32", "directionVectorY[0]"],
+          [12, "f32", "directionVectorY[1]"], [16, "f32", "directionVectorZ[0]"], [20, "f32", "directionVectorZ[1]"],
+          [24, "f32", "speed[0]"], [28, "f32", "speed[1]"], [60, "f32", "gravityRate[0]"],
+          [64, "f32", "gravityRate[1]"], [68, "f32", "speedCoef[0]"], [72, "f32", "speedCoef[1]"],
+          [76, "f32", "inheritRate[0]"], [80, "f32", "inheritRate[1]"], [84, "f32", "inheritDistance[0]"],
+          [88, "f32", "inheritDistance[1]"], [108, "f32", "offset[0]"], [112, "f32", "offset[1]"],
+          [116, "f32", "offset[2]"], [120, "f32", "size[0]"], [124, "f32", "size[1]"], [128, "f32", "size[2]"],
+          [132, "f32", "speedDelayFrame[0]"], [136, "f32", "speedDelayFrame[1]"], [140, "f32", "gravityDelayFrame[0]"],
+          [144, "f32", "gravityDelayFrame[1]"], [104, "bit", "enableInherit", 4],
+          [104, "bit", "useWorldCoordinates", 5], [104, "bit", "useLegacyAccel", 6], [32, "f32", "@frame[0]"],
+          [36, "f32", "@frame[1]"], [40, "f32", "@frame[2]"], [44, "f32", "@frame[3]"], [48, "const", 1065353216],
+          [52, "const", 1065353216], [56, "const", 1065353216], [104, "u32", "@code"], [92, "f32", "@inherit[0]"],
+          [96, "f32", "@inherit[1]"], [100, "f32", "@inherit[2]"]
+        ], "cases": [
+          ["velocityType", [3, 4], [[4, "f32", "spread[0]"], [12, "f32", "spread[1]"]]]
+        ]},
+        "EmitterShape3D": {"size": 8, "fields": [
+          [0, "bit", "divideEquidistant", 0], [0, "notbit", "useExtension", 1],
+          [0, "bit", "divideEquidistant", "divideEquidistantCalcOuterCurveData", 2], [4, "whole", "@entries[0]"],
+          [8, "floats", "@table"]
+        ]},
+        "PtColorMixer": {"size": 48, "fields": [
+          [0, "count", "colorList"], [4, "u32", "gradationMode"], [8, "f32", "blendRate"],
+          [12, "u32", "fixedInitialFrame"], [16, "entry", "colorList", 0], [20, "entry", "colorList", 1],
+          [24, "entry", "colorList", 2], [28, "entry", "colorList", 3], [32, "entry", "colorList", 4],
+          [36, "entry", "colorList", 5], [40, "entry", "colorList", 6], [44, "entry", "colorList", 7]
+        ]},
+        "VanishArea3D": {"size": 76, "fields": [
+          [0, "signed", "@center[0]", "@mirror", ["areaPosType", 2]], [4, "f32", "@center[1]"],
+          [8, "f32", "@center[2]"], [12, "bit", "killOnSpawn", 0], [16, "f32", "@undo[0]"], [20, "f32", "@undo[1]"],
+          [24, "f32", "@undo[2]"], [28, "f32", "@undo[4]"], [32, "f32", "@undo[5]"], [36, "f32", "@undo[6]"],
+          [40, "f32", "@undo[8]"], [44, "f32", "@undo[9]"], [48, "f32", "@undo[10]"],
+          [52, "pick", "areaType", [0.0, 1.0, 1.0]], [56, "pick", "areaType", [0.0, 1.0, 0.0]],
+          [60, "pick", "areaType", [0.0, 1.0, 1.0]], [64, "pick", "targetDir", [1.0, -1.0]],
+          [68, "f32", "vanishFrame[0]"], [72, "f32", "vanishFrame[1]"]
+        ]},
+        "WindInfluence3D": {"size": 64, "stack": [48, 52, 56], "fields": [
+          [16, "f32", "influenceCoef[0]"], [20, "f32", "influenceCoef[1]"], [24, "u32", "influenceFrame[0]"],
+          [28, "u32", "influenceFrame[1]"], [12, "f32", "@strength[0]"]
+        ]},
+        "RgbCommon": {"size": 40, "fields": [[32, "f32", "redChAlphaToB"], [36, "u32", "redChAlphaToBOnlyAlpha"]]},
+        "TypeGpuBillboard": {"size": 68, "stack": [64], "fields": [
+          [0, "rgba", "blendTypeParameter.color"], [4, "rgba", "@second"], [8, "f32", "blendTypeParameter.colorRate"],
+          [12, "f32", "blendTypeParameter.intensity"], [16, "signed", "rotation[0]", "@mirror"],
+          [20, "f32", "rotation[1]"], [24, "f32", "blendTypeParameter.edgeBlendRange"], [28, "rgba", "@range"],
+          [32, "times", "sizeScalar[0]", "@scale"], [36, "times", "sizeScalar[1]", "@scale"],
+          [40, "times", "offset[0]", 0.5], [44, "times", "offset[1]", 0.5], [48, "f32", "sizeX[0]"],
+          [52, "f32", "sizeX[1]"], [56, "f32", "sizeY[0]"], [60, "f32", "sizeY[1]"]
+        ]},
+        "ShaderSettings": {"size": 40, "fields": [
+          [0, "f32", "lightingOffset.x"], [4, "f32", "lightingOffset.y"], [8, "f32", "lightingOffset.z"],
+          [12, "f32", "lightingVelocityOffset"], [16, "bit", "useSceneBeautyChannel", 11],
+          [16, "field", "sceneBeautyChannel", 12, 7], [16, "gray", "lightingGrayscaleRatio", 3],
+          [36, "half2", "@coefficients[0]", "@coefficients[1]"]
+        ], "cases": [
+          [
+            "temporalLighting",
+            [1],
+            [
+              [16, "bit", "useSceneBeautyChannel", 11], [16, "field", "sceneBeautyChannel", 12, 7],
+              [16, "gray", "lightingGrayscaleRatio", 3], [16, "const", 1], [20, "f32", "inShadowDelay"],
+              [24, "f32", "timeToFullShadow"], [28, "f32", "outShadowDelay"], [32, "f32", "timeToNoShadow"]
+            ]
+          ]
+        ]},
+        "TypeGpuRibbonFollow": {"size": 48, "fields": [
+          [0, "rgba", "blendTypeParams.color"], [4, "rgba", "@second"], [8, "f32", "blendTypeParams.colorRate"],
+          [12, "f32", "blendTypeParams.intensity"], [16, "times", "sizeScalar[0]", "@scale"],
+          [20, "times", "sizeScalar[1]", "@scale"], [24, "f32", "blendTypeParams.edgeBlendRange"],
+          [28, "rgba", "blendTypeParams.colorRange"], [32, "atleast", "stretchDistance[0]", "@scale", 1e-05],
+          [36, "times", "stretchDistance[1]", "@scale"], [40, "u32", "controlPointNum"], [44, "bit", "frontDirType", 0],
+          [44, "field", "intervalFrame", 1, 255]
+        ]},
+        "VectorFieldParameter": {"size": 84, "fields": [
+          [0, "f32", "lacunarity"], [4, "f32", "parameter[0]"], [8, "f32", "parameter[1]"], [12, "f32", "gain"],
+          [16, "f32", "lfoRange"], [20, "f32", "lfoTime"], [24, "f32", "blend"], [28, "f32", "@texel"],
+          [32, "f32", "scale[0]"], [36, "f32", "scale[1]"], [40, "f32", "scale[2]"], [44, "bit", "tiled", 0],
+          [44, "bit", "local", 1], [44, "bit", "normalizeVector", 2], [48, "f32", "@turn[0]"], [52, "f32", "@turn[1]"],
+          [56, "f32", "@turn[2]"], [60, "f32", "@turn[3]"], [64, "f32", "coefficient[0]"],
+          [68, "f32", "coefficient[1]"], [72, "f32", "edgeOffset"], [76, "f32", "falloff"], [80, "f32", "parameter[2]"]
+        ], "cases": [
+          ["@field", ["VolumeField"], [[28, "float", 1.0], [76, "const", 0], [80, "const", 0]]],
+          [
+            "@field",
+            ["none"],
+            [
+              [0, "const", 0], [4, "const", 0], [8, "const", 0], [12, "const", 0], [16, "const", 0], [20, "const", 0],
+              [24, "const", 0], [28, "const", 0], [32, "float", 1.0], [36, "float", 1.0], [40, "float", 1.0],
+              [44, "const", 0], [48, "const", 0], [52, "const", 0], [56, "const", 0], [60, "float", 1.0],
+              [64, "const", 0], [68, "const", 0], [72, "const", 0], [76, "const", 0], [80, "const", 0]
+            ]
+          ]
+        ]},
+        "UVSequence": {"size": 48, "stack": [40, 44], "fields": [
+          [0, "f32", "@cell[0]"], [4, "f32", "@cell[1]"], [8, "f32", "patternNo[0]"], [12, "f32", "patternNo[1]"],
+          [16, "f32", "playSpeed[0]"], [20, "diff", "playSpeed[1]", "playSpeed[0]"], [24, "field", "playType", 0, 3],
+          [24, "field", "rotate", 2, 3], [24, "field", "flip_v", 4, 3], [24, "field", "flip_h", 6, 3],
+          [24, "field", "playOrder", 8, 3], [24, "bit", "textureBlend", 10], [28, "u32", "@patterns"],
+          [32, "u32", "@start"], [24, "bit", "@cutout", 11], [36, "u32", "@first"]
+        ]},
+        "UVScroll": {"size": 64, "stack": [48, 52, 56], "fields": [
+          [0, "f32", "uScrollAdd[0]"], [4, "f32", "uScrollAdd[1]"], [8, "f32", "vScrollAdd[0]"],
+          [12, "f32", "vScrollAdd[1]"], [16, "f32", "uScrollAddCoef[0]"], [20, "f32", "uScrollAddCoef[1]"],
+          [24, "f32", "vScrollAddCoef[0]"], [28, "f32", "vScrollAddCoef[1]"], [32, "f32", "uScrollOffset[0]"],
+          [36, "f32", "uScrollOffset[1]"], [40, "f32", "vScrollOffset[0]"], [44, "f32", "vScrollOffset[1]"],
+          [60, "least", "wrapType", 1, 0]
+        ]},
+        "UVSequenceModifier": {"size": 16, "fields": [
+          [0, "u32", "usePlaySpeedModifierCoef"], [4, "halfspan", "playSpeedInit[0]", "playSpeedInit[1]"],
+          [8, "halfspan", "playSpeedFinal[0]", "playSpeedFinal[1]"],
+          [12, "halfspan", "playSpeedChangeTimeCoef[0]", "playSpeedChangeTimeCoef[1]"]
+        ]},
+        "RgbWater": {"size": 52, "fields": [[48, "f32", "gtoB"]]},
+        "TypeGpuPolygon": {"size": 80, "stack": [72], "fields": [
+          [0, "rgba", "blendTypeParams.color"], [4, "rgba", "@second"], [8, "f32", "blendTypeParams.colorRate"],
+          [12, "f32", "blendTypeParams.intensity"], [16, "f32", "rotationX.s"], [20, "f32", "rotationX.r"],
+          [24, "f32", "rotationY.s"], [28, "f32", "rotationY.r"], [32, "f32", "rotationZ.s"],
+          [36, "f32", "rotationZ.r"], [40, "f32", "blendTypeParams.edgeBlendRange"], [44, "rgba", "@range"],
+          [48, "times", "sizeScalar[0]", "@scale"], [52, "times", "sizeScalar[1]", "@scale"], [56, "f32", "width[0]"],
+          [60, "f32", "width[1]"], [64, "f32", "height[0]"], [68, "f32", "height[1]"],
+          [72, "bit", "particleIgnoreRotation", 1], [72, "bit", "constrainAngularVelocityPlane", 2],
+          [76, "u32", "orientDirectionUpVector"]
+        ]},
+        "TypeGpuRibbonLength": {"size": 96, "stack": [92], "fields": [
+          [0, "rgba", "blendTypeParams.color"], [4, "rgba", "@second"], [8, "f32", "blendTypeParams.colorRate"],
+          [12, "f32", "blendTypeParams.intensity"], [16, "times", "sizeScalar[0]", "@scale"],
+          [20, "times", "sizeScalar[1]", "@scale"], [24, "f32", "blendTypeParams.edgeBlendRange"],
+          [28, "rgba", "@range"], [32, "f32", "width[0]"], [36, "f32", "width[1]"], [40, "f32", "length[0]"],
+          [44, "f32", "length[1]"], [48, "f32", "directionX[0]"], [52, "f32", "directionX[1]"],
+          [56, "f32", "directionY[0]"], [60, "f32", "directionY[1]"], [64, "f32", "directionZ[0]"],
+          [68, "f32", "directionZ[1]"], [72, "f32", "basingPoint[0]"], [76, "f32", "basingPoint[1]"],
+          [80, "u32", "shapeDivision"], [84, "float", 1.0], [88, "bit", "frontDirType", 0],
+          [88, "bit", "ignoreRotation", 1], [88, "bit", "scaleByParticleDepth", 2], [88, "bit", "localCoordinate", 4]
+        ], "cases": [
+          ["texRepeatFlag", [1], [[84, "f32", "texRepeatNum"]]]
+        ]},
+        "TypeGpuLightning3D": {
+          "size": 600,
+          "stack_bits": {"352": 4294951936},
+          "stack_cases": [
+            [
+              "useInitialShape", [0],
+              [384, 388, 392, 396, 400, 404, 408, 412, 416, 420, 424, 428, 432, 436, 440, 444, 448, 452]
+            ],
+            [
+              "useSecondShape", [0],
+              [456, 460, 464, 468, 472, 476, 480, 484, 488, 492, 496, 500, 504, 508, 512, 516, 520, 524]
+            ],
+            [
+              "useThirdShape", [0],
+              [528, 532, 536, 540, 544, 548, 552, 556, 560, 564, 568, 572, 576, 580, 584, 588, 592, 596]
+            ]
+          ],
+          "fields": [
+            [0, "floats", "@point0"], [64, "floats", "@point1"], [128, "floats", "@point2"],
+            [192, "floats", "@initialPosition"], [204, "rgba", "blendTypeParams.color"],
+            [208, "floats", "@secondPosition"], [220, "rgba", "@second"], [224, "floats", "@thirdPosition"],
+            [236, "float", 1.0], [240, "f32", "edgeFadePosition"], [244, "f32", "edgeFadeRate"],
+            [248, "f32", "blendTypeParams.colorRate"], [252, "f32", "blendTypeParams.intensity"],
+            [256, "f32", "moveFrame[0]"], [260, "f32", "moveFrame[1]"], [264, "f32", "blendTypeParams.edgeBlendRange"],
+            [268, "rgba", "blendTypeParams.colorRange"], [272, "u32", "dispDivisionNum[0]"],
+            [276, "u32", "dispDivisionNum[1]"], [280, "f32", "fractalSinScale[0]"], [284, "f32", "fractalSinScale[1]"],
+            [288, "f32", "fractalCosScale[0]"], [292, "f32", "fractalCosScale[1]"],
+            [296, "f32", "fractalHeightScale[0]"], [300, "f32", "fractalHeightScale[1]"],
+            [304, "f32", "initialWidth[0]"], [308, "f32", "initialWidth[1]"], [312, "f32", "betweenWidth[0]"],
+            [316, "f32", "betweenWidth[1]"], [320, "f32", "terminalWidth[0]"], [324, "f32", "terminalWidth[1]"],
+            [328, "floats", "@width"], [336, "f32", "addVelocity[0]"], [340, "f32", "addVelocity[1]"],
+            [344, "f32", "addVelocityCoef[0]"], [348, "f32", "addVelocityCoef[1]"],
+            [352, "field", "appearVisualType", 0, 3], [352, "field", "vanishVisualType", 2, 3],
+            [352, "bit", "useInitialShape", 4], [352, "bit", "useSecondShape", 5], [352, "bit", "useThirdShape", 6],
+            [352, "bit", "useSecondPoint", 7], [352, "bit", "useThirdPoint", 8], [352, "bit", "enableFadeEdge", 9],
+            [352, "bit", "frontDirType", 11], [352, "bit", "smoothMove", 12], [352, "u32", "@divided"],
+            [356, "u32", "divideNum"], [360, "u32", "@twigs"], [364, "u32", "@steps"], [368, "u32", "lightningPoolNum"],
+            [372, "u32", "@aligned"], [376, "const", 92], [380, "const", 0], [384, "words", "@shapes"]
+          ],
+          "cases": [["enableTextureRepeat", [1], [[236, "f32", "textureRepeatNum"]]]]
+        },
+        "PtPathTranslate": {"size": 1860, "stack_tail": [68, 28, "paths"], "fields": [
+          [0, "half2", "speed.x", "speed.y"], [4, "half2", "coef.x", "coef.y"], [8, "field", "pathTranslateType", 0, 7],
+          [8, "u32", "@count"], [8, "u32", "@other"], [8, "bit", "adjustAngleStartEnd", 12],
+          [12, "half2", "startPoint.s", "startPoint.r"], [16, "f32", "pathLength"], [20, "floats", "@frame"],
+          [68, "floats", "@points"]
+        ]},
+        "TypeGpuMesh": {"size": 132, "stack": [28], "stack_bits": {"0": 4294836224}, "fields": [
+          [0, "bit", "calculateBillboard", 0], [0, "bit", "@shaded", 1], [0, "bit", "startNoInOrder", 2],
+          [0, "field", "playOrder", 3, 3], [0, "field", "playType", 5, 3], [0, "bit", "@fixed", 7],
+          [0, "bit", "materialType", 8], [0, "bit", "@recalc", 9], [0, "bit", "particleIgnoreRotation", 10],
+          [0, "bit", "@animated", 11], [0, "bit", "hasOutputBillboard", 12],
+          [0, "bit", "orientUpperAxisTerrainSnap", 13], [0, "bit", "constrainAngularVelocityPlane", 14],
+          [0, "bit", "terrainSnapUpperAxisZ", 15], [0, "bit", "terrainSnapKeepDirection", 16], [4, "rgba", "color"],
+          [8, "rgba", "@second"], [12, "f32", "colorRate"], [16, "unsigned", "partsStartNo[0]"],
+          [20, "unsigned", "partsStartNo[1]"], [24, "u32", "maxPartsNum"], [32, "f32", "playSpeed[0]"],
+          [36, "f32", "playSpeed[1]"], [40, "f32", "playSpeedCoef[0]"], [44, "f32", "playSpeedCoef[1]"],
+          [48, "f32", "rotation[0][0]"], [52, "f32", "rotation[0][1]"], [56, "f32", "rotation[1][0]"],
+          [60, "f32", "rotation[1][1]"], [64, "f32", "rotation[2][0]"], [68, "f32", "rotation[2][1]"],
+          [72, "f32", "size[0][0]"], [76, "f32", "size[0][1]"], [80, "f32", "size[1][0]"], [84, "f32", "size[1][1]"],
+          [88, "f32", "size[2][0]"], [92, "f32", "size[2][1]"], [96, "times", "sizeScalar[0]", "@scale"],
+          [100, "times", "sizeScalar[1]", "@scale"], [104, "u32", "@color"], [108, "u32", "@intensity"],
+          [112, "f32", "directionSmoothness"], [116, "u32", "orientDirectionUpVector"], [120, "u32", "@draws"],
+          [124, "field", "jointCount", 0, 1023], [128, "u32", "@most"]
+        ]},
+        "TypeGpuMeshTrail": {"size": 112, "stack": [28, 108], "fields": [
+          [0, "bit", "calculateBillboard", 0], [0, "bit", "particleIgnoreRotation", 1],
+          [0, "bit", "hasOutputBillboard", 3], [0, "bit", "@animated", 4], [4, "rgba", "color"], [8, "rgba", "@second"],
+          [12, "f32", "colorRate"], [16, "times", "sizeScalar[0]", "@scale"], [20, "times", "sizeScalar[1]", "@scale"],
+          [24, "u32", "playOrder"], [32, "u32", "@color"], [36, "u32", "@intensity"],
+          [40, "field", "jointCount", 0, 1023], [44, "field", "meshStretchAxis", 0, 3],
+          [44, "field", "meshUpperAxis", 2, 3], [44, "field", "emitterUpperAxis", 4, 3], [48, "u32", "releaseFrame.x"],
+          [52, "u32", "releaseFrame.y"], [56, "u32", "controlPointNum"], [60, "f32", "stretchDistance"],
+          [64, "nonzero", "intervalFrame"], [68, "f32", "removeSectionPerFrame"], [72, "u32", "maxPartsNum"],
+          [76, "u32", "playType"], [80, "unsigned", "partsStartNo[0]"],
+          [84, "unsigned", "partsStartNo[1]", "partsStartNo[0]"], [88, "f32", "playSpeed[0]"],
+          [92, "diff", "playSpeed[1]", "playSpeed[0]"], [96, "half2", "trailRotation[1]", "trailScale[1]"],
+          [100, "half2", "headRotation[1]", "headScale[1]"], [104, "half2", "tailRotation[1]", "tailScale[1]"]
+        ]},
+        "DepthOperator": {
+          "size": 60,
+          "fields": [
+            [0, "flag", 256], [0, "bit", "useYNormalEmission", 1], [4, "f32", "distance"], [8, "negative", "distance"],
+            [16, "cosine", "yNormalRange", 0.0055555556900799274, 3.1415927410125732],
+            [20, "field", "ignoreStencilValue0", 0, 1], [20, "field", "ignoreStencilValue1", 1, 1],
+            [20, "field", "ignoreStencilValue2", 2, 1], [20, "field", "ignoreStencilValue3", 3, 1],
+            [20, "field", "ignoreStencilValue4", 4, 1], [20, "field", "ignoreStencilValue5", 5, 1],
+            [20, "field", "ignoreStencilValue6", 6, 1], [20, "field", "ignoreStencilValue7", 7, 1],
+            [20, "field", "ignoreStencilValue8", 8, 1], [20, "field", "ignoreStencilValue9", 9, 1],
+            [20, "field", "ignoreStencilValue10", 10, 1], [20, "field", "ignoreStencilValue11", 11, 1],
+            [20, "field", "ignoreStencilValue12", 12, 1], [20, "field", "ignoreStencilValue13", 13, 1],
+            [20, "field", "ignoreStencilValue14", 14, 1], [20, "field", "ignoreStencilValue15", 15, 1],
+            [20, "field", "ignoreSkinnedMesh", 16, 1]
+          ],
+          "cases": [
+            [
+              "operator",
+              [1],
+              [
+                [0, "flag", 1], [0, "bit", "freeze", 2], [4, "f32", "frontDistance"], [8, "negative", "backDistance"],
+                [12, "f32", "bounceRate"], [16, "flag", 0], [56, "f32", "bounceAngleRate"]
+              ]
+            ],
+            [
+              "operator",
+              [2],
+              [
+                [0, "flag", 8], [0, "bit", "drip", 4], [0, "bit", "fallFromEdge", 5], [0, "bit", "rotateToNormal", 6],
+                [0, "bit", "vanishOnCollision", 7], [4, "f32", "frontDistance"], [8, "negative", "backDistance"],
+                [16, "flag", 0], [24, "f32", "timeStuck.s"], [28, "f32", "timeStuck.r"], [32, "f32", "dripSpeed.s"],
+                [36, "f32", "dripSpeed.r"], [40, "f32", "dripSpeedCoef.s"], [44, "f32", "dripSpeedCoef.r"],
+                [48, "f32", "dripLength.s"], [52, "f32", "dripLength.r"], [56, "f32", "dripThreshold"]
+              ]
+            ],
+            [
+              "operator",
+              [3],
+              [
+                [0, "flag", 1032], [0, "bit", "drip", 4], [0, "bit", "fallFromEdge", 5],
+                [0, "bit", "rotateToNormal", 6], [0, "bit", "vanishOnCollision", 7], [0, "bit", "ignoreSkinnedMesh", 9],
+                [4, "f32", "frontDistance"], [8, "negative", "frontDistance"], [16, "flag", 0],
+                [24, "f32", "timeStuck.s"], [28, "f32", "timeStuck.r"], [32, "f32", "dripSpeed.s"],
+                [36, "f32", "dripSpeed.r"], [40, "f32", "dripSpeedCoef.s"], [44, "f32", "dripSpeedCoef.r"],
+                [48, "f32", "dripLength.s"], [52, "f32", "dripLength.r"], [56, "f32", "dripThreshold"]
+              ]
+            ],
+            [
+              "operator",
+              [4],
+              [
+                [0, "flag", 1288], [0, "bit", "drip", 4], [0, "bit", "fallFromEdge", 5],
+                [0, "bit", "rotateToNormal", 6], [0, "bit", "useYNormalEmission", 1],
+                [0, "bit", "ignoreSkinnedMesh", 9], [24, "f32", "timeStuck.s"], [28, "f32", "timeStuck.r"],
+                [32, "f32", "dripSpeed.s"], [36, "f32", "dripSpeed.r"], [40, "f32", "dripSpeedCoef.s"],
+                [44, "f32", "dripSpeedCoef.r"], [48, "f32", "dripLength.s"], [52, "f32", "dripLength.r"],
+                [56, "f32", "parameter4"]
+              ]
+            ],
+            [
+              "operator",
+              [5, 6, 7],
+              [
+                [0, "flag", 0], [4, "flag", 0], [8, "flag", 0], [12, "flag", 0], [16, "flag", 0], [20, "flag", 0],
+                [24, "flag", 0], [28, "flag", 0], [32, "flag", 0], [36, "flag", 0], [40, "flag", 0], [44, "flag", 0],
+                [48, "flag", 0], [52, "flag", 0], [56, "flag", 0]
+              ]
+            ]
+          ],
+          "stack_cases": [["operator", [0, 4], [12]], ["operator", [1], [16]], ["operator", [2, 3], [12, 16]]]
+        },
+        "TerrainSnap": {"size": 28, "fields": [
+          [0, "half2", "horizontalBounceRate.s", "horizontalBounceRate.r"],
+          [4, "half2", "verticalBounceRate.s", "verticalBounceRate.r"], [8, "half2", "offset.s", "offset.r"],
+          [12, "field", "snapType", 0, 3], [12, "field", "ignoreScale", 2, 255], [12, "field", "initSnap", 3, 255],
+          [12, "field", "finishParticleAngleApplyEmitterAngle", 4, 255], [12, "field", "killOnSnapFailure", 5, 255],
+          [16, "halfcos", "finishParticleAngleMinRad", "finishParticleAngleMaxRad"],
+          [20, "half2", "finishParticleAngleFrame.s", "finishParticleAngleFrame.r"], [24, "f32", "killParticleHeight"]
+        ]},
+        "ScreenSpaceEmitter": {"size": 80, "stack": [64, 68, 72], "fields": [
+          [0, "floats", "@inverse"], [76, "field", "mask", 0, 255], [76, "field", "useScreenAlbedoColor", 8, 1],
+          [76, "flag", 512]
+        ]},
+        "PlaneCollider": {
+          "size": 80,
+          "stack": [72, 76],
+          "fields": [
+            [0, "f32", "@at[0]"], [4, "f32", "@at[1]"], [8, "f32", "@at[2]"], [12, "f32", "@final[3]"],
+            [16, "f32", "@normal[0]"], [20, "f32", "@normal[1]"], [24, "f32", "@normal[2]"], [28, "f32", "@final[7]"],
+            [32, "u32", "bounceNum[0]"], [36, "u32", "bounceNum[1]"], [40, "f32", "bounceRate[0]"],
+            [44, "f32", "bounceRate[1]"], [48, "f32", "@face[0]"], [52, "f32", "@face[1]"], [56, "f32", "@face[2]"],
+            [60, "field", "finishType", 0, 3], [60, "field", "facePlaneNormal", 2, 3], [64, "u32", "idleTime[0]"],
+            [68, "u32", "idleTime[1]"], [60, "any", "idleTime[0]", "idleTime[1]", 4],
+            [60, "bits", "@final[15]", 4294967264]
+          ],
+          "stack_cases": [["transformSpace", [0], [12, 28], 4294967295], ["transformSpace", [0], [60], 4294967264]]
+        },
+        "PtFreezer": {"size": 20, "fields": [
+          [0, "pair", "frozenFrame.s", "frozenFrame.r"], [4, "pair", "unFreezeFrame.s", "unFreezeFrame.r"],
+          [8, "pair", "reFreezeFrame.s", "reFreezeFrame.r"], [12, "pair", "freezeFrame.s", "freezeFrame.r"],
+          [16, "pair", "incrementFrozenFrame", "incrementPerIndex"]
+        ]},
+        "MeshEmitter": {"size": 84, "device": [80], "stack_bits": {"76": 4294967280}, "fields": [
+          [0, "words", "@contour"], [32, "const", 1], [36, "const", 1], [40, "const", 1], [44, "const", 1],
+          [52, "float", 1.0], [68, "const", 3], [76, "const", 15], [80, "u32", "@offset"]
+        ], "cases": [
+          ["useGeometryProcessing", [1], [[64, "u32", "@triangles"]]],
+          ["enableEmissionMaskMap", [1], [
+            [24, "f32", "maskUVOffset.x"], [28, "f32", "maskUVOffset.y"], [40, "nonzero", "maskUTilingCount"],
+            [44, "nonzero", "maskVTilingCount"], [48, "f32", "@threshold"], [72, "u32", "emissionMaskMapColorChannel"],
+            [76, "u32", "@channels"]
+          ]],
+          ["isYNormalEmission", [1], [[52, "cosine", "yNormalRange", 0.0055555556900799274, 3.1415927410125732]]],
+          ["useVertexColor", [1], [
+            [56, "f32", "@vertex_threshold"], [60, "field", "maskVertexColorOperator", 0, 3],
+            [60, "bit", "@vertex_colors", 2], [68, "u32", "emissionVertexColorChannel"]
+          ]]
+        ]},
+        "AssignCSV": {"size": 44, "device": [12, 16, 20, 24, 28, 32, 36, 40], "fields": [
+          [0, "field", "randomizeIndexOrder", 0, 255], [0, "field", "useTableRange", 1, 255],
+          [4, "u32", "tableRange.s"], [8, "add", "tableRange.s", "tableRange.r"],
+          [12, "u32", "@positionList"], [16, "u32", "@positionList.rows"], [20, "u32", "@rotationList"],
+          [24, "u32", "@rotationList.rows"], [28, "u32", "@velocityList"], [32, "u32", "@velocityList.rows"],
+          [36, "u32", "@colorList"], [40, "u32", "@colorList.rows"]
+        ]}
+      },
+      "rewritten": {"TypeGpuBillboard": "TypeGpuBillboardExpression"},
+      "terms": {
+        "DepthOperator": [
+          [[["drip", [1]], ["operator", [2, 3, 4]]], null, 16, 2], [[["operator", [3, 4]]], null, 56, 2]
+        ],
+        "EmitterShape3D": [
+          [[["divideEquidistant", [1]]], "@entries[0]", 4, 1],
+          [[["divideEquidistant", [1]], ["divideEquidistantCalcOuterCurveData", [1]]], "@entries[0]", 4, 1]
+        ]
+      },
+      "constants": {
+        "size": 288,
+        "whole": ["f32", "u32", "float", "times", "whole", "const", "divided"],
+        "fields": [
+          [0, "f32", "@final[0]"], [4, "f32", "@final[1]"], [8, "f32", "@final[2]"], [12, "f32", "@final[3]"],
+          [16, "f32", "@final[4]"], [20, "f32", "@final[5]"], [24, "f32", "@final[6]"], [28, "f32", "@final[7]"],
+          [32, "f32", "@final[8]"], [36, "f32", "@final[9]"], [40, "f32", "@final[10]"], [44, "f32", "@final[11]"],
+          [48, "f32", "@final[12]"], [52, "f32", "@final[13]"], [56, "f32", "@final[14]"], [60, "f32", "@final[15]"],
+          [236, "u32", "@count"], [240, "least", "@frames", 7, 16], [240, "bit", "@finishing", 24],
+          [240, "bit", "@finishing", 6], [240, "bit", "@try_all", 28], [240, "bit", "@restart", 29],
+          [248, "f32", "@delta"], [256, "f32", "@scale"], [260, "float", 0.0], [264, "float", 1.0],
+          [272, "u32", "@head"], [276, "u32", "@full"], [128, "float", 1.0], [148, "float", 1.0], [168, "float", 1.0],
+          [240, "bit", "@camouflage", 25], [240, "bit", "@mirror", 5], [244, "bit", "@starting", 4]
+        ],
+        "items": {
+          "EmitterShape3D": [
+            [64, "f32", "@spun[0]"], [68, "f32", "@spun[1]"], [72, "f32", "@spun[2]"], [76, "f32", "@spun[3]"],
+            [80, "f32", "@spun[4]"], [84, "f32", "@spun[5]"], [88, "f32", "@spun[6]"], [92, "f32", "@spun[7]"],
+            [96, "f32", "@spun[8]"], [100, "f32", "@spun[9]"], [104, "f32", "@spun[10]"], [108, "f32", "@spun[11]"],
+            [112, "f32", "@spun[12]"], [116, "f32", "@spun[13]"], [120, "f32", "@spun[14]"], [124, "f32", "@spun[15]"],
+            [176, "f32", "@extension[0]"], [180, "f32", "@extension[1]"], [184, "f32", "@extension[2]"],
+            [188, "f32", "@extension[3]"], [192, "f32", "@range[0]"], [196, "f32", "@range[1]"],
+            [200, "f32", "@range[2]"], [204, "f32", "@range[3]"], [208, "f32", "@range[4]"], [212, "f32", "@range[5]"],
+            [240, "choose", "shapeType", [3, 1, 2], 0], [240, "bit", "useExtension", 4]
+          ],
+          "EmitterShape3D+ShaderSettings": [[240, "field", "normalFromEmitter", 21, 7]],
+          "ShaderSettings": [
+            [260, "f32", "lightShadowRatio"], [264, "times", "backfaceLightRatio", 8.0],
+            [268, "f32", "lightShadowRatio"], [240, "bit", "enableLighting", 10], [240, "bit", "enableFog", 11],
+            [240, "bit", "flatNormal", 12], [244, "gray", "lightingGrayscaleRatio", 6],
+            [244, "bit", "useSceneBeautyChannel", 14], [244, "field", "sceneBeautyChannel", 15, 7]
+          ],
+          "ParentOptions": [[240, "bit", "particleUseLocal", 2]],
+          "Spawn": [[240, "bit", "interpolate", 7]],
+          "TypeGpuBillboard": [[240, "bit", "particleIgnoreScale", 26]],
+          "MeshEmitter": [[240, "bit", "useMeshLocal", 13], [240, "bit", "useGeometryProcessing", 14]],
+          "TypeGpuRibbonFollow": [[240, "bit", "ignoreScale", 26]],
+          "TypeGpuRibbonLength": [
+            [240, "bit", "ignoreScale", 26], [244, "bit", "orientDirection", 0],
+            [244, "bit", "orientDirection", "orientInitialFrame", 1]
+          ],
+          "TypeGpuPolygon": [
+            [240, "bit", "particleIgnoreScale", 26], [244, "bit", "orientDirection", 0],
+            [244, "bit", "orientInitialFrame", "orientDirection", 1],
+            [244, "bit", "orientInitialFrame", "orientUpperAxisTerrainSnap", 1],
+            [244, "bit", "orientUpperAxisTerrainSnap", 2]
+          ],
+          "TypeGpuMesh": [
+            [240, "bit", "particleIgnoreScale", 26], [244, "bit", "orientDirection", 0],
+            [244, "bit", "orientInitialFrame", "orientDirection", 1],
+            [244, "bit", "orientInitialFrame", "orientUpperAxisTerrainSnap", 1]
+          ],
+          "TypeGpuMeshTrail": [[240, "bit", "particleIgnoreScale", 26]]
+        },
+        "cases": [
+          ["EmitterShape3D", "shapeType", [0], [[216, "divided", "@counts[0]", 1.0], [220, "whole", "@axis[0]"]]],
+          [
+            "EmitterShape3D", "shapeType", [1, 2],
+            [[216, "divided", "@counts[1]", 1.0], [220, "divided", "@counts[2]", 1.0]]
+          ],
+          ["DepthOperator", "operator", [0, 1, 2, 3, 4], [[244, "flag", 524288]]],
+          ["DepthOperator", "operator", [0, 4], [[244, "flag", 8]]]
+        ]
+      },
+      "members": {
+        "TypeGpuBillboard": {
+          "scalar": "sizeScalar", "x": "sizeX", "y": "sizeY", "offset": "offset", "color": "blendTypeParameter.color",
+          "range": "blendTypeParameter.colorRange", "rate": "blendTypeParameter.colorRate",
+          "intensity": "blendTypeParameter.intensity"
+        },
+        "TypeGpuRibbonFollow": {
+          "scalar": "sizeScalar", "alpha": "blendTypeParams.alphaRate", "color": "blendTypeParams.color",
+          "range": "blendTypeParams.colorRange", "rate": "blendTypeParams.colorRate",
+          "intensity": "blendTypeParams.intensity"
+        },
+        "ShaderSettings": {
+          "depth": "depthBias", "soft": "softParticleDist", "coverage": "alphaCoverage", "shadow": "lightShadowRatio",
+          "backface": "backfaceLightRatio", "gray": "lightingGrayscaleRatio", "offset": "lightingOffset",
+          "velocity": "lightingVelocityOffset", "distance": "distanceBias", "priority": "priorityBias",
+          "stencil": "stencilTarget"
+        },
+        "VectorFieldParameter": {
+          "parameter": "parameter", "lacunarity": "lacunarity", "gain": "gain", "blend": "blend",
+          "lfo_range": "lfoRange", "lfo_time": "lfoTime", "coefficient": "coefficient", "rotation": "rotation",
+          "scale": "scale", "edge": "edgeOffset", "falloff": "falloff"
+        },
+        "TypeGpuPolygon": {
+          "alpha": "blendTypeParams.alphaRate", "turn_x": "rotationX", "turn_y": "rotationY", "turn_z": "rotationZ",
+          "scalar": "sizeScalar", "x": "width", "y": "height", "color": "blendTypeParams.color",
+          "range": "blendTypeParams.colorRange", "rate": "blendTypeParams.colorRate",
+          "intensity": "blendTypeParams.intensity"
+        },
+        "TypeGpuRibbonLength": {
+          "alpha": "blendTypeParams.alphaRate", "scalar": "sizeScalar", "width": "width", "length": "length",
+          "color": "blendTypeParams.color", "range": "blendTypeParams.colorRange", "rate": "blendTypeParams.colorRate",
+          "intensity": "blendTypeParams.intensity"
+        },
+        "TypeGpuLightning3D": {"color": "blendTypeParams.color", "width": "widthScale"},
+        "TypeGpuMesh": {
+          "color": "color", "range": "colorRange", "rate": "colorRate", "turn_x": "rotation[0]",
+          "turn_y": "rotation[1]", "turn_z": "rotation[2]", "scalar": "sizeScalar", "x": "size[0]", "y": "size[1]",
+          "z": "size[2]"
+        },
+        "TypeGpuMeshTrail": {
+          "color": "color", "range": "colorRange", "ratio": "transPlace1Ratio", "ratio2": "transPlace2Ratio",
+          "trail_turn": "trailRotation", "head_turn": "headRotation", "place1_turn": "place1Rotation",
+          "place2_turn": "place2Rotation", "tail_turn": "tailRotation", "trail_scale": "trailScale",
+          "head_scale": "headScale", "place1_scale": "place1Scale", "place2_scale": "place2Scale",
+          "tail_scale": "tailScale", "head_offset": "headDirectionOffset", "tail_offset": "tailDirectionOffset"
+        }
+      },
+      "device": {
+        "pack": "natives/stm/systems/shader/vfx/vfxincludes.vsdf.260511277",
+        "random": {"turns": [17, 49, 21, 28], "state": [1, 2]},
+        "target": 2,
+        "group": 64,
+        "initialize": "InitializeCS",
+        "emit": ["EmitCS_Phase0", "EmitCS_Phase1", "EmitCS_Phase2"],
+        "update": ["UpdateCS_Phase1", "UpdateCS_Phase2"],
+        "instance": 44,
+        "structures": 384,
+        "indirect": 64,
+        "strides": {
+          "EmitterInstances": 44, "RibbonPoints": 32, "RibbonParticleSegments": 128, "Lightning3DPointParams": 32,
+          "Lightning3DPointPool": 32, "VfxWorldInstances": 128, "MeshInstancingBuffers": 80, "MeshControlPoints": 32,
+          "MeshControlPointsResult": 32, "OriginalMeshPartsData": 16, "ScreenEmitterStructures": 32,
+          "ScreenEmitterStructuresResult": 32, "SkinningMatrices": 48
+        },
+        "rows": {"state": [28, 4], "position": [0, 12], "offset": [224, 12]},
+        "alive": [8388609, 1],
+        "unified": {"least": 64, "tables": {"AssignCSV": ["positionList", "rotationList", "velocityList",
+                                                   "colorList"]}},
+        "gated": {
+          "EmitCS_Phase2": ["VanishArea3D", "TypeGpuMesh", "TypeGpuPolygon"],
+          "UpdateCS_Phase2": ["VanishArea3D", "DumpGpuParticle", "TypeGpuMesh", "TypeGpuMeshTrail"]
+        },
+        "unbuilt": [
+          "DirectionalFieldParameter", "GlobalVectorField", "GpuPhysics", "Listener",
+          "PtVortexelHeatSource", "PtVortexelPhysics", "PtVortexelPhysicsSimple", "PtVortexelSnap",
+          "PtVortexelWind", "RepeatArea", "ShapeOperator", "VolumeBufferInfluence"
+        ],
+        "fields": {
+          "VectorField": {
+            "update": "UpdateCS_Phase1VectorField",
+            "pack": "natives/stm/systems/shader/vfx/coprocess/coprocess.vsdf.260511277",
+            "programs": [
+              ["UpdateVectorFieldSimple", "UpdateVectorFieldSimpleWithSmoothing"],
+              ["UpdateVectorField", "UpdateVectorFieldWithSmoothing"]
+            ],
+            "fractal": "useFractalSum",
+            "smoothing": 80,
+            "texture": "ParticleFlowTex3D",
+            "globals": [
+              "GlobalVectorFieldTexture0", "GlobalVectorFieldTexture1", "GlobalVectorFieldTexture2",
+              "GlobalVectorFieldTexture3", "GlobalVectorFieldTexture4", "GlobalVectorFieldTexture5"
+            ],
+            "default": "systems/effect/Noise3D_MSK4.tex",
+            "attributes": "FieldAttributes"
+          },
+          "VolumeField": {
+            "update": "UpdateCS_Phase1VectorField",
+            "pack": "natives/stm/systems/shader/vfx/coprocess/coprocess.vsdf.260511277",
+            "programs": [
+              ["UpdateVolumeFieldSimple", "UpdateVolumeFieldSimpleWithSmoothing"],
+              ["UpdateVolumeField", "UpdateVolumeFieldWithSmoothing"]
+            ],
+            "fractal": "useFractalSum",
+            "smoothing": 80,
+            "globals": [
+              "GlobalVectorFieldTexture0", "GlobalVectorFieldTexture1", "GlobalVectorFieldTexture2",
+              "GlobalVectorFieldTexture3", "GlobalVectorFieldTexture4", "GlobalVectorFieldTexture5"
+            ],
+            "default": "systems/effect/Noise3D_MSK4.tex",
+            "attributes": "FieldAttributes"
+          },
+          "none": {
+            "update": "UpdateCS_Phase1",
+            "pack": "natives/stm/systems/shader/vfx/coprocess/coprocess.vsdf.260511277",
+            "programs": [
+              ["UpdateVolumeFieldSimple", "UpdateVolumeFieldSimpleWithSmoothing"],
+              ["UpdateVolumeFieldSimple", "UpdateVolumeFieldSimpleWithSmoothing"]
+            ],
+            "fractal": "useFractalSum",
+            "smoothing": 80,
+            "globals": [
+              "GlobalVectorFieldTexture0", "GlobalVectorFieldTexture1", "GlobalVectorFieldTexture2",
+              "GlobalVectorFieldTexture3", "GlobalVectorFieldTexture4", "GlobalVectorFieldTexture5"
+            ],
+            "default": "systems/effect/Noise3D_MSK4.tex",
+            "attributes": "FieldAttributes"
+          }
+        },
+        "attributes": 192,
+        "collider": {
+          "item": "PlaneCollider",
+          "by": "collisionShape",
+          "pack": "natives/stm/systems/shader/vfx/computeshaders.vsdf.260511277",
+          "programs": [
+            null, "ParticlePlaneCardColliderCS", "ParticlePlaneSphereColliderCS", "ParticlePlaneCubeColliderCS"
+          ]
+        },
+        "terrain": {
+          "item": "TerrainSnap",
+          "pack": "natives/stm/systems/shader/vfx/coprocess/terrainsnapcoprocess.vsdf.260511277",
+          "programs": [
+            ["EmitTerrainSnapNotCapture", "UpdateTerrainSnapNotCapture"], ["EmitTerrainSnap", "UpdateTerrainSnap"]
+          ],
+          "constants": "CBGroundVirtualTexture",
+          "size": 2816,
+          "height": 24,
+          "words": [[1136, 1.0], [1140, 1.0], [1152, 1.0], [1156, 1.0], [1376, 1.0], [1380, 1.0]],
+          "sectors": ["GroundSectorBuffer", 4],
+          "textures": [["PhysicalHeightMap", 41, [1.0]], ["PhysicalNormalMap", 2, [0.0, 0.5, 0.0, 0.5]]]
+        },
+        "contour": {
+          "item": "MeshEmitter", "refused": [1498173517], "streaming": ["buffer_count", 14], "streamed": false,
+          "search": true, "least": 3, "skinned": ["content_flags_storage_raw", 1],
+          "colors": ["content_flags_storage_raw", 128],
+          "seed": 4294967295, "lod": "lodIndex",
+          "parts": ["useMeshPartsName", "partsId", "partsNo"],
+          "clusters": ["useMeshClusterName", "clusterNameHash", "clusterNo"], "sets": ["colorUVSet", "maskUVSet"],
+          "mask": ["enableEmissionMaskMap", "emissionMaskMapPath"], "normal": "isYNormalEmission",
+          "vertex": "useVertexColor", "clamped": {"@threshold": "emissionThreshold",
+                                                  "@vertex_threshold": "emissionVertexColorThreshold"},
+          "colour": "staticColorMapPath", "assigned": ["meshPath", "meshMirrorPath"],
+          "local": [["localScale.x", 1.0], ["localScale.y", 1.0], ["localScale.z", 1.0], ["localRotation.x", 0.0],
+                    ["localRotation.y", 0.0], ["localRotation.z", 0.0]],
+          "animated": ["MeshEmitterExpression", "MeshEmitterClip"],
+          "emit": ["EmitCS_Phase1OnMeshContour", "EmitCS_Phase1OnMeshNormalContour"],
+          "suffixes": ["MaskMap", "VertexColor"],
+          "channels": [
+            [1, 4, 15], [5, 8, 7], [9, 14, 15], [15, 20, 3], [21, 21, 1], [22, 22, 2],
+            [23, 25, 15], [26, 26, 7], [27, 32, 15], [33, 38, 3], [39, 43, 1], [44, 45, 3],
+            [46, 46, 1], [47, 47, 2], [48, 52, 3], [53, 64, 1], [65, 65, 8], [66, 66, 1],
+            [68, 78, 15], [79, 81, 1], [82, 84, 3], [85, 85, 7], [86, 93, 15], [94, 96, 7],
+            [97, 99, 15]
+          ],
+          "skinning": {
+            "pack": "natives/stm/systems/shader/vfx/skinningvfx.vsdf.260511277", "threads": 256,
+            "weights": {"0": 1, "1": 2, "2": 3, "3": 4},
+            "names": [
+              "CSSkinningNone", "CSSkinningNonePrimaryUV",
+              "CSSkinningNoneSecondaryUV", "CSSkinningNonePrimaryUVSecondaryUV",
+              "CSSkinning4w", "CSSkinning4wPrimaryUV", "CSSkinning4wSecondaryUV", "CSSkinning4wPrimaryUVSecondaryUV",
+              "CSSkinning6w", "CSSkinning6wPrimaryUV", "CSSkinning6wSecondaryUV", "CSSkinning6wPrimaryUVSecondaryUV",
+              "CSSkinning8w", "CSSkinning8wPrimaryUV", "CSSkinning8wSecondaryUV", "CSSkinning8wPrimaryUVSecondaryUV",
+              "CSSkinning12w", "CSSkinning12wPrimaryUV",
+              "CSSkinning12wSecondaryUV", "CSSkinning12wPrimaryUVSecondaryUV",
+              "CSSkinningNoneColor", "CSSkinningNonePrimaryUVColor",
+              "CSSkinningNoneSecondaryUVColor", "CSSkinningNonePrimaryUVSecondaryUVColor",
+              "CSSkinning4wColor", "CSSkinning4wPrimaryUVColor",
+              "CSSkinning4wSecondaryUVColor", "CSSkinning4wPrimaryUVSecondaryUVColor",
+              "CSSkinning6wColor", "CSSkinning6wPrimaryUVColor",
+              "CSSkinning6wSecondaryUVColor", "CSSkinning6wPrimaryUVSecondaryUVColor",
+              "CSSkinning8wColor", "CSSkinning8wPrimaryUVColor",
+              "CSSkinning8wSecondaryUVColor", "CSSkinning8wPrimaryUVSecondaryUVColor",
+              "CSSkinning12wColor", "CSSkinning12wPrimaryUVColor",
+              "CSSkinning12wSecondaryUVColor", "CSSkinning12wPrimaryUVSecondaryUVColor"
+            ]
+          },
+          "geometry": {
+            "item": "useGeometryProcessing", "spawn": "particleNum", "filter": "triangleFilter", "divisor": 1000.0,
+            "group": 64, "programs": [
+              "CSGeometryProcessingInitializeIndices", "CSGeometryProcessingCalculateArea",
+              "CSGeometryProcessingSpawnOnTriangle", "CSGeometryProcessingAssignToIndices"
+            ]
+          },
+          "views": {
+            "MeshContourVertices": "positions", "MeshContourIndices": "indices", "MeshContourVertexColors": "colors",
+            "MeshContourEmissionMaskUVs": ["primary", "secondary"], "TriangleAreas": ["positions", "areas"],
+            "bTriangleAreas": "areas", "bSrcIndices": "indices", "bResultPosition": "positions",
+            "bSrcVertex": "vertices", "bSrcVertexColor": "vertices", "bDestPosition": "positions",
+            "bDestPrimaryUV": "primary", "bDestSecondaryUV": "secondary", "bDestColor": "colors"
+          },
+          "constants": ["World", "SkinningMatrices", "cbCSSkinning", "cbStoreOffset", "cbTriangleInfo"],
+          "map": "MeshContourEmissionMaskMap"
+        },
+        "depth": {
+          "item": "DepthOperator", "by": "operator",
+          "pack": "natives/stm/systems/shader/vfx/coprocess/depthoperator/depthoperatorcoprocessor.vsdf.260511277",
+          "programs": ["DepthEmitter", "DepthCollision", "DepthCollision", null, null, null, null, null],
+          "scene": "SceneInfo", "depth": ["ReadonlyDepth", 41, 40], "stencil": ["CollisionStencil", 42, 4]
+        },
+        "screen": {
+          "item": "ScreenSpaceEmitter", "by": "mask",
+          "pack": "natives/stm/systems/shader/vfx/computeshaders.vsdf.260511277",
+          "randomize": "RandomizeScreenSpaceEmitterCS", "prepare": "PrepareScreenSpaceEmitterCS",
+          "emit": "EmitCS_Phase1Screen", "groups": [32, 1, 1],
+          "structures": ["ScreenEmitterStructures", "ScreenEmitterStructuresResult", 65536],
+          "counter": ["ScreenEmitterBufferCounter", 16],
+          "constants": ["ScreenEmitterRandomizeCB", "ScreenEmitterPrepareCB"],
+          "count": 236, "starting": [244, 4], "shift": [0.6931471824645996, -3.0, 5]
+        },
+        "ribbons": {
+          "TypeGpuRibbonFollow": {
+            "pack": "natives/stm/systems/shader/vfx/ribboncompute.vsdf.260511277",
+            "initialize": "InitializeRibbonFollowParticle", "update": null, "construct": "ConstructRibbonFollowCS",
+            "per": "segmentNum",
+            "buffers": {
+              "RibbonPoints": [["controlPointNum"], 32, true], "RibbonParticleSegments": [["segmentNum"], 128, true]
+            },
+            "data": {}, "views": {}
+          },
+          "TypeGpuRibbonLength": {
+            "pack": "natives/stm/systems/shader/vfx/ribbonlengthcompute.vsdf.260511277",
+            "initialize": "InitializeRibbonLengthParticle", "update": null, "construct": "ConstructRibbonLengthCS",
+            "per": "shapeDivision",
+            "buffers": {"RibbonParticleSegments": [["shapeDivision"], 128, true]},
+            "data": {}, "views": {}
+          },
+          "TypeGpuLightning3D": {
+            "pack": "natives/stm/systems/shader/vfx/lightningcompute.vsdf.260511277",
+            "initialize": "InitializeLightning3DPointPool", "update": "UpdateLightning3DCS",
+            "construct": "ConstructLightning3DCS", "per": "@twigs",
+            "buffers": {
+              "RibbonParticleSegments": [["@twigs"], 128, true],
+              "Lightning3DPointParams": [["@twigs", "lightningPoolNum"], 32, false],
+              "Lightning3DAttributes": [[], 92, true]
+            },
+            "data": {}, "views": {"Lightning3DPointPool": "Lightning3DPointParams"}
+          }
+        },
+        "meshes": {
+          "TypeGpuMesh": {
+            "pack": "natives/stm/systems/shader/vfx/meshvfx.vsdf.260511277",
+            "initialize": "InitializeMeshParticle",
+            "instance": ["UpdateInstanceId1Warp", "UpdateInstanceId256", "UpdateInstanceId1024"],
+            "construct": ["ConstructMeshCS"],
+            "buffers": {
+              "VfxWorldInstances": [[], 128, true], "MeshInstancingBuffers": [[], 80, true],
+              "MeshConstantBuffers": [["@cbsize"], 1, true], "MeshSourceConstantBuffers": [["@cbsize"], 1, false],
+              "DrawIndirectBufferArgs": [["@draws"], 20, false], "MeshInstancingOffsetBuffer": [["@parts"], 4, false]
+            },
+            "views": {"InstanceWorldInfo": "VfxWorldInstances", "PrimitiveMeshInstances": "MeshInstancingBuffers",
+                      "UserMaterialInstances": "MeshConstantBuffers"},
+            "source": "MeshSourceConstantBuffers", "data": {"DrawIndirectBufferArgs": "@template"},
+            "bounding": ["MeshBoundingData", "@bounding"], "size": "@cbsize", "program": "@instance",
+            "vs": "GpuParticleVS"
+          },
+          "TypeGpuMeshTrail": {
+            "pack": "natives/stm/systems/shader/vfx/meshtrailvfx.vsdf.260511277",
+            "initialize": "InitializeMeshParticle", "construct": ["ConstructMeshDistanceCS", "ConstructMeshTimeCS"],
+            "timed": "@timed", "vertex": "@vertex", "trail": "MeshTrailData",
+            "buffers": {
+              "VfxWorldInstances": [[], 128, true], "MeshInstancingBuffers": [[], 80, true],
+              "MeshConstantBuffers": [["@cbsize"], 1, true], "MeshSourceConstantBuffers": [["@cbsize"], 1, false],
+              "MeshControlPoints": [["@controls"], 1, false], "OutputMeshVertices": [["@output"], 1, false],
+              "OutputIndirectBuffer": [["@rows"], 20, false]
+            },
+            "data": {
+              "OutputIndirectBuffer": "@arguments", "MeshVertices": "@positions", "OriginalMeshVertices": "@vertices",
+              "OriginalMeshPartsData": "@partition"
+            },
+            "views": {"InstanceWorldInfo": "VfxWorldInstances", "PrimitiveMeshInstances": "MeshInstancingBuffers",
+                      "UserMaterialInstances": "MeshConstantBuffers", "MeshControlPointsResult": "MeshControlPoints"},
+            "source": "MeshSourceConstantBuffers", "size": "@cbsize", "vs": "GpuParticleVS"
+          }
+        }
+      },
+      "vertex": {
+        "RgbCommon": [[0, 12, []]],
+        "RgbWater": [[0, 12, []]],
+        "TexelChannelOperator": [[14, 4, []]],
+        "ShaderSettings": [
+          [-1, 0, [["normalFromEmitter", [0]], ["particleLighting", [0, 5]], ["samplingDivid", [0]]]], [3, 8, []]
+        ],
+        "TypeGpuRibbonLength": [[18, 12, [["scaleByParticleDepth", [1]]]], [18, 0, []]],
+        "UVSequence": [[7, 28, [["textureBlend", [1]]]], [7, 20, []]]
+      },
+      "field": {
+        "item": "VectorFieldParameter",
+        "index": "fieldIndex",
+        "kinds": ["VectorField", "VolumeField"],
+        "replaced": [["overrideRotation", "rotation"], ["overrideScale", "scale"]],
+        "turn": "rotation",
+        "path": "path",
+        "none": "none"
+      },
+      "sequence": {
+        "item": "UVSequence", "number": "sequenceNo[0]", "path": "path",
+        "cutout": [["TypeGpuBillboard", "enableCutout"]], "blend": "textureBlend",
+        "solved": ["sequenceNo", "patternNo", "playSpeed"]
+      },
+      "inherit": {
+        "item": "Velocity3D", "flag": "enableInherit", "range": "inheritDistance", "epsilon": 1.1920928955078125e-07,
+        "local": "enableUseLocal"
+      },
+      "coefficients": {
+        "item": "ShaderSettings", "items": ["particleDirectLightingCoef", "particleIndirectLightingCoef"],
+        "renderer": ["renderer_350c", "renderer_3510"]
+      },
+      "lightning": {
+        "item": "TypeGpuLightning3D",
+        "points": ["initialPosition", "secondPosition", "thirdPosition"],
+        "loose": ["ignoreInitialPositionScale", "ignoreSecondPositionScale", "ignoreThirdPositionScale"],
+        "joints": ["initialJointName", "secondJointName", "thirdJointName"],
+        "shapes": ["initialShape", "secondShape", "thirdShape"],
+        "used": ["useInitialShape", "useSecondShape", "useThirdShape"],
+        "width": "widthScale",
+        "half": 0.5,
+        "block": 18,
+        "kinds": {
+          "0": ["rangeDivideNum", "divideAxis", 3], "1": [0, 0, 1], "2": ["rangeDivideHorizontalNum", 0, 2],
+          "other": [0, 0, 3]
+        },
+        "divided": 13,
+        "twigs": "divideNum",
+        "steps": ["dispDivisionNum[0]", "dispDivisionNum[1]", "smoothMove"],
+        "capacity": "particleNum",
+        "group": 64
+      },
+      "path": {
+        "item": "PtPathTranslate",
+        "rotation": "localRotation",
+        "scale": "localScale",
+        "position": "localPosition",
+        "points": "paths",
+        "point": ["pos.x", "pos.y", "pos.z", "distance", "handleVec.x", "handleVec.y", "handleVec.z"],
+        "count": 3,
+        "other": {"item": "AngularVelocity3D", "flag": "calcLocalRotation", "at": 11}
+      },
+      "mesh": {
+        "types": ["TypeGpuMesh", "TypeGpuMeshTrail"],
+        "mesh": "meshHandle",
+        "material": "materialHandle",
+        "magic": 1213416781,
+        "deformable": "deformable",
+        "color": 2564125953,
+        "intensity": 1571202191,
+        "shaded": 9,
+        "recalc": "recalculateNormals",
+        "count": "particleNum",
+        "speed": "FixTypeMeshPlayspeedCoef",
+        "instance": {"warp": 64, "split": 256, "rough": "RoughTransparentEnable", "single": [9, 16]},
+        "animated": [
+          ["TypeGpuMeshExpression", "variadicParameterExpressions"], ["TypeGpuMeshClip", "parameters"],
+          ["TypeGpuMeshTrailExpression", "variadicParameterExpressions"], ["TypeGpuMeshTrailClip", "parameters"]
+        ],
+        "trail": {
+          "item": "TypeGpuMeshTrail", "count": "particleNum", "points": "controlPointNum", "stretch": "stretchDistance",
+          "axis": "meshStretchAxis", "kind": "transPlaceType", "ratios": ["transPlace1Ratio", "transPlace2Ratio"],
+          "turn": "trailRotation[0]", "size": "trailScale[0]", "dummy": {"5": 4},
+          "controls": [32, 2016, 4294965248], "partition": 4096, "flat": 8388608.0,
+          "rolls": ["headRotation[0]", "place1Rotation", "place2Rotation", "tailRotation[0]"],
+          "scales": ["headScale[0]", "place1Scale", "place2Scale", "tailScale[0]"],
+          "offsets": ["headDirectionOffset[0]", "headDirectionOffset[1]", "tailDirectionOffset[0]",
+                      "tailDirectionOffset[1]"],
+          "vertex": [
+            "MeshTrailUpdateMeshVertexCS", "MeshTrailUpdateMeshVertexIndexCS", "MeshTrailUpdateMeshVertexIndexUV1CS",
+            "MeshTrailUpdateMeshVertexIndexUV2CS", "MeshTrailUpdateMeshVertexVertexColorCS",
+            "MeshTrailUpdateMeshVertexIndexVertexColorCS", "MeshTrailUpdateMeshVertexIndexUV1VertexColorCS",
+            "MeshTrailUpdateMeshVertexIndexUV2VertexColorCS"
+          ]
+        }
+      },
+      "clip": {
+        "item": "VectorFieldParameterClip",
+        "owner": "VectorFieldParameter",
+        "with": ["VectorFieldParameterExpression"],
+        "loop": "loop",
+        "last": "maxFrame",
+        "kind": 5,
+        "unread": [7, 15],
+        "rate": 60.0,
+        "kinds": {
+          "VectorField": [
+            ["frequency", "parameter", 0], ["amplitude", "parameter", 1], ["smoothBlend", "parameter", 2]
+          ],
+          "VolumeField": [["range", "parameter", 0], ["detail", "parameter", 1]],
+          "none": []
+        },
+        "lanes": [
+          ["lacunarity", "lacunarity", 0], ["gain", "gain", 0], ["velocityBlend", "blend", 0],
+          ["oscillatorRange", "lfo_range", 0], ["oscillatorTime", "lfo_time", 0], ["edgeOffset", "edge", 0],
+          ["edgeOffset", "falloff", 0]
+        ],
+        "vectors": [
+          [
+            "overrideRotation", "rotation", ["rotation.x", "rotation.y", "rotation.z"],
+            [57.2957763671875, 0.01745329238474369]
+          ],
+          ["overrideScale", "scale", ["scale.x", "scale.y", "scale.z"], [1.0, 1.0]]
+        ]
+      },
+      "inverse": "ScreenSpaceEmitter",
+      "plane": {
+        "item": "PlaneCollider", "order": "rotationOrder", "position": "position", "rotation": "rotation",
+        "face": "faceNormalRotation", "space": "transformSpace", "quarter": 1.5707963705062866
+      },
+      "fluid": {
+        "pack": "natives/stm/systems/shader/gridfluid2d.sdf.260511270", "target": 2, "least": 0.01,
+        "swirl": 1.1920928955078125e-07, "formats": [54, 34, 10], "rect": [0.0, 1.0, 0.0, 1.0],
+        "pipelines": ["AdvectionOnly", "Advection", "Divergence", "Pressure", "Projection", "ProjectionWithObstacle",
+                      "ProjectionWSV", "ProjectionWithObstacleWSV", "Backstep", "MacCormack", "MakeObstacle",
+                      "Rotation",
+                      "EmitDensity", "EmitDensity4ch", "EmitDensityWSD", "EmitDensity4chWSD", "EmitContinuousDensity",
+                      "Advection1stStepOnly", "Advection1stStep", "Advection2ndStep", "Advection3rdStep",
+                      "Advection4ch1stStepOnly", "Advection4ch1stStep", "Advection4ch2ndStep", "Advection4ch3rdStep",
+                      "Advection1stStepOnlyWSD", "Advection1stStepWSD", "Advection2ndStepWSD", "Advection3rdStepWSD",
+                      "Advection4ch1stStepOnlyWSD", "Advection4ch1stStepWSD", "Advection4ch2ndStepWSD",
+                      "Advection4ch3rdStepWSD", "DivergenceWithObstacle", "PressureWithObstacle", "TranslatePressure",
+                      "WriteEmitterInfo"],
+        "sets": {"velocity0": ["grid", 1], "velocity1": ["grid", 1], "velocity2": ["grid", 1], "pressure0": ["grid", 0],
+                 "pressure1": ["grid", 0], "divergence": ["grid", 0], "trace": ["grid", 1], "obstacle": ["grid", 0],
+                 "obstacle_velocity": ["grid", 1], "rotation": ["grid", 1], "scale0": ["visual", 0],
+                 "scale1": ["visual", 0], "blank": ["grid", null], "elementA": ["visual", null],
+                 "elementB": ["visual", null], "elementC": ["visual", null]},
+        "externals": {"velocity0": "velocity", "elementA": "density"},
+        "fallback": "blank.srv",
+        "clears": [["ClearFloat2", ["gClear2"], ["velocity0.uav", "rotation.uav"], "grid"],
+                   ["ClearFloat", ["gClear"], ["pressure0.uav", "blank.uav"], "grid"],
+                   ["ClearFloat", ["gClear"], ["scale0.uav", "scale1.uav"], "visual"],
+                   [["ClearFloat", "ClearFloat4"], ["gClear", "gClear4"], ["elementA.uav"], "visual"]],
+        "resets": [["ClearFloat2", ["gClear2"], ["velocity.uav"], "grid"],
+                   [["ClearFloat", "ClearFloat4"], ["gClear", "gClear4"], ["density.uav"], "visual"]],
+        "attribute": {"velocity": [34, "grid"], "density": [54, "visual"], "alpha": [61, "grid", "alpha"]},
+        "particles": {"size": ["gridResolution.x", "gridResolution.y", "visualResolutionScale"], "texel": 2},
+        "sampler": {"filter": 21, "address": [4, 4, 4], "mip_bias": 0.0, "anisotropy": 16, "comparison": 8,
+                    "border": [0.0, 0.0, 0.0, 0.0], "lod": [-3.4028234663852886e+38, 3.4028234663852886e+38]},
+        "idle": 0.010999999940395355, "billboards": [1], "frame": 0.01666666753590107,
+        "draw": {"names": {"density": "primTex", "colour": "colorMapTex", "projection": "projectionMapTex",
+                           "velocity": "velocityMapTex", "alpha": "alphaMaskTex"},
+                 "colour": "densityColorMapPath", "ramp": "useDensityColorMapRamp",
+                 "projection": "projectionDiffuseMapPath", "blur": ["motionBlurIteration", 1], "sequence": ["108", 9],
+                 "default": "systems/rendering/NullBlack.tex"},
+        "ramp": {"keys": "colorRampKeys", "width": 256, "step": 0.00390625, "least": 1.1920928955078125e-07,
+                 "format": 28, "channels": ["color.r", "color.g", "color.b", "color.a"]},
+        "simulator": {
+          "values": {"cell": 0.10000000149011612, "emitter_capacity": 64, "sphere_capacity": 64,
+                     "pressure_capacity": 64, "field_scale": 1.0, "turbulence_rect": [0.0, 1.0, 0.0, 1.0],
+                     "turbulence_uv": 0.0, "source_rect": [0.0, 1.0, 0.0, 1.0], "mask_rect": [0.0, 0.0, 0.0, 0.0],
+                     "mask_uv": 0.0, "turbulence_size": [0, 0], "source_size": [0, 0], "source_velocity_scale": 1.0,
+                     "four": 0, "wsd": 1, "wsv": 1, "target_scale": 0.0, "target_rate": 0.0, "limit": 1.0,
+                     "target_rect": [0.0, 0.0, 0.0, 0.0], "gravity": 0.0, "temperature": 0.0, "blend": 0.0,
+                     "threshold": 0.0, "debug": [0, 0, 0, 0]},
+          "fields": {"width": [["gridResolution", 0]], "height": [["gridResolution", 1]],
+                     "scale": ["visualResolutionScale"], "jacobi": ["jacobiIterationCount"],
+                     "swirl": ["swirlCoefficient"], "boundary": ["edgeDropoff"],
+                     "turbulence_scale": ["turbulenceScale"], "dissipation": ["dissipation"],
+                     "source_scale": ["sourceDensityScale"],
+                     "restore": ["sourceDensityRestoreSpeed"], "mask_scale": ["emitterDensityMaskIntensity"],
+                     "velocity": ["useMacCormackAdvectionToVelocity"], "element": ["useMacCormackAdvectionToElement"],
+                     "obstacle": ["useObstacleVelocity"], "continuous": ["continuousDensity"],
+                     "alpha": ["emitterFadeAlpha"], "trace": ["traceSplitNumVel", "traceSplitNumDensity"]},
+          "limit": ["velocityLimit", 0.0],
+          "files": {"potential": ["turbulenceNoisePath", "turbulence", 1, "turbulenceUVScale"],
+                    "source": ["sourceDensityPath", "density", 0, null],
+                    "mask": ["emitterDensityMaskPath", "mask", 2, "emitterDensityMaskUVScale"]}
+        },
+        "block": {"size": 52, "flags": [0, ["mask_present", "source_velocity_present", "obstacle_present"]],
+                  "grid": 4, "world": 8, "limit": [17, -1.0], "dt": 19, "debug": 48,
+                  "floats": {"source_scale": 1, "mask_scale": 2, "mask_uv": 3, "turbulence_scale": 12,
+                             "dissipation": 13, "boundary": 14, "field_scale": 15, "threshold": 16,
+                             "turbulence_uv": 18, "blend": 36, "source_velocity_scale": 37, "target_scale": 44,
+                             "target_rate": 45},
+                  "rects": {"turbulence_rect": 20, "source_rect": 24, "mask_rect": 28, "target_rect": 40},
+                  "pairs": {"turbulence_size": 32, "source_size": 34, "trace": 38}},
+        "constants": {"settings": "cbFluid2DSettings", "ext": "cbFluid2DSettingsExt", "physics": "cbPhysicsParameter",
+                      "obstacle": "cbFluid2DObstacleSettings"},
+        "lists": {"emitters": ["gEmitters", 108, "emitter_capacity"],
+                  "spheres": ["gSphereObstacles", 56, "sphere_capacity"],
+                  "pressures": ["gPressures", 32, "pressure_capacity"]},
+        "passes": {
+          "element_only": {"cache": "element_only", "groups": "visual",
+                           "pipelines": [["Advection1stStepOnly", "Advection1stStepOnlyWSD"],
+                                         ["Advection4ch1stStepOnly", "Advection4ch1stStepOnlyWSD"]],
+                           "bind": {"gSamplerLinear": "sampler",
+                                    "cbFluid2DSettings": "cb:settings", "gAdvectionExVelSRV": "ext:exvel",
+                                    "gVelocitySRV": "velocity0.srv", "gElementSRV": "elementA.srv",
+                                    "gElementUAV": "elementB.uav", "gElement4SRV": "elementA.srv",
+                                    "gElement4UAV": "elementB.uav", "gSourceDensitySRV": "ext:source",
+                                    "gSourceDensity4SRV": "ext:source", "gSourceDensityScaleSRV": "scale0.srv"}},
+          "element_first": {"cache": "element_first", "groups": "visual",
+                            "pipelines": [["Advection1stStep", "Advection1stStepWSD"],
+                                          ["Advection4ch1stStep", "Advection4ch1stStepWSD"]],
+                            "bind": {"gSamplerLinear": "sampler",
+                                     "cbFluid2DSettings": "cb:settings", "gAdvectionExVelSRV": "ext:exvel",
+                                     "gVelocitySRV": "velocity0.srv", "gElementSRV": "elementA.srv",
+                                     "gElementUAV": "elementB.uav", "gElement4SRV": "elementA.srv",
+                                     "gElement4UAV": "elementB.uav"}},
+          "element_second": {"cache": "element_second", "groups": "visual",
+                             "pipelines": [["Advection2ndStep", "Advection2ndStepWSD"],
+                                           ["Advection4ch2ndStep", "Advection4ch2ndStepWSD"]],
+                             "bind": {"gSamplerLinear": "sampler",
+                                      "cbFluid2DSettings": "cb:settings", "gAdvectionExVelSRV": "ext:exvel",
+                                      "gVelocitySRV": "velocity0.srv", "gElementSRV": "elementB.srv",
+                                      "gElementUAV": "elementC.uav", "gElement4SRV": "elementB.srv",
+                                      "gElement4UAV": "elementC.uav"}},
+          "element_third": {"cache": null, "groups": "visual",
+                            "pipelines": [["Advection3rdStep", "Advection3rdStepWSD"],
+                                          ["Advection4ch3rdStep", "Advection4ch3rdStepWSD"]],
+                            "bind": {"gSamplerLinear": "sampler",
+                                     "cbFluid2DSettings": "cb:settings", "gAdvectionExVelSRV": "ext:exvel",
+                                     "gVelocitySRV": "velocity0.srv", "gElementSRV": "elementA.srv",
+                                     "gElement2SRV": "elementC.srv", "gElementUAV": "elementB.uav",
+                                     "gSourceDensitySRV": "ext:source", "gElement4SRV": "elementA.srv",
+                                     "gElement24SRV": "elementC.srv", "gElement4UAV": "elementB.uav",
+                                     "gSourceDensity4SRV": "ext:source", "gSourceDensityScaleSRV": "scale0.srv"}},
+          "velocity_only": {"cache": "velocity_only", "groups": "grid", "pipelines": "AdvectionOnly",
+                            "bind": {"gSamplerLinear": "sampler",
+                                     "cbFluid2DSettings": "cb:settings", "gPotentialFieldSRV": "ext:potential",
+                                     "gVelocitySRV": "velocity0.srv", "gVelocityUAV": "velocity1.uav"}},
+          "advection": {"cache": "advection", "groups": "grid", "pipelines": "Advection",
+                        "bind": {"gSamplerLinear": "sampler",
+                                 "cbFluid2DSettings": "cb:settings", "gVelocitySRV": "velocity0.srv",
+                                 "gVelocityUAV": "velocity1.uav"}},
+          "backstep": {"cache": "backstep", "groups": "grid", "pipelines": "Backstep",
+                       "bind": {"gSamplerLinear": "sampler",
+                                "cbFluid2DSettings": "cb:settings", "gVelocitySRV": "velocity0.srv",
+                                "gVelocity2SRV": "velocity1.srv", "gVelocityUAV": "trace.uav"}},
+          "maccormack": {"cache": "maccormack", "groups": "grid", "made": true, "pipelines": "MacCormack",
+                         "bind": {"gSamplerLinear": "sampler",
+                                  "cbFluid2DSettings": "cb:settings", "gVelocitySRV": "velocity0.srv",
+                                  "gVelocity2SRV": "trace.srv", "gVelocityUAV": "velocity1.uav",
+                                  "gPotentialFieldSRV": "ext:potential"}},
+          "rotation": {"cache": "rotation", "groups": "grid", "pipelines": "Rotation",
+                       "bind": {"gVelocitySRV": "velocity0.srv", "gRotationUAV": "rotation.uav"}},
+          "obstacle": {"cache": "obstacle", "groups": "grid", "pipelines": "MakeObstacle",
+                       "bind": {"cbFluid2DSettings": "cb:settings", "cbFluid2DObstacleSettings": "cb:obstacle",
+                                "cbPhysicsParameter": "cb:physics", "gSphereObstacles": "list:spheres",
+                                "gEmitters": "list:emitters", "gPressures": "list:pressures",
+                                "gObstacleExternalSRV": "ext:obstacle", "gVelocitySRV": "velocity1.srv",
+                                "gVelocityUAV": "velocity2.uav", "gObstacleUAV": "obstacle.uav",
+                                "gObstacleVelocityUAV": "obstacle_velocity.uav", "gRotationSRV": "rotation.srv",
+                                "gPressureUAV": "pressure0.uav", "gPressureFieldSRV": "ext:field",
+                                "gPressureSRV": "pressure1.srv"}},
+          "emit": {"cache": "emit", "groups": "visual", "made": true,
+                   "pipelines": {"continuous": "EmitContinuousDensity",
+                                 "plain": [["EmitDensity", "EmitDensityWSD"], ["EmitDensity4ch", "EmitDensity4chWSD"]]},
+                   "bind": {"cbFluid2DSettings": "cb:settings", "cbFluid2DObstacleSettings": "cb:obstacle",
+                            "gSphereObstacles": "list:spheres", "gEmitters": "list:emitters",
+                            "gDensitySRV": "elementB.srv", "gDensityUAV": "elementA.uav",
+                            "gDensity4SRV": "elementB.srv", "gDensity4UAV": "elementA.uav",
+                            "gSourceDensityScaleUAV": "scale1.uav", "gSourceDensityScaleSRV": "scale0.srv",
+                            "gEmitterDensityMaskSRV": "ext:mask"},
+                   "swap": ["scale0", "scale1"]},
+          "info": {"cache": "info", "groups": "grid", "pipelines": "WriteEmitterInfo",
+                   "bind": {"cbFluid2DSettings": "cb:settings", "cbFluid2DObstacleSettings": "cb:obstacle",
+                            "gEmitters": "list:emitters", "gEmitterInfoUAV": "ext:alpha"}},
+          "divergence": {"cache": "divergence", "groups": "grid", "pipelines": ["Divergence", "DivergenceWithObstacle"],
+                         "bind": {"gVelocitySRV": "velocity2.srv", "gDivergenceUAV": "divergence.uav",
+                                  "gObstacleSRV": "obstacle.srv", "gObstacleVelocitySRV": "obstacle_velocity.srv"}},
+          "pressure": {"caches": ["pressure0", "pressure1"], "groups": "grid",
+                       "pipelines": ["Pressure", "PressureWithObstacle"], "swap": ["pressure0", "pressure1"],
+                       "bind": {"gDivergenceSRV": "divergence.srv", "gPressureSRV": "pressure0.srv",
+                                "gPressureUAV": "pressure1.uav", "gObstacleSRV": "obstacle.srv",
+                                "gObstacleVelocitySRV": "obstacle_velocity.srv"}},
+          "projection": {"caches": ["projection0", "projection1"], "groups": "grid",
+                         "pipelines": [["Projection", "ProjectionWSV"],
+                                       ["ProjectionWithObstacle", "ProjectionWithObstacleWSV"]],
+                         "bind": {"gPressureSRV": "pressure0.srv", "gVelocitySRV": "velocity2.srv",
+                                  "gVelocityUAV": "velocity0.uav", "gSourceVelocitySRV": "ext:velocity_source",
+                                  "gTargetVelocityFieldSRV": "ext:target", "gObstacleSRV": "obstacle.srv",
+                                  "gObstacleVelocitySRV": "obstacle_velocity.srv"}},
+          "translate": {"cache": "translate", "groups": "grid", "pipelines": "TranslatePressure",
+                        "bind": {"gPressureSRV": "pressure1.srv", "gPressureUAV": "pressure0.uav"}}}
+      }
+    }
+  }
+}

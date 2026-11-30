@@ -689,7 +689,7 @@ class OverlayScene:
 
     def _placed_boxes(self) -> np.ndarray:
         held = 0 if self._boxes is None else len(self._boxes[0])
-        if held < len(self._objects):
+        if self._boxes is None or held < len(self._objects):
             added = self._objects[held:]
             boxes = np.array([item.geometry.box for item in added]).reshape(-1, 2, 3)
             made = ((boxes[:, 0] + boxes[:, 1]) / 2, (boxes[:, 1] - boxes[:, 0]) / 2,

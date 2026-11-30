@@ -20,14 +20,17 @@ lazy from file_handlers.jcns.jcns_handler import JcnsHandler
 lazy from file_handlers.skeleton.skeleton_handler import SkeletonHandler
 lazy from file_handlers.maba.maba_handler import MabaHandler
 lazy from file_handlers.uvs.uvs_handler import UvsHandler
+lazy from file_handlers.htex.htex_handler import HtexHandler
 lazy from file_handlers.gui.gui_handler import GuiHandler
 lazy from file_handlers.gcf.gcf_handler import GcfHandler
 lazy from file_handlers.gcp.gcp_handler import GcpHandler
+lazy from file_handlers.efcsv.efcsv_handler import EfcsvHandler
 lazy from file_handlers.ift.ift_handler import IftHandler
 lazy from file_handlers.oft.oft_handler import OftHandler
 lazy from file_handlers.rcol.rcol_handler import RcolHandler
 lazy from file_handlers.fol.fol_handler import FolHandler
 lazy from file_handlers.rtex.rtex_handler import RtexHandler
+lazy from file_handlers.efx.efx_handler import EfxHandler
 lazy from file_handlers.mmtr.mmtr_handler import MmtrHandler
 lazy from file_handlers.wel.wel_handler import WelHandler
 lazy from file_handlers.mov.mov_handler import MovHandler
@@ -60,6 +63,7 @@ def _handler_classes():
     yield SkeletonHandler
     yield MabaHandler
     yield UvsHandler
+    yield HtexHandler
     yield GuiHandler
     yield GcfHandler
     yield GcpHandler
@@ -68,6 +72,7 @@ def _handler_classes():
     yield RcolHandler
     yield FolHandler
     yield RtexHandler
+    yield EfxHandler
 
 
 def get_handler_for_data(data: bytes, filename: str = ""):
@@ -78,6 +83,8 @@ def get_handler_for_data(data: bytes, filename: str = ""):
         return WelHandler()
     if re.search(r"\.mov\.\d+(?:\.[^.]+)*$", fn):
         return MovHandler()
+    if re.search(r"\.efcsv\.\d+(?:\.[^.]+)*$", fn):
+        return EfcsvHandler()
     if re.search(r"\.(?:wcc|wcp|wcst|wgs|wss|wcsw|wcss|wcsa|wcsf|wcbk|wcggp|wcgp|wcja|wcjm|wcjmv|wcjr|wcmo|wcms|wcmsw"
                  r"|wcmts|wcr|wcrb|wcrd|wcswn|wcta|wcv|amix|swms|wfa|wms|wpi|wtos|wtot)(?:\.\d+)?(?:\.[^.]+)*$", fn):
         return WccHandler()

@@ -444,7 +444,7 @@ class MeshSceneShallowWater:
                     "MaterialPreview", "The shallow water reads {buffer}, which no capture shows the renderer giving "
                                        "it."), {"buffer": name})
             return engine_buffer(contract, resource, self.camera, Placement(np.eye(4)[:3]), self.frame, self.captured,
-                                 clock=self.clock)
+                                 clock=self.clock, exposure=self.exposure)
 
         def texture(contract, resource) -> tuple | None:
             if resource.name in simulated:
@@ -531,7 +531,7 @@ class MeshSceneShallowWater:
         tables, heap, missing = shader_bindings(
             document, shaders, water.material, self.load_file, buffer, self._sampler, engine_texture=texture,
             read_textures=self.read_textures, read_buffers=self.read_buffers, heap_start=self._heap_start,
-            made_texture=self.made_texture)
+            made_texture=self.made_texture, uavs=self.uavs)
         self._took(heap, missing)
         self._read_clock(program)
         own = {held.buffer for held in water.kind.buffers.values()}

@@ -1,0 +1,33 @@
+{
+ "format": 1,
+ "game": "dd2",
+ "resource_version": 260511270,
+ "sun": 17.144016,
+ "exposure": 2.8150425,
+ "sky": {
+  "texture": "OutdoorProbesSRV",
+  "size": [32, 64, 192],
+  "colors": [[0.2077, 0.1638, 0.1722], [0.1621, 0.1398, 0.1581], [0.2301, 0.2015, 0.2523], [0.118, 0.0916, 0.0876],
+             [0.1542, 0.1322, 0.1491], [0.1954, 0.1576, 0.1672]],
+  "buffer": "OutdoorLightProbeParam2",
+  "boost": "OutdoorDiffuseBoost",
+  "words": {
+   "OutdoorProbeResolutionBitCount": [5, 4, 5], "OutdoorProbeClipmapNum": [4],
+   "OutdoorGridMin": [1015021568, 1023410176], "OutdoorGridMax": [1065091072, 1064828928], "GridDepth": [32],
+   "OutdoorGridBlockerCount": [0], "OutdoorLightProbeClipmapBlendStart": [1056964608],
+   "OutdoorLightProbeClipmapBlendEnd": [1065353216], "OutdoorDiffuseBoost": [1065772646],
+   "OutdoorBorderBlendRate": [1056964608], "OutdoorVerticalBorderBlendRate": [1065353216],
+   "OutdoorIBLBoostOnClear": [1065353216], "OutdoorLightProbeParam2_SHL0": [1042536202],
+   "OutdoorLightProbeParam2_SHL1": [1056293519], "OutdoorLightProbeParam2_SHL2": [1052266989],
+   "OutdoorLightProbeParam2_TranslucentBoost": [1048576000], "OutdoorProbeMeshNormalWarpingScale": [1048576000],
+   "OutdoorProbeGSDFGradientNormalWarpingScale": [1056964608], "OutdoorProbeWarpingBlendScale": [1056964608],
+   "OutdoorLightProbeParam2_Reserved0": [0],
+   "OutdoorLightProbeClipmap": [1115947008, 1115947008, 3256352768, 1082130432, 3204448256, 3212836864, 1050673152, 0,
+                                1006632960, 1015021568, 1006632960, 0, 1082130432, 1108344832, 3267887104, 1090519040,
+                                2147483648, 3196059648, 1053818880, 0, 998244352, 1006632960, 998244352, 0,
+                                3270508544, 3250585600, 3277324288, 1098907648, 1048576000, 1040187392, 1054867456, 0,
+                                989855744, 998244352, 989855744, 0, 3283615744, 3272605696, 3286761472, 1107296256,
+                                1052770304, 1050673152, 1055916032, 0, 981467136, 989855744, 981467136, 0]
+  }
+ }
+}

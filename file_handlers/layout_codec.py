@@ -8,11 +8,14 @@ import struct
 lazy from utils.app_paths import resource_path
 lazy from utils.enum_manager import game_enum_definitions
 
-_FORMATS = {"u8": "B", "u16": "H", "i16": "h", "u32": "I", "i32": "i", "u64": "Q", "f32": "f",
-            "c8": "Q", "c16": "Q", "node": "Q", "guid": "16s", "f32x3": "3f", "f32x4": "4f", "f32x8": "8f"}
-_WIDTHS = {"f32x3": 3, "f32x4": 4, "f32x8": 8}
+_SCALARS = {"u8": "B", "i8": "b", "u16": "H", "i16": "h", "u32": "I", "i32": "i", "u64": "Q", "i64": "q", "f16": "e",
+            "f32": "f", "f64": "d"}
+_WIDTHS = {f"{kind}x{count}": count for kind in _SCALARS for count in range(2, 17)}
+_FORMATS = {**_SCALARS, "c8": "Q", "c16": "Q", "node": "Q", "guid": "16s",
+            **{array: f"{count}{_SCALARS[array.partition('x')[0]]}" for array, count in _WIDTHS.items()}}
 _INTEGERS = {"u8": (0, 0xFF), "u16": (0, 0xFFFF), "u32": (0, 0xFFFFFFFF), "u64": (0, (1 << 64) - 1),
-             "i16": (-0x8000, 0x7FFF), "i32": (-0x80000000, 0x7FFFFFFF)}
+             "i8": (-0x80, 0x7F), "i16": (-0x8000, 0x7FFF), "i32": (-0x80000000, 0x7FFFFFFF),
+             "i64": (-(1 << 63), (1 << 63) - 1)}
 
 
 def load_table(directory: str, name: str, error: type[Exception]) -> dict:

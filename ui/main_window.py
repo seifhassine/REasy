@@ -74,6 +74,7 @@ lazy from ui.scene.scn_scene_workspace import ScnSceneController
 lazy from ui.pak_browser_dialog import PakBrowserDialog
 lazy from file_handlers.mesh.blender_ui import import_mesh_from_blender
 lazy from file_handlers.tex.lane_dialog import new_texture
+lazy from file_handlers.htex.new_dialog import new_height_texture
 lazy from ui.rsz_csv_extractor_dialog import RszCsvExtractorDialog
 lazy from ui.scene.scene_preview import ScenePreviewWidget
 lazy from file_handlers.mmtr.parsed_files import set_budget
@@ -565,6 +566,7 @@ class REasyEditorApp(QMainWindow):
         add_action(tools_menu, self.tr("File List Generator"), self.open_file_list_generator, icon="list")
         add_action(tools_menu, self.tr("Import Mesh from Blender…"), self.import_mesh_from_blender, icon="import")
         add_action(tools_menu, self.tr("New Texture…"), self.new_texture, icon="image")
+        add_action(tools_menu, self.tr("New Height Texture…"), self.new_height_texture, icon="image")
 
         tools_menu.addSeparator()
 
@@ -727,6 +729,9 @@ class REasyEditorApp(QMainWindow):
 
     def new_texture(self):
         new_texture(self)
+
+    def new_height_texture(self):
+        new_height_texture(self)
 
     def open_rsz_csv_extractor(self):
         dialog = RszCsvExtractorDialog(self, self.settings)
@@ -1407,16 +1412,18 @@ class REasyEditorApp(QMainWindow):
             "RE Files (*.uvar* *.scn* *.user* *.pfb* *.msg* *.cfil* *.rcol* *.fol* *.uvs* *.motbank* *.mcambank* "
             "*.clip* *.tml* *.ucurve* *.mot.* *.motlist* *.mottree* *.motpack* *.jcns* *.maba* "
             "*.fbxskel* *.skeleton* *.refskel* *.gui* *.gcf* *.gcp* *.ift* *.oft* "
-            "*.bhvt* *.fsmv2* *.fsm.* *.motfsm* *.tmlfsm2* "
-            "*.tex* *.dds *.mesh* *.stmesh* *.sdftex* *.mdf2* *.mmtr* *.sdf* *.vsdf* *.csdf* *.bnk* *.pck* *.sbnk* "
-            "*.spck* *.wel* *.wcc* *.wcp* *.wcst* *.wgs* *.wss* *.wcsw* *.wcss* *.wcsa* *.wcsf* *.mov*);;"
+            "*.bhvt* *.fsmv2* *.fsm.* *.motfsm* *.tmlfsm2* *.efx* *.efcsv* "
+            "*.tex* *.dds *.mesh* *.stmesh* *.sdftex* *.htex* *.mdf2* *.mmtr* *.sdf* *.vsdf* *.csdf* *.bnk* *.pck* "
+            "*.sbnk* *.spck* *.wel* *.wcc* *.wcp* *.wcst* *.wgs* *.wss* *.wcsw* *.wcss* *.wcsa* *.wcsf* *.mov*);;"
             "SCN Files (*.scn*);;User Files (*.user*);;UVAR Files (*.uvar*);;PFB Files (*.pfb*);;MSG Files (*.msg*);;"
             "CFIL Files (*.cfil*);;RCOL Files (*.rcol*);;MOTBANK Files (*.motbank*);;MCAMBANK Files (*.mcambank*);;"
             "Motion Files (*.mot.* *.motlist* *.mottree* *.motpack*);;Joint Constraint Files (*.jcns*);;"
             "Motion Analyzer Banks (*.maba*);;"
             "Skeleton Files (*.fbxskel* *.skeleton* *.refskel*);;"
             "Behavior Tree and FSM Files (*.bhvt* *.fsmv2* *.fsm.* *.motfsm* *.tmlfsm2*);;"
-            "Texture Files (*.tex*);;DDS Files (*.dds);;Mesh Files (*.mesh* *.stmesh*);;"
+            "Effect Files (*.efx* *.efcsv*);;Texture Files (*.tex*);;DDS Files (*.dds);;"
+            "Height Texture Files (*.htex*);;"
+            "Mesh Files (*.mesh* *.stmesh*);;"
             "Material Definition Files (*.mdf2*);;Master Material Files (*.mmtr*);;"
             "Sound Files (*.bnk* *.pck* *.sbnk* *.spck*);;Wwise Event List (*.wel*);;MOV Files (*.mov*);;"
             "All Files (*.*)"

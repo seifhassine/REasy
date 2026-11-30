@@ -146,7 +146,6 @@ class _SdfParser:
         self.discover_detached_metadata = discover_detached_metadata
         self.lazy_programs = lazy_programs
         self.records: list[list] = []
-        self.targets: list[SdfTarget] = []
         self.signature_cache: dict[
             tuple[str, bytes], tuple[DxbcSignatureParameter, ...]
         ] = {}
@@ -247,7 +246,7 @@ class _SdfParser:
             )
 
         self.records = self._read_records()
-        targets = self.targets
+        targets: list[SdfTarget] = []
         lock = threading.RLock()
         record_base = 0
         for target_index, target_program_count in enumerate(program_counts):
@@ -256,7 +255,8 @@ class _SdfParser:
                 programs = LazyPrograms(
                     tuple(self._record_name(record_base + program_index)
                           for program_index in range(target_program_count)),
-                    partial(self._drawn_program, target_index, record_base),
+                    partial(self._drawn_program, target_index, record_base,
+                            targets[0].programs if target_index else None),
                     partial(self._table_groups, target_index, record_base, target_program_count),
                     lock,
                 )
@@ -427,11 +427,12 @@ class _SdfParser:
             optional_resources=named_resources[3],
         )
 
-    def _drawn_program(self, target_index: int, record_base: int, program_index: int) -> SdfProgram:
+    def _drawn_program(self, target_index: int, record_base: int, first: LazyPrograms | None,
+                       program_index: int) -> SdfProgram:
         """A later target's program is read against the first target's input signature, so the first target's is loaded
         first."""
-        if target_index:
-            self.targets[0].programs[program_index]
+        if first is not None:
+            first[program_index]
         return self._parse_program(target_index, program_index, record_base + program_index)
 
     def _parse_program(self, target_index: int, program_index: int, record_index: int) -> SdfProgram:

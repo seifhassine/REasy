@@ -1,0 +1,65 @@
+{
+ "format": 1,
+ "games": {
+  "DD2": {
+   "emitMask": "VFX/TowerEffectEmitMask.eem",
+   "effectCollision": "VFX/TowerEffectCollision.fxct",
+   "collisionDefinition": "Config/Collision/TowerCollision.cdef"
+  },
+  "DMC5": {
+   "effectCollision": "VFX/collision.fxct",
+   "collisionDefinition": "Collision/SAGCollision.cdef"
+  },
+  "MHWilds": {
+   "emitMask": "Art/VFX/VFX_emitmask_common.eem",
+   "effectCollision": "Art/VFX/collision.fxct",
+   "collisionDefinition": "System/Collision/Definition/common.cdef"
+  },
+  "OnimushaWOTS": {
+   "emitMask": "Art/VFX/EffectEmitMask.eem",
+   "effectCollision": "Art/VFX/Collision.fxct",
+   "collisionDefinition": "GameDesign/System/Setting/Collision/Definition/common.cdef"
+  },
+  "Pragmata": {
+   "emitMask": "VFX/17_EmitMask.eem",
+   "effectCollision": "VFX/collision.fxct",
+   "collisionDefinition": "Config/Physics/AppCollisionDefinition.cdef"
+  },
+  "RE2": {
+   "effectCollision": "VFX/collision.fxct",
+   "collisionDefinition": "ObjectRoot/Collision/RopewayCollisionDefinition.cdef"
+  },
+  "RE2RT": {
+   "effectCollision": "VFX/collision.fxct",
+   "collisionDefinition": "ObjectRoot/Collision/RopewayCollisionDefinition.cdef"
+  },
+  "RE3": {
+   "effectCollision": "VFX/collision.fxct",
+   "collisionDefinition": "Escape/Collision/RopewayCollisionDefinition.cdef"
+  },
+  "RE3RT": {
+   "effectCollision": "VFX/collision.fxct",
+   "collisionDefinition": "Escape/Collision/RopewayCollisionDefinition.cdef"
+  },
+  "RE4": {
+   "collisionDefinition": "_Share/Config/Physics/AppCollisionDefinition.cdef"
+  },
+  "RE7RT": {
+   "effectCollision": "VFX/collision.fxct",
+   "collisionDefinition": "Collision/HarawataCollision.cdef"
+  },
+  "RE8": {
+   "effectCollision": "vfx/other/effectcollision_0005.fxct",
+   "collisionDefinition": "CollisionFilter/VillageCollision.cdef"
+  },
+  "RE9": {
+   "effectCollision": "VFX/Other/Collision/0020_effectcollision.fxct",
+   "collisionDefinition": "Config/Physics/AppCollisionDefinition.cdef"
+  },
+  "SF6": {
+   "emitMask": "Product/VFX/emitmask.eem",
+   "effectCollision": "Product/VFX/collision.fxct",
+   "collisionDefinition": "Product/Collision/collision.cdef"
+  }
+ }
+}

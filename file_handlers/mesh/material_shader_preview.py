@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from PySide6.QtCore import Qt, Signal
-from PySide6.QtWidgets import QComboBox, QDoubleSpinBox, QFormLayout, QVBoxLayout, QWidget
+from PySide6.QtWidgets import QComboBox, QFormLayout, QVBoxLayout, QWidget
 
 from collections.abc import Callable, Mapping
 
@@ -68,13 +68,6 @@ class MaterialShaderControls(QWidget):
             "card, and shows one G-buffer target.\nGame lighting: the same, lit by the game's light passes from the "
             "viewer's light. No surrounding light, shadows or fog; rest pose only."))
         form.addRow(self.tr("Shading"), self.mode)
-        self.intensity = QDoubleSpinBox(self)
-        self.intensity.setRange(0.0, 1000.0)
-        self.intensity.setDecimals(2)
-        self.intensity.setSingleStep(0.5)
-        self.intensity.setValue(lit.intensity)
-        self.intensity.setToolTip(self.tr("The brightness of the viewer's light, in the game's units."))
-        form.addRow(self.tr("Light intensity"), self.intensity)
         self.output = QComboBox(self)
         self.output.setToolTip(self.tr("Which of the G-buffer's targets to show; names come from the game's "
                                        "G-buffer where REasy has proven them."))
@@ -95,7 +88,6 @@ class MaterialShaderControls(QWidget):
         self.mode.currentIndexChanged.connect(self._on_mode_chosen)
         self.output.currentIndexChanged.connect(self._on_output_changed)
         self.lanes.currentIndexChanged.connect(self._show_target)
-        self.intensity.valueChanged.connect(lit.set_intensity)
         lit.status_changed.connect(self._check_lit)
         lit.status_changed.connect(self._show_status)
         textures.status_changed.connect(self._show_status)
@@ -145,7 +137,6 @@ class MaterialShaderControls(QWidget):
         self._list_targets(self._lit.targets() if mode == "gbuffer" else ())
         for widget in (self.output, self.lanes):
             self._form.setRowVisible(widget, mode == "gbuffer")
-        self._form.setRowVisible(self.intensity, mode == "game")
         self._lit.set_target(self._target())
         lit = mode == "game" or mode == "gbuffer" and bool(self._formats)
         # Emitted before the previews switch: turning Game lighting on may fall back to Textures, which must be reported

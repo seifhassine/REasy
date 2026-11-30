@@ -10,6 +10,7 @@ from PySide6.QtCore import QT_TRANSLATE_NOOP
 lazy from file_handlers.mmtr.draw_rules import MESH_COMPONENT, drawing_rules, program_flags
 from file_handlers.mmtr.engine_buffers import Camera, Placement
 lazy from file_handlers.mmtr.frame_clock import FrameClock, frame_clock_catalog_for
+lazy from file_handlers.mmtr.game_light import GameLight, game_light_for
 from file_handlers.mmtr.light_passes import (
     DERIVED_READ, Light, LightPasses, derived_read, light_pass_catalog_for, light_pass_files, parsed_pass_file,
     view_constants,
@@ -55,7 +56,6 @@ _FIELD_OF_VIEW = 45.0
 _NEAR, _FAR = 0.1, 100.0
 # Direction towards the viewers' default light, in view space.
 _LIGHT_DIRECTION = np.array(VIEW_LIGHT_DIRECTION) / 1.5
-DEFAULT_INTENSITY = 3.0
 NO_LIGHT_PASSES = QT_TRANSLATE_NOOP(
     "MaterialPreview", "REasy has no catalog of the renderer's light passes for this game build.")
 UNKNOWN_SKINNING = QT_TRANSLATE_NOOP(
@@ -98,9 +98,9 @@ def engine_camera(rot_x: float, rot_y: float, distance: float, center, scale: fl
     return _perspective(rotation, origin, _NEAR / scale, _FAR / scale, size)
 
 
-def camera_light(camera: Camera, intensity: float) -> Light:
-    return Light(tuple(np.asarray(camera.view, np.float64)[:, :3].T @ _LIGHT_DIRECTION),
-                 (intensity, intensity, intensity))
+def camera_light(camera: Camera, light: GameLight, background: Sequence[int]) -> Light:
+    return Light(tuple(np.asarray(camera.view, np.float64)[:, :3].T @ _LIGHT_DIRECTION), (light.sun,) * 3,
+                 1.0 if light.exposure is None else light.exposure, light.sky, tuple(map(int, background)))
 
 
 @dataclass(frozen=True, slots=True)
@@ -427,9 +427,12 @@ class DeviceDrawer:
             self._presenter.show(drawn[0].device.scene, self._overlay(drawn).image)
 
     def close(self) -> None:
+        if self._shape is None:
+            return
         self.place(None)
         self._leave()
         self._lease.close()
+        self._shape = None
 
     def image(self) -> np.ndarray | None:
         drawn = None if self._drawn is None else self._drawn[1]
@@ -540,7 +543,7 @@ class LitDrawer(DeviceDrawer):
         super()._leave()
         self._mesh = self._temporal = self._still = self._shown_for = None
 
-    def draw(self, scene: LitScene, view: LitView, intensity: float, overlays: LitOverlays,
+    def draw(self, scene: LitScene, view: LitView, game_light: GameLight, overlays: LitOverlays,
              target: tuple[int, str] | None = None, rate: float = LIMIT_MOST) -> LitFrame:
         """``rate``: frames a second, whose time the frame clock steps by."""
         profile = mmtr_profile_for_game(scene.game)
@@ -571,7 +574,7 @@ class LitDrawer(DeviceDrawer):
                 bound[part.index] = skins[part.index] if refusal is None else refusal
             self._bound[gbuffer], self._skins = bound, skins
         camera = view.camera()
-        light = camera_light(camera, intensity)
+        light = camera_light(camera, game_light, overlays.background)
         weights = _weights(scene, view.morph)
         bound = self._bound[gbuffer]
         # The scene holds the parts not shown too, which frames leave out; but for meshlet ones, an object's clusters
@@ -580,8 +583,8 @@ class LitDrawer(DeviceDrawer):
         kept = self._drawn is not None and self._drawn[0] == key
         if not kept:
             self._leave()
-        framed = replace(view, visible=frozenset(), morph=None), intensity
-        drawn_by = self._antialias(camera, (view, intensity), view.antialiased and not gbuffer, framed)
+        framed = replace(view, visible=frozenset(), morph=None), game_light
+        drawn_by = self._antialias(camera, (view, game_light), view.antialiased and not gbuffer, framed)
         if kept:
             _key, drawn, failures = self._drawn
             if drawn is not None:
@@ -599,7 +602,7 @@ class LitDrawer(DeviceDrawer):
                     # Refused once deformed for other groups: made again, as a scene of these shown is.
                     self._leave()
                     kept = False
-                    drawn_by = self._antialias(camera, (view, intensity), view.antialiased and not gbuffer, framed)
+                    drawn_by = self._antialias(camera, (view, game_light), view.antialiased and not gbuffer, framed)
         if not kept:
             shown = {index: item for index, item in bound.items() if not scene.meshlets or index in view.visible}
             parts = [item for item in shown.values() if isinstance(item, MeshPart)]
@@ -626,12 +629,12 @@ class LitDrawer(DeviceDrawer):
                                                                                if part not in parts), scene.engine,
                                               box=scene.box, draw_state=frozendict())
                     # The G-buffer view draws every G-buffer program, blending ones too.
-                    mesh = MeshScene([shown_object], scene.files.get, drawn_by, shader_target=catalog.master_target,
-                                     hardware=True,
+                    mesh = MeshScene([shown_object], scene.files.get, drawn_by, profile=profile,
+                                     shader_target=catalog.master_target, hardware=True,
                                      phases=() if gbuffer else {phase.key for phase in catalog.phases},
                                      pass_file=lambda path, data: pass_file(path, data).document,
                                      captured=view_constants(catalog, profile, scene.files.get),
-                                     forget_file=scene.files.forget, clock=clock)
+                                     forget_file=scene.files.forget, clock=clock, covered=gbuffer)
                     frame = TargetImages(mesh) if gbuffer else LightPasses(mesh, pass_file=pass_file)
                     overlay = Overlay(mesh.device, view.size, (DEPTH_VIEWS[mesh.depth_format][1], mesh.depth))
                     mesh.hide_parts((0, part) for index, part in shown.items()
@@ -657,7 +660,7 @@ class LitDrawer(DeviceDrawer):
         shown_failures = {index: reason for index, reason in failures.items() if index in view.visible}
         if drawn is None or not self._drawing(view, failures):
             return LitFrame(view, False, shown_failures, ())
-        self._count_shown((view, intensity, target, drawn[0].refills))
+        self._count_shown((view, game_light, target, drawn[0].refills))
         return LitFrame(view, True, shown_failures, drawn[0].missing_textures,
                         settling=self._settling or drawn[0].streaming or not self._gbuffer and self._carrying(drawn[1]),
                         clocked=drawn[0].clocked)
@@ -713,6 +716,7 @@ class LitDrawer(DeviceDrawer):
             mesh.device.pending += after(0)
             mesh.device.flush()
         elif target is not None:
+            mesh.exposure = light.exposure
             frame.drawn(*target, after)
         else:
             frame.drawn(light, after)
@@ -753,17 +757,13 @@ class LitPreview(GameLighting, DevicePreview):
 
     def __init__(self, handler, session, inspection: Callable[[], object], parent=None):
         super().__init__(handler, session, inspection, parent)
-        self._intensity = DEFAULT_INTENSITY
+        self._light: GameLight | None = None
         self._target: tuple[int, str] | None = None
         # The light pass files by where the mesh's files are found and what it draws.
         self._passes: dict[tuple, dict[str, bytes]] = {}
 
-    @property
-    def intensity(self) -> float:
-        return self._intensity
-
-    def set_intensity(self, intensity: float) -> None:
-        self._intensity = float(intensity)
+    def set_game_light(self, light: GameLight) -> None:
+        self._light = light
         if self._active:
             self._ask()
 
@@ -790,7 +790,7 @@ class LitPreview(GameLighting, DevicePreview):
         return LitDrawer()
 
     def _request(self) -> tuple:
-        return self._scene, self._view, self._intensity, self._overlays, self._target, self.step_rate
+        return self._scene, self._view, self._light, self._overlays, self._target, self.step_rate
 
     def _stepping(self) -> bool:
         return self._active and self._frame is not None and self._frame.clocked
@@ -927,14 +927,14 @@ def thumbnail(handler, session, size: int, background: tuple[int, int, int],
     drawer, overlays = LitDrawer(), LitOverlays(background)
     try:
         # Drawn again while it settles, as the viewer draws it.
-        while drawer.draw(scene, view, DEFAULT_INTENSITY, overlays).settling:
+        while drawer.draw(scene, view, game_light_for(mmtr_profile_for_game(scene.game)), overlays).settling:
             pass
         return drawer.image()
     finally:
         drawer.close()
 
 
-__all__ = ["DEFAULT_INTENSITY", "NO_LIGHT_PASSES", "UNKNOWN_SKINNING", "GameLighting", "LitDrawer", "LitFrame",
-           "LitLabels", "LitLines", "LitOverlays", "LitPart", "LitPoints", "LitPreview", "LitScene", "LitShape",
-           "LitTriangles", "LitView", "ShapeOverlay", "bind_part", "camera_light", "deformed", "engine_camera",
-           "free_camera", "gbuffer_targets", "pass_files", "scene_file", "session_materials", "thumbnail"]
+__all__ = ["NO_LIGHT_PASSES", "UNKNOWN_SKINNING", "GameLighting", "LitDrawer", "LitFrame", "LitLabels", "LitLines",
+           "LitOverlays", "LitPart", "LitPoints", "LitPreview", "LitScene", "LitShape", "LitTriangles", "LitView",
+           "ShapeOverlay", "bind_part", "camera_light", "deformed", "engine_camera", "free_camera", "gbuffer_targets",
+           "pass_files", "scene_file", "session_materials", "thumbnail"]

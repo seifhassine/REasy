@@ -725,11 +725,11 @@ def nearby_resource_paths(handler, extension: str, *, source_path=None, parent_l
     candidates = []
 
     def collect(directory, depth=0):
-        if directory.is_dir():
-            candidates.extend(sorted(str(p) for p in directory.iterdir() if p.is_file() and pattern.search(p.name)))
-            if depth:
-                for folder in sorted(p for p in directory.iterdir() if p.is_dir()):
-                    collect(folder, depth - 1)
+        for folder, folders, files in os.walk(directory, followlinks=True):
+            candidates.extend(sorted(str(Path(folder, name)) for name in files
+                                     if pattern.search(name) and os.path.isfile(os.path.join(folder, name))))
+            deeper = len(Path(folder).relative_to(directory).parts) < depth
+            folders[:] = sorted(folders, key=str.lower) if deeper else []
 
     if source.is_file():
         searched = list(source.parents)[:parent_levels + 1]

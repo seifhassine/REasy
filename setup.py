@@ -74,6 +74,20 @@ if os.name == 'nt':
             extra_compile_args=['/O2', '/EHsc', '/std:c++17'],
         )
     )
+    ext_modules.append(
+        Extension(
+            'fastefx',
+            sources=['native/fastefx.cpp'],
+            extra_compile_args=['/O2', '/EHsc', '/std:c++17'],
+        )
+    )
+    ext_modules.append(
+        Extension(
+            'fastparticles',
+            sources=['native/fastparticles.cpp'],
+            extra_compile_args=['/O2', '/EHsc', '/std:c++17'],
+        )
+    )
     harfbuzz = 'native/third_party/harfbuzz/src'
     ext_modules.append(
         Extension(

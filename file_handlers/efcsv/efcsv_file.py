@@ -30,9 +30,8 @@ def write_efcsv(table: EfcsvFile) -> bytes:
         f"<{len(table.rows) * table.columns}f", *(value for row in table.rows for value in row))
 
 
-def table_shape(data: bytes) -> tuple[int, int] | None:
+def table_file(data: bytes) -> EfcsvFile | None:
     try:
-        table = read_efcsv(data)
+        return read_efcsv(data)
     except ValueError:
         return None
-    return len(table.rows), table.columns

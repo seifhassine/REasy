@@ -101,7 +101,8 @@ class Presenter:
 
 
 class RenderThread(threading.Thread):
-    def __init__(self, drawer, finished: Callable[[tuple, object], None], read: Callable[[object], None]):
+    def __init__(self, drawer, finished: Callable[[RenderThread, tuple, object], None],
+                 read: Callable[[RenderThread, object], None]):
         super().__init__(name="Viewport frames", daemon=True)
         self._drawer, self._finished, self._read = drawer, finished, read
         self._condition = threading.Condition()
@@ -138,20 +139,20 @@ class RenderThread(threading.Thread):
                     result = self._drawer.draw(*request)
                     self._drawer.show()
                 except Exception as exc:  # noqa: BLE001
-                    result = exc
+                    result = exc.with_traceback(None)
             if reading:
                 try:
                     image = self._drawer.image()
                 except Exception as exc:  # noqa: BLE001
-                    image = exc
+                    image = exc.with_traceback(None)
             # Once stopped, the receiver may be gone.
             with self._condition:
                 if self._stopping:
                     break
                 if request is not None:
-                    self._finished(request, result)
+                    self._finished(self, request, result)
                 if reading:
-                    self._read(image)
+                    self._read(self, image)
         self._drawer.close()
 
 

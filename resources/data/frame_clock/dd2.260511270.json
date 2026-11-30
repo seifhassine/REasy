@@ -1,0 +1,16 @@
+{
+ "format": 1,
+ "game": "dd2",
+ "resource_version": 260511270,
+ "buffer": "EnvironmentInfo",
+ "time": "timeMillisecond",
+ "day": 86400000,
+ "scale": 1.0,
+ "frame": "frameCount",
+ "odd": "isOddFrame",
+ "previous": "prevTimeMillisecond",
+ "parameters": "userGlobalParams",
+ "timers": [{"word": 40, "period": 0.01, "base": 60.0, "start": -16777215.0, "limit": 16777215.0, "paired": 41},
+           {"word": 42, "period": 0.01, "base": 60.0, "start": -16777215.0, "limit": 16777215.0, "paired": 43}],
+ "mirrors": {}
+}

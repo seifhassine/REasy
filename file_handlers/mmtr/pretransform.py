@@ -278,6 +278,7 @@ class Destination:
     """The two position blocks swap each frame."""
     vertex_count: int
     swapped: bool = False
+    moving: bool = False
 
     @property
     def size(self) -> int:
@@ -309,10 +310,12 @@ class Deformation:
     weights: np.ndarray | None = None
     unskinned: frozenset[int] = frozenset()
     blend_normal: bool = True
+    swapped: bool = False
+    master: str | None = None
 
     @property
     def destination(self) -> Destination:
-        return Destination(self.level.vertex_count)
+        return Destination(self.level.vertex_count, self.swapped)
 
     @property
     def program(self) -> str:
@@ -320,13 +323,13 @@ class Deformation:
 
     def steps(self) -> list[ChainStep]:
         return chain_steps(self.level, self.catalog, self.destination, self.enabled, self.edge_excluded,
-                           self.unskinned, self.blend_normal)
+                           self.unskinned, self.blend_normal, self.master)
 
 
 def destination_view(destination: Destination, semantic: str, index: int) -> tuple[int, int] | None:
     if semantic == "POSITION" and index in (0, 1):
         # A still object's previous position is its position.
-        return _POSITION_SIZE, destination.positions
+        return _POSITION_SIZE, destination.previous if index and destination.moving else destination.positions
     if semantic in ("NORMAL", "TANGENT") and index == 0:
         return _NORMAL_SIZE, destination.normals
     return None
@@ -630,7 +633,8 @@ def _groups(level: ChainLevel) -> list[tuple[int, int, int]]:
 
 
 def chain_steps(level: ChainLevel, catalog: PreTransformCatalog, destination: Destination, enabled: Collection[int],
-                edge_excluded: bool, unskinned: Collection[int] = (), blend_normal: bool = True) -> list[ChainStep]:
+                edge_excluded: bool, unskinned: Collection[int] = (), blend_normal: bool = True,
+                master: str | None = None) -> list[ChainStep]:
     blend, normals = level.blend, level.normals
     drawn = [item for item in level.submeshes if item.group in enabled]
     steps = []
@@ -740,10 +744,11 @@ def chain_steps(level: ChainLevel, catalog: PreTransformCatalog, destination: De
         if catalog.copied_skin_whole and drawn:
             spans = [(level.base, count, min(item.material for item in drawn))]
     blended = blend is not None or level.copied
-    name = masters_skinning_program(level, edge_excluded)
+    name = master or masters_skinning_program(level, edge_excluded)
     spans = [span for span in spans if span[2] not in unskinned]
-    shown = name in catalog.skinning or (catalog.static_like_skinning and not level.skinned and skinning_program_name(
-        True, blended, with_normals) in catalog.skinning)
+    shown = master is not None or name in catalog.skinning or (
+        catalog.static_like_skinning and not level.skinned and skinning_program_name(
+            True, blended, with_normals) in catalog.skinning)
     if spans and not shown:
         raise unseen(name)
     for first, count, material in spans:

@@ -293,10 +293,10 @@ RANGE_COMPRESS_FIELDS = ("rangeCompress", "rangeDecompress", "prevRangeCompress"
                          "rangeDecompressForCommon")
 
 
-def frame_values(name: str) -> dict[str, np.ndarray]:
-    """Neutral values; ``CameraKerare`` is the vignette."""
+def frame_values(name: str, exposure: float = 1.0) -> dict[str, np.ndarray]:
+    """Neutral values but ``exposure``; ``CameraKerare`` is the vignette."""
     if name == "Tonemap":
-        return {"exposureAdjustment": np.array([1.0])}
+        return {"exposureAdjustment": np.array([exposure])}
     if name == "RangeCompressInfo":
         return {field: np.array([1.0]) for field in RANGE_COMPRESS_FIELDS}
     if name == "CameraKerare":
@@ -323,13 +323,13 @@ def checker_board_values() -> dict[str, np.ndarray]:
 def engine_buffer(contract, resource, camera: Camera, placement: Placement,
                   frame: Mapping[str, Sequence[float]] = frozendict(),
                   captured: Mapping[str, Mapping[str, Sequence[int]]] = frozendict(),
-                  decals: bool = False, clock=None) -> bytes | None:
+                  decals: bool = False, clock=None, exposure: float = 1.0) -> bytes | None:
     if resource.register_class == "b":
         layout = contract.buffer(resource.name)
         values = {"SceneInfo": lambda: _scene_info(camera, frame), WORLD_BUFFER: lambda: instance_values(placement),
                   CHECKER_BOARD_BUFFER: checker_board_values,
                   "GBufferType": lambda: {"gbufferTypeFlag": np.array([float(decals)])}}.get(resource.name)
-        data = laid_out(layout, values() if values else frame_values(resource.name), True)
+        data = laid_out(layout, values() if values else frame_values(resource.name, exposure), True)
         if resource.name != "SceneInfo":
             with_words(data, layout, captured.get(resource.name, {}))
             with_words(data, layout, clock_words(clock, resource.name, layout))

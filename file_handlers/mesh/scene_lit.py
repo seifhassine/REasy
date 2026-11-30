@@ -12,6 +12,7 @@ from PySide6.QtCore import QT_TRANSLATE_NOOP, QObject, Qt, Signal
 
 lazy from file_handlers.mmtr.draw_rules import MESH_DECAL_RECEIVE, drawing_rules, program_flags, with_textures
 from file_handlers.mmtr.engine_buffers import Camera, Placement, scene_values
+lazy from file_handlers.mmtr.game_light import GameLight, game_light_for
 from file_handlers.mmtr.light_passes import LightPasses, light_pass_catalog_for, parsed_pass_file, view_constants
 from file_handlers.mmtr.material_preview import MaterialPreviewError, gbuffer_route
 from file_handlers.mmtr.mesh_draw import MeshBuffer, SubmeshRange
@@ -59,11 +60,14 @@ lazy from .lod_settings import (
     ClassicLevels, LodSettings, LodSettingsError, meshlet_thresholds, read_lod_settings,
 )
 from .lit_preview import (
-    DEFAULT_INTENSITY, NO_LIGHT_PASSES, UNKNOWN_SKINNING, GameLighting, LitDrawer, LitOverlays, LitPart, bind_part,
-    bound_master, camera_light, deformed, level_bounds, pass_files, scene_file, session_materials, submesh_groups,
+    NO_LIGHT_PASSES, UNKNOWN_SKINNING, GameLighting, LitDrawer, LitOverlays, LitPart, bind_part, bound_master,
+    camera_light, deformed, level_bounds, pass_files, scene_file, session_materials, submesh_groups,
 )
 from .material_resolver import MeshMaterialResolver
 lazy from .scene_decals import VolumeDecalDraws, gather_decals
+lazy from .scene_effects import EffectDraws, gather_effects
+lazy from .scene_gpu_effects import GpuEffectDraws
+lazy from .scene_mesh_effects import MeshEffectDraws
 lazy from .scene_primitives import PrimitiveDraws, gather_primitives
 lazy from .scene_overlay import SceneOverlay
 lazy from .scene_pick import ScenePickable
@@ -215,6 +219,9 @@ class SceneLitContent:
     shallow_waters: tuple = ()
     shallow_waters_refused: str = ""
     decal_values: MaterialValues = field(default_factory=MaterialValues)
+    effects: tuple = ()
+    effects_refused: str = ""
+    effect_values: MaterialValues = field(default_factory=MaterialValues)
 
 
 @dataclass(frozen=True, slots=True)
@@ -230,6 +237,7 @@ class SceneLitFrame:
     lods_refused: str = field(default="", kw_only=True)
     render_targets_refused: str = field(default="", kw_only=True)
     shallow_waters_refused: str = field(default="", kw_only=True)
+    effects_refused: str = field(default="", kw_only=True)
     # A drawn program reads the frame clock: the next frames differ.
     clocked: bool = field(default=False, kw_only=True)
 
@@ -490,6 +498,10 @@ def _strand_image(strands: StrandView, mesh: MeshScene, content: SceneLitContent
                   written, gravity)
 
 
+def _game_light(content: SceneLitContent, view: SceneView) -> GameLight:
+    return game_light_for(mmtr_profile_for_game(content.game)) if view.game_light is None else view.game_light
+
+
 def _same_look(one: tuple | None, other: tuple | None) -> bool:
     return one is not None and other is not None and one[0] == other[0] and one[1] is other[1] and one[2] == other[2]
 
@@ -633,6 +645,7 @@ class SceneLitDrawer(LitDrawer):
         self._lods_refused: dict[str, None] = {}
         self._render_targets_refused = ""
         self._shallow_waters_refused = ""
+        self._effects_refused = ""
         # The content and the keys of its meshlet meshes; those of meshes whose deformation was refused.
         self._meshlet_keys: tuple[SceneLitContent, set[str]] | None = None
         self._undeformed: set[str] = set()
@@ -659,10 +672,17 @@ class SceneLitDrawer(LitDrawer):
         return turn * (1 + _GRAVITY_GAIN * (1 - turn[1, 1]))
 
     def _leave(self) -> None:
+        passes = None if self._drawn is None or self._drawn[1] is None else self._drawn[1][1]
         super()._leave()
+        if passes is not None:
+            passes.close()
         self._scenes.forget()
         self._eye = None
         self._wind = np.zeros(3)
+
+    def close(self) -> None:
+        super().close()
+        self._scenes = None
 
     def _hidden_objects(self, content: SceneLitContent, view: SceneView) -> np.ndarray | None:
         """Whether each object is of a mesh hidden; None: none is."""
@@ -825,8 +845,8 @@ class SceneLitDrawer(LitDrawer):
     def draw(self, content: SceneLitContent, view: SceneView, placements: tuple[ScenePlacement, ...],
              overlays: LitOverlays, rate: float, materials: Mapping[str, Mapping[str, float]] = frozendict(),
              decals: Mapping[str, Mapping[str, tuple[float, ...]]] = frozendict(), buffers: Mapping = frozendict(),
-             gravity: Callable | None = None) -> SceneLitFrame:
-        content.values.now, content.decal_values.now = materials, decals
+             gravity: Callable | None = None, effects: Mapping[str, int] = frozendict()) -> SceneLitFrame:
+        content.values.now, content.decal_values.now, content.effect_values.now = materials, decals, effects
         self._rate, self._buffers, self._gravity = rate, buffers, gravity
         kept = None
         if content is not self._scene:
@@ -841,7 +861,7 @@ class SceneLitDrawer(LitDrawer):
                 self._scene = content
                 self._morphs += [None] * (len(content.objects) - kept)
                 self._weighed = None
-        if not content.objects:
+        if not content.objects and not content.effects:
             return SceneLitFrame(view, False, {}, ())
         profile = mmtr_profile_for_game(content.game)
         catalog = light_pass_catalog_for(profile)
@@ -913,11 +933,12 @@ class SceneLitDrawer(LitDrawer):
                 self._held.lods.give(mesh, self._streams, self._held, camera)
                 try:
                     self._frame(drawn, content, view, placements, overlays, camera,
-                                camera_light(camera, DEFAULT_INTENSITY))
+                                camera_light(camera, _game_light(content, view), view.background))
                 except (PartError, MaterialPreviewError):
                     # Refused once deformed for other mesh groups: made again, as a scene of these shown is.
                     self._leave()
-                    return self.draw(content, view, placements, overlays, rate, materials, decals, buffers, gravity)
+                    return self.draw(content, view, placements, overlays, rate, materials, decals, buffers, gravity,
+                                     effects)
         failures = self._shown_failures(content, view, failures)
         if drawn is None:
             return SceneLitFrame(view, False, failures, ())
@@ -928,7 +949,8 @@ class SceneLitDrawer(LitDrawer):
                              stepped=None if drawn[3] is None else drawn[3].chain.stepped,
                              lods_refused="; ".join(self._lods_refused),
                              render_targets_refused=self._render_targets_refused,
-                             shallow_waters_refused=self._shallow_waters_refused, clocked=drawn[0].clocked)
+                             shallow_waters_refused=self._shallow_waters_refused,
+                             effects_refused=self._effects_refused, clocked=drawn[0].clocked)
 
     def _bind(self, content: SceneLitContent, profile, catalog, start: int) -> None:
         """Binds the parts of the objects from ``start`` not bound yet."""
@@ -1050,7 +1072,7 @@ class SceneLitDrawer(LitDrawer):
             averaged = self._averaged, self._refills
             try:
                 self._frame(drawn, content, view, placements, overlays, camera,
-                            camera_light(camera, DEFAULT_INTENSITY))
+                            camera_light(camera, _game_light(content, view), view.background))
             except PartError as exc:
                 if strands is not None or not _retired(mesh, entries, exc, failures):
                     return None
@@ -1166,7 +1188,7 @@ class SceneLitDrawer(LitDrawer):
                overlays: LitOverlays, profile, catalog, refused: Mapping[int, Exception], drawn_by: Camera) -> tuple:
         failures: dict[int, Exception] = {}
         self._lods_refused = {}
-        self._render_targets_refused = self._shallow_waters_refused = ""
+        self._render_targets_refused = self._shallow_waters_refused = self._effects_refused = ""
         camera = view.camera()
         streams = self._streams = _Streams(content, placements)
         hidden = self._hidden_objects(content, view)
@@ -1184,16 +1206,17 @@ class SceneLitDrawer(LitDrawer):
         if alone:
             entries = [entry for entry in entries
                        if entry.number == content.strands_object and entry.deformation is not None]
-        light = camera_light(camera, DEFAULT_INTENSITY)
+        light = camera_light(camera, _game_light(content, view), view.background)
 
         def pass_file(path: str, data: bytes):
             return self._lease.parsed(path, data, parsed_pass_file, profile.game, path)
-        while entries:
+        while entries or content.effects:
             mesh = None
             objects = self._mesh_objects(content, entries, alone)
             try:
-                mesh = MeshScene(objects, content.files.get, drawn_by, shader_target=catalog.master_target,
-                                 hardware=True, phases={phase.key for phase in catalog.phases},
+                mesh = MeshScene(objects, content.files.get, drawn_by, profile=profile,
+                                 shader_target=catalog.master_target, hardware=True,
+                                 phases={phase.key for phase in catalog.phases},
                                  pass_file=lambda path, data: pass_file(path, data).document,
                                  captured=view_constants(catalog, profile, content.files.get),
                                  forget_file=content.files.forget, clock=self._clock, prefetch=content.files.prefetch)
@@ -1205,6 +1228,14 @@ class SceneLitDrawer(LitDrawer):
                 for _segment, draw in sorted([] if alone else self._phase_draws(mesh, passes, content, profile),
                                              key=lambda item: item[0]):
                     draw()
+                if not alone and content.effects:
+                    shared = (passes, content.effects, SystemPrograms(profile, partial(scene_file, content)),
+                              content.effect_values, self._refuse_effects)
+                    EffectDraws(*shared)
+                    if any(any(effect.source.gpu) for effect in content.effects):
+                        GpuEffectDraws(*shared)
+                    if any(any(effect.source.meshes) for effect in content.effects):
+                        MeshEffectDraws(*shared)
                 owner = next((owner for owner, entry in enumerate(entries)
                               if entry.number == content.strands_object), None)
                 strands = None if content.strands is None or owner is None else StrandView(
@@ -1289,6 +1320,10 @@ class SceneLitDrawer(LitDrawer):
         except MaterialPreviewError as exc:
             refused.append(str(exc))
         self._refuse_shallow(refused)
+
+    def _refuse_effects(self, refused: str) -> None:
+        if refused not in self._effects_refused.split("; "):
+            self._effects_refused = "; ".join(filter(None, (self._effects_refused, refused)))
 
     def _refuse_shallow(self, refused: list[str]) -> None:
         self._shallow_waters_refused = "; ".join(dict.fromkeys(filter(None, (self._shallow_waters_refused, *refused))))
@@ -1464,7 +1499,7 @@ class SceneLitPreview(SceneLitPreviewLods, GameLighting, SceneTexturesPreview):
         self._kept: dict[tuple, tuple[tuple, _Gathered]] = {}
         self._passes: dict[tuple, dict[str, bytes]] = {}
         self._previous: SceneLitContent | None = None
-        self._values, self._decal_values = MaterialValues(), MaterialValues()
+        self._values, self._decal_values, self._effect_values = MaterialValues(), MaterialValues(), MaterialValues()
         # By (game, resource scope): the LodSettings file it finds, or why it can't; by the bytes found: their reading.
         self._lod_settings: dict[tuple | bytes, LodSettings | str] = {}
         self.set_limit(viewport.fps_limit)
@@ -1513,6 +1548,9 @@ class SceneLitPreview(SceneLitPreviewLods, GameLighting, SceneTexturesPreview):
         shallow = "; ".join(dict.fromkeys(filter(None, (
             "" if self._scene is None else self._scene.shallow_waters_refused,
             "" if self._frame is None else self._frame.shallow_waters_refused))))
+        effects = "; ".join(dict.fromkeys(filter(None, (
+            "" if self._scene is None else self._scene.effects_refused,
+            "" if self._frame is None else self._frame.effects_refused))))
         return (super().status() + ([self.tr("Strands not drawn: {reason}").format(reason=refused)] if refused else [])
                 + ([self.tr("Wrinkles not drawn: {reason}").format(reason=wrinkles)] if wrinkles else [])
                 + ([self.tr("LODs not drawn: {reason}").format(reason=lods)] if lods else [])
@@ -1520,14 +1558,16 @@ class SceneLitPreview(SceneLitPreviewLods, GameLighting, SceneTexturesPreview):
                 + ([self.tr("Primitive shapes not drawn: {reason}").format(reason=primitives)] if primitives else [])
                 + ([self.tr("Shell fur not drawn: {reason}").format(reason=shells)] if shells else [])
                 + ([self.tr("Render targets not drawn: {reason}").format(reason=targets)] if targets else [])
-                + ([self.tr("Shallow water not drawn: {reason}").format(reason=shallow)] if shallow else []))
+                + ([self.tr("Shallow water not drawn: {reason}").format(reason=shallow)] if shallow else [])
+                + ([self.tr("Effects not drawn: {reason}").format(reason=effects)] if effects else []))
 
     def _make_drawer(self) -> SceneLitDrawer:
         return SceneLitDrawer()
 
     def _request(self) -> tuple:
         return (*super()._request(), self.step_rate, self._viewport.device_materials(), self._viewport.device_decals(),
-                self._viewport.device_buffers(), self._viewport.device_strands_gravity())
+                self._viewport.device_buffers(), self._viewport.device_strands_gravity(),
+                self._viewport.device_effects())
 
     def _gather(self) -> SceneLitContent:
         with held_folder_lookups():
@@ -1623,8 +1663,9 @@ class SceneLitPreview(SceneLitPreviewLods, GameLighting, SceneTexturesPreview):
             if gathered and all(group.reason == uncatalogued for group in gathered.values()):
                 self._viewport.refuse_game_lighting(uncatalogued)
             self._previous = None
-            return SceneLitContent(number, "", meshes, (), {}, {})
+            return self._effects_alone(number, meshes)
         profile = mmtr_profile_for_game(first.game)
+        self._viewport.set_game_light_defaults(game_light_for(profile))
         chains = pretransform_catalog_for(profile)
         wrinkled, wrinkles_refused = gather_wrinkles(self._viewport.device_components("wrinkles"), objects, sources,
                                                      meshes, gathered, read, profile, files)
@@ -1672,6 +1713,7 @@ class SceneLitPreview(SceneLitPreviewLods, GameLighting, SceneTexturesPreview):
         shallow_waters, shallow_waters_refused = gather_shallow_waters(
             self._viewport.device_components("shallow_waters"), profile, drawn,
             lambda path: self._located(first_handler, path, False, first.cache), gather_surface)
+        effects, effects_refused = gather_effects(self._viewport.device_components("effects"), first.game, drawn)
         if previous is not None and previous.files.holds(drawn):
             previous.files.add(drawn)
             prefetched = previous.files
@@ -1682,8 +1724,23 @@ class SceneLitPreview(SceneLitPreviewLods, GameLighting, SceneTexturesPreview):
                                          owner, refused, values, wrinkles_refused, lods_refused, decals,
                                          decals_refused, shell_fur_refused, render_targets, render_targets_refused,
                                          primitives, primitives_refused, shallow_waters, shallow_waters_refused,
-                                         self._decal_values)
+                                         self._decal_values, effects, effects_refused, self._effect_values)
         return self._previous
+
+    def _effects_alone(self, number: int, meshes: tuple) -> SceneLitContent:
+        sources = self._viewport.device_components("effects")
+        if not sources:
+            return SceneLitContent(number, "", meshes, (), {}, {})
+        game = sources[0].game
+        profile = mmtr_profile_for_game(game)
+        catalog = None if profile is None else light_pass_catalog_for(profile)
+        if catalog is None:
+            raise MaterialPreviewError(NO_LIGHT_PASSES)
+        self._viewport.set_game_light_defaults(game_light_for(profile))
+        drawn = pass_files(profile, catalog, None, sources[0].resolve)
+        effects, refused = gather_effects(sources, game, drawn)
+        return SceneLitContent(number, game, meshes, (), {}, PrefetchedFiles(drawn), effects=effects,
+                               effects_refused=refused, effect_values=self._effect_values)
 
     def _group(self, grouped: tuple, lods: set[int], scopes: dict[tuple, dict],
                read: dict[int, tuple[object, object, _MeshRead]], streaming: bool, animated) -> _Gathered:
