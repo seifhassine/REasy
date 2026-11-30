@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import struct
 from collections.abc import Mapping
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 from file_handlers.build_catalog import catalog_reader
 lazy from file_handlers.mmtr.view_fields import view_field_catalog_for
@@ -91,15 +91,19 @@ display_response_catalog_for = catalog_reader(RESPONSE_DIRECTORY, response_from_
                                               "display response")
 
 
-def game_light_for(profile) -> GameLight:
-    catalog = game_light_catalog_for(profile)
-    if catalog is not None:
-        sky = catalog.sky
-        return GameLight(catalog.sun, catalog.exposure, None if sky is None else word_float(sky.words[sky.boost][0]))
-    fields = view_field_catalog_for(profile)
+def viewer_light_for(profile) -> GameLight:
+    fields, catalog = view_field_catalog_for(profile), game_light_catalog_for(profile)
     given = fields is not None and "exposureAdjustment" in fields.buffers.get("Tonemap", {})
-    return GameLight(VIEWER_LIGHT[0], None if given else VIEWER_LIGHT[1], None)
+    sky = None if catalog is None else catalog.sky
+    return GameLight(VIEWER_LIGHT[0], None if given else VIEWER_LIGHT[1],
+                     None if sky is None else word_float(sky.words[sky.boost][0]))
+
+
+def game_light_for(profile) -> GameLight:
+    catalog, light = game_light_catalog_for(profile), viewer_light_for(profile)
+    return light if catalog is None else replace(light, sun=catalog.sun, exposure=catalog.exposure)
 
 
 __all__ = ["DisplayResponse", "GameLight", "GameLightCatalog", "GameLightCatalogError", "Sky", "VIEWER_LIGHT",
-           "display_response_catalog_for", "float_word", "game_light_catalog_for", "game_light_for", "word_float"]
+           "display_response_catalog_for", "float_word", "game_light_catalog_for", "game_light_for",
+           "viewer_light_for", "word_float"]

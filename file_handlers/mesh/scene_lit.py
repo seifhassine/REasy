@@ -12,7 +12,7 @@ from PySide6.QtCore import QT_TRANSLATE_NOOP, QObject, Qt, Signal
 
 lazy from file_handlers.mmtr.draw_rules import MESH_DECAL_RECEIVE, drawing_rules, program_flags, with_textures
 from file_handlers.mmtr.engine_buffers import Camera, Placement, scene_values
-lazy from file_handlers.mmtr.game_light import GameLight, game_light_for
+lazy from file_handlers.mmtr.game_light import GameLight, game_light_for, viewer_light_for
 from file_handlers.mmtr.light_passes import LightPasses, light_pass_catalog_for, parsed_pass_file, view_constants
 from file_handlers.mmtr.material_preview import MaterialPreviewError, gbuffer_route
 from file_handlers.mmtr.mesh_draw import MeshBuffer, SubmeshRange
@@ -499,7 +499,9 @@ def _strand_image(strands: StrandView, mesh: MeshScene, content: SceneLitContent
 
 
 def _game_light(content: SceneLitContent, view: SceneView) -> GameLight:
-    return game_light_for(mmtr_profile_for_game(content.game)) if view.game_light is None else view.game_light
+    if view.game_light is not None:
+        return view.game_light
+    return (viewer_light_for if content.objects else game_light_for)(mmtr_profile_for_game(content.game))
 
 
 def _same_look(one: tuple | None, other: tuple | None) -> bool:
@@ -1665,7 +1667,7 @@ class SceneLitPreview(SceneLitPreviewLods, GameLighting, SceneTexturesPreview):
             self._previous = None
             return self._effects_alone(number, meshes)
         profile = mmtr_profile_for_game(first.game)
-        self._viewport.set_game_light_defaults(game_light_for(profile))
+        self._viewport.set_game_light_defaults(viewer_light_for(profile))
         chains = pretransform_catalog_for(profile)
         wrinkled, wrinkles_refused = gather_wrinkles(self._viewport.device_components("wrinkles"), objects, sources,
                                                      meshes, gathered, read, profile, files)

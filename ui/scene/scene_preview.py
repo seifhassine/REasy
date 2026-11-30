@@ -521,13 +521,13 @@ class ScenePreviewWidget(OrbitCameraMixin, QWidget):
         self.sun_spin = self._float_spin(0.0, 1000.0, 0.5, 0.0, partial(self._set_game_light, "sun"))
         self.sun_spin.setToolTip(self.tr(
             "Game lighting: the sun's intensity in the game's units (its directional light's DL_Color), lighting from "
-            "the camera. Starts at the game's own where REasy holds it for the build."))
+            "the camera. Effects alone start at the game's own where REasy holds it for the build."))
         self.exposure_spin = self._float_spin(0.01, 100.0, 0.05, 1.0, partial(self._set_game_light, "exposure"))
         self.exposure_spin.setDecimals(3)
         self.exposure_spin.setToolTip(self.tr(
             "Game lighting: the exposure the game's tonemap applies (Tonemap's exposureAdjustment; REasy runs no "
-            "automatic exposure). Starts at the game's own where REasy holds it for the build; Scene: the build's "
-            "camera scene sets it."))
+            "automatic exposure). Effects alone start at the game's own where REasy holds it for the build; Scene: "
+            "the build's camera scene sets it."))
         self.sky_spin = self._float_spin(0.0, 10.0, 0.05, 0.0, partial(self._set_game_light, "sky"))
         self.sky_spin.setToolTip(self.tr(
             "Game lighting: how strongly the sky lights effects (the game's outdoor light probes, their "

@@ -27,7 +27,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-lazy from file_handlers.mmtr.game_light import game_light_for
+lazy from file_handlers.mmtr.game_light import viewer_light_for
 from file_handlers.mmtr.light_passes import light_pass_catalog_for
 from file_handlers.mmtr.overlay_scene import ALL_EDGES, VISIBLE_EDGES, SceneShown
 from file_handlers.mmtr.profiles import mmtr_profile_for_game
@@ -223,7 +223,7 @@ class MeshViewer(QWidget):
             self.viewport.set_shading_controls(self.shader_preview.shading())
             self.viewport.game_light_changed.connect(self.lit_preview.set_game_light)
             if (profile := self._lit_profile()) is not None:
-                self.viewport.set_game_light_defaults(game_light_for(profile))
+                self.viewport.set_game_light_defaults(viewer_light_for(profile))
             self.viewport.camera_changed.connect(self._refuse_game_lighting)
             self.viewport.geometry_changed.connect(self._refuse_game_lighting)
             self._refuse_game_lighting()

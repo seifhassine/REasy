@@ -10,7 +10,7 @@ from PySide6.QtCore import QT_TRANSLATE_NOOP
 lazy from file_handlers.mmtr.draw_rules import MESH_COMPONENT, drawing_rules, program_flags
 from file_handlers.mmtr.engine_buffers import Camera, Placement
 lazy from file_handlers.mmtr.frame_clock import FrameClock, frame_clock_catalog_for
-lazy from file_handlers.mmtr.game_light import GameLight, game_light_for
+lazy from file_handlers.mmtr.game_light import GameLight, viewer_light_for
 from file_handlers.mmtr.light_passes import (
     DERIVED_READ, Light, LightPasses, derived_read, light_pass_catalog_for, light_pass_files, parsed_pass_file,
     view_constants,
@@ -927,7 +927,7 @@ def thumbnail(handler, session, size: int, background: tuple[int, int, int],
     drawer, overlays = LitDrawer(), LitOverlays(background)
     try:
         # Drawn again while it settles, as the viewer draws it.
-        while drawer.draw(scene, view, game_light_for(mmtr_profile_for_game(scene.game)), overlays).settling:
+        while drawer.draw(scene, view, viewer_light_for(mmtr_profile_for_game(scene.game)), overlays).settling:
             pass
         return drawer.image()
     finally:
