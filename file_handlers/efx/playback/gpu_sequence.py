@@ -43,7 +43,7 @@ def rect(sequence: int, uvs: UvsFile | None, picked: bool):
 def grid(sequence: int, uvs: UvsFile) -> int:
     with np.errstate(all="ignore"):
         value = float(np.multiply(*rect(sequence, uvs, False)))
-    return 0 if value != value else int(min(max(value, -2.0 ** 31), 2.0 ** 31 - 1))
+    return 0 if np.isnan(value) else int(min(max(value, -2.0 ** 31), 2.0 ** 31 - 1))
 
 
 def offsets(pattern, cols, rows, moving: bool):

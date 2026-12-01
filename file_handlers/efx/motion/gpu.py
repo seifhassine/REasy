@@ -56,7 +56,7 @@ def unbuilt(items: dict[str, dict], rules: dict) -> list[str]:
     rule = rules["velocity"]
     fields = items.get(rule["item"])
     if fields is not None and fields[rule["type"]] == 1 and rule["shape"] not in items and rule["meshed"] in items and (
-            any(value != 1.0 for value in fields[rule["sized"]])) and any(
+            any(value != 1 for value in fields[rule["sized"]])) and any(
             items[rule["meshed"]][name] != value for name, value in rules["device"]["contour"]["local"]):
         found.append(f"{rule['item']}: {rule['type']} 1 turns by {rule['meshed']}'s local scale and rotation, "
                      "which no shipped file sets")
@@ -78,7 +78,7 @@ def derived(items: dict[str, dict], rules: dict, inputs: dict) -> dict[str, dict
     kind, shape = fields[rule["type"]], items.get(rule["shape"])
     spin = shape["@spin"] if kind == 1 and shape is not None else (0.0, 0.0, 0.0, 1.0)
     code = rule["codes"][kind] if kind != 1 else rule["shaped"] if shape is not None or rule["meshed"] in items and any(
-        value != 1.0 for value in fields[rule["sized"]]) else 0
+        value != 1 for value in fields[rule["sized"]]) else 0
     if code is None:
         code = int(any(name in items for name in rule["bound"]) or any(fields[name] for name in rule["delays"]))
     out[rule["item"]] |= {"@frame": spin, "@code": code}

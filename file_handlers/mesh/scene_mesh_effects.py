@@ -398,7 +398,7 @@ class MeshEffectDraws(EffectPhase, LitFrames, DeviceReplays):
         if bound == "zero":
             return device.following((id(self), name, layout.byte_size), partial(bytes, layout.byte_size))
         if bound in ("root", "submesh"):
-            value = draw.root if bound == "root" else (chain[0].material << mesh["normals"]["root"]) + draw.slot
+            value = draw.root if chain is None else (chain[0].material << mesh["normals"]["root"]) + draw.slot
             return device.following((id(self), name, value, layout.byte_size),
                                     partial(int.to_bytes, value, layout.byte_size, "little"))
         if bound == "sky" or bound is None and lit.gives(name):
