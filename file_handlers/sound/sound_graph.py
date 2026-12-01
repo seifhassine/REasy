@@ -123,19 +123,28 @@ class EventFlowGraph(QGraphicsView):
         scene = self.scene()
         self._reset_items()
         scene.clear()
+        details = {}
+        for node in nodes:
+            details[node["key"]] = detail = scene.addText(node["detail"])
+            detail.setTextWidth(self._WIDTH - 8)
+        heights = {
+            key: max(self._HEIGHT, self._HEADER + 2 + detail.boundingRect().height())
+            for key, detail in details.items()
+        }
         columns: dict[int, list[dict]] = {}
         for node in nodes:
             columns.setdefault(node["depth"], []).append(node)
-        rows = max(map(len, columns.values()))
-        content_height = rows * (self._HEIGHT + self._Y_GAP) - self._Y_GAP
+        spans = {
+            depth: sum(heights[node["key"]] + self._Y_GAP for node in column) - self._Y_GAP
+            for depth, column in columns.items()
+        }
+        content_height = max(spans.values())
         positions = {}
         for depth, column in sorted(columns.items()):
-            top = 20 + (content_height - (len(column) * (self._HEIGHT + self._Y_GAP) - self._Y_GAP)) / 2
-            for row, node in enumerate(column):
-                positions[node["key"]] = (
-                    20 + depth * (self._WIDTH + self._X_GAP),
-                    top + row * (self._HEIGHT + self._Y_GAP),
-                )
+            y = 20 + (content_height - spans[depth]) / 2
+            for node in column:
+                positions[node["key"]] = (20 + depth * (self._WIDTH + self._X_GAP), y)
+                y += heights[node["key"]] + self._Y_GAP
 
         valid_edges = [
             (source, target) for source, target in edges
@@ -155,8 +164,8 @@ class EventFlowGraph(QGraphicsView):
             x1, y1 = positions[source]
             x2, y2 = positions[target]
             x1 += self._WIDTH
-            y1 += (outgoing_index[source] + 1) * self._HEIGHT / (outgoing[source] + 1)
-            y2 += (incoming_index[target] + 1) * self._HEIGHT / (incoming[target] + 1)
+            y1 += (outgoing_index[source] + 1) * heights[source] / (outgoing[source] + 1)
+            y2 += (incoming_index[target] + 1) * heights[target] / (incoming[target] + 1)
             outgoing_index[source] += 1
             incoming_index[target] += 1
             bend = max(24, (x2 - x1) * 0.4)
@@ -179,12 +188,13 @@ class EventFlowGraph(QGraphicsView):
         title_y = (self._HEADER - title_metrics.height()) / 2 + 1
         for node in nodes:
             x, y = positions[node["key"]]
+            height = heights[node["key"]]
             tone = node["tone"]
             header_color = accent if tone == "selected" else self._COLORS.get(tone, self._COLORS["object"])
             tag = (node["kind"], int(node["object_id"]))
             outline, width = (accent, 2.0) if node.get("selected") else (border, 1.0)
             body_path = QPainterPath()
-            body_path.addRoundedRect(QRectF(x, y, self._WIDTH, self._HEIGHT), 3, 3)
+            body_path.addRoundedRect(QRectF(x, y, self._WIDTH, height), 3, 3)
             rect = scene.addPath(body_path, QPen(QColor(outline), width), body_brush)
             rect.setFlag(QGraphicsItem.GraphicsItemFlag.ItemClipsChildrenToShape, True)
             rect.setZValue(1)
@@ -194,7 +204,7 @@ class EventFlowGraph(QGraphicsView):
             rect.setData(2, width)
             self._node_rects[tag] = rect
             if node.get("selected"):
-                self._center_point = (x + self._WIDTH / 2, y + self._HEIGHT / 2)
+                self._center_point = (x + self._WIDTH / 2, y + height / 2)
             header_path = QPainterPath()
             header_path.addRoundedRect(QRectF(x, y, self._WIDTH, self._HEADER), 3, 3)
             square = QPainterPath()
@@ -213,10 +223,9 @@ class EventFlowGraph(QGraphicsView):
             title.setPos(x + 8, y + title_y)
             title.setData(0, tag)
             title.setToolTip(f"{node['title']}\n{node['detail']}")
-            detail = scene.addText(node["detail"])
+            detail = details[node["key"]]
             detail.setParentItem(rect)
             detail.setDefaultTextColor(detail_color)
-            detail.setTextWidth(self._WIDTH - 8)
             detail.setPos(x + 4, y + self._HEADER + 2)
             detail.setData(0, tag)
 

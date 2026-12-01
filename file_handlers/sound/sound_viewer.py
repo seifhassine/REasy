@@ -2786,7 +2786,7 @@ class SoundViewer(QWidget):
             self.tabs.setTabVisible(index, shown)
         self.tabs.setTabText(
             self.tabs.indexOf(self.sound_graph_page),
-            self.tr("Events & Audio") if result.events and result.tracks else
+            self.tr("Events & Audio").replace("&", "&&") if result.events and result.tracks else
             self.tr("Events") if result.events else self.tr("Audio"),
         )
         self.flow_all_objects_btn.setVisible(available[1][1])
