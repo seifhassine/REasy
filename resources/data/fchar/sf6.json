@@ -211,6 +211,11 @@
     "CharacterAsset.PartsCollisionKey": "#7fbf9f",
     "CharacterAsset.CommonCollisionKey": "#d07f9a"
   },
+  "base": {
+    "": "Product/CharParam/esf/esf000/action/000.fchar",
+    "/charparam/wnf/": "Product/CharParam/wtf/common/action/cmn.fchar",
+    "/charparam/wtf/": "Product/CharParam/wtf/common/action/cmn.fchar"
+  },
   "boxes": {
     "lists": [
       20,
@@ -229,7 +234,6 @@
       106
     ],
     "common": 106,
-    "base": "Product/CharParam/esf/esf000/action/000.fchar",
     "offset": [
       "STRUCT_RootOffset_X",
       "STRUCT_RootOffset_Y"
@@ -262,5 +266,49 @@
     "key_base": "via.fighter.ActionKey",
     "action_frames": 60,
     "key_frames": 1
+  },
+  "inputs": {
+    "triggers": 17,
+    "commands": 2,
+    "charges": 1,
+    "air": 4,
+    "charge": 1,
+    "rotate": 2,
+    "lever": {
+      "1": "8",
+      "2": "2",
+      "4": "4",
+      "5": "7",
+      "6": "1",
+      "8": "6",
+      "9": "9",
+      "10": "3",
+      "1073741824": "5"
+    },
+    "buttons": {
+      "16": "LP",
+      "32": "MP",
+      "64": "HP",
+      "128": "LK",
+      "256": "MK",
+      "512": "HK"
+    },
+    "groups": {
+      "112": [
+        "P",
+        "PP",
+        "PPP"
+      ],
+      "896": [
+        "K",
+        "KK",
+        "KKK"
+      ]
+    },
+    "modes": {
+      "3": 1,
+      "4": 2,
+      "5": 2
+    }
   }
 }

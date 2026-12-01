@@ -19,7 +19,7 @@ from ui.search_popup import SearchPopup
 
 from .. import edits
 from ..document import FcharDocument
-from ..format import Action, CommonData, DataList, Style, Track, read
+from ..format import Action, CommonData, DataList, Style, Track
 from ..rules import list_class, rules
 from .boxes import BoxView
 from .entries import EntryTable
@@ -37,7 +37,7 @@ class FcharEditor(QWidget):
     def __init__(self, document: FcharDocument, host, parent: QWidget | None = None):
         super().__init__(parent)
         self.document, self.handler = document, host
-        self.state = state = EditorState(document, self)
+        self.state = state = EditorState(document, host, self)
         self.popup = SearchPopup(self, state.attempt)
         self.splitter = QSplitter(Qt.Orientation.Horizontal, self)
         self.navigator = Navigator(state, self.splitter)
@@ -53,8 +53,7 @@ class FcharEditor(QWidget):
         self.title.setContentsMargins(8, 4, 8, 4)
         rows = QSplitter(Qt.Orientation.Vertical, page)
         self.timeline = ActionTimeline(state, rows)
-        self.boxes = BoxView(state, lambda path: None if (found := host.resolve_resource(path)) is None else
-                             read(found[1], document.rsz), rows)
+        self.boxes = BoxView(state, rows)
         rows.addWidget(self.timeline)
         rows.addWidget(self.boxes)
         rows.setSizes([420, 300])

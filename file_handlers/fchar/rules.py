@@ -33,6 +33,11 @@ def action_names(game: str) -> dict[int, str]:
     return names
 
 
+def base_of(game: str, path: str) -> str:
+    table, path = rules(game)["base"], path.replace("\\", "/").lower()
+    return table[max((part for part in table if part in path), key=len)]
+
+
 def list_class(game: str, list_id: int) -> str | None:
     return rules(game)["data_lists"].get(str(list_id))
 

@@ -30,9 +30,9 @@ def rects(game: str, model: Fighter | CommonData) -> dict[int, dict[int, tuple[i
     return {data.id: entries(data.ids, data.data) for data in model.data if data.id in table["lists"]}
 
 
-def sources(game: str, model: Fighter, read) -> list[tuple[str, dict]]:
+def sources(game: str, model: Fighter, read, base: str) -> list[tuple[str, dict]]:
     table, found = rules(game)["boxes"], []
-    for name, owner in (("", model), (table["base"], read(table["base"]))):
+    for name, owner in (("", model), (base, read(base))):
         if owner is not None:
             path = dict(owner.resources).get(table["common"])
             common = read(path) if path else None

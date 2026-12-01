@@ -16,13 +16,11 @@ from .timeline import tone
 
 
 class BoxView(QWidget):
-    def __init__(self, state: EditorState, read, parent: QWidget | None = None):
+    def __init__(self, state: EditorState, parent: QWidget | None = None):
         super().__init__(parent)
-        self.state, self.read = state, read
+        self.state = state
         self.action: Action | None = None
         self.held: list | None = None
-        self.files: dict[str, object] = {}
-        self.failed: dict[str, str] = {}
         self.scale, self.middle = 1.0, QPointF()
         self._pan: tuple[QPointF, QPointF] | None = None
         self.colors = {int(key): QColor(value) for key, value in rules(state.game)["box_colors"].items()}
@@ -34,14 +32,6 @@ class BoxView(QWidget):
     def _changed(self) -> None:
         self.held = None
 
-    def _file(self, path: str):
-        if path not in self.files:
-            try:
-                self.files[path] = self.read(path)
-            except Exception as error:
-                self.files[path], self.failed[path] = None, str(error) or type(error).__name__
-        return self.files[path]
-
     def set_action(self, action: Action | None) -> None:
         self.action = action
         self.fit()
@@ -49,7 +39,8 @@ class BoxView(QWidget):
 
     def sources(self) -> list:
         if self.held is None:
-            self.held = sources(self.state.game, self.state.model, self._file) if isinstance(self.state.model, Fighter) else []
+            self.held = sources(self.state.game, self.state.model, self.state.file, self.state.base) \
+                if isinstance(self.state.model, Fighter) else []
         return self.held
 
     def shown(self) -> list[Box]:
@@ -109,7 +100,7 @@ class BoxView(QWidget):
         text = self.tr("Frame {0}  ·  {1} boxes").format(self.state.frame, len(shown) - missing)
         if missing:
             text += self.tr("  ·  {0} not found").format(missing)
-        for path, reason in self.failed.items():
+        for path, reason in self.state.failed.items():
             text += self.tr("  ·  {0} could not be read: {1}").format(path.rsplit("/", 1)[-1], reason)
         painter.drawText(QRectF(8, 4, self.width() - 16, 18), Qt.AlignmentFlag.AlignLeft,
                          painter.fontMetrics().elidedText(text, Qt.TextElideMode.ElideRight, self.width() - 16))

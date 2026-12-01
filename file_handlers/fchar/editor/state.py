@@ -13,8 +13,9 @@ lazy from file_handlers.rsz.rsz_data_types import ArrayData, StructData
 
 from ..document import FcharDocument
 from ..edits import class_of, place_of
-from ..format import Action, CommonData, DataList, FcharFormatError, Fighter, Style, Track
-from ..rules import action_names, list_names, rules, track_names
+from ..format import Action, CommonData, DataList, FcharFormatError, Fighter, Style, Track, read
+from ..inputs import labels
+from ..rules import action_names, base_of, list_names, rules, track_names
 from ..validation import problems
 
 
@@ -48,9 +49,11 @@ class EditorState(QObject):
     changed = Signal()
     refused = Signal(str)
 
-    def __init__(self, document: FcharDocument, parent: QObject | None = None):
+    def __init__(self, document: FcharDocument, handler, parent: QObject | None = None):
         super().__init__(parent)
-        self.document, self.model, self.game = document, document.model, "SF6"
+        self.document, self.model, self.game, self.handler = document, document.model, "SF6", handler
+        self.files: dict[str, object] = {}
+        self.failed: dict[str, str] = {}
         self.summaries = FieldText(document.rsz.type_registry, self.game)
         self.actions, self.tracks, self.lists = action_names(self.game), track_names(self.game), list_names(self.game)
         self.summary_fields = rules(self.game)["summary_fields"]
@@ -59,11 +62,12 @@ class EditorState(QObject):
         self.frame = 0
         self.reshaped = False
         self._problems: list | None = None
+        self._labels: dict | None = None
         self._uses: dict = {}
         document.changed.connect(self._changed)
 
     def _changed(self, change) -> None:
-        self._problems = None
+        self._problems = self._labels = None
         self._uses.clear()
         self.reshaped = change.structural or isinstance(change.target, (ArrayData, StructData))
         self.selection = [item for item in self.selection if self.holds(item)]
@@ -103,6 +107,19 @@ class EditorState(QObject):
         return self._uses[id(rsz)]
 
     @property
+    def base(self) -> str:
+        return base_of(self.game, self.handler.filepath)
+
+    def file(self, path: str):
+        if path not in self.files:
+            try:
+                found = self.handler.resolve_resource(path)
+                self.files[path] = None if found is None else read(found[1], self.document.rsz)
+            except Exception as error:
+                self.files[path], self.failed[path] = None, str(error) or type(error).__name__
+        return self.files[path]
+
+    @property
     def problems(self) -> list:
         if self._problems is None:
             self._problems = problems(self.model)
@@ -136,7 +153,9 @@ class EditorState(QObject):
         return [item for item in self.selection if isinstance(item, Key)]
 
     def action_text(self, action: Action) -> str:
-        name = self.actions.get(action.id)
+        if self._labels is None:
+            self._labels = labels(self.game, self.model, self.file, self.base) if isinstance(self.model, Fighter) else {}
+        name = self.actions.get(action.id) or self._labels.get(action)
         return f"{action.id}  {name}" if name else str(action.id)
 
     def list_text(self, list_id: int) -> str:
