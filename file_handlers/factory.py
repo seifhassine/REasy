@@ -15,6 +15,7 @@ lazy from file_handlers.sdf.sdf_handler import SdfHandler
 lazy from file_handlers.sound.sound_handler import SoundHandler
 lazy from file_handlers.clip.clip_handler import ClipHandler
 lazy from file_handlers.bhvt.bhvt_handler import BhvtHandler
+lazy from file_handlers.fchar.fchar_handler import FcharHandler
 lazy from file_handlers.motion.motion_handler import MotionHandler
 lazy from file_handlers.jcns.jcns_handler import JcnsHandler
 lazy from file_handlers.skeleton.skeleton_handler import SkeletonHandler
@@ -58,6 +59,7 @@ def _handler_classes():
     yield SoundHandler
     yield ClipHandler
     yield BhvtHandler
+    yield FcharHandler
     yield MotionHandler
     yield JcnsHandler
     yield SkeletonHandler

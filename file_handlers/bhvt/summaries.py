@@ -30,41 +30,17 @@ def type_name(model: Tree | Hfsm, block: str, place: int) -> str:
     return rsz.type_registry.get_type_info(rsz.instance_infos[rsz.object_table[place]].type_id)["name"]
 
 
-class Summaries:
-    def __init__(self, model: Tree | Hfsm, owners=(), timelines=frozendict(), holds=frozendict()):
-        self.model = model
-        rules = rules_of(model)
-        self.slots, self.variable = rules.graph["slots"], rules.graph["variables"].get("condition")
-        self.timelines, self.timeline = timelines, rules.graph["timeline"] if timelines else None
-        self.holds, self.hold_point = holds, rules.graph["hold_point"] if holds else None
-        self.identity, self.negation = set(rules.graph["identity"]), rules.graph["negation"]
-        self.user_path = rules.graph["user_path"]
-        block = next(iter(model.blocks.values()))
-        self.registry, self.game = block.type_registry, block.game_version
-        self.enums = game_enum_definitions(self.game)
-        self.defaults = constructor_values(self.game)
-        self.found = variables(model, owners)
-        self.own = {id(uvar) for uvar in own_variables(model)}
+class FieldText:
+    variable = timeline = hold_point = None
+    timelines = holds = frozendict()
 
-    def type_name(self, block: str, place: int) -> str:
-        return type_name(self.model, block, place)
-
-    def fields(self, block: str, place: int) -> dict:
-        rsz = self.model.blocks[block]
-        return rsz.parsed_elements[rsz.object_table[place]]
-
-    def variable_name(self, guid: bytes) -> str:
-        found = self.found.get(guid)
-        return "" if found is None else found[1].name or str(uuid.UUID(bytes_le=guid))
+    def __init__(self, registry, game: str, user_path: str = ""):
+        self.registry, self.game, self.user_path = registry, game, user_path
+        self.enums = game_enum_definitions(game)
+        self.defaults = constructor_values(game)
 
     def named(self, guid: bytes) -> str:
-        return self.variable_name(guid) or self.timelines.get(guid, "") or self.holds.get(guid, "")
-
-    def variable_of(self, block: str, place: int) -> bytes | None:
-        if self.variable is None or not is_type_assignable(self.registry, self.type_name(block, place),
-                                                           self.variable[0]):
-            return None
-        return field_value(self.fields(block, place), self.variable[1])
+        return ""
 
     def value_text(self, field, rsz) -> str:
         if isinstance(field, (ArrayData, StructData)):
@@ -100,6 +76,40 @@ class Summaries:
             if names and not rest:
                 return " | ".join(names)
         return str(field.value)
+
+
+class Summaries(FieldText):
+    def __init__(self, model: Tree | Hfsm, owners=(), timelines=frozendict(), holds=frozendict()):
+        rules = rules_of(model)
+        block = next(iter(model.blocks.values()))
+        super().__init__(block.type_registry, block.game_version, rules.graph["user_path"])
+        self.model = model
+        self.slots, self.variable = rules.graph["slots"], rules.graph["variables"].get("condition")
+        self.timelines, self.timeline = timelines, rules.graph["timeline"] if timelines else None
+        self.holds, self.hold_point = holds, rules.graph["hold_point"] if holds else None
+        self.identity, self.negation = set(rules.graph["identity"]), rules.graph["negation"]
+        self.found = variables(model, owners)
+        self.own = {id(uvar) for uvar in own_variables(model)}
+
+    def type_name(self, block: str, place: int) -> str:
+        return type_name(self.model, block, place)
+
+    def fields(self, block: str, place: int) -> dict:
+        rsz = self.model.blocks[block]
+        return rsz.parsed_elements[rsz.object_table[place]]
+
+    def variable_name(self, guid: bytes) -> str:
+        found = self.found.get(guid)
+        return "" if found is None else found[1].name or str(uuid.UUID(bytes_le=guid))
+
+    def named(self, guid: bytes) -> str:
+        return self.variable_name(guid) or self.timelines.get(guid, "") or self.holds.get(guid, "")
+
+    def variable_of(self, block: str, place: int) -> bytes | None:
+        if self.variable is None or not is_type_assignable(self.registry, self.type_name(block, place),
+                                                           self.variable[0]):
+            return None
+        return field_value(self.fields(block, place), self.variable[1])
 
     def changed(self, block: str, place: int) -> list[tuple[str, str]]:
         fields, defaults = self.fields(block, place), self.defaults.get(self.type_name(block, place), {})

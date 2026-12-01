@@ -931,7 +931,7 @@ class RszFile:
             new_offset = self._current_offset
         self._current_offset = _align(new_offset, 16)
 
-    def read_headless(self, data: bytes, skip_data: bool = False, validate_type_registry: bool = False):
+    def read_headless(self, data: bytes, skip_data: bool = False, validate_type_registry: bool = False, start: int = 0):
         """Read a headless RSZ payload without an outer file header/tables."""
         self._initialize_read_context(data)
         self._registry_validation_enabled = validate_type_registry
@@ -949,7 +949,7 @@ class RszFile:
         self.userdata_infos = []
         self.gameobject_ref_infos = []
 
-        self._parse_rsz_section_core(data, 0, skip_data)
+        self._parse_rsz_section_core(data, start, skip_data)
         self._parse_instances(data, skip_data)
 
     def _validate_instance_types_against_registry(
@@ -2167,7 +2167,7 @@ class RszFile:
         )
         out[rsz_start:rsz_start + self.rsz_header.SIZE] = new_rsz_header
 
-    def build_headless(self, special_align_enabled = False) -> bytes:
+    def build_headless(self, special_align_enabled = False, start: int = 0) -> bytes:
         """Build a headless RSZ payload (RSZ section only, no outer file header/tables)."""
         self._refresh_instance_crcs()
         if self.rsz_header:
@@ -2175,11 +2175,12 @@ class RszFile:
             self.rsz_header.instance_count = len(self.instance_infos)
             self.rsz_header.userdata_count = len(self.rsz_userdata_infos)
 
-        out = bytearray()
+        out = bytearray(start % 16)
         if self.has_embedded_rsz:
             build_scn19_rsz_section(self, out, 0)
         else:
             self._build_rsz_section(out, special_align_enabled, update_header_data_offset=False)
+        del out[:start % 16]
         return out.take_bytes()
 
     def build_validated(self, special_align_enabled=False) -> bytes:

@@ -14,10 +14,10 @@ class RszBlocks:
     game_version: str
     filepath: str = ""
 
-    def read(self, data: bytes) -> RszFile:
+    def read(self, data: bytes, start: int = 0) -> RszFile:
         rsz = RszFile()
         rsz.type_registry, rsz.game_version = self.type_registry, self.game_version
-        rsz.read_headless(data, validate_type_registry=True)
+        rsz.read_headless(data, validate_type_registry=True, start=start)
         rsz.filepath = self.filepath
         return rsz
 
@@ -26,5 +26,5 @@ class RszBlocks:
         return self.read(struct.pack("<6I3Q16x", header.magic, header.version, 0, 1, 0, 0, 48, 64, 64))
 
     @staticmethod
-    def write(rsz: RszFile) -> bytes:
-        return rsz.build_headless()
+    def write(rsz: RszFile, start: int = 0) -> bytes:
+        return rsz.build_headless(start=start)

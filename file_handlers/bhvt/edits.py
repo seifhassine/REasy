@@ -69,8 +69,11 @@ def _mapped(value, function):
     return [_mapped(item, function) for item in value] if isinstance(value, list) else function(value)
 
 
-def _ex_ids(model: Tree | Hfsm, block: str) -> list[int] | None:
-    field = tree_rules(model.version).graph["actions"]["blocks"].get(block) if isinstance(model, Tree) else None
+def _ex_ids(model: Tree | Hfsm, block) -> list[int] | None:
+    if not isinstance(model, Tree):
+        return None
+    field = tree_rules(model.version).graph["actions"]["blocks"].get(
+        next((name for name, held in model.blocks.items() if held is block), None))
     return None if field is None else getattr(model, field)
 
 
@@ -163,10 +166,10 @@ class Objects(QUndoCommand):
     def __init__(self, document: BhvtDocument, model: Tree | Hfsm, block, table: list, text: str, staged=(),
                  changes=()):
         super().__init__(text)
-        ex_ids = _ex_ids(model, next((name for name, held in model.blocks.items() if held is block), None))
+        ex_ids = _ex_ids(model, block)
         self.document, self.block, self.ex_ids = document, block, ex_ids
         infos, fields, added = dict(enumerate(block.instance_infos)), dict(block.parsed_elements), []
-        path = rules_of(model).graph["user_path"]
+        path = rules_of(model).graph["user_path"] if block.has_embedded_rsz else ""
         assets = {key: info.instance_id for info in block.rsz_userdata_infos if (key := asset(info, path))} \
             if block.has_embedded_rsz else {}
 

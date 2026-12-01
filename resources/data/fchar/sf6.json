@@ -1,0 +1,266 @@
+{
+  "action_names": "nBattle.ACT_ID",
+  "data_list_names": "CharacterAsset.DataList.Id",
+  "track_names": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "8",
+    "9",
+    "Branch",
+    "Event",
+    "Motion",
+    "Projectile",
+    "SE",
+    "Steer",
+    "Switch",
+    "Trigger",
+    "Vfx",
+    "Voice"
+  ],
+  "data_lists": {
+    "0": "CharacterAsset.AttackDataBase",
+    "1": "CharacterAsset.ChargeParamSub",
+    "2": "CharacterAsset.CommandParamSub",
+    "3": "CharacterAsset.CommandGroup",
+    "4": "CharacterAsset.AtemiData",
+    "15": "CharacterAsset.ProjectileData",
+    "16": "CharacterAsset.TriggerGroup",
+    "17": "CharacterAsset.Trigger",
+    "20": "CharacterAsset.HitRect16",
+    "21": "CharacterAsset.HitRect16",
+    "22": "CharacterAsset.HitRect16",
+    "23": "CharacterAsset.HitRect16",
+    "24": "CharacterAsset.HitRect16",
+    "25": "CharacterAsset.HitRect16",
+    "26": "CharacterAsset.HitRect16",
+    "30": "CharacterAsset.HitRect16",
+    "31": "CharacterAsset.HitRect16",
+    "32": "CharacterAsset.HitRect16",
+    "33": "CharacterAsset.HitRect16",
+    "34": "CharacterAsset.HitRect16",
+    "35": "CharacterAsset.HitRect16",
+    "50": "CharacterAsset.Mission.StageInfoRoot",
+    "70": "CharacterAsset.AttackDataKarma",
+    "75": "CharacterAsset.AssistComboRecipeData",
+    "80": "CharacterAsset.VoiceFacialData",
+    "81": "CharacterAsset.VoiceFacialData"
+  },
+  "references": {
+    "CharacterAsset.AttackCollisionKey": {
+      "AttackDataListIndex": {
+        "list": 0
+      },
+      "BoxList": {
+        "list": 20,
+        "plus": "CollisionType"
+      }
+    },
+    "CharacterAsset.DamageCollisionKey": {
+      "AtemiDataListIndex": {
+        "list": 4
+      },
+      "HeadList": {
+        "list": 31
+      },
+      "BodyList": {
+        "list": 31
+      },
+      "LegList": {
+        "list": 31
+      },
+      "ThrowList": {
+        "list": 30
+      }
+    },
+    "CharacterAsset.PushCollisionKey": {
+      "BoxNo": {
+        "list": 25
+      }
+    },
+    "CharacterAsset.UniqueCollisionKey": {
+      "BoxList": {
+        "list": 26
+      }
+    },
+    "CharacterAsset.TriggerKey": {
+      "TriggerGroup": {
+        "list": 16
+      }
+    },
+    "CharacterAsset.BranchKey": {
+      "Action": {
+        "action": true
+      }
+    },
+    "CharacterAsset.ActionProjectile": {
+      "DataIndex": {
+        "list": 15
+      }
+    },
+    "CharacterAsset.OtherCollisionKey": {
+      "BoxList": {
+        "list": 32
+      }
+    },
+    "CharacterAsset.GimmickCollisionKey": {
+      "BoxList": {
+        "list": 33
+      }
+    },
+    "CharacterAsset.PartsCollisionKey": {
+      "Parts0List": {
+        "list": 35
+      },
+      "Parts1List": {
+        "list": 35
+      },
+      "Parts2List": {
+        "list": 35
+      },
+      "Parts3List": {
+        "list": 35
+      },
+      "Parts4List": {
+        "list": 35
+      },
+      "Parts5List": {
+        "list": 35
+      }
+    },
+    "CharacterAsset.CommonCollisionKey": {
+      "BoxIDList": {
+        "list": 106
+      }
+    }
+  },
+  "summary_fields": {
+    "CharacterAsset.AttackCollisionKey": [
+      "CollisionType",
+      "HitID",
+      "AttackDataListIndex",
+      "BoxList"
+    ],
+    "CharacterAsset.DamageCollisionKey": [
+      "CollisionType",
+      "HeadList",
+      "BodyList",
+      "LegList"
+    ],
+    "CharacterAsset.PushCollisionKey": [
+      "BoxNo"
+    ],
+    "CharacterAsset.UniqueCollisionKey": [
+      "CheckType",
+      "BoxList"
+    ],
+    "CharacterAsset.MotionKey": [
+      "MotionType",
+      "MotionID",
+      "MotionStartFrame"
+    ],
+    "CharacterAsset.TriggerKey": [
+      "TriggerGroup"
+    ],
+    "CharacterAsset.BranchKey": [
+      "Type",
+      "Action",
+      "ActionFrame"
+    ],
+    "CharacterAsset.SEKey": [
+      "SoundID"
+    ],
+    "CharacterAsset.VoiceKey": [
+      "SoundID"
+    ]
+  },
+  "key_colors": {
+    "CharacterAsset.AttackCollisionKey": "#d65a5a",
+    "CharacterAsset.DamageCollisionKey": "#5aa86c",
+    "CharacterAsset.PushCollisionKey": "#c9a64a",
+    "CharacterAsset.UniqueCollisionKey": "#d9894a",
+    "CharacterAsset.MotionKey": "#8a6fd1",
+    "CharacterAsset.SimpleMotionKey": "#8a6fd1",
+    "CharacterAsset.MergeKey": "#8a6fd1",
+    "CharacterAsset.FacialKey": "#8a6fd1",
+    "CharacterAsset.FacialAutoKey": "#8a6fd1",
+    "CharacterAsset.FacialMergeKey": "#8a6fd1",
+    "CharacterAsset.BlendShapeKey": "#8a6fd1",
+    "CharacterAsset.NormalShapeKey": "#8a6fd1",
+    "CharacterAsset.TriggerKey": "#4f86c6",
+    "CharacterAsset.AutoTriggerKey": "#4f86c6",
+    "CharacterAsset.DynamicTriggerKey": "#4f86c6",
+    "CharacterAsset.BranchKey": "#4f86c6",
+    "CharacterAsset.SEKey": "#3fa7a0",
+    "CharacterAsset.ShellSEKey": "#3fa7a0",
+    "CharacterAsset.VoiceKey": "#3fa7a0",
+    "CharacterAsset.ShellVoiceKey": "#3fa7a0",
+    "CharacterAsset.SoundStateKey": "#3fa7a0",
+    "app.battle.VfxKey": "#c76aa8",
+    "app.battle.WindKey": "#c76aa8",
+    "CharacterAsset.SteerKey": "#a5845a",
+    "CharacterAsset.DriveSteerKey": "#a5845a",
+    "CharacterAsset.PlaceKey": "#a5845a",
+    "CharacterAsset.LockKey": "#a5845a",
+    "CharacterAsset.WorldKey": "#a5845a",
+    "CharacterAsset.OtherCollisionKey": "#9a9a9a",
+    "CharacterAsset.GimmickCollisionKey": "#6ac9c0",
+    "CharacterAsset.PartsCollisionKey": "#7fbf9f",
+    "CharacterAsset.CommonCollisionKey": "#d07f9a"
+  },
+  "boxes": {
+    "lists": [
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      106
+    ],
+    "common": 106,
+    "base": "Product/CharParam/esf/esf000/action/000.fchar",
+    "offset": [
+      "STRUCT_RootOffset_X",
+      "STRUCT_RootOffset_Y"
+    ],
+    "rect": [
+      "OffsetX",
+      "OffsetY",
+      "SizeX",
+      "SizeY"
+    ]
+  },
+  "box_colors": {
+    "20": "#e0524f",
+    "21": "#e07a3f",
+    "22": "#d45fc4",
+    "23": "#b48ad9",
+    "24": "#4fb3d9",
+    "25": "#d9c34a",
+    "26": "#d9894a",
+    "30": "#4f7fd9",
+    "31": "#5aa86c",
+    "32": "#9a9a9a",
+    "33": "#6ac9c0",
+    "34": "#8a8a8a",
+    "35": "#7fbf9f",
+    "106": "#d07f9a"
+  },
+  "authoring": {
+    "action_class": "CharacterAsset.Action",
+    "key_base": "via.fighter.ActionKey",
+    "action_frames": 60,
+    "key_frames": 1
+  }
+}
