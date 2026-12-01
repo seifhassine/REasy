@@ -2254,8 +2254,9 @@ class MeshScene(MeshSceneGBufferOrder, MeshSceneShells, MeshSceneWater, MeshScen
                     depth: int | None = None) -> list[int]:
         return self._made_steps_of(_Draw(-1, None, "", program, None), program, job, targets, True, depth)
 
-    def target_steps(self, job: dict, targets: Sequence[tuple[int, int]], size: tuple[int, int]) -> list[int]:
-        return [self._step(job, targets, None, size=size)]
+    def target_steps(self, job: dict, targets: Sequence[tuple[int, int]], size: tuple[int, int],
+                     depth: int | None = None, depth_format: int | None = None) -> list[int]:
+        return [self._step(job, targets, depth, depth_format, size)]
 
     def gbuffer_targets(self) -> list[tuple[int, int]]:
         return self._gbuffer_onto(False, False)

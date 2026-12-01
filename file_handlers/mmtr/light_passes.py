@@ -578,12 +578,13 @@ class LightPasses:
         self._unwritten = True
         self._copies: dict[tuple[int, bool], tuple[int, int, int]] = {}
         self._scaled: dict[tuple[int, int, float], tuple[int, int, int]] = {}
+        self._sized: dict[tuple, int] = {}
 
     def resize(self) -> None:
         """Call after ``MeshScene.resize``."""
         old = [*self.outputs.values(), *self._made.values(), *self._history.values(), *self._own.values(),
                *self._mips.values(), *self._before.values(), self._tested,
-               *(() if self._shown is None else self._shown[1:]), *self._zeros.values(),
+               *(() if self._shown is None else self._shown[1:]), *self._zeros.values(), *self._sized.values(),
                *(texture for _form, texture, _step in (*self._copies.values(), *self._scaled.values()))]
         self._screen()
         self.device.release(old)
@@ -1004,6 +1005,11 @@ class LightPasses:
 
     def scaled_target(self, number: int, segment: int, form: int, scale: float) -> tuple[int, int]:
         return self._scaled_target(number, segment, form, scale)[:2]
+
+    def sized(self, key: tuple, form: int, size: tuple[int, int], flags: int) -> int:
+        if key not in self._sized:
+            self._sized[key] = self.device.texture(form, size, flags)
+        return self._sized[key]
 
     def _scaled_target(self, number: int, segment: int, form: int, scale: float) -> tuple[int, int, int]:
         key = number, form, scale

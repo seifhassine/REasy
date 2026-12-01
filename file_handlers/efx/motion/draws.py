@@ -52,6 +52,7 @@ class EffectDraw:
     prepass: int = 0
     flat: bool = False
     over: bool = False
+    haze: bool = False
 
 
 @dataclass(frozen=True, slots=True)
@@ -943,7 +944,9 @@ def frame_draws(runs, packs: Packs, refused: dict, emitters: dict,
         for held, start, subs in zip((out, gpus), counts, (() if emitter.flat else rule["subs"]["order"],
                                                            rule["gpu"]["subs"])):
             held[start:] = [replace(made, **sort, **sub_of(motion, subs)) for made in held[start:]]
-        if record and int.from_bytes(record[:8], "little") >> rule["order"]["over_key"] & 1:
-            out[counts[0]:] = [replace(made, over=True) for made in out[counts[0]:]]
+        if record:
+            key = int.from_bytes(record[:8], "little")
+            marks = {name: bool(key >> bit & 1) for name, bit in rule["order"]["keys"].items()}
+            out[counts[0]:] = [made if made.material else replace(made, **marks) for made in out[counts[0]:]]
         meshes[counts[2]:] = [replace(made, **sort | (own(made) if own else {})) for made in meshes[counts[2]:]]
     return out, gpus, meshes

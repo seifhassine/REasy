@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import struct
-from collections import Counter
+from collections import Counter, defaultdict
 from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass, replace
 from functools import partial
@@ -15,6 +15,7 @@ lazy from file_handlers.efx.motion.device import Device, Programs as MotionProgr
 lazy from file_handlers.efx.motion.draws import (flat_priority, flat_stretch, light_indices, ordered, ribbon_indices,
                                                     sort_priorities)
 lazy from file_handlers.efx.motion.fluid import FluidRecord, FluidRun
+from file_handlers.mesh.scene_haze import HazeFrames
 lazy from file_handlers.mesh.scene_mesh_effects import master_document, master_program, material_surface, mesh_surface
 lazy from file_handlers.mmtr.engine_buffers import with_words
 lazy from file_handlers.mmtr.light_passes import PassRead, Source, keyed_steps
@@ -110,6 +111,8 @@ def gather_effects(sources: Sequence[SceneEffectSource], game: str, files: dict)
             draw.run is not None and draw.run.screen is not None
             for draw in (*meshed, *(draw for draws in source.gpu for draw in draws)))
         packs += [source.rule["flat"]["down"]["pack"]] * any(draw.flat for draws in source.frames for draw in draws)
+        packs += [source.rule["haze"]["pack"]] * any(draw.haze and not draw.layer for draws in source.frames
+                                                     for draw in draws)
         gpus = {path for draws in source.gpu for draw in draws for path in (draw.pack, *dict(draw.textures).values())
                 + (source.rule["gpu"]["lighting"]["pack"],) * bool(draw.lighting)
                 + (source.rule["gpu"]["sort"]["pack"],) * bool(draw.sort)} | {
@@ -321,7 +324,7 @@ class LitFrames:
         return self._feeds[identity]
 
 
-class EffectDraws(EffectPhase, LitFrames):
+class EffectDraws(EffectPhase, LitFrames, HazeFrames):
     def __init__(self, lit, effects: Sequence[SceneLitEffect], programs, values, refuse: Callable[[str], None]):
         super().__init__(lit, effects, programs, values, refuse)
         rule, number = self.rule, self.number
@@ -364,6 +367,13 @@ class EffectDraws(EffectPhase, LitFrames):
         if any(draw.flat for effect in self.effects for frame in effect.source.frames for draw in frame):
             self._down_target()
             lit.add(self.at, self._sampled, segment=rule["flat"]["down"]["segment"])
+        self._haze: dict = {}
+        self._hazing: dict[str, list[int]] = {}
+        haze = rule["haze"]
+        if any(draw.haze and not draw.layer for effect in self.effects for frame in effect.source.frames
+               for draw in frame):
+            for part, segment in (("start", haze["before"]), ("composite", haze["segment"])):
+                lit.add(self.at, partial(self._hazed, part), segment=segment, keyed=True)
 
     def _current(self) -> dict[tuple, object]:
         now = tuple(self.values.now.get(effect.source.key, -1) for effect in self.effects)
@@ -415,7 +425,7 @@ class EffectDraws(EffectPhase, LitFrames):
     def _sized(self) -> None:
         if self._size != tuple(self.lit.scene.size):
             self._size, self._steps, self._passes = tuple(self.lit.scene.size), {}, {}
-            self._depths, self._down = {}, []
+            self._depths, self._down, self._haze, self._hazing = {}, [], {}, {}
 
     def _precalcs(self) -> list[tuple[int, list[int]]]:
         self._sized()
@@ -537,7 +547,9 @@ class EffectDraws(EffectPhase, LitFrames):
         before: list[int] = []
         tables = self._tables(kind, names[hashed], contracts, buffers, before, textures, precalc)
         given, spare = lit.phase_targets(self.number), lit.scene.scratch(self.forms)
-        targets = [] if prepass else [lit.scaled_target(*self._layer)] if precalc else (
+        hazed = not (prepass or precalc or draw.layer) and draw.haze
+        targets = [] if prepass else [lit.scaled_target(*self._layer)] if precalc else [
+            self._hazes()["target"]] if hazed else (
             lit.scene.gbuffer_targets()) if draw.layer == "gbuffer" else given[:next(
                 (slot for slot, (form, _texture) in enumerate(given) if not form), len(given))] if (
             draw.layer == "solid") else [given[slot] if slot < len(given) and given[slot][0] == form else spare[slot]
@@ -554,8 +566,11 @@ class EffectDraws(EffectPhase, LitFrames):
                     "strip_cut": strips["strip_cut"]}
         if precalc:
             return [*before, *lit.scene.target_steps(job, targets, self._layer_size())]
+        if hazed:
+            return [*before, *lit.scene.target_steps(job, targets, tuple(map(int, self._haze_sizes()[2])),
+                                                     self._hazes()["depth"][1], rule["haze"]["depth"])]
         order = rule["order"]
-        depth = lit.depth_copy(self.number, order["depth"]) if not draw.layer and (
+        depth = lit.depth_copy(self.number, order["depth"]) if not (draw.layer or material) and (
             draw.over or order["over"][0] <= draw.sub <= order["over"][1]) else None
         return [*before, *lit.scene.drawn_steps(program, job, targets, depth)]
 
@@ -578,10 +593,17 @@ class EffectDraws(EffectPhase, LitFrames):
         return self._down
 
     def _down_sample(self) -> list[int]:
-        lit, held, device = self.lit, self.rule["flat"]["down"], self.lit.device
-        program, contracts = self.programs.graphics(held["target"], SystemProgram(held["pack"], held["program"]))
+        lit, held = self.lit, self.rule["flat"]["down"]
         size = np.float32(lit.scene.size) * np.float32(held["scale"])
         words = held["words"] | {held["size"]: np.concatenate([size, np.float32(1) / size]).view(np.uint32)}
+        return self._screen_steps(held, held["program"], words, defaultdict(lambda: lit.phase_targets(self.number)[0]),
+                                  [self._down_target()], tuple(int(side * held["scale"]) for side in lit.scene.size))
+
+    def _screen_steps(self, held: Mapping, name: str, words: Mapping, reads: Mapping[str, tuple],
+                      targets: Sequence[tuple[int, int]], size: tuple[int, int], depth: int | None = None,
+                      depth_format: int | None = None) -> list[int]:
+        lit, device = self.lit, self.lit.device
+        program, contracts = self.programs.graphics(held["target"], SystemProgram(held["pack"], name))
         tables = []
         for stage, contract in contracts.items():
             visibility = SHADER_VISIBILITY[stage]
@@ -596,15 +618,14 @@ class EffectDraws(EffectPhase, LitFrames):
                         bytearray(layout.byte_size), layout, words)), 1)),)))
                 else:
                     tables.append((RANGE_SRV, *place, VIEW_DIMENSIONS[resource.dimension], visibility,
-                                   ((0, *lit.phase_targets(self.number)[0]),)))
+                                   ((0, *reads[resource.name]),)))
         points = np.array(held["triangle"], np.float32)
         job = {"vertex_shader": bytes(program.shader("vertex").payload),
                "pixel_shader": bytes(program.shader("pixel").payload),
                "vertex_buffers": [(device.buffer(points.tobytes()), points[0].nbytes)],
                "elements": input_elements(program), "indices": None, "draw": (len(points), 1, 0, 0, 0),
-               "tables": tables, "heap": [], **program_states(program, 1, 0)}
-        return lit.scene.target_steps(job, [self._down_target()],
-                                      tuple(int(side * held["scale"]) for side in lit.scene.size))
+               "tables": tables, "heap": [], **program_states(program, len(targets), 0)}
+        return lit.scene.target_steps(job, targets, size, depth, depth_format)
 
     def _tables(self, kind: Kind, name: str, contracts: Mapping, buffers: dict, before: list[int],
                 textures: Mapping[str, str], precalc: bool = False) -> list:
@@ -655,6 +676,8 @@ class EffectDraws(EffectPhase, LitFrames):
                 stage, resource, contract, before, Source("file", rule["mesh"]["precalc"]["white"]))
         if bound in ("engine", "catalog") and (read := engine_read(lit, bound, name)):
             return self._entry(stage, resource, contract, before, read)
+        if name == rule["haze"]["read"] and draw.haze and not draw.layer:
+            return 0, *self._hazes()["read"]
         if bound == "depth" or name in textures:
             return self._entry(stage, resource, contract, before,
                                Source("file", textures[name]) if name in textures else Source("depth"))
