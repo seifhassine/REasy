@@ -3359,7 +3359,7 @@
 			{
 				"align": 16,
 				"array": false,
-				"name": "v24",
+				"name": "ItemOffset",
 				"native": true,
 				"original_type": "via.vec3",
 				"size": 16,
@@ -6899,7 +6899,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v0",
+				"name": "HandleID",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -6908,7 +6908,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v1",
+				"name": "DynamicReference",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -6917,7 +6917,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v2",
+				"name": "TreeReleaseTime",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -6935,7 +6935,7 @@
 			{
 				"align": 8,
 				"array": false,
-				"name": "v4",
+				"name": "unused_v4",
 				"native": true,
 				"original_type": "via.Guid",
 				"size": 16,
@@ -6944,7 +6944,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v5",
+				"name": "LastTransitionId",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -6953,7 +6953,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v6",
+				"name": "Retry",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -16795,7 +16795,7 @@
 			{
 				"align": 16,
 				"array": false,
-				"name": "v5",
+				"name": "Position",
 				"native": true,
 				"original_type": "via.vec3",
 				"size": 16,
@@ -16804,7 +16804,7 @@
 			{
 				"align": 16,
 				"array": false,
-				"name": "v6",
+				"name": "Rotation",
 				"native": true,
 				"original_type": "via.vec3",
 				"size": 16,
@@ -16813,7 +16813,7 @@
 			{
 				"align": 16,
 				"array": false,
-				"name": "v7",
+				"name": "Scale",
 				"native": true,
 				"original_type": "via.vec2",
 				"size": 16,
@@ -16831,7 +16831,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v9",
+				"name": "ControlPoint",
 				"native": true,
 				"original_type": "via.gui.ControlPoint",
 				"size": 4,
@@ -16840,7 +16840,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v10",
+				"name": "BlendType",
 				"native": true,
 				"original_type": "via.gui.BlendType",
 				"size": 4,
@@ -16858,7 +16858,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v12",
+				"name": "Color",
 				"native": true,
 				"original_type": "via.Color",
 				"size": 4,
@@ -29439,7 +29439,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v0",
+				"name": "InvitationAcceptDisuse",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -34081,7 +34081,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v0",
+				"name": "Base",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -34090,7 +34090,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v1",
+				"name": "Active",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -34099,7 +34099,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v2",
+				"name": "Update",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -34108,7 +34108,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "AutoRelease",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -34117,7 +34117,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v4",
+				"name": "DebugDraw",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -34126,7 +34126,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v5",
+				"name": "Stick",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -39086,7 +39086,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v0",
+				"name": "Base",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -39095,7 +39095,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v1",
+				"name": "Active",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -39104,7 +39104,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v2",
+				"name": "Update",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -39113,7 +39113,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "AutoRelease",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -39122,7 +39122,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v4",
+				"name": "DebugDraw",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -41250,7 +41250,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v6",
+				"name": "Saturate",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -41259,7 +41259,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v7",
+				"name": "AmbientColor",
 				"native": true,
 				"original_type": "via.Float3",
 				"size": 12,
@@ -41268,7 +41268,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v8",
+				"name": "AmbientColorIntensity",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -41277,7 +41277,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v9",
+				"name": "WallEnable",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -41286,7 +41286,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v10",
+				"name": "OBBPlacementEnable",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -41313,7 +41313,7 @@
 			{
 				"align": 16,
 				"array": false,
-				"name": "v13",
+				"name": "OBB",
 				"native": true,
 				"original_type": "via.OBB",
 				"size": 80,
@@ -41322,7 +41322,7 @@
 			{
 				"align": 16,
 				"array": false,
-				"name": "v14",
+				"name": "EditOBB",
 				"native": true,
 				"original_type": "via.OBB",
 				"size": 80,
@@ -61833,7 +61833,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v0",
+				"name": "ID",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -64799,7 +64799,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v1",
+				"name": "ComparisonOperator",
 				"native": true,
 				"original_type": "via.wwise.WwiseGlobalUserVariablesValue.ComparisonOperator",
 				"size": 4,
@@ -71024,7 +71024,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v2",
+				"name": "BrushPrimitive",
 				"native": true,
 				"original_type": "via.geometry.BrushPrimitive",
 				"size": 4,
@@ -71033,7 +71033,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v3",
+				"name": "X",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -71042,7 +71042,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v4",
+				"name": "Y",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -71051,7 +71051,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v5",
+				"name": "Z",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -71060,7 +71060,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v6",
+				"name": "Radius",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -71069,7 +71069,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v7",
+				"name": "Sides",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -71078,7 +71078,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v8",
+				"name": "Tessellation",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -71087,7 +71087,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v9",
+				"name": "StepHeight",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -71096,7 +71096,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v10",
+				"name": "StepWidth",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -71105,7 +71105,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v11",
+				"name": "StepDepth",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -71114,7 +71114,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v12",
+				"name": "StepNum",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -71123,7 +71123,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v13",
+				"name": "FirstStepHeight",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -71554,7 +71554,7 @@
 			{
 				"align": 8,
 				"array": false,
-				"name": "v9",
+				"name": "LightGameObject",
 				"native": true,
 				"original_type": "via.GameObjectRef",
 				"size": 16,
@@ -71590,7 +71590,7 @@
 			{
 				"align": 16,
 				"array": false,
-				"name": "v13",
+				"name": "TextureLocalScale",
 				"native": true,
 				"original_type": "via.vec2",
 				"size": 16,
@@ -71599,7 +71599,7 @@
 			{
 				"align": 16,
 				"array": false,
-				"name": "v14",
+				"name": "TextureTilingNum",
 				"native": true,
 				"original_type": "via.vec2",
 				"size": 16,
@@ -71752,7 +71752,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v31",
+				"name": "LightShaftType",
 				"native": true,
 				"original_type": "via.render.LightShaft.LightShaftType",
 				"size": 4,
@@ -75600,7 +75600,7 @@
 			{
 				"align": 16,
 				"array": false,
-				"name": "NavigationVector(?)",
+				"name": "NavigationVector",
 				"native": true,
 				"original_type": "via.vec3",
 				"size": 16,
@@ -75609,7 +75609,7 @@
 			{
 				"align": 16,
 				"array": false,
-				"name": "DirectionVector(?)",
+				"name": "CurrentDestination",
 				"native": true,
 				"original_type": "via.vec3",
 				"size": 16,
@@ -75618,7 +75618,7 @@
 			{
 				"align": 16,
 				"array": false,
-				"name": "FinalDestination(?)",
+				"name": "FinalDestination",
 				"native": true,
 				"original_type": "via.vec3",
 				"size": 16,
@@ -77508,7 +77508,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v2",
+				"name": "VoiceEnable",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -77517,7 +77517,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "VoiceAutoStart",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -80324,7 +80324,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "f",
+				"name": "u",
 				"native": false,
 				"original_type": "System.UInt32",
 				"size": 4,
@@ -80333,7 +80333,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "f",
+				"name": "i",
 				"native": false,
 				"original_type": "System.Int32",
 				"size": 4,
@@ -80342,7 +80342,7 @@
 			{
 				"align": 2,
 				"array": false,
-				"name": "f",
+				"name": "s",
 				"native": false,
 				"original_type": "System.Int16",
 				"size": 2,
@@ -87049,7 +87049,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v0",
+				"name": "Base",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -87058,7 +87058,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v1",
+				"name": "Active",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -87067,7 +87067,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v2",
+				"name": "Update",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -87076,7 +87076,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "AutoRelease",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -87085,7 +87085,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v4",
+				"name": "DebugDraw",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -87139,7 +87139,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v10",
+				"name": "Mirror",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -87148,7 +87148,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v11",
+				"name": "ParentOutputMirrored",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -88714,7 +88714,7 @@
 			{
 				"align": 8,
 				"array": false,
-				"name": "v13",
+				"name": "TargetGameObjectRef",
 				"native": true,
 				"original_type": "via.GameObjectRef",
 				"size": 16,
@@ -89143,7 +89143,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v0",
+				"name": "Base",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -89152,7 +89152,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v1",
+				"name": "Active",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -89161,7 +89161,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v2",
+				"name": "Update",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -89170,7 +89170,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "AutoRelease",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -89179,7 +89179,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v4",
+				"name": "DebugDraw",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -89233,7 +89233,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v10",
+				"name": "Mirror",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -89242,7 +89242,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v11",
+				"name": "ParentOutputMirrored",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -89401,7 +89401,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v3",
+				"name": "VrModeStatusCheckLevel",
 				"native": true,
 				"original_type": "via.hid.hmd.Morpheus.VrModeStatusCheckLevel",
 				"size": 4,
@@ -93899,7 +93899,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "RegionEffectContainerID",
+				"name": "NeedleStartLeft",
 				"native": false,
 				"original_type": "via.effect.script.EffectID",
 				"size": 4,
@@ -95871,7 +95871,7 @@
 			{
 				"align": 16,
 				"array": false,
-				"name": "v23",
+				"name": "Gravity",
 				"native": true,
 				"original_type": "via.vec3",
 				"size": 16,
@@ -96570,7 +96570,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v0",
+				"name": "Base",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -96579,7 +96579,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v1",
+				"name": "Active",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -96588,7 +96588,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v2",
+				"name": "Update",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -96597,7 +96597,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "AutoRelease",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -96606,7 +96606,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v4",
+				"name": "DebugDraw",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -97202,7 +97202,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "Id(?)",
+				"name": "NativeUserId",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -97211,25 +97211,25 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "State(?)",
+				"name": "Id",
 				"native": true,
-				"original_type": "via.network.utility.Request.State",
+				"original_type": "",
 				"size": 4,
 				"type": "S32"
 			},
 			{
 				"align": 4,
 				"array": false,
-				"name": "Sequence(?)",
+				"name": "State",
 				"native": true,
 				"original_type": "",
 				"size": 4,
-				"type": "U32"
+				"type": "S32"
 			},
 			{
 				"align": 4,
 				"array": false,
-				"name": "Phase(?)",
+				"name": "Phase",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -98806,7 +98806,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v0",
+				"name": "Base",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -98815,7 +98815,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v1",
+				"name": "Active",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -98824,7 +98824,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v2",
+				"name": "Update",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -98833,7 +98833,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "AutoRelease",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -98842,7 +98842,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v4",
+				"name": "DebugDraw",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -102064,7 +102064,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v0",
+				"name": "Base",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -102073,7 +102073,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v1",
+				"name": "Active",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -102082,7 +102082,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v2",
+				"name": "Update",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -102091,7 +102091,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "AutoRelease",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -102100,7 +102100,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v4",
+				"name": "DebugDraw",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -102109,7 +102109,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v5",
+				"name": "Value",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -106382,7 +106382,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v1",
+				"name": "StartFrame",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -106391,7 +106391,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v2",
+				"name": "EndFrame",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -108538,7 +108538,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v0",
+				"name": "Base",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -108547,7 +108547,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v1",
+				"name": "Active",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -108556,7 +108556,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v2",
+				"name": "Update",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -108565,7 +108565,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "AutoRelease",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -108574,7 +108574,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v4",
+				"name": "DebugDraw",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -108628,7 +108628,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v10",
+				"name": "Mirror",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -108637,7 +108637,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v11",
+				"name": "ParentOutputMirrored",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -138820,7 +138820,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v0",
+				"name": "ID",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -140972,7 +140972,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v0",
+				"name": "Base",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -140981,7 +140981,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v1",
+				"name": "Active",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -140990,7 +140990,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v2",
+				"name": "Update",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -140999,7 +140999,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "AutoRelease",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -141008,7 +141008,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v4",
+				"name": "DebugDraw",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -141062,7 +141062,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v10",
+				"name": "Mirror",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -141071,7 +141071,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v11",
+				"name": "ParentOutputMirrored",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -145700,7 +145700,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v0",
+				"name": "ID",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -147132,7 +147132,7 @@
 			{
 				"align": 8,
 				"array": false,
-				"name": "v5",
+				"name": "TargetGameObjectRef",
 				"native": true,
 				"original_type": "via.GameObjectRef",
 				"size": 16,
@@ -147159,7 +147159,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v8",
+				"name": "Mode",
 				"native": true,
 				"original_type": "via.motion.DevelopRetarget.Mode",
 				"size": 4,
@@ -151337,7 +151337,7 @@
 			{
 				"align": 16,
 				"array": false,
-				"name": "v10",
+				"name": "Orientation",
 				"native": true,
 				"original_type": "via.Quaternion",
 				"size": 16,
@@ -152781,7 +152781,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v0",
+				"name": "ID",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -153201,7 +153201,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v0",
+				"name": "Base",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -153210,7 +153210,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v1",
+				"name": "Active",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -153219,7 +153219,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v2",
+				"name": "Update",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -153228,7 +153228,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "AutoRelease",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -153237,7 +153237,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v4",
+				"name": "DebugDraw",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -154590,7 +154590,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v0",
+				"name": "Base",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -154599,7 +154599,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v1",
+				"name": "Active",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -154608,7 +154608,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v2",
+				"name": "Update",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -154617,7 +154617,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "AutoRelease",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -154626,7 +154626,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v4",
+				"name": "DebugDraw",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -154680,7 +154680,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v10",
+				"name": "Mirror",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -154689,7 +154689,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v11",
+				"name": "ParentOutputMirrored",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -157358,7 +157358,7 @@
 			{
 				"align": 16,
 				"array": false,
-				"name": "v20",
+				"name": "ShadowViewScale",
 				"native": true,
 				"original_type": "via.vec2",
 				"size": 16,
@@ -161227,7 +161227,7 @@
 			{
 				"align": 16,
 				"array": false,
-				"name": "v5",
+				"name": "Position",
 				"native": true,
 				"original_type": "via.vec3",
 				"size": 16,
@@ -161236,7 +161236,7 @@
 			{
 				"align": 16,
 				"array": false,
-				"name": "v6",
+				"name": "Rotation",
 				"native": true,
 				"original_type": "via.vec3",
 				"size": 16,
@@ -161245,7 +161245,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v7",
+				"name": "BlendType",
 				"native": true,
 				"original_type": "via.gui.BlendType",
 				"size": 4,
@@ -161876,7 +161876,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v2",
+				"name": "VoiceEnable",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -161885,7 +161885,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "VoiceAutoStart",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -163018,7 +163018,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v0",
+				"name": "Base",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -163027,7 +163027,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v1",
+				"name": "Active",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -163036,7 +163036,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v2",
+				"name": "Update",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -163045,7 +163045,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "AutoRelease",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -163054,7 +163054,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v4",
+				"name": "DebugDraw",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -163108,7 +163108,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v10",
+				"name": "Mirror",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -163117,7 +163117,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v11",
+				"name": "ParentOutputMirrored",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -163162,7 +163162,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v16",
+				"name": "Speed",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -175528,7 +175528,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v0",
+				"name": "Base",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -175537,7 +175537,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v1",
+				"name": "Active",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -175546,7 +175546,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v2",
+				"name": "Update",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -175555,7 +175555,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "AutoRelease",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -175564,7 +175564,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v4",
+				"name": "DebugDraw",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -175621,7 +175621,7 @@
 			{
 				"align": 16,
 				"array": false,
-				"name": "v2",
+				"name": "EffectedZone",
 				"native": true,
 				"original_type": "via.OBB",
 				"size": 80,
@@ -175951,7 +175951,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v2",
+				"name": "VoiceEnable",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -175960,7 +175960,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "VoiceAutoStart",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -176995,7 +176995,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v0",
+				"name": "Base",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -177004,7 +177004,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v1",
+				"name": "Active",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -177013,7 +177013,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v2",
+				"name": "Update",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -177022,7 +177022,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "AutoRelease",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -177031,7 +177031,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v4",
+				"name": "DebugDraw",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -177085,7 +177085,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v10",
+				"name": "Mirror",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -177094,7 +177094,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v11",
+				"name": "ParentOutputMirrored",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -177162,7 +177162,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v0",
+				"name": "MemberIndex",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -179780,7 +179780,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v5",
+				"name": "NumTasks",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -182095,7 +182095,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v0",
+				"name": "ID",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -182104,7 +182104,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v1",
+				"name": "RecalcGraph",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -182113,7 +182113,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v2",
+				"name": "VertexBankID",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -182122,7 +182122,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "Static",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -182131,7 +182131,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v4",
+				"name": "RecalcLink",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -182842,7 +182842,7 @@
 			{
 				"align": 16,
 				"array": false,
-				"name": "v4",
+				"name": "Position",
 				"native": true,
 				"original_type": "via.vec3",
 				"size": 16,
@@ -182851,7 +182851,7 @@
 			{
 				"align": 16,
 				"array": false,
-				"name": "v5",
+				"name": "Rotation",
 				"native": true,
 				"original_type": "via.vec3",
 				"size": 16,
@@ -182869,7 +182869,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v7",
+				"name": "ControlPoint",
 				"native": true,
 				"original_type": "via.gui.ControlPoint",
 				"size": 4,
@@ -182887,7 +182887,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v9",
+				"name": "Color",
 				"native": true,
 				"original_type": "via.Color",
 				"size": 4,
@@ -182914,7 +182914,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v12",
+				"name": "BlurType",
 				"native": true,
 				"original_type": "via.gui.BlurFilter.BlurType",
 				"size": 4,
@@ -193630,7 +193630,7 @@
 			{
 				"align": 16,
 				"array": false,
-				"name": "v5",
+				"name": "Position",
 				"native": true,
 				"original_type": "via.vec3",
 				"size": 16,
@@ -193639,7 +193639,7 @@
 			{
 				"align": 16,
 				"array": false,
-				"name": "v6",
+				"name": "Rotation",
 				"native": true,
 				"original_type": "via.vec3",
 				"size": 16,
@@ -193657,7 +193657,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v8",
+				"name": "ControlPoint",
 				"native": true,
 				"original_type": "via.gui.ControlPoint",
 				"size": 4,
@@ -193666,7 +193666,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v9",
+				"name": "BlendType",
 				"native": true,
 				"original_type": "via.gui.BlendType",
 				"size": 4,
@@ -193684,7 +193684,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v11",
+				"name": "Color",
 				"native": true,
 				"original_type": "via.Color",
 				"size": 4,
@@ -194727,7 +194727,7 @@
 			{
 				"align": 16,
 				"array": false,
-				"name": "v4",
+				"name": "Gravity",
 				"native": true,
 				"original_type": "via.vec3",
 				"size": 16,
@@ -196031,7 +196031,7 @@
 			{
 				"align": 4,
 				"array": true,
-				"name": "CrLf",
+				"name": "ValueIntTbl",
 				"native": false,
 				"original_type": "System.String",
 				"size": 4,
@@ -196692,7 +196692,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v5",
+				"name": "ReplayCapturedTarget",
 				"native": true,
 				"original_type": "via.render.CaptureToTexture.ReplayCapturedTarget",
 				"size": 4,
@@ -196701,7 +196701,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v6",
+				"name": "ClipRect",
 				"native": true,
 				"original_type": "via.Rect",
 				"size": 16,
@@ -196852,7 +196852,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v15",
+				"name": "Interactive",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -196861,7 +196861,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v16",
+				"name": "ColorScale",
 				"native": true,
 				"original_type": "via.Float4",
 				"size": 16,
@@ -196870,7 +196870,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v17",
+				"name": "ColorOffset",
 				"native": true,
 				"original_type": "via.Float3",
 				"size": 12,
@@ -196879,7 +196879,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v18",
+				"name": "Saturation",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -207075,7 +207075,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v0",
+				"name": "Base",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -207084,7 +207084,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v1",
+				"name": "Active",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -207093,7 +207093,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v2",
+				"name": "Update",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -207102,7 +207102,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "AutoRelease",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -207111,7 +207111,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v4",
+				"name": "DebugDraw",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -207120,7 +207120,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v5",
+				"name": "Trigger",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -212806,7 +212806,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v2",
+				"name": "VoiceEnable",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -212815,7 +212815,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "VoiceAutoStart",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -220318,7 +220318,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "Init",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -237797,7 +237797,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v1",
+				"name": "DepthOfFieldType",
 				"native": true,
 				"original_type": "via.render.DepthOfField.DepthOfFieldType",
 				"size": 4,
@@ -239316,7 +239316,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v2",
+				"name": "VoiceEnable",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -239325,7 +239325,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "VoiceAutoStart",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -242032,7 +242032,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v4",
+				"name": "StreamingLoadLodRate",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -242041,7 +242041,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v5",
+				"name": "LodOffset",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -242050,7 +242050,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v6",
+				"name": "LodRate",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -242068,7 +242068,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v8",
+				"name": "StreamingDistanceThreshold",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -242077,7 +242077,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v9",
+				"name": "BoundingLengthScale",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -242302,7 +242302,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v34",
+				"name": "EnableProfile",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -253416,7 +253416,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v0",
+				"name": "Base",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -253425,7 +253425,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v1",
+				"name": "Active",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -253434,7 +253434,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v2",
+				"name": "Update",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -253443,7 +253443,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "AutoRelease",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -253452,7 +253452,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v4",
+				"name": "DebugDraw",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -253506,7 +253506,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v10",
+				"name": "Mirror",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -253515,7 +253515,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v11",
+				"name": "ParentOutputMirrored",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -253569,7 +253569,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v17",
+				"name": "MotionID",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -253578,7 +253578,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v18",
+				"name": "BankID",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -253587,7 +253587,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v19",
+				"name": "MotionTypeID",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -253596,7 +253596,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v20",
+				"name": "StartFrame",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -253614,7 +253614,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v22",
+				"name": "NameHash",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -253623,7 +253623,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v23",
+				"name": "UseOwnerBankID",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -253641,7 +253641,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v25",
+				"name": "No00_MotionID",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -253650,7 +253650,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v26",
+				"name": "No01_MotionID",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -253659,7 +253659,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v27",
+				"name": "No02_MotionID",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -253668,7 +253668,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v28",
+				"name": "No03_MotionID",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -253677,7 +253677,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v29",
+				"name": "No04_MotionID",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -253686,7 +253686,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v30",
+				"name": "No05_MotionID",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -253695,7 +253695,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v31",
+				"name": "No06_MotionID",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -253704,7 +253704,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v32",
+				"name": "No07_MotionID",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -253713,7 +253713,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v33",
+				"name": "No08_MotionID",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -253722,7 +253722,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v34",
+				"name": "No09_MotionID",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -253731,7 +253731,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v35",
+				"name": "No10_MotionID",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -253740,7 +253740,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v36",
+				"name": "No11_MotionID",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -253749,7 +253749,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v37",
+				"name": "No12_MotionID",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -253758,7 +253758,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v38",
+				"name": "No13_MotionID",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -253767,7 +253767,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v39",
+				"name": "No14_MotionID",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -253776,7 +253776,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v40",
+				"name": "No15_MotionID",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -253785,7 +253785,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v41",
+				"name": "No00_BankID",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -253794,7 +253794,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v42",
+				"name": "No01_BankID",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -253803,7 +253803,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v43",
+				"name": "No02_BankID",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -253812,7 +253812,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v44",
+				"name": "No03_BankID",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -253821,7 +253821,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v45",
+				"name": "No04_BankID",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -253830,7 +253830,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v46",
+				"name": "No05_BankID",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -253839,7 +253839,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v47",
+				"name": "No06_BankID",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -253848,7 +253848,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v48",
+				"name": "No07_BankID",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -253857,7 +253857,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v49",
+				"name": "No08_BankID",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -253866,7 +253866,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v50",
+				"name": "No09_BankID",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -253875,7 +253875,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v51",
+				"name": "No10_BankID",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -253884,7 +253884,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v52",
+				"name": "No11_BankID",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -253893,7 +253893,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v53",
+				"name": "No12_BankID",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -253902,7 +253902,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v54",
+				"name": "No13_BankID",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -253911,7 +253911,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v55",
+				"name": "No14_BankID",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -253920,7 +253920,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v56",
+				"name": "No15_BankID",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -253938,7 +253938,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v58",
+				"name": "DirectID",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -253947,7 +253947,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v59",
+				"name": "JointMaskID",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -253956,7 +253956,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v60",
+				"name": "MotionBankType",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -257293,7 +257293,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v0",
+				"name": "DefaultWwiseProjectNo",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -257347,11 +257347,11 @@
 			{
 				"align": 8,
 				"array": false,
-				"name": "v6",
+				"name": "SoundAllocatorMemorySize",
 				"native": true,
 				"original_type": "",
 				"size": 8,
-				"type": "Data"
+				"type": "U64"
 			},
 			{
 				"align": 4,
@@ -257410,7 +257410,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v13",
+				"name": "SpeakerAngleLR",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -257419,7 +257419,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v14",
+				"name": "SpeakerAngleLsRs",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -257428,7 +257428,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v15",
+				"name": "SpeakerAngleLbRb",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -257464,7 +257464,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v19",
+				"name": "UpperCamelTriggerIdClass",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -257473,7 +257473,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v20",
+				"name": "VanishedStopDuration",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -257482,7 +257482,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v21",
+				"name": "DefaultAttenuationRadius",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -257491,7 +257491,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v22",
+				"name": "EnableMaxObsOclDistance",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -257500,7 +257500,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v23",
+				"name": "MaxObsOclDistance",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -257509,7 +257509,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v24",
+				"name": "MaxObsOclDistanceObsValue",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -257518,7 +257518,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v25",
+				"name": "MaxObsOclDistanceOclValue",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -257527,7 +257527,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v26",
+				"name": "EnableObsOcl",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -257536,7 +257536,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v27",
+				"name": "EnableObsOclDisableDistance",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -257545,7 +257545,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v28",
+				"name": "ObsOclDisableDistance",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -257554,7 +257554,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v29",
+				"name": "EnableSpaceDetermination",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -257563,7 +257563,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v30",
+				"name": "EnableListenerSpaceDetermination",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -257572,7 +257572,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v31",
+				"name": "EnableUpdateAux",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -257581,7 +257581,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v32",
+				"name": "EnableHybridSpaceDetermination",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -257590,7 +257590,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v33",
+				"name": "EnableSpaceDeterminationWithoutCastingRay",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -257608,7 +257608,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v35",
+				"name": "EnableZoneObsOcl",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -257617,7 +257617,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v36",
+				"name": "EnableZoneSpaceDetermination",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -257626,7 +257626,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v37",
+				"name": "SpaceDeterminationMatchingPartially",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -257635,7 +257635,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v38",
+				"name": "EnableSpaceFeatureDelegate",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -257644,7 +257644,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v39",
+				"name": "EffectiveRangeZoneObsOcl",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -257653,7 +257653,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v40",
+				"name": "IgnoreZoneSpaceNameAfterLastUnderscore",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -257662,7 +257662,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v41",
+				"name": "ObsOclWholeWall",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -257671,7 +257671,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v42",
+				"name": "PrioritizeOcl",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -257680,7 +257680,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v43",
+				"name": "ObsOclTargetMatchingPartially",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -257689,7 +257689,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v44",
+				"name": "CastRayFrame",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -257698,7 +257698,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v45",
+				"name": "GameParameterUpdateFrame",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -257707,7 +257707,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v46",
+				"name": "SpaceDeterminationDistance",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -257716,7 +257716,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v47",
+				"name": "SpaceDeterminationOffset",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -257725,7 +257725,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v48",
+				"name": "SpaceDeterminationComparisonListSize",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -257734,7 +257734,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v49",
+				"name": "UpdateGeneratorFrame",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -257743,7 +257743,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v50",
+				"name": "EnableHeadphoneSurround",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -257761,7 +257761,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v52",
+				"name": "ReserveNumFileElement",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -257770,7 +257770,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v53",
+				"name": "ReserveNumGameParameter",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -257779,7 +257779,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v54",
+				"name": "ReserveNumState",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -257788,7 +257788,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v55",
+				"name": "ReserveNumCulling",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -257797,7 +257797,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v56",
+				"name": "ReserveNumEndOfEvent",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -257806,7 +257806,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v57",
+				"name": "ReserveNumObsOcl",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -257815,7 +257815,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v58",
+				"name": "ReserveNumZoneObsOcl",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -257824,7 +257824,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v59",
+				"name": "ReserveNumSpaceDetermination",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -257833,7 +257833,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v60",
+				"name": "ReserveNumZoneSpaceDetermination",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -257842,7 +257842,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v61",
+				"name": "ReserveNumEffectiveSwitch",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -257851,7 +257851,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v62",
+				"name": "ReserveNumEffectiveState",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -257860,7 +257860,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v63",
+				"name": "ReserveNumEffectiveGameParameter",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -257869,7 +257869,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v64",
+				"name": "ReserveCountSoundsList",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -257878,7 +257878,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v65",
+				"name": "ReserveResidualResourcesList",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -257887,7 +257887,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v66",
+				"name": "MaxWaitTimeMsec",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -257896,7 +257896,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v67",
+				"name": "BypassGameParameterInterpolationOnPlay",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -258094,7 +258094,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v89",
+				"name": "MaxAudioInput",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -258121,7 +258121,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v92",
+				"name": "IsEnableProfilerAtQA",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -258130,7 +258130,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v93",
+				"name": "IgnoreCaseMotionSwitch",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -258139,7 +258139,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v94",
+				"name": "IsEnableAttributeWwiseProperty",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -258148,7 +258148,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v95",
+				"name": "CheckHeadphoneEvent",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -258157,7 +258157,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v96",
+				"name": "CheckOutputDeviceEvent",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -258166,7 +258166,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v97",
+				"name": "CheckBackgroundMusicEvent",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -258175,7 +258175,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v98",
+				"name": "MaxTriggerNumPerFrame",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -258184,7 +258184,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v99",
+				"name": "IsEnablePlayerPositionForDistanceDecay",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -258220,7 +258220,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v103",
+				"name": "IsEnableTimeScaleCalculation",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -258229,7 +258229,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v104",
+				"name": "IsEnableEventListScript",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -258238,7 +258238,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v105",
+				"name": "IsEnableXboxOneSpatialAudio",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -258247,7 +258247,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v106",
+				"name": "IsEnableWwiseSpatialAudio",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -258256,7 +258256,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v107",
+				"name": "IsEnableCheckMotionSequenceBlendedLastLayer",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -258265,7 +258265,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v108",
+				"name": "SuspendOnBackgroundExecution",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -258274,7 +258274,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v109",
+				"name": "DynamicRangeMode",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -258283,7 +258283,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v110",
+				"name": "MuteSE",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -258292,7 +258292,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v111",
+				"name": "MuteDialog",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -258301,7 +258301,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v112",
+				"name": "MuteMusic",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -258310,7 +258310,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v113",
+				"name": "MuteSystem",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -258319,7 +258319,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v114",
+				"name": "VolumeSE",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -258328,7 +258328,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v115",
+				"name": "VolumeDialog",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -258337,7 +258337,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v116",
+				"name": "VolumeMusic",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -258346,7 +258346,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v117",
+				"name": "VolumeSystem",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -258355,7 +258355,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v118",
+				"name": "IsEnableMonitoring",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -258364,7 +258364,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v119",
+				"name": "IsEnableCallStack",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -258373,7 +258373,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v120",
+				"name": "IsEnableDrawSphere",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -258382,7 +258382,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v121",
+				"name": "IsEnableStreamingSpeed",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -258391,7 +258391,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v122",
+				"name": "DrawListener",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -258400,7 +258400,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v123",
+				"name": "DrawShape",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -258409,7 +258409,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v124",
+				"name": "TriggerLog",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -258418,7 +258418,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v125",
+				"name": "ObsOclLog",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -258427,7 +258427,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v126",
+				"name": "ObsOclLogInterval",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -258436,7 +258436,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v127",
+				"name": "SpaceDeterminationLog",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -258445,7 +258445,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v128",
+				"name": "ObsOclDisableDistanceLog",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -258454,7 +258454,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v129",
+				"name": "SpeakerAngleLog",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -258463,7 +258463,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v130",
+				"name": "InvalidIdError",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -258472,7 +258472,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v131",
+				"name": "IsEnableIdNameAtRuntime",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -258481,7 +258481,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v132",
+				"name": "BookingTimerLog",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -258490,7 +258490,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v133",
+				"name": "UpdateCurrentValue",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -258499,7 +258499,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v134",
+				"name": "InfoListCount",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -258508,7 +258508,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v135",
+				"name": "GeneratorLog",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -258517,7 +258517,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v136",
+				"name": "IsEnableLocalOutputFunc",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -258526,7 +258526,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v137",
+				"name": "IsEnableListenerDebugMode",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -258535,7 +258535,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v138",
+				"name": "IsEnableRuntimeStreamingInfo",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -258544,7 +258544,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v139",
+				"name": "IsEnableRecorder",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -258553,7 +258553,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v140",
+				"name": "RequestQueueOverflowError",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -261255,7 +261255,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v0",
+				"name": "Base",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -261264,7 +261264,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v1",
+				"name": "Active",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -261273,7 +261273,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v2",
+				"name": "Update",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -261282,7 +261282,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "AutoRelease",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -261291,7 +261291,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v4",
+				"name": "DebugDraw",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -261345,7 +261345,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v10",
+				"name": "Mirror",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -261354,7 +261354,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v11",
+				"name": "ParentOutputMirrored",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -261408,7 +261408,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v17",
+				"name": "TargetFrame",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -261417,7 +261417,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v18",
+				"name": "NormalizeTimeMode",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -267818,7 +267818,7 @@
 			{
 				"align": 16,
 				"array": false,
-				"name": "v0",
+				"name": "Normal",
 				"native": true,
 				"original_type": "via.vec3",
 				"size": 16,
@@ -269245,7 +269245,7 @@
 			{
 				"align": 16,
 				"array": false,
-				"name": "v20",
+				"name": "CaptureStartPosition",
 				"native": true,
 				"original_type": "via.vec3",
 				"size": 16,
@@ -278175,7 +278175,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v0",
+				"name": "InvitationAcceptDisuse",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -278696,7 +278696,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v0",
+				"name": "Base",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -278705,7 +278705,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v1",
+				"name": "Active",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -278714,7 +278714,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v2",
+				"name": "Update",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -278723,7 +278723,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "AutoRelease",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -278732,7 +278732,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v4",
+				"name": "DebugDraw",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -278786,7 +278786,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v10",
+				"name": "Mirror",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -278795,7 +278795,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v11",
+				"name": "ParentOutputMirrored",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -286729,7 +286729,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v3",
+				"name": "Region",
 				"native": true,
 				"original_type": "via.Rect",
 				"size": 16,
@@ -286774,7 +286774,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v8",
+				"name": "OutputType",
 				"native": true,
 				"original_type": "via.render.RenderOutput.OutputType",
 				"size": 4,
@@ -287752,7 +287752,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v12",
+				"name": "SourceChannel",
 				"native": true,
 				"original_type": "via.render.Bloodshed.SourceChannel",
 				"size": 4,
@@ -287770,7 +287770,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v14",
+				"name": "SourceUV",
 				"native": true,
 				"original_type": "via.render.Bloodshed.SourceUV",
 				"size": 4,
@@ -287851,7 +287851,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v23",
+				"name": "DevelopDrawMeshToTex",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -298580,7 +298580,7 @@
 			{
 				"align": 16,
 				"array": false,
-				"name": "v4",
+				"name": "Position",
 				"native": true,
 				"original_type": "via.vec3",
 				"size": 16,
@@ -298589,7 +298589,7 @@
 			{
 				"align": 16,
 				"array": false,
-				"name": "v5",
+				"name": "Rotation",
 				"native": true,
 				"original_type": "via.vec3",
 				"size": 16,
@@ -298607,7 +298607,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v7",
+				"name": "ControlPoint",
 				"native": true,
 				"original_type": "via.gui.ControlPoint",
 				"size": 4,
@@ -300021,7 +300021,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v2",
+				"name": "NotHideFace",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -306052,7 +306052,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v0",
+				"name": "Base",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -306061,7 +306061,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v1",
+				"name": "Active",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -306070,7 +306070,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v2",
+				"name": "Update",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -306079,7 +306079,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "AutoRelease",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -306088,7 +306088,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v4",
+				"name": "DebugDraw",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -306097,7 +306097,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v5",
+				"name": "No00_Parameter",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -306106,7 +306106,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v6",
+				"name": "No01_Parameter",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -306115,7 +306115,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v7",
+				"name": "No02_Parameter",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -306124,7 +306124,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v8",
+				"name": "No03_Parameter",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -306133,7 +306133,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v9",
+				"name": "No04_Parameter",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -306142,7 +306142,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v10",
+				"name": "No05_Parameter",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -306151,7 +306151,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v11",
+				"name": "No06_Parameter",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -306160,7 +306160,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v12",
+				"name": "No07_Parameter",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -306169,7 +306169,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v13",
+				"name": "No08_Parameter",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -306178,7 +306178,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v14",
+				"name": "No09_Parameter",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -306187,7 +306187,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v15",
+				"name": "No10_Parameter",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -306196,7 +306196,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v16",
+				"name": "No11_Parameter",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -306205,7 +306205,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v17",
+				"name": "No12_Parameter",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -306214,7 +306214,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v18",
+				"name": "No13_Parameter",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -306223,7 +306223,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v19",
+				"name": "No14_Parameter",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -306232,7 +306232,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v20",
+				"name": "No15_Parameter",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -306616,7 +306616,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v0",
+				"name": "Base",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -306625,7 +306625,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v1",
+				"name": "Active",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -306634,7 +306634,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v2",
+				"name": "Update",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -306643,7 +306643,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "AutoRelease",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -306652,7 +306652,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v4",
+				"name": "DebugDraw",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -306706,7 +306706,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v10",
+				"name": "Mirror",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -306715,7 +306715,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v11",
+				"name": "ParentOutputMirrored",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -307638,7 +307638,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v0",
+				"name": "Base",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -307647,7 +307647,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v1",
+				"name": "Active",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -307656,7 +307656,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v2",
+				"name": "Update",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -307665,7 +307665,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "AutoRelease",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -307674,7 +307674,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v4",
+				"name": "DebugDraw",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -307683,7 +307683,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v5",
+				"name": "Min",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -307692,7 +307692,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v6",
+				"name": "Max",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -314059,7 +314059,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v0",
+				"name": "Base",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -314068,7 +314068,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v1",
+				"name": "Active",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -314077,7 +314077,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v2",
+				"name": "Update",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -314086,7 +314086,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "AutoRelease",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -314095,7 +314095,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v4",
+				"name": "DebugDraw",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -314104,7 +314104,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v5",
+				"name": "Button",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -316247,7 +316247,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v0",
+				"name": "NodeWorkEndTemporary",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -316256,7 +316256,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v1",
+				"name": "AllActionNodeWorkEndTemporary",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -316265,7 +316265,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v2",
+				"name": "NodeWorkFailedTemporary",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -316274,7 +316274,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "AllActionNodeWorkFailedTemporary",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -316283,7 +316283,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v4",
+				"name": "IsWarpAndBranch",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -316292,7 +316292,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v5",
+				"name": "OldTransitionID",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -322279,7 +322279,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v0",
+				"name": "Base",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -322288,7 +322288,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v1",
+				"name": "Active",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -322297,7 +322297,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v2",
+				"name": "Update",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -322306,7 +322306,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "AutoRelease",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -322315,7 +322315,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v4",
+				"name": "DebugDraw",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -322324,7 +322324,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v5",
+				"name": "Stick",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -326574,7 +326574,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v0",
+				"name": "Base",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -326583,7 +326583,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v1",
+				"name": "Active",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -326592,7 +326592,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v2",
+				"name": "Update",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -326601,7 +326601,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "AutoRelease",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -326610,7 +326610,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v4",
+				"name": "DebugDraw",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -326664,7 +326664,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v10",
+				"name": "Mirror",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -326673,7 +326673,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v11",
+				"name": "ParentOutputMirrored",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -330255,7 +330255,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v12",
+				"name": "TargetUV",
 				"native": true,
 				"original_type": "via.render.Stamp.TargetUV",
 				"size": 4,
@@ -330300,7 +330300,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v17",
+				"name": "RasterMode",
 				"native": true,
 				"original_type": "via.render.Stamp.RasterMode",
 				"size": 4,
@@ -330309,7 +330309,7 @@
 			{
 				"align": 16,
 				"array": false,
-				"name": "v18",
+				"name": "TestObb",
 				"native": true,
 				"original_type": "via.OBB",
 				"size": 80,
@@ -330372,7 +330372,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v25",
+				"name": "AlwaysPaint",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -330381,7 +330381,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v26",
+				"name": "AlwaysClear",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -337941,7 +337941,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v0",
+				"name": "ID",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -339185,7 +339185,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v0",
+				"name": "ID",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -339519,7 +339519,7 @@
 			{
 				"align": 16,
 				"array": false,
-				"name": "v4",
+				"name": "SecondOBB",
 				"native": true,
 				"original_type": "via.OBB",
 				"size": 80,
@@ -339528,7 +339528,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v5",
+				"name": "Culled",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -340251,7 +340251,7 @@
 			{
 				"align": 16,
 				"array": false,
-				"name": "Position(?)",
+				"name": "LocalPosition",
 				"native": true,
 				"original_type": "via.vec3",
 				"size": 16,
@@ -340260,16 +340260,16 @@
 			{
 				"align": 16,
 				"array": false,
-				"name": "Rotation(?)",
+				"name": "LocalRotation",
 				"native": true,
-				"original_type": " via.Quaternion",
+				"original_type": "via.Quaternion",
 				"size": 16,
-				"type": " Quaternion"
+				"type": "Quaternion"
 			},
 			{
 				"align": 16,
 				"array": false,
-				"name": "Scale(?)",
+				"name": "LocalScale",
 				"native": true,
 				"original_type": "via.vec3",
 				"size": 16,
@@ -344605,7 +344605,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v2",
+				"name": "VoiceEnable",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -344614,7 +344614,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "VoiceAutoStart",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -345300,7 +345300,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v1",
+				"name": "ResolutionLevel",
 				"native": true,
 				"original_type": "via.render.FakeLensflare.ResolutionLevel",
 				"size": 4,
@@ -350157,7 +350157,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v0",
+				"name": "ID",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -351319,7 +351319,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v0",
+				"name": "ID",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -352943,7 +352943,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v0",
+				"name": "Base",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -352952,7 +352952,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v1",
+				"name": "Active",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -352961,7 +352961,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v2",
+				"name": "Update",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -352970,7 +352970,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "AutoRelease",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -352979,7 +352979,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v4",
+				"name": "DebugDraw",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -353033,7 +353033,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v10",
+				"name": "Mirror",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -353042,7 +353042,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v11",
+				"name": "ParentOutputMirrored",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -356217,7 +356217,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v0",
+				"name": "Base",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -356226,7 +356226,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v1",
+				"name": "Active",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -356235,7 +356235,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v2",
+				"name": "Update",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -356244,7 +356244,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "AutoRelease",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -356253,7 +356253,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v4",
+				"name": "DebugDraw",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -356307,7 +356307,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v10",
+				"name": "Mirror",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -356316,7 +356316,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v11",
+				"name": "ParentOutputMirrored",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -365823,7 +365823,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v0",
+				"name": "Base",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -365832,7 +365832,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v1",
+				"name": "Active",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -365841,7 +365841,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v2",
+				"name": "Update",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -365850,7 +365850,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "AutoRelease",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -365859,7 +365859,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v4",
+				"name": "DebugDraw",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -365913,7 +365913,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v10",
+				"name": "Mirror",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -365922,7 +365922,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v11",
+				"name": "ParentOutputMirrored",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -365976,7 +365976,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v17",
+				"name": "MotionID",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -365985,7 +365985,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v18",
+				"name": "BankID",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -365994,7 +365994,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v19",
+				"name": "MotionTypeID",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -366003,7 +366003,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v20",
+				"name": "StartFrame",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -366021,7 +366021,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v22",
+				"name": "NameHash",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -366030,7 +366030,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v23",
+				"name": "UseOwnerBankID",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -367203,7 +367203,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v0",
+				"name": "SendRate",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -373747,7 +373747,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v0",
+				"name": "Base",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -373756,7 +373756,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v1",
+				"name": "Active",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -373765,7 +373765,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v2",
+				"name": "Update",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -373774,7 +373774,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "AutoRelease",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -373783,7 +373783,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v4",
+				"name": "DebugDraw",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -373792,7 +373792,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v5",
+				"name": "Button",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -386822,7 +386822,7 @@
 			{
 				"align": 2,
 				"array": false,
-				"name": "ui",
+				"name": "type",
 				"native": false,
 				"original_type": "System.Int16",
 				"size": 2,
@@ -393833,7 +393833,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v6",
+				"name": "GravityCoord",
 				"native": true,
 				"original_type": "via.motion.Chain.GravityCoord",
 				"size": 4,
@@ -394158,7 +394158,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v0",
+				"name": "Base",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -394167,7 +394167,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v1",
+				"name": "Active",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -394176,7 +394176,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v2",
+				"name": "Update",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -394185,7 +394185,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "AutoRelease",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -394194,7 +394194,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v4",
+				"name": "DebugDraw",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -394248,7 +394248,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v10",
+				"name": "Mirror",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -394257,7 +394257,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v11",
+				"name": "ParentOutputMirrored",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -400812,7 +400812,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v0",
+				"name": "ID",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -401626,7 +401626,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v0",
+				"name": "InvitationAcceptDisuse",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -401752,7 +401752,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v0",
+				"name": "Base",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -401761,7 +401761,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v1",
+				"name": "Active",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -401770,7 +401770,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v2",
+				"name": "Update",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -401779,7 +401779,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "AutoRelease",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -401788,7 +401788,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v4",
+				"name": "DebugDraw",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -406870,7 +406870,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v0",
+				"name": "Base",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -406879,7 +406879,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v1",
+				"name": "Active",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -406888,7 +406888,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v2",
+				"name": "Update",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -406897,7 +406897,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "AutoRelease",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -406906,7 +406906,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v4",
+				"name": "DebugDraw",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -417832,7 +417832,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v4",
+				"name": "OBBBoundary",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -417841,7 +417841,7 @@
 			{
 				"align": 16,
 				"array": false,
-				"name": "v5",
+				"name": "OBB",
 				"native": true,
 				"original_type": "via.OBB",
 				"size": 80,
@@ -420501,7 +420501,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v0",
+				"name": "Base",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -420510,7 +420510,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v1",
+				"name": "Active",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -420519,7 +420519,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v2",
+				"name": "Update",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -420528,7 +420528,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "AutoRelease",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -420537,7 +420537,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v4",
+				"name": "DebugDraw",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -420546,7 +420546,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v5",
+				"name": "InMax",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -420555,7 +420555,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v6",
+				"name": "InMin",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -420564,7 +420564,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v7",
+				"name": "OutMax",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -420573,7 +420573,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v8",
+				"name": "OutMin",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -420582,7 +420582,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v9",
+				"name": "ClampMode",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -425200,7 +425200,7 @@
 				"type": "Bool"
 			}
 		],
-		"name": "app.fsm2.\u30cd\u30fc\u30e0\u30b9\u30da\u30fc\u30b9\u3092\u6307\u5b9a\u3057\u3066\u4e0b\u3055\u3044.ChainEnable",
+		"name": "app.fsm2.ネームスペースを指定して下さい.ChainEnable",
 		"parent": "via.behaviortree.Action"
 	},
 	"a946ccb": {
@@ -426671,7 +426671,7 @@
 			{
 				"align": 16,
 				"array": false,
-				"name": "v5",
+				"name": "Position",
 				"native": true,
 				"original_type": "via.vec3",
 				"size": 16,
@@ -426680,7 +426680,7 @@
 			{
 				"align": 16,
 				"array": false,
-				"name": "v6",
+				"name": "Rotation",
 				"native": true,
 				"original_type": "via.vec3",
 				"size": 16,
@@ -426698,7 +426698,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v8",
+				"name": "ControlPoint",
 				"native": true,
 				"original_type": "via.gui.ControlPoint",
 				"size": 4,
@@ -426707,7 +426707,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v9",
+				"name": "BlendType",
 				"native": true,
 				"original_type": "via.gui.BlendType",
 				"size": 4,
@@ -426806,7 +426806,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v20",
+				"name": "ColorRightBottom",
 				"native": true,
 				"original_type": "via.Color",
 				"size": 4,
@@ -439002,7 +439002,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v0",
+				"name": "ActionNo",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -439011,7 +439011,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v1",
+				"name": "CurrentResourceNo",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -439029,7 +439029,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v3",
+				"name": "PadEnterType",
 				"native": true,
 				"original_type": "via.autoplay.AutoPlay.PadEnterType",
 				"size": 4,
@@ -440306,7 +440306,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v0",
+				"name": "Base",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -440315,7 +440315,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v1",
+				"name": "Active",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -440324,7 +440324,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v2",
+				"name": "Update",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -440333,7 +440333,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "AutoRelease",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -440342,7 +440342,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v4",
+				"name": "DebugDraw",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -440396,7 +440396,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v10",
+				"name": "Mirror",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -440405,7 +440405,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v11",
+				"name": "ParentOutputMirrored",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -440507,7 +440507,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v0",
+				"name": "InvitationAcceptDisuse",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -441931,7 +441931,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v0",
+				"name": "Base",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -441940,7 +441940,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v1",
+				"name": "Active",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -441949,7 +441949,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v2",
+				"name": "Update",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -441958,7 +441958,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "AutoRelease",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -441967,7 +441967,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v4",
+				"name": "DebugDraw",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -442021,7 +442021,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v10",
+				"name": "Mirror",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -442030,7 +442030,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v11",
+				"name": "ParentOutputMirrored",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -449650,7 +449650,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v1",
+				"name": "Replay",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -452855,7 +452855,7 @@
 			{
 				"align": 2,
 				"array": false,
-				"name": "ui",
+				"name": "y",
 				"native": false,
 				"original_type": "System.Int16",
 				"size": 2,
@@ -455100,7 +455100,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v0",
+				"name": "DoneAction",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -460524,7 +460524,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v0",
+				"name": "ID",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -472066,7 +472066,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v0",
+				"name": "ID",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -484650,7 +484650,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v0",
+				"name": "ID",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -488361,7 +488361,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v0",
+				"name": "Base",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -488370,7 +488370,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v1",
+				"name": "Active",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -488379,7 +488379,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v2",
+				"name": "Update",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -488388,7 +488388,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "AutoRelease",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -488397,7 +488397,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v4",
+				"name": "DebugDraw",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -488406,7 +488406,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v5",
+				"name": "Button",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -490837,7 +490837,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v0",
+				"name": "Base",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -490846,7 +490846,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v1",
+				"name": "Active",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -490855,7 +490855,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v2",
+				"name": "Update",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -490864,7 +490864,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "AutoRelease",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -490873,7 +490873,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v4",
+				"name": "DebugDraw",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -490927,7 +490927,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v10",
+				"name": "Mirror",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -490936,7 +490936,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v11",
+				"name": "ParentOutputMirrored",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -497087,7 +497087,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v0",
+				"name": "Base",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -497096,7 +497096,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v1",
+				"name": "Active",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -497105,7 +497105,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v2",
+				"name": "Update",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -497114,7 +497114,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "AutoRelease",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -497123,7 +497123,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v4",
+				"name": "DebugDraw",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -499937,7 +499937,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v0",
+				"name": "Base",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -499946,7 +499946,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v1",
+				"name": "Active",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -499955,7 +499955,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v2",
+				"name": "Update",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -499964,7 +499964,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "AutoRelease",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -499973,7 +499973,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v4",
+				"name": "DebugDraw",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -500027,7 +500027,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v10",
+				"name": "Mirror",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -500036,7 +500036,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v11",
+				"name": "ParentOutputMirrored",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -507972,7 +507972,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v15",
+				"name": "DecalTextureSize",
 				"native": true,
 				"original_type": "via.render.LightVolumeDecal.DecalTextureSize",
 				"size": 4,
@@ -507981,7 +507981,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v16",
+				"name": "UVOffset",
 				"native": true,
 				"original_type": "via.Float2",
 				"size": 8,
@@ -507990,7 +507990,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v17",
+				"name": "UVScale",
 				"native": true,
 				"original_type": "via.Float2",
 				"size": 8,
@@ -507999,7 +507999,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v18",
+				"name": "AlphaMaskRange",
 				"native": true,
 				"original_type": "via.Float2",
 				"size": 8,
@@ -521378,7 +521378,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "Enabled",
+				"name": "v9_Enabled",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -531553,7 +531553,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v0",
+				"name": "Base",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -531562,7 +531562,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v1",
+				"name": "Active",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -531571,7 +531571,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v2",
+				"name": "Update",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -531580,7 +531580,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "AutoRelease",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -531589,7 +531589,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v4",
+				"name": "DebugDraw",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -532310,7 +532310,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v2",
+				"name": "VoiceEnable",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -532319,7 +532319,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "VoiceAutoStart",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -537109,7 +537109,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v0",
+				"name": "InvitationAcceptDisuse",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -540328,7 +540328,7 @@
 			{
 				"align": 8,
 				"array": false,
-				"name": "v4",
+				"name": "unused_v4",
 				"native": true,
 				"original_type": "via.Guid",
 				"size": 16,
@@ -540355,7 +540355,7 @@
 			{
 				"align": 8,
 				"array": false,
-				"name": "v7",
+				"name": "unused_v7",
 				"native": true,
 				"original_type": "",
 				"size": 16,
@@ -548806,7 +548806,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v2",
+				"name": "LightingPathDebugAlbedo",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -548815,7 +548815,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "LightingPathDebugDiffuse",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -548824,7 +548824,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v4",
+				"name": "LightingPathDebugSpecular",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -548833,7 +548833,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v5",
+				"name": "LightingPathDebugDirectLight",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -548842,7 +548842,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v6",
+				"name": "LightingPathDebugProbe",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -548851,7 +548851,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v7",
+				"name": "LightingPathDebugIBL",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -548860,7 +548860,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v8",
+				"name": "LightingPathDebugSSAO",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -548869,7 +548869,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v9",
+				"name": "LightingPathDebugLocalCubeMap",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -548878,7 +548878,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v10",
+				"name": "LightingPathDebugSSR",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -551385,7 +551385,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v0",
+				"name": "Base",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -551394,7 +551394,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v1",
+				"name": "Active",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -551403,7 +551403,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v2",
+				"name": "Update",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -551412,7 +551412,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "AutoRelease",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -551421,7 +551421,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v4",
+				"name": "DebugDraw",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -559081,7 +559081,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v0",
+				"name": "Smoothing",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -559606,7 +559606,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v2",
+				"name": "CommandBufferSize",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -559615,7 +559615,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v3",
+				"name": "CommandListSize",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -559624,7 +559624,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v4",
+				"name": "RenderMode",
 				"native": true,
 				"original_type": "via.render.SupportRenderMode",
 				"size": 4,
@@ -559633,7 +559633,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v5",
+				"name": "LightingOption",
 				"native": true,
 				"original_type": "via.render.LightingOption",
 				"size": 4,
@@ -559642,7 +559642,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v6",
+				"name": "CinematicLightingOption",
 				"native": true,
 				"original_type": "via.render.LightingOption",
 				"size": 4,
@@ -559651,7 +559651,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v7",
+				"name": "TonemapFunction",
 				"native": true,
 				"original_type": "via.render.TonemapFunction",
 				"size": 4,
@@ -559660,7 +559660,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v8",
+				"name": "HDRModeTonemapFunction",
 				"native": true,
 				"original_type": "via.render.TonemapFunction",
 				"size": 4,
@@ -559669,7 +559669,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v9",
+				"name": "ShippingColorSpace",
 				"native": true,
 				"original_type": "via.render.ColorSpace",
 				"size": 4,
@@ -559678,7 +559678,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v10",
+				"name": "UseStencil",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -559687,7 +559687,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v11",
+				"name": "MeshTransparentPriorityAdjusting",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -559696,7 +559696,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v12",
+				"name": "DeinterleavePC",
 				"native": true,
 				"original_type": "via.render.InterporateResolve",
 				"size": 4,
@@ -559705,7 +559705,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v13",
+				"name": "SamplerQualityPC",
 				"native": true,
 				"original_type": "via.render.SamplerQuality",
 				"size": 4,
@@ -559714,7 +559714,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v14",
+				"name": "DeinterleavePS4",
 				"native": true,
 				"original_type": "via.render.InterporateResolve",
 				"size": 4,
@@ -559723,7 +559723,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v15",
+				"name": "SamplerQualityPS4",
 				"native": true,
 				"original_type": "via.render.SamplerQuality",
 				"size": 4,
@@ -559732,7 +559732,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v16",
+				"name": "DeinterleavePS4Pro",
 				"native": true,
 				"original_type": "via.render.InterporateResolve",
 				"size": 4,
@@ -559741,7 +559741,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v17",
+				"name": "SamplerQualityPS4Pro",
 				"native": true,
 				"original_type": "via.render.SamplerQuality",
 				"size": 4,
@@ -559750,7 +559750,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v18",
+				"name": "DeinterleaveXB1",
 				"native": true,
 				"original_type": "via.render.InterporateResolve",
 				"size": 4,
@@ -559759,7 +559759,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v19",
+				"name": "SamplerQualityXB1",
 				"native": true,
 				"original_type": "via.render.SamplerQuality",
 				"size": 4,
@@ -559768,7 +559768,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v20",
+				"name": "DeinterleaveXB1X",
 				"native": true,
 				"original_type": "via.render.InterporateResolve",
 				"size": 4,
@@ -559777,7 +559777,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v21",
+				"name": "SamplerQualityXB1X",
 				"native": true,
 				"original_type": "via.render.SamplerQuality",
 				"size": 4,
@@ -559786,7 +559786,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v22",
+				"name": "DeinterleaveSwitch",
 				"native": true,
 				"original_type": "via.render.InterporateResolve",
 				"size": 4,
@@ -559795,7 +559795,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v23",
+				"name": "SamplerQualitySwitch",
 				"native": true,
 				"original_type": "via.render.SamplerQuality",
 				"size": 4,
@@ -559804,7 +559804,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v24",
+				"name": "PCTargetAPI",
 				"native": true,
 				"original_type": "via.render.PCTargetAPI",
 				"size": 4,
@@ -559813,7 +559813,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v25",
+				"name": "PCTargetAPIFallbackEnable",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -559822,7 +559822,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v26",
+				"name": "PCPlacedAllocatorEnable",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -559831,7 +559831,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v27",
+				"name": "PCFastCopyEnable",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -559840,7 +559840,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v28",
+				"name": "PCOptimizeEnable",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -559849,7 +559849,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v29",
+				"name": "PCVendorExtention",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -559858,7 +559858,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v30",
+				"name": "PCVendorExtentionDebugging",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -559867,7 +559867,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v31",
+				"name": "DevelopColorSpace",
 				"native": true,
 				"original_type": "via.render.ColorSpace",
 				"size": 4,
@@ -559876,7 +559876,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v32",
+				"name": "PQCurve",
 				"native": true,
 				"original_type": "via.render.PQCurve",
 				"size": 4,
@@ -559885,7 +559885,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v33",
+				"name": "DevelopDrawEnable",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -559894,7 +559894,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v34",
+				"name": "VrVideoMode",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -559903,7 +559903,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v35",
+				"name": "VSync",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -559912,7 +559912,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v36",
+				"name": "DoubledBuffer",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -559921,7 +559921,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v37",
+				"name": "DebugSeverity",
 				"native": true,
 				"original_type": "via.render.DebugSeverity",
 				"size": 4,
@@ -559930,7 +559930,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v38",
+				"name": "TextureLoadLevelBias",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -559939,7 +559939,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v39",
+				"name": "LodMinimumSize",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -559948,7 +559948,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v40",
+				"name": "LodMaximumSize",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -559957,7 +559957,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v41",
+				"name": "DefaultShadowLodBias",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -559966,7 +559966,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v42",
+				"name": "DisableLod",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -559975,7 +559975,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v43",
+				"name": "DisableStreamingTexture",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -559984,7 +559984,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v44",
+				"name": "Gamma",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -559993,7 +559993,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v45",
+				"name": "ShadowCacheEnable",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -560002,7 +560002,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v46",
+				"name": "FXAAEnable",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -560011,7 +560011,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v47",
+				"name": "ResponsiveAAEnable",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -560020,7 +560020,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v48",
+				"name": "VramSize",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -560029,7 +560029,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v49",
+				"name": "ExperimentalAdaptiveStreaming",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -560038,7 +560038,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v50",
+				"name": "StreamingBufferMarginSize",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -560047,7 +560047,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v51",
+				"name": "StreamingBufferSize",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -560065,7 +560065,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v53",
+				"name": "HighResolution",
 				"native": true,
 				"original_type": "via.render.DefaultResolution",
 				"size": 4,
@@ -560074,7 +560074,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v54",
+				"name": "FSAAForLowResolution",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -560083,7 +560083,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v55",
+				"name": "PrimitiveCommandBufferSize",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -560092,7 +560092,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v56",
+				"name": "PrimitiveVertexSize",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -560101,7 +560101,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v57",
+				"name": "PrimitiveIndexSize",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -560110,7 +560110,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v58",
+				"name": "PrimitiveScratchSize",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -560119,7 +560119,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v59",
+				"name": "PrimitiveVertexVRAMSize",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -560128,7 +560128,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v60",
+				"name": "PrimitiveIndexVRAMSize",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -560137,7 +560137,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v61",
+				"name": "PrimitiveLocalContextVertexSize",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -560146,7 +560146,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v62",
+				"name": "PrimitiveLocalContextIndexSize",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -560155,7 +560155,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v63",
+				"name": "ForceZPrepass",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -560164,7 +560164,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v64",
+				"name": "HazeCompositorResolution",
 				"native": true,
 				"original_type": "via.render.HazeCompositorResolution",
 				"size": 4,
@@ -560173,7 +560173,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v65",
+				"name": "HazeCompositorBlur",
 				"native": true,
 				"original_type": "via.render.HazeCompositorBlur",
 				"size": 4,
@@ -560182,7 +560182,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v66",
+				"name": "HazeCompositorBlurRatio",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -560191,7 +560191,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v67",
+				"name": "HazeCompositorDetail",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -560200,7 +560200,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v68",
+				"name": "HazeCompositorIntensity",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -560209,7 +560209,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v69",
+				"name": "HazeCompositorLevel",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -560218,7 +560218,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v70",
+				"name": "HazeCompositorSceneBlur",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -560227,7 +560227,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v71",
+				"name": "HazeCompositorHazeBlur",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -560236,7 +560236,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v72",
+				"name": "HazeCompositorFilterType",
 				"native": true,
 				"original_type": "via.render.HazeCompositorFilterType",
 				"size": 4,
@@ -560254,7 +560254,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v74",
+				"name": "NVNInternalBufferSize",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -560263,7 +560263,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v75",
+				"name": "NVNCoherentPoolSize",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -560272,7 +560272,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v76",
+				"name": "NVNNonCoherentPoolSize",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -560281,7 +560281,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v77",
+				"name": "NVNGpuOnlyPoolSize",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -560290,7 +560290,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v78",
+				"name": "NVNShaderPoolSize",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -560299,7 +560299,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v79",
+				"name": "NVNStreamingPoolSize",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -560308,7 +560308,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v80",
+				"name": "UseNVNZCullStore",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -560317,7 +560317,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v81",
+				"name": "UseNVNAdaptiveZCull",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -560326,7 +560326,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v82",
+				"name": "UseNVNGraphicsDebugger",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -560335,7 +560335,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v83",
+				"name": "UseNVPA",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -562361,7 +562361,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v1",
+				"name": "InscatteringColor",
 				"native": true,
 				"original_type": "via.Float3",
 				"size": 12,
@@ -579239,7 +579239,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v2",
+				"name": "VoiceEnable",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -579248,7 +579248,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "VoiceAutoStart",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -586400,7 +586400,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v4",
+				"name": "ObstacleAttribute0",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -586409,7 +586409,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v5",
+				"name": "ObstacleAttribute1",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -592226,7 +592226,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v9",
+				"name": "MirrorSymmetry",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -592262,7 +592262,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v13",
+				"name": "StopUpdate",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -592271,7 +592271,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v14",
+				"name": "AutoStopUpdate",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -593129,7 +593129,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "EventType(?)",
+				"name": "EventType",
 				"native": true,
 				"original_type": "via.behaviortree.SelectorCallerArg.EventType",
 				"size": 4,
@@ -601947,7 +601947,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v10",
+				"name": "PlayState",
 				"native": true,
 				"original_type": "via.motion.GpuMotion.PlayState",
 				"size": 4,
@@ -601956,7 +601956,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v11",
+				"name": "WrapMode",
 				"native": true,
 				"original_type": "via.motion.GpuMotion.WrapMode",
 				"size": 4,
@@ -602341,7 +602341,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v1",
+				"name": "SSAOAlgorithm",
 				"native": true,
 				"original_type": "via.render.SSAOControl.SSAOAlgorithm",
 				"size": 4,
@@ -602350,7 +602350,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v2",
+				"name": "SampleQuality",
 				"native": true,
 				"original_type": "via.render.SSAOControl.SampleQuality",
 				"size": 4,
@@ -602359,7 +602359,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v3",
+				"name": "FilterQuality",
 				"native": true,
 				"original_type": "via.render.SSAOControl.FilterQuality",
 				"size": 4,
@@ -609717,7 +609717,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v0",
+				"name": "AutoReboot",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -613164,7 +613164,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v0",
+				"name": "InvitationAcceptDisuse",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -614135,7 +614135,7 @@
 			{
 				"align": 16,
 				"array": false,
-				"name": "v5",
+				"name": "Position",
 				"native": true,
 				"original_type": "via.vec3",
 				"size": 16,
@@ -614144,7 +614144,7 @@
 			{
 				"align": 16,
 				"array": false,
-				"name": "v6",
+				"name": "Rotation",
 				"native": true,
 				"original_type": "via.vec3",
 				"size": 16,
@@ -614198,7 +614198,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v12",
+				"name": "ControlPoint",
 				"native": true,
 				"original_type": "via.gui.ControlPoint",
 				"size": 4,
@@ -614207,7 +614207,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v13",
+				"name": "BlendType",
 				"native": true,
 				"original_type": "via.gui.BlendType",
 				"size": 4,
@@ -614252,7 +614252,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v18",
+				"name": "InnerColor",
 				"native": true,
 				"original_type": "via.Color",
 				"size": 4,
@@ -614279,7 +614279,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v21",
+				"name": "UVSequenceNo",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -614288,7 +614288,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v22",
+				"name": "UVPatternNo",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -617732,7 +617732,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v0",
+				"name": "DisuseVoiceChat",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -617741,11 +617741,11 @@
 			{
 				"align": 8,
 				"array": false,
-				"name": "v1",
+				"name": "MaxNumMember",
 				"native": true,
 				"original_type": "",
 				"size": 8,
-				"type": "Data"
+				"type": "U64"
 			}
 		],
 		"name": "via.voicechat.VoiceChatEntry"
@@ -619163,7 +619163,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v0",
+				"name": "Base",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -619172,7 +619172,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v1",
+				"name": "Active",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -619181,7 +619181,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v2",
+				"name": "Update",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -619190,7 +619190,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "AutoRelease",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -619199,7 +619199,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v4",
+				"name": "DebugDraw",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -619253,7 +619253,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v10",
+				"name": "Mirror",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -619262,7 +619262,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v11",
+				"name": "ParentOutputMirrored",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -624758,7 +624758,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v1",
+				"name": "Gamma",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -624767,7 +624767,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v2",
+				"name": "OutputLimitConfigMode",
 				"native": true,
 				"original_type": "via.render.OutputLimitConfigMode",
 				"size": 4,
@@ -624776,7 +624776,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v3",
+				"name": "OutputLimitConfigRect",
 				"native": true,
 				"original_type": "via.Rect",
 				"size": 16,
@@ -624785,7 +624785,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v4",
+				"name": "OutputLowerLimit",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -624794,7 +624794,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v5",
+				"name": "OutputUpperLimit",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -624812,7 +624812,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v7",
+				"name": "LimitConfigImageIntensity",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -624821,7 +624821,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v8",
+				"name": "LimitConfigImageAlphaScale",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -624848,7 +624848,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v11",
+				"name": "DisplayMappingEnable",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -624866,7 +624866,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v13",
+				"name": "WhitePaperNits",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -624875,7 +624875,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v14",
+				"name": "GammaForHDR",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -624884,7 +624884,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v15",
+				"name": "SoftShoulder",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -624893,7 +624893,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v16",
+				"name": "DisplayMaxNits",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -624902,7 +624902,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v17",
+				"name": "DisplayMinNits",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -624911,7 +624911,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v18",
+				"name": "AdjustDisplayMaxNitsMode",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -624920,7 +624920,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v19",
+				"name": "StandardMaxNitsRect",
 				"native": true,
 				"original_type": "via.Rect",
 				"size": 16,
@@ -624929,7 +624929,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v20",
+				"name": "DisplayMaxNitsRect",
 				"native": true,
 				"original_type": "via.Rect",
 				"size": 16,
@@ -624938,7 +624938,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v21",
+				"name": "DrawMDROutRange",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -624947,7 +624947,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v22",
+				"name": "MDROutRangeRect",
 				"native": true,
 				"original_type": "via.Rect",
 				"size": 16,
@@ -635823,7 +635823,7 @@
 			{
 				"align": 16,
 				"array": false,
-				"name": "v7",
+				"name": "LocalRotationOffset",
 				"native": true,
 				"original_type": "via.Quaternion",
 				"size": 16,
@@ -637250,7 +637250,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v1",
+				"name": "Enabled",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -637268,7 +637268,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "OcclusionCulling",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -637295,7 +637295,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v6",
+				"name": "DrawFarCascadeShadowCast",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -637304,7 +637304,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v7",
+				"name": "DrawEnvmap",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -637313,7 +637313,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v8",
+				"name": "DrawVoxelize",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -651794,7 +651794,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v6",
+				"name": "CompressPacket",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -652268,7 +652268,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v0",
+				"name": "ID",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -653974,7 +653974,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v2",
+				"name": "VoiceEnable",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -653983,7 +653983,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "VoiceAutoStart",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -662250,7 +662250,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v0",
+				"name": "Base",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -662259,7 +662259,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v1",
+				"name": "Active",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -662268,7 +662268,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v2",
+				"name": "Update",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -662277,7 +662277,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "AutoRelease",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -662286,7 +662286,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v4",
+				"name": "DebugDraw",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -662295,7 +662295,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v5",
+				"name": "Stick",
 				"native": true,
 				"original_type": "",
 				"size": 4,

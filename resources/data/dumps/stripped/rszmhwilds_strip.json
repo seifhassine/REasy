@@ -23262,7 +23262,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v64",
+				"name": "unused_v64",
 				"native": true,
 				"original_type": "via.render.CompressAlgorismForQuadTree",
 				"size": 1,
@@ -23271,7 +23271,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v65",
+				"name": "unused_v65",
 				"native": true,
 				"original_type": "via.render.GlobalSparseShadowTargetDrawFlag",
 				"size": 4,
@@ -23280,7 +23280,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v66",
+				"name": "unused_v66",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -23289,7 +23289,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v67",
+				"name": "unused_v67",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -23370,7 +23370,7 @@
 			{
 				"align": 16,
 				"array": false,
-				"name": "v76",
+				"name": "unused_v76",
 				"native": true,
 				"original_type": "via.vec3",
 				"size": 16,
@@ -23379,7 +23379,7 @@
 			{
 				"align": 16,
 				"array": false,
-				"name": "v77",
+				"name": "unused_v77",
 				"native": true,
 				"original_type": "via.OBB",
 				"size": 80,
@@ -23388,7 +23388,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v78",
+				"name": "unused_v78",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -23397,7 +23397,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v79",
+				"name": "unused_v79",
 				"native": true,
 				"original_type": "via.render.SparseShadowTreeResolution",
 				"size": 4,
@@ -23406,7 +23406,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v80",
+				"name": "unused_v80",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -23415,7 +23415,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v81",
+				"name": "unused_v81",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -23424,7 +23424,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v82",
+				"name": "unused_v82",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -23433,7 +23433,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v83",
+				"name": "unused_v83",
 				"native": true,
 				"original_type": "via.render.GlobalSparseShadowDebugDrawMode",
 				"size": 4,
@@ -28727,7 +28727,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "unused_v3",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -28736,7 +28736,7 @@
 			{
 				"align": 8,
 				"array": false,
-				"name": "v4",
+				"name": "unused_v4",
 				"native": true,
 				"original_type": "via.Guid",
 				"size": 16,
@@ -49903,7 +49903,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v8",
+				"name": "unused_v8",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -64728,7 +64728,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v13",
+				"name": "unused_v13",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -66439,7 +66439,7 @@
 			{
 				"align": 16,
 				"array": false,
-				"name": "v6",
+				"name": "Position",
 				"native": true,
 				"original_type": "via.vec3",
 				"size": 16,
@@ -66448,7 +66448,7 @@
 			{
 				"align": 16,
 				"array": false,
-				"name": "v7",
+				"name": "Rotation",
 				"native": true,
 				"original_type": "via.vec3",
 				"size": 16,
@@ -66457,7 +66457,7 @@
 			{
 				"align": 16,
 				"array": false,
-				"name": "v8",
+				"name": "Scale",
 				"native": true,
 				"original_type": "via.vec2",
 				"size": 16,
@@ -155655,7 +155655,7 @@
 			{
 				"align": 16,
 				"array": false,
-				"name": "LocalOBB",
+				"name": "EditOBB",
 				"native": true,
 				"original_type": "via.OBB",
 				"size": 80,
@@ -184029,7 +184029,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v0",
+				"name": "unused_v0",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -184038,7 +184038,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v1",
+				"name": "unused_v1",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -219935,7 +219935,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v2",
+				"name": "unused_v2",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -219944,7 +219944,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "unused_v3",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -248136,7 +248136,7 @@
 			{
 				"align": 16,
 				"array": false,
-				"name": "v7",
+				"name": "Scale",
 				"native": true,
 				"original_type": "via.vec3",
 				"size": 16,
@@ -283825,7 +283825,7 @@
 			{
 				"align": 16,
 				"array": false,
-				"name": "NavigationVector(?)",
+				"name": "NavigationVector",
 				"native": true,
 				"original_type": "via.vec3",
 				"size": 16,
@@ -295465,7 +295465,7 @@
 			{
 				"align": 16,
 				"array": false,
-				"name": "v5",
+				"name": "Position",
 				"native": true,
 				"original_type": "via.vec3",
 				"size": 16,
@@ -295474,7 +295474,7 @@
 			{
 				"align": 16,
 				"array": false,
-				"name": "v6",
+				"name": "Rotation",
 				"native": true,
 				"original_type": "via.vec3",
 				"size": 16,
@@ -295483,7 +295483,7 @@
 			{
 				"align": 16,
 				"array": false,
-				"name": "v7",
+				"name": "Scale",
 				"native": true,
 				"original_type": "via.vec3",
 				"size": 16,
@@ -295492,7 +295492,7 @@
 			{
 				"align": 16,
 				"array": false,
-				"name": "v8",
+				"name": "Offset",
 				"native": true,
 				"original_type": "via.vec2",
 				"size": 16,
@@ -323488,7 +323488,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v8",
+				"name": "Uint3ValueInternal",
 				"native": true,
 				"original_type": "via.Uint3",
 				"size": 12,
@@ -323497,7 +323497,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v9",
+				"name": "Uint4ValueInternal",
 				"native": true,
 				"original_type": "via.Uint4",
 				"size": 16,
@@ -323515,7 +323515,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v11",
+				"name": "Int3ValueInternal",
 				"native": true,
 				"original_type": "via.Int3",
 				"size": 12,
@@ -323524,7 +323524,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v12",
+				"name": "Int4ValueInternal",
 				"native": true,
 				"original_type": "via.Int4",
 				"size": 16,
@@ -323560,7 +323560,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v16",
+				"name": "RectValueInternal",
 				"native": true,
 				"original_type": "via.Rect",
 				"size": 16,
@@ -339401,7 +339401,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v2",
+				"name": "unused_v2",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -344596,7 +344596,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v1",
+				"name": "unused_v1",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -376469,7 +376469,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v1",
+				"name": "unused_v1",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -380974,7 +380974,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v0",
+				"name": "unused_v0",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -430316,7 +430316,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v30",
+				"name": "unused_v30",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -430325,7 +430325,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v31",
+				"name": "unused_v31",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -441146,7 +441146,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v2",
+				"name": "unused_v2",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -441155,7 +441155,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v3",
+				"name": "unused_v3",
 				"native": true,
 				"original_type": "via.gui.EditSceneDraw3DLayerType",
 				"size": 4,
@@ -441281,7 +441281,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v17",
+				"name": "unused_v17",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -441290,7 +441290,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v18",
+				"name": "unused_v18",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -441371,7 +441371,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v27",
+				"name": "unused_v27",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -441407,7 +441407,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v31",
+				"name": "unused_v31",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -441434,7 +441434,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v34",
+				"name": "unused_v34",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -441461,7 +441461,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v37",
+				"name": "unused_v37",
 				"native": true,
 				"original_type": "via.Color",
 				"size": 4,
@@ -441659,7 +441659,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v59",
+				"name": "unused_v59",
 				"native": true,
 				"original_type": "via.gui.GUISystem.TextureViewerType",
 				"size": 4,
@@ -441668,7 +441668,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v60",
+				"name": "unused_v60",
 				"native": true,
 				"original_type": "via.Point",
 				"size": 8,
@@ -441677,7 +441677,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v61",
+				"name": "unused_v61",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -441686,7 +441686,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v62",
+				"name": "unused_v62",
 				"native": true,
 				"original_type": "via.Color",
 				"size": 4,
@@ -441695,7 +441695,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v63",
+				"name": "unused_v63",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -441704,7 +441704,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v64",
+				"name": "unused_v64",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -441713,7 +441713,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v65",
+				"name": "unused_v65",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -441722,7 +441722,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v66",
+				"name": "unused_v66",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -441731,7 +441731,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v67",
+				"name": "unused_v67",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -441740,7 +441740,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v68",
+				"name": "unused_v68",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -441749,7 +441749,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v69",
+				"name": "unused_v69",
 				"native": true,
 				"original_type": "via.Uint2",
 				"size": 8,
@@ -441758,7 +441758,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v70",
+				"name": "unused_v70",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -441767,7 +441767,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v71",
+				"name": "unused_v71",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -441776,7 +441776,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v72",
+				"name": "unused_v72",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -441785,7 +441785,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v73",
+				"name": "unused_v73",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -441794,7 +441794,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v74",
+				"name": "unused_v74",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -441803,7 +441803,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v75",
+				"name": "unused_v75",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -441812,7 +441812,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v76",
+				"name": "unused_v76",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -441821,7 +441821,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v77",
+				"name": "unused_v77",
 				"native": true,
 				"original_type": "via.Float2",
 				"size": 8,
@@ -441830,7 +441830,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v78",
+				"name": "unused_v78",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -441839,7 +441839,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v79",
+				"name": "unused_v79",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -441848,7 +441848,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v80",
+				"name": "unused_v80",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -441857,7 +441857,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v81",
+				"name": "unused_v81",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -441866,7 +441866,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v82",
+				"name": "unused_v82",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -441875,7 +441875,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v83",
+				"name": "unused_v83",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -441884,7 +441884,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v84",
+				"name": "unused_v84",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -441893,7 +441893,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v85",
+				"name": "unused_v85",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -441902,7 +441902,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v86",
+				"name": "unused_v86",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -457165,7 +457165,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v0",
+				"name": "unused_v0",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -457174,7 +457174,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v1",
+				"name": "unused_v1",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -457192,7 +457192,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "unused_v3",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -457228,7 +457228,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v7",
+				"name": "unused_v7",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -457237,7 +457237,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v8",
+				"name": "unused_v8",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -457246,7 +457246,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v9",
+				"name": "unused_v9",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -458864,7 +458864,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v0",
+				"name": "ConfigAssetPath",
 				"native": true,
 				"original_type": "via.string",
 				"size": 4,
@@ -458891,7 +458891,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "unused_v3",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -458909,7 +458909,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v5",
+				"name": "unused_v5",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -458927,7 +458927,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v7",
+				"name": "unused_v7",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -458936,7 +458936,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v8",
+				"name": "unused_v8",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -458945,7 +458945,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v9",
+				"name": "unused_v9",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -458954,7 +458954,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v10",
+				"name": "unused_v10",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -458963,7 +458963,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v11",
+				"name": "unused_v11",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -458972,7 +458972,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v12",
+				"name": "unused_v12",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -458981,7 +458981,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v13",
+				"name": "unused_v13",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -458990,7 +458990,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v14",
+				"name": "unused_v14",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -458999,7 +458999,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v15",
+				"name": "unused_v15",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -459008,7 +459008,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v16",
+				"name": "unused_v16",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -459017,7 +459017,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v17",
+				"name": "unused_v17",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -459161,7 +459161,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v33",
+				"name": "unused_v33",
 				"native": true,
 				"original_type": "via.Color",
 				"size": 4,
@@ -459314,7 +459314,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v50",
+				"name": "unused_v50",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -459323,7 +459323,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v51",
+				"name": "unused_v51",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -459332,7 +459332,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v52",
+				"name": "unused_v52",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -459341,7 +459341,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v53",
+				"name": "unused_v53",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -459350,7 +459350,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v54",
+				"name": "unused_v54",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -459359,7 +459359,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v55",
+				"name": "unused_v55",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -459368,7 +459368,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v56",
+				"name": "unused_v56",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -459377,7 +459377,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v57",
+				"name": "unused_v57",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -459386,7 +459386,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v58",
+				"name": "unused_v58",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -459395,7 +459395,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v59",
+				"name": "unused_v59",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -459404,7 +459404,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v60",
+				"name": "unused_v60",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -459413,7 +459413,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v61",
+				"name": "unused_v61",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -459422,7 +459422,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v62",
+				"name": "unused_v62",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -459521,7 +459521,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v73",
+				"name": "unused_v73",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -459530,7 +459530,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v74",
+				"name": "unused_v74",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -459539,7 +459539,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v75",
+				"name": "unused_v75",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -459548,7 +459548,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v76",
+				"name": "unused_v76",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -459557,7 +459557,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v77",
+				"name": "unused_v77",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -459566,7 +459566,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v78",
+				"name": "unused_v78",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -459593,7 +459593,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v81",
+				"name": "unused_v81",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -459602,7 +459602,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v82",
+				"name": "unused_v82",
 				"native": true,
 				"original_type": "via.gui.EditSceneDraw3DLayerType",
 				"size": 4,
@@ -459611,7 +459611,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v83",
+				"name": "unused_v83",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -485126,7 +485126,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v15",
+				"name": "unused_v15",
 				"native": true,
 				"original_type": "via.storage.saveService.SaveResult",
 				"size": 4,
@@ -485135,7 +485135,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v16",
+				"name": "unused_v16",
 				"native": true,
 				"original_type": "via.storage.saveService.ErrorSimulationV2",
 				"size": 4,
@@ -485162,7 +485162,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v19",
+				"name": "unused_v19",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -485171,7 +485171,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v20",
+				"name": "unused_v20",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -506202,7 +506202,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v19",
+				"name": "unused_v19",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -506211,7 +506211,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v20",
+				"name": "unused_v20",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -530579,7 +530579,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v6",
+				"name": "unused_v6",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -530588,7 +530588,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v7",
+				"name": "unused_v7",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -530651,7 +530651,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v14",
+				"name": "unused_v14",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -530660,7 +530660,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v15",
+				"name": "unused_v15",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -530669,7 +530669,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v16",
+				"name": "unused_v16",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -530678,7 +530678,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v17",
+				"name": "unused_v17",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -530687,7 +530687,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v18",
+				"name": "unused_v18",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -530696,7 +530696,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v19",
+				"name": "unused_v19",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -530705,7 +530705,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v20",
+				"name": "unused_v20",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -530714,7 +530714,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v21",
+				"name": "unused_v21",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -530723,7 +530723,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v22",
+				"name": "unused_v22",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -530732,7 +530732,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v23",
+				"name": "unused_v23",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -530741,7 +530741,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v24",
+				"name": "unused_v24",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -530750,7 +530750,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v25",
+				"name": "unused_v25",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -530786,7 +530786,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v29",
+				"name": "unused_v29",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -530795,7 +530795,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v30",
+				"name": "unused_v30",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -530804,7 +530804,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v31",
+				"name": "unused_v31",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -530813,7 +530813,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v32",
+				"name": "unused_v32",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -535950,7 +535950,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v51",
+				"name": "unused_v51",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -535959,7 +535959,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v52",
+				"name": "unused_v52",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -535968,7 +535968,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v53",
+				"name": "unused_v53",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -580021,7 +580021,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v16",
+				"name": "unused_v16",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -580030,7 +580030,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v17",
+				"name": "unused_v17",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -581290,7 +581290,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v0",
+				"name": "unused_v0",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -581299,7 +581299,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v1",
+				"name": "unused_v1",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -581308,7 +581308,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v2",
+				"name": "unused_v2",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -581317,7 +581317,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "unused_v3",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -581326,7 +581326,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v4",
+				"name": "unused_v4",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -581335,7 +581335,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v5",
+				"name": "unused_v5",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -581416,7 +581416,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v14",
+				"name": "unused_v14",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -581434,7 +581434,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v16",
+				"name": "UseUberShader",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -581488,7 +581488,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v22",
+				"name": "LuminanceBleedResolution",
 				"native": true,
 				"original_type": "via.effect.LuminanceBleedResolution",
 				"size": 4,
@@ -581515,7 +581515,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v25",
+				"name": "ParticlePerPixelLightingMode",
 				"native": true,
 				"original_type": "via.effect.ParticlePerPixelLightingMode",
 				"size": 4,
@@ -581578,7 +581578,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v32",
+				"name": "PerPixelLightCorrectType",
 				"native": true,
 				"original_type": "via.effect.PerPixelLightCorrectType",
 				"size": 4,
@@ -581623,7 +581623,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v37",
+				"name": "ParticleShadingRate",
 				"native": true,
 				"original_type": "via.render.PrimitiveShadingRate",
 				"size": 4,
@@ -581695,7 +581695,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v45",
+				"name": "StochasticTransparentMode",
 				"native": true,
 				"original_type": "via.effect.StochasticTransparentMode",
 				"size": 4,
@@ -581704,7 +581704,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v46",
+				"name": "StochasticTransparentCoverage",
 				"native": true,
 				"original_type": "via.effect.StochasticTransparentCoverage",
 				"size": 4,
@@ -581713,7 +581713,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v47",
+				"name": "StochasticTransparentResolution",
 				"native": true,
 				"original_type": "via.effect.StochasticTransparentResolution",
 				"size": 4,
@@ -581722,7 +581722,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v48",
+				"name": "StochasticTransparentSample",
 				"native": true,
 				"original_type": "via.effect.StochasticTransparentSample",
 				"size": 4,
@@ -581731,7 +581731,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v49",
+				"name": "StochasticTransparentDepthInfluence",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -581740,7 +581740,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v50",
+				"name": "UseOutdoorLighting",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -581749,7 +581749,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v51",
+				"name": "Priority2DModeEnable",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -581812,7 +581812,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v58",
+				"name": "unused_v58",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -581821,7 +581821,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v59",
+				"name": "EnableVFXRayTracingProjectSettings",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -581839,7 +581839,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v61",
+				"name": "unused_v61",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -622587,7 +622587,7 @@
 			{
 				"align": 16,
 				"array": false,
-				"name": "v6",
+				"name": "Position",
 				"native": true,
 				"original_type": "via.vec3",
 				"size": 16,
@@ -622596,7 +622596,7 @@
 			{
 				"align": 16,
 				"array": false,
-				"name": "v7",
+				"name": "Rotation",
 				"native": true,
 				"original_type": "via.vec3",
 				"size": 16,
@@ -756958,7 +756958,7 @@
 			{
 				"align": 16,
 				"array": false,
-				"name": "v7",
+				"name": "Rotation",
 				"native": true,
 				"original_type": "via.vec3",
 				"size": 16,
@@ -786210,7 +786210,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v13",
+				"name": "unused_v13",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -798789,7 +798789,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v0",
+				"name": "unused_v0",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -861420,7 +861420,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v5",
+				"name": "unused_v5",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -861429,7 +861429,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v6",
+				"name": "unused_v6",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -861438,7 +861438,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v7",
+				"name": "unused_v7",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -861447,7 +861447,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v8",
+				"name": "unused_v8",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -861456,7 +861456,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v9",
+				"name": "unused_v9",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -861465,7 +861465,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v10",
+				"name": "unused_v10",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -861474,7 +861474,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v11",
+				"name": "unused_v11",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -861483,7 +861483,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v12",
+				"name": "unused_v12",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -861492,7 +861492,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v13",
+				"name": "unused_v13",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -861501,7 +861501,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v14",
+				"name": "unused_v14",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -876479,7 +876479,7 @@
 			{
 				"align": 16,
 				"array": false,
-				"name": "v9",
+				"name": "UVScale",
 				"native": true,
 				"original_type": "via.vec2",
 				"size": 16,
@@ -944963,7 +944963,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v1",
+				"name": "unused_v1",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -944972,7 +944972,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v2",
+				"name": "unused_v2",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -944981,7 +944981,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "unused_v3",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -945062,7 +945062,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v12",
+				"name": "unused_v12",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -945314,7 +945314,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v40",
+				"name": "unused_v40",
 				"native": true,
 				"original_type": "via.render.ForceShaderLod",
 				"size": 4,
@@ -945323,7 +945323,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v41",
+				"name": "unused_v41",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -945332,7 +945332,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v42",
+				"name": "unused_v42",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -945341,7 +945341,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v43",
+				"name": "unused_v43",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -945350,7 +945350,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v44",
+				"name": "unused_v44",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -945359,7 +945359,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v45",
+				"name": "unused_v45",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -945368,7 +945368,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v46",
+				"name": "unused_v46",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -945377,7 +945377,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v47",
+				"name": "unused_v47",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -945386,7 +945386,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v48",
+				"name": "unused_v48",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -945395,7 +945395,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v49",
+				"name": "unused_v49",
 				"native": true,
 				"original_type": "via.Color",
 				"size": 4,
@@ -945404,7 +945404,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v50",
+				"name": "unused_v50",
 				"native": true,
 				"original_type": "via.render.WireframeColorType",
 				"size": 4,
@@ -981451,7 +981451,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v0",
+				"name": "unused_v0",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -981460,7 +981460,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v1",
+				"name": "unused_v1",
 				"native": true,
 				"original_type": "via.audiorender.ExecuteRequestType",
 				"size": 4,
@@ -981469,7 +981469,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v2",
+				"name": "unused_v2",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -982166,7 +982166,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v6",
+				"name": "unused_v6",
 				"native": true,
 				"original_type": "",
 				"size": 8,
@@ -1060380,7 +1060380,7 @@
 			{
 				"align": 16,
 				"array": false,
-				"name": "v0",
+				"name": "Pos",
 				"native": true,
 				"original_type": "via.vec3",
 				"size": 16,
@@ -1060407,7 +1060407,7 @@
 			{
 				"align": 16,
 				"array": false,
-				"name": "v3",
+				"name": "Direction",
 				"native": true,
 				"original_type": "via.vec3",
 				"size": 16,
@@ -1060461,7 +1060461,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v9",
+				"name": "unused_v9",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1060470,7 +1060470,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v10",
+				"name": "unused_v10",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -1060479,7 +1060479,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v11",
+				"name": "unused_v11",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1060488,7 +1060488,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v12",
+				"name": "unused_v12",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -1069837,7 +1069837,7 @@
 			{
 				"align": 16,
 				"array": false,
-				"name": "v6",
+				"name": "Position",
 				"native": true,
 				"original_type": "via.vec3",
 				"size": 16,
@@ -1069846,7 +1069846,7 @@
 			{
 				"align": 16,
 				"array": false,
-				"name": "v7",
+				"name": "Rotation",
 				"native": true,
 				"original_type": "via.vec3",
 				"size": 16,
@@ -1069855,7 +1069855,7 @@
 			{
 				"align": 16,
 				"array": false,
-				"name": "v8",
+				"name": "Scale",
 				"native": true,
 				"original_type": "via.vec3",
 				"size": 16,
@@ -1091019,7 +1091019,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v0",
+				"name": "unused_v0",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1091028,7 +1091028,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v1",
+				"name": "unused_v1",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1108467,7 +1108467,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v26",
+				"name": "unused_v26",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1108494,7 +1108494,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v29",
+				"name": "unused_v29",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1108512,7 +1108512,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v31",
+				"name": "unused_v31",
 				"native": true,
 				"original_type": "via.Float4",
 				"size": 16,
@@ -1172787,7 +1172787,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v18",
+				"name": "unused_v18",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1172796,7 +1172796,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v19",
+				"name": "unused_v19",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1172805,7 +1172805,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v20",
+				"name": "unused_v20",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1192685,7 +1192685,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v1",
+				"name": "unused_v1",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1192694,7 +1192694,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v2",
+				"name": "unused_v2",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1313379,7 +1313379,7 @@
 			{
 				"align": 16,
 				"array": false,
-				"name": "v82",
+				"name": "TintColor",
 				"native": true,
 				"original_type": "via.vec3",
 				"size": 16,
@@ -1347617,7 +1347617,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v9",
+				"name": "unused_v9",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1347626,7 +1347626,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v10",
+				"name": "unused_v10",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1347635,7 +1347635,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v11",
+				"name": "unused_v11",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -1347644,7 +1347644,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v12",
+				"name": "unused_v12",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -1347662,7 +1347662,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v14",
+				"name": "unused_v14",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1347671,7 +1347671,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v15",
+				"name": "unused_v15",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -1347680,7 +1347680,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v16",
+				"name": "unused_v16",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -1347698,7 +1347698,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v18",
+				"name": "unused_v18",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1347716,7 +1347716,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v20",
+				"name": "unused_v20",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -1379537,7 +1379537,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v0",
+				"name": "unused_v0",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1379789,7 +1379789,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v28",
+				"name": "unused_v28",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1379798,7 +1379798,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v29",
+				"name": "unused_v29",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1379807,7 +1379807,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v30",
+				"name": "unused_v30",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1429680,7 +1429680,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v1",
+				"name": "unused_v1",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1444894,7 +1444894,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v27",
+				"name": "unused_v27",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1444903,7 +1444903,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v28",
+				"name": "unused_v28",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1444912,7 +1444912,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v29",
+				"name": "unused_v29",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1444921,7 +1444921,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v30",
+				"name": "unused_v30",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1444930,7 +1444930,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v31",
+				"name": "unused_v31",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1444939,7 +1444939,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v32",
+				"name": "unused_v32",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1444948,7 +1444948,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v33",
+				"name": "unused_v33",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1444957,7 +1444957,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v34",
+				"name": "unused_v34",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1444966,7 +1444966,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v35",
+				"name": "unused_v35",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1444975,7 +1444975,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v36",
+				"name": "unused_v36",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1444984,7 +1444984,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v37",
+				"name": "unused_v37",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1444993,7 +1444993,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v38",
+				"name": "unused_v38",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1445002,7 +1445002,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v39",
+				"name": "unused_v39",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1445011,7 +1445011,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v40",
+				"name": "unused_v40",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1445020,7 +1445020,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v41",
+				"name": "unused_v41",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1445029,7 +1445029,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v42",
+				"name": "unused_v42",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1445038,7 +1445038,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v43",
+				"name": "unused_v43",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1445047,7 +1445047,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v44",
+				"name": "unused_v44",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1445056,7 +1445056,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v45",
+				"name": "unused_v45",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1445065,7 +1445065,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v46",
+				"name": "unused_v46",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1445074,7 +1445074,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v47",
+				"name": "unused_v47",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1445083,7 +1445083,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v48",
+				"name": "unused_v48",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1445092,7 +1445092,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v49",
+				"name": "unused_v49",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1445101,7 +1445101,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v50",
+				"name": "unused_v50",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1445110,7 +1445110,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v51",
+				"name": "unused_v51",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1445119,7 +1445119,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v52",
+				"name": "unused_v52",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1445128,7 +1445128,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v53",
+				"name": "unused_v53",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1445137,7 +1445137,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v54",
+				"name": "unused_v54",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1445146,7 +1445146,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v55",
+				"name": "unused_v55",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1445155,7 +1445155,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v56",
+				"name": "unused_v56",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1445164,7 +1445164,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v57",
+				"name": "unused_v57",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1445173,7 +1445173,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v58",
+				"name": "unused_v58",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1445182,7 +1445182,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v59",
+				"name": "unused_v59",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1445191,7 +1445191,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v60",
+				"name": "unused_v60",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1445200,7 +1445200,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v61",
+				"name": "unused_v61",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1445209,7 +1445209,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v62",
+				"name": "unused_v62",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1445218,7 +1445218,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v63",
+				"name": "unused_v63",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1445227,7 +1445227,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v64",
+				"name": "unused_v64",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1445236,7 +1445236,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v65",
+				"name": "unused_v65",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1445245,7 +1445245,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v66",
+				"name": "unused_v66",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1445254,7 +1445254,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v67",
+				"name": "unused_v67",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1445263,7 +1445263,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v68",
+				"name": "unused_v68",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1445272,7 +1445272,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v69",
+				"name": "unused_v69",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1496534,7 +1496534,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v11",
+				"name": "unused_v11",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -1526645,7 +1526645,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v25",
+				"name": "unused_v25",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -1576957,7 +1576957,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v9",
+				"name": "unused_v9",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1619894,7 +1619894,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v4",
+				"name": "unused_v4",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1639577,7 +1639577,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v12",
+				"name": "unused_v12",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1682571,7 +1682571,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "ukn",
+				"name": "PlayAudioInputEventIdName",
 				"native": true,
 				"original_type": "via.string",
 				"size": 4,
@@ -1694679,7 +1694679,7 @@
 			{
 				"align": 4,
 				"array": true,
-				"name": "v0",
+				"name": "Filters",
 				"native": true,
 				"original_type": "via.navigation.FilterInfo",
 				"size": 4,
@@ -1716123,7 +1716123,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "ukn",
+				"name": "SaveDataId",
 				"native": true,
 				"original_type": "via.string",
 				"size": 4,
@@ -1785326,7 +1785326,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v12",
+				"name": "unused_v12",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1901760,7 +1901760,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v15",
+				"name": "unused_v15",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1902363,7 +1902363,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v82",
+				"name": "unused_v82",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1926756,7 +1926756,7 @@
 			{
 				"align": 16,
 				"array": false,
-				"name": "v6",
+				"name": "Position",
 				"native": true,
 				"original_type": "via.vec3",
 				"size": 16,
@@ -1926765,7 +1926765,7 @@
 			{
 				"align": 16,
 				"array": false,
-				"name": "v7",
+				"name": "Rotation",
 				"native": true,
 				"original_type": "via.vec3",
 				"size": 16,
@@ -1927852,7 +1927852,7 @@
 			{
 				"align": 16,
 				"array": false,
-				"name": "Position",
+				"name": "LocalPosition",
 				"native": true,
 				"original_type": "via.vec3",
 				"size": 16,
@@ -1927861,7 +1927861,7 @@
 			{
 				"align": 16,
 				"array": false,
-				"name": "Rotation",
+				"name": "LocalRotation",
 				"native": true,
 				"original_type": "via.Quaternion",
 				"size": 16,
@@ -1927870,7 +1927870,7 @@
 			{
 				"align": 16,
 				"array": false,
-				"name": "Scale",
+				"name": "LocalScale",
 				"native": true,
 				"original_type": "via.vec3",
 				"size": 16,
@@ -1929745,7 +1929745,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v1",
+				"name": "unused_v1",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -1929754,7 +1929754,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v2",
+				"name": "unused_v2",
 				"native": true,
 				"original_type": "via.timeline.UserCurvePlayer.DevPlayState",
 				"size": 4,
@@ -1934597,7 +1934597,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v4",
+				"name": "unused_v4",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -2059071,7 +2059071,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v158",
+				"name": "unused_v158",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -2059080,7 +2059080,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v159",
+				"name": "unused_v159",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -2083617,7 +2083617,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v0",
+				"name": "unused_v0",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -2097576,7 +2097576,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v0",
+				"name": "unused_v0",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -2131487,7 +2131487,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v13",
+				"name": "Uint3ValueInternal",
 				"native": true,
 				"original_type": "via.Uint3",
 				"size": 12,
@@ -2131496,7 +2131496,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v14",
+				"name": "Uint4ValueInternal",
 				"native": true,
 				"original_type": "via.Uint4",
 				"size": 16,
@@ -2131514,7 +2131514,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v16",
+				"name": "Int3ValueInternal",
 				"native": true,
 				"original_type": "via.Int3",
 				"size": 12,
@@ -2131523,7 +2131523,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v17",
+				"name": "Int4ValueInternal",
 				"native": true,
 				"original_type": "via.Int4",
 				"size": 16,
@@ -2131559,7 +2131559,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v21",
+				"name": "RectValueInternal",
 				"native": true,
 				"original_type": "via.Rect",
 				"size": 16,
@@ -2133500,7 +2133500,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v21",
+				"name": "unused_v21",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -2133509,7 +2133509,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v22",
+				"name": "unused_v22",
 				"native": true,
 				"original_type": "via.render.StreamingTextureDebugInfoResolution",
 				"size": 4,
@@ -2133518,7 +2133518,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v23",
+				"name": "unused_v23",
 				"native": true,
 				"original_type": "via.render.StreamingTextureDebugInfoResolution",
 				"size": 4,
@@ -2133527,7 +2133527,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v24",
+				"name": "unused_v24",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -2133536,7 +2133536,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v25",
+				"name": "unused_v25",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -2133545,7 +2133545,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v26",
+				"name": "unused_v26",
 				"native": true,
 				"original_type": "via.render.TextureType",
 				"size": 4,
@@ -2141485,7 +2141485,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v0",
+				"name": "unused_v0",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -2141494,7 +2141494,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v1",
+				"name": "unused_v1",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -2197252,7 +2197252,7 @@
 			{
 				"align": 16,
 				"array": false,
-				"name": "ParentWorldPosition",
+				"name": "ParentLocalPosition",
 				"native": true,
 				"original_type": "via.vec3",
 				"size": 16,
@@ -2197261,7 +2197261,7 @@
 			{
 				"align": 16,
 				"array": false,
-				"name": "ParentWorldRotation",
+				"name": "ParentLocalRotation",
 				"native": true,
 				"original_type": "via.Quaternion",
 				"size": 16,
@@ -2197288,7 +2197288,7 @@
 			{
 				"align": 16,
 				"array": false,
-				"name": "ChildWorldPosition",
+				"name": "ChildLocalPosition",
 				"native": true,
 				"original_type": "via.vec3",
 				"size": 16,
@@ -2197297,7 +2197297,7 @@
 			{
 				"align": 16,
 				"array": false,
-				"name": "ChildWorldRotation",
+				"name": "ChildLocalRotation",
 				"native": true,
 				"original_type": "via.Quaternion",
 				"size": 16,
@@ -2213070,7 +2213070,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "UseLegacyTextureStreamingForNSW",
+				"name": "UseNVNZCullStore",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -2213115,7 +2213115,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "UseLegacyTextureStreamingForNSW",
+				"name": "UseNVNGpuCrashReport",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -2213124,7 +2213124,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "UseLegacyTextureStreamingForNSW",
+				"name": "UseNVNGpuFullMemoryDump",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -2251256,7 +2251256,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v0",
+				"name": "unused_v0",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -2298688,7 +2298688,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v17",
+				"name": "unused_v17",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -2298697,7 +2298697,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v18",
+				"name": "unused_v18",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -2298706,7 +2298706,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v19",
+				"name": "unused_v19",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -2298715,7 +2298715,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v20",
+				"name": "unused_v20",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -2332271,7 +2332271,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v0",
+				"name": "unused_v0",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -2332370,7 +2332370,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v11",
+				"name": "unused_v11",
 				"native": true,
 				"original_type": "via.UserIndex",
 				"size": 4,
@@ -2332379,7 +2332379,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v12",
+				"name": "unused_v12",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -2332388,7 +2332388,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v13",
+				"name": "unused_v13",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -2336666,7 +2336666,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v3",
+				"name": "unused_v3",
 				"native": true,
 				"original_type": "via.render.FSR3UpscalingInterface.DebugType",
 				"size": 4,
@@ -2339481,7 +2339481,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v15",
+				"name": "unused_v15",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -2339589,7 +2339589,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v27",
+				"name": "unused_v27",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -2366705,7 +2366705,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v1",
+				"name": "unused_v1",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -2421213,7 +2421213,7 @@
 			{
 				"align": 16,
 				"array": false,
-				"name": "v6",
+				"name": "Position",
 				"native": true,
 				"original_type": "via.vec3",
 				"size": 16,
@@ -2421222,7 +2421222,7 @@
 			{
 				"align": 16,
 				"array": false,
-				"name": "v7",
+				"name": "Rotation",
 				"native": true,
 				"original_type": "via.vec3",
 				"size": 16,
@@ -2483376,7 +2483376,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "EnableDeformedMeshWarning",
+				"name": "AttractorDraw",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -2483385,7 +2483385,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "EnableDeformedMeshWarning",
+				"name": "CullingDraw",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -2483394,7 +2483394,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "EnableDeformedMeshWarning",
+				"name": "EmitterRangeDraw",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -2483403,7 +2483403,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "EnableDeformedMeshWarning",
+				"name": "EmitterShapeDraw",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -2483412,7 +2483412,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "EnableDeformedMeshWarning",
+				"name": "EnableHaze",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -2483421,7 +2483421,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "EnableDeformedMeshWarning",
+				"name": "FadeByDraw",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -2483430,7 +2483430,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "EnableDeformedMeshWarning",
+				"name": "FluidDebugDraw",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -2483439,7 +2483439,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "EnableDeformedMeshWarning",
+				"name": "GpuLightningDebugDraw",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -2483448,7 +2483448,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "EnableDeformedMeshWarning",
+				"name": "Lightning3DDebugDraw",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -2483457,7 +2483457,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "EnableDeformedMeshWarning",
+				"name": "StretchBlurDraw",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -2483466,7 +2483466,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "EnableDeformedMeshWarning",
+				"name": "ScaleByDepthDraw",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -2483475,7 +2483475,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "EnableDeformedMeshWarning",
+				"name": "TypeNodeBillboardDraw",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -2483484,7 +2483484,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "EnableDeformedMeshWarning",
+				"name": "VanishAreaDraw",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -2483502,7 +2483502,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "EnableDeformedMeshWarning",
+				"name": "ZTestDraw",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -2492959,7 +2492959,7 @@
 			{
 				"align": 16,
 				"array": false,
-				"name": "v6",
+				"name": "Position",
 				"native": true,
 				"original_type": "via.vec3",
 				"size": 16,
@@ -2492968,7 +2492968,7 @@
 			{
 				"align": 16,
 				"array": false,
-				"name": "v7",
+				"name": "Rotation",
 				"native": true,
 				"original_type": "via.vec3",
 				"size": 16,
@@ -2541075,7 +2541075,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v28",
+				"name": "unused_v28",
 				"native": true,
 				"original_type": "via.motion.Motion.DrawTarget",
 				"size": 4,
@@ -2541084,7 +2541084,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v29",
+				"name": "unused_v29",
 				"native": true,
 				"original_type": "via.motion.Motion.DrawTarget",
 				"size": 4,
@@ -2541093,7 +2541093,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v30",
+				"name": "unused_v30",
 				"native": true,
 				"original_type": "via.motion.Motion.DrawTarget",
 				"size": 4,
@@ -2541102,7 +2541102,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v31",
+				"name": "unused_v31",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -2560246,7 +2560246,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v11",
+				"name": "unused_v11",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -2560255,7 +2560255,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v12",
+				"name": "unused_v12",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -2574231,7 +2574231,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v13",
+				"name": "unused_v13",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -2574573,7 +2574573,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v51",
+				"name": "unused_v51",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -2574942,7 +2574942,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v92",
+				"name": "unused_v92",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -2574960,7 +2574960,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v94",
+				"name": "unused_v94",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -2574987,7 +2574987,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v97",
+				"name": "unused_v97",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -2574996,7 +2574996,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v98",
+				"name": "unused_v98",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -2575005,7 +2575005,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v99",
+				"name": "unused_v99",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -2575014,7 +2575014,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v100",
+				"name": "unused_v100",
 				"native": true,
 				"original_type": "via.effect.fluid.DrawMode",
 				"size": 4,
@@ -2575023,7 +2575023,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v101",
+				"name": "unused_v101",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -2575032,7 +2575032,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v102",
+				"name": "unused_v102",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -2575050,7 +2575050,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v104",
+				"name": "unused_v104",
 				"native": true,
 				"original_type": "via.Float3",
 				"size": 12,
@@ -2575059,7 +2575059,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v105",
+				"name": "unused_v105",
 				"native": true,
 				"original_type": "via.Float3",
 				"size": 12,
@@ -2575068,7 +2575068,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v106",
+				"name": "unused_v106",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -2575077,7 +2575077,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v107",
+				"name": "unused_v107",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -2575086,7 +2575086,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v108",
+				"name": "unused_v108",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -2619305,7 +2619305,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v26",
+				"name": "unused_v26",
 				"native": true,
 				"original_type": "via.motion.InterpolationMode",
 				"size": 4,
@@ -2627413,7 +2627413,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v56",
+				"name": "unused_v56",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -2627422,7 +2627422,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v57",
+				"name": "unused_v57",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -2627431,7 +2627431,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v58",
+				"name": "unused_v58",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -2627440,7 +2627440,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v59",
+				"name": "unused_v59",
 				"native": true,
 				"original_type": "",
 				"size": 1,

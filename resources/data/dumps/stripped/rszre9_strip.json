@@ -16142,7 +16142,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "unused_v3",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -16151,7 +16151,7 @@
 			{
 				"align": 8,
 				"array": false,
-				"name": "v4",
+				"name": "unused_v4",
 				"native": true,
 				"original_type": "via.Guid",
 				"size": 16,
@@ -27454,7 +27454,7 @@
 			{
 				"align": 2,
 				"array": false,
-				"name": "v0",
+				"name": "SectionID",
 				"native": true,
 				"original_type": "",
 				"size": 2,
@@ -27472,7 +27472,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v2",
+				"name": "ResourceTag",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -31993,7 +31993,7 @@
 			{
 				"align": 8,
 				"array": false,
-				"name": "UlimitPeer(?)",
+				"name": "UlimitMember",
 				"native": true,
 				"original_type": "",
 				"size": 8,
@@ -59864,7 +59864,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v1",
+				"name": "Frame",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -59882,7 +59882,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v3",
+				"name": "PlaySpeed",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -59891,7 +59891,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v4",
+				"name": "PlayRange",
 				"native": true,
 				"original_type": "via.Float2",
 				"size": 8,
@@ -63420,7 +63420,7 @@
 			{
 				"align": 2,
 				"array": false,
-				"name": "v0",
+				"name": "SectionID",
 				"native": true,
 				"original_type": "",
 				"size": 2,
@@ -63438,7 +63438,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v2",
+				"name": "ResourceTag",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -73287,7 +73287,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "AutoRelease",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -83206,7 +83206,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "AutoRelease",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -83224,7 +83224,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v5",
+				"name": "Operation",
 				"native": true,
 				"original_type": "via.motion.tree.CompareNode.Operation",
 				"size": 4,
@@ -87168,7 +87168,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v29",
+				"name": "unused_v29",
 				"native": true,
 				"original_type": "via.render.LightProbes.ProbesBakeType",
 				"size": 1,
@@ -87177,7 +87177,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v30",
+				"name": "unused_v30",
 				"native": true,
 				"original_type": "via.render.LightProbes.RaycastBakeType",
 				"size": 1,
@@ -108206,7 +108206,7 @@
 			{
 				"align": 16,
 				"array": false,
-				"name": "AxisRotateCoefficient(?)",
+				"name": "AxisRotateCoefficient",
 				"native": true,
 				"original_type": "via.vec3",
 				"size": 16,
@@ -113847,7 +113847,7 @@
 			{
 				"align": 2,
 				"array": false,
-				"name": "v0",
+				"name": "SectionID",
 				"native": true,
 				"original_type": "",
 				"size": 2,
@@ -113865,7 +113865,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v2",
+				"name": "ResourceTag",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -133291,7 +133291,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "u",
+				"name": "f",
 				"native": false,
 				"original_type": "System.Single",
 				"size": 4,
@@ -143071,7 +143071,7 @@
 			{
 				"align": 2,
 				"array": false,
-				"name": "v0",
+				"name": "SectionID",
 				"native": true,
 				"original_type": "",
 				"size": 2,
@@ -143089,7 +143089,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v2",
+				"name": "ResourceTag",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -155383,7 +155383,7 @@
 			{
 				"align": 16,
 				"array": false,
-				"name": "NavigationVector(?)",
+				"name": "NavigationVector",
 				"native": true,
 				"original_type": "via.vec3",
 				"size": 16,
@@ -155392,7 +155392,7 @@
 			{
 				"align": 16,
 				"array": false,
-				"name": "DestinationVector(?)",
+				"name": "DestinationVector",
 				"native": true,
 				"original_type": "via.vec3",
 				"size": 16,
@@ -155401,7 +155401,7 @@
 			{
 				"align": 16,
 				"array": false,
-				"name": "DirectionVector(?)",
+				"name": "CurrentDestination",
 				"native": true,
 				"original_type": "via.vec3",
 				"size": 16,
@@ -155410,7 +155410,7 @@
 			{
 				"align": 16,
 				"array": false,
-				"name": "DirectionVectorXZ(?)",
+				"name": "FinalDestination",
 				"native": true,
 				"original_type": "via.vec3",
 				"size": 16,
@@ -157757,7 +157757,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "AutoRelease",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -166321,7 +166321,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "f",
+				"name": "u",
 				"native": false,
 				"original_type": "System.UInt32",
 				"size": 4,
@@ -166330,7 +166330,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "f",
+				"name": "i",
 				"native": false,
 				"original_type": "System.Int32",
 				"size": 4,
@@ -166339,7 +166339,7 @@
 			{
 				"align": 2,
 				"array": false,
-				"name": "f",
+				"name": "s",
 				"native": false,
 				"original_type": "System.Int16",
 				"size": 2,
@@ -180398,7 +180398,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "AutoRelease",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -185581,7 +185581,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "AutoRelease",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -192986,7 +192986,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "AutoRelease",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -202482,7 +202482,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "AutoRelease",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -203058,17 +203058,7 @@
 	},
 	"3237260d": {
 		"crc": "c7015288",
-		"fields": [
-			{
-				"align": 1,
-				"array": true,
-				"name": "v0",
-				"native": true,
-				"original_type": "",
-				"size": 1,
-				"type": "U8"
-			}
-		],
+		"fields": [],
 		"name": "via.render.CustomComputeShader.ConstantCS",
 		"parent": "System.Object"
 	},
@@ -203829,7 +203819,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "Id(?)",
+				"name": "NativeUserId",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -203838,25 +203828,25 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "State(?)",
+				"name": "Id",
 				"native": true,
-				"original_type": "via.network.utility.Request.State",
+				"original_type": "",
 				"size": 4,
 				"type": "S32"
 			},
 			{
 				"align": 4,
 				"array": false,
-				"name": "Sequence(?)",
+				"name": "State",
 				"native": true,
 				"original_type": "",
 				"size": 4,
-				"type": "U32"
+				"type": "S32"
 			},
 			{
 				"align": 4,
 				"array": false,
-				"name": "Phase(?)",
+				"name": "Phase",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -208181,7 +208171,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "AutoRelease",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -209620,7 +209610,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v0",
+				"name": "unused_v0",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -209692,7 +209682,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v8",
+				"name": "EnterButton",
 				"native": true,
 				"original_type": "via.hid.HIDEntry.EnterButton",
 				"size": 4,
@@ -209737,7 +209727,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v13",
+				"name": "EmuButtonThreshold",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -209773,7 +209763,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v17",
+				"name": "AsyncUpdateFpsRate",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -209845,7 +209835,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v25",
+				"name": "NswLowFrequency",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -209854,7 +209844,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v26",
+				"name": "NswHighFrequency",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -215470,7 +215460,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "AutoRelease",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -215488,7 +215478,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v5",
+				"name": "Value",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -223114,7 +223104,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v6",
+				"name": "unused_v6",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -223123,7 +223113,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v7",
+				"name": "unused_v7",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -223132,7 +223122,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v8",
+				"name": "unused_v8",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -223141,7 +223131,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v9",
+				"name": "unused_v9",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -224096,7 +224086,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v0",
+				"name": "DependencyLoad",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -229940,7 +229930,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "AutoRelease",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -234935,7 +234925,7 @@
 			{
 				"align": 2,
 				"array": false,
-				"name": "v0",
+				"name": "SectionID",
 				"native": true,
 				"original_type": "",
 				"size": 2,
@@ -234953,7 +234943,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v2",
+				"name": "ResourceTag",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -248007,7 +247997,7 @@
 			{
 				"align": 2,
 				"array": false,
-				"name": "v0",
+				"name": "SectionID",
 				"native": true,
 				"original_type": "",
 				"size": 2,
@@ -248025,7 +248015,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v2",
+				"name": "ResourceTag",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -252028,7 +252018,7 @@
 			{
 				"align": 2,
 				"array": false,
-				"name": "v0",
+				"name": "SectionID",
 				"native": true,
 				"original_type": "",
 				"size": 2,
@@ -252046,7 +252036,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v2",
+				"name": "ResourceTag",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -252980,7 +252970,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v0",
+				"name": "unused_v0",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -252989,7 +252979,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v1",
+				"name": "unused_v1",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -253007,7 +252997,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "unused_v3",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -253043,7 +253033,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v7",
+				"name": "unused_v7",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -253052,7 +253042,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v8",
+				"name": "unused_v8",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -253061,7 +253051,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v9",
+				"name": "unused_v9",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -254615,7 +254605,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v0",
+				"name": "ConfigAssetPath",
 				"native": true,
 				"original_type": "via.string",
 				"size": 4,
@@ -254633,7 +254623,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v2",
+				"name": "UseMouseEvent",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -254642,7 +254632,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "RTLHorizontalReverse",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -254651,7 +254641,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v4",
+				"name": "unused_v4",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -254660,7 +254650,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v5",
+				"name": "RiskyMessageSetErrorLevel",
 				"native": true,
 				"original_type": "via.gui.RiskyMessageSetErrorLevel",
 				"size": 4,
@@ -254669,7 +254659,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v6",
+				"name": "unused_v6",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -254678,7 +254668,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v7",
+				"name": "RiskyParameterSetErrorLevel",
 				"native": true,
 				"original_type": "via.gui.RiskyParameterSetErrorLevel",
 				"size": 4,
@@ -254687,7 +254677,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v8",
+				"name": "unused_v8",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -254696,7 +254686,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v9",
+				"name": "unused_v9",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -254705,7 +254695,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v10",
+				"name": "unused_v10",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -254714,7 +254704,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v11",
+				"name": "unused_v11",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -254723,7 +254713,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v12",
+				"name": "unused_v12",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -254732,7 +254722,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v13",
+				"name": "unused_v13",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -254741,7 +254731,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v14",
+				"name": "unused_v14",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -254750,7 +254740,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v15",
+				"name": "unused_v15",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -254759,7 +254749,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v16",
+				"name": "unused_v16",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -254768,7 +254758,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v17",
+				"name": "unused_v17",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -254777,7 +254767,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v18",
+				"name": "unused_v18",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -254849,7 +254839,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v26",
+				"name": "RefMessageCharCountEnable",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -254912,7 +254902,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v33",
+				"name": "UseSystemSafeArea",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -254921,7 +254911,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v34",
+				"name": "SafeAreaRatio",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -254939,7 +254929,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v36",
+				"name": "unused_v36",
 				"native": true,
 				"original_type": "via.Color",
 				"size": 4,
@@ -254948,7 +254938,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v37",
+				"name": "MaskTextureScale",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -254975,7 +254965,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v40",
+				"name": "CaptureResolutionAdjust",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -254984,7 +254974,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v41",
+				"name": "TexBlurReductionRate",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -255002,7 +254992,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v43",
+				"name": "TexBlurCuttingLuminanceLevel",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -255011,7 +255001,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v44",
+				"name": "UseBlurIntermediateTexture",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -255074,7 +255064,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v51",
+				"name": "unused_v51",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -255083,7 +255073,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v52",
+				"name": "unused_v52",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -255092,7 +255082,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v53",
+				"name": "unused_v53",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -255101,7 +255091,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v54",
+				"name": "unused_v54",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -255110,7 +255100,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v55",
+				"name": "unused_v55",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -255119,7 +255109,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v56",
+				"name": "unused_v56",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -255128,7 +255118,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v57",
+				"name": "unused_v57",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -255137,7 +255127,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v58",
+				"name": "unused_v58",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -255146,7 +255136,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v59",
+				"name": "unused_v59",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -255155,7 +255145,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v60",
+				"name": "unused_v60",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -255164,7 +255154,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v61",
+				"name": "unused_v61",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -255173,7 +255163,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v62",
+				"name": "unused_v62",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -255182,7 +255172,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v63",
+				"name": "unused_v63",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -255245,7 +255235,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v70",
+				"name": "SourceImageScale",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -255254,7 +255244,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v71",
+				"name": "UseGUILight",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -255290,7 +255280,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v75",
+				"name": "unused_v75",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -255299,7 +255289,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v76",
+				"name": "unused_v76",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -255308,7 +255298,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v77",
+				"name": "unused_v77",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -255317,7 +255307,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v78",
+				"name": "unused_v78",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -255326,7 +255316,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v79",
+				"name": "unused_v79",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -255335,7 +255325,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v80",
+				"name": "unused_v80",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -255353,7 +255343,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v82",
+				"name": "SortDebugDrawObject",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -255362,7 +255352,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v83",
+				"name": "unused_v83",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -255380,7 +255370,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v85",
+				"name": "unused_v85",
 				"native": true,
 				"original_type": "via.gui.EditSceneDraw3DLayerType",
 				"size": 4,
@@ -255389,7 +255379,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v86",
+				"name": "unused_v86",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -255497,7 +255487,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v98",
+				"name": "VariableName0",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -255506,7 +255496,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v99",
+				"name": "VariableType0",
 				"native": true,
 				"original_type": "via.gui.GUIEntry.MaterialParamType",
 				"size": 4,
@@ -255515,7 +255505,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v100",
+				"name": "VariableFloat0",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -255524,7 +255514,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v101",
+				"name": "VariableVec0",
 				"native": true,
 				"original_type": "via.Float4",
 				"size": 16,
@@ -255542,7 +255532,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v103",
+				"name": "VariableName1",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -255551,7 +255541,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v104",
+				"name": "VariableType1",
 				"native": true,
 				"original_type": "via.gui.GUIEntry.MaterialParamType",
 				"size": 4,
@@ -255560,7 +255550,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v105",
+				"name": "VariableFloat1",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -255569,7 +255559,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v106",
+				"name": "VariableVec1",
 				"native": true,
 				"original_type": "via.Float4",
 				"size": 16,
@@ -255587,7 +255577,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v108",
+				"name": "VariableName2",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -255596,7 +255586,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v109",
+				"name": "VariableType2",
 				"native": true,
 				"original_type": "via.gui.GUIEntry.MaterialParamType",
 				"size": 4,
@@ -255605,7 +255595,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v110",
+				"name": "VariableFloat2",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -255614,7 +255604,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v111",
+				"name": "VariableVec2",
 				"native": true,
 				"original_type": "via.Float4",
 				"size": 16,
@@ -255632,7 +255622,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v113",
+				"name": "VariableName3",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -255641,7 +255631,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v114",
+				"name": "VariableType3",
 				"native": true,
 				"original_type": "via.gui.GUIEntry.MaterialParamType",
 				"size": 4,
@@ -255650,7 +255640,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v115",
+				"name": "VariableFloat3",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -255659,7 +255649,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v116",
+				"name": "VariableVec3",
 				"native": true,
 				"original_type": "via.Float4",
 				"size": 16,
@@ -255695,7 +255685,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v120",
+				"name": "TargetStencil1",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -255812,7 +255802,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v133",
+				"name": "UseLegacyClipPlayer",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -255821,7 +255811,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v134",
+				"name": "UseLegacyDebugString",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -261323,7 +261313,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "AutoRelease",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -265673,7 +265663,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "AutoRelease",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -268842,7 +268832,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v20",
+				"name": "unused_v20",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -268851,7 +268841,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v21",
+				"name": "unused_v21",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -272423,7 +272413,7 @@
 			{
 				"align": 2,
 				"array": false,
-				"name": "v0",
+				"name": "SectionID",
 				"native": true,
 				"original_type": "",
 				"size": 2,
@@ -272441,7 +272431,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v2",
+				"name": "ResourceTag",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -275027,7 +275017,7 @@
 			{
 				"align": 2,
 				"array": false,
-				"name": "v0",
+				"name": "SectionID",
 				"native": true,
 				"original_type": "",
 				"size": 2,
@@ -275045,7 +275035,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v2",
+				"name": "ResourceTag",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -275132,7 +275122,7 @@
 			{
 				"align": 2,
 				"array": false,
-				"name": "v0",
+				"name": "SectionID",
 				"native": true,
 				"original_type": "",
 				"size": 2,
@@ -275150,7 +275140,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v2",
+				"name": "ResourceTag",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -284235,7 +284225,7 @@
 			{
 				"align": 8,
 				"array": false,
-				"name": "v138",
+				"name": "ApuSmallMemoryPoolElementSize",
 				"native": true,
 				"original_type": "",
 				"size": 8,
@@ -284244,7 +284234,7 @@
 			{
 				"align": 8,
 				"array": false,
-				"name": "v139",
+				"name": "ApuSmallMemoryPoolLength",
 				"native": true,
 				"original_type": "",
 				"size": 8,
@@ -284262,7 +284252,7 @@
 			{
 				"align": 8,
 				"array": false,
-				"name": "v141",
+				"name": "ApuSmallMemoryPoolElementSizeXBS",
 				"native": true,
 				"original_type": "",
 				"size": 8,
@@ -284271,7 +284261,7 @@
 			{
 				"align": 8,
 				"array": false,
-				"name": "v142",
+				"name": "ApuSmallMemoryPoolLengthXBS",
 				"native": true,
 				"original_type": "",
 				"size": 8,
@@ -286799,7 +286789,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "AutoRelease",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -286898,7 +286888,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v14",
+				"name": "ExitFrame",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -286907,7 +286897,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v15",
+				"name": "NextStartFrame",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -286916,7 +286906,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v16",
+				"name": "InterpolationFrame",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -290039,7 +290029,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "AutoRelease",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -294908,7 +294898,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v25",
+				"name": "NumChannels",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -299884,7 +299874,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "AutoRelease",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -300422,7 +300412,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "AutoRelease",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -320147,7 +320137,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v26",
+				"name": "DisableStreamingShadowCopy",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -320165,7 +320155,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v28",
+				"name": "FileAccessSchedulerEnabled",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -320336,7 +320326,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v47",
+				"name": "ScreenBrightness",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -323349,7 +323339,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v17",
+				"name": "unused_v17",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -323367,7 +323357,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v19",
+				"name": "UseUberShader",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -323376,7 +323366,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v20",
+				"name": "InstantBufferLimitSize",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -323385,7 +323375,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v21",
+				"name": "InstantBufferLimit",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -324211,7 +324201,7 @@
 			{
 				"align": 2,
 				"array": false,
-				"name": "v0",
+				"name": "SectionID",
 				"native": true,
 				"original_type": "",
 				"size": 2,
@@ -324229,7 +324219,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v2",
+				"name": "ResourceTag",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -327607,7 +327597,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "AutoRelease",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -327625,7 +327615,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v5",
+				"name": "Operation",
 				"native": true,
 				"original_type": "via.motion.tree.CalculateNode.Operation",
 				"size": 4,
@@ -330680,7 +330670,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "AutoRelease",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -340934,7 +340924,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v1",
+				"name": "Frame",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -340952,7 +340942,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v3",
+				"name": "PlaySpeed",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -340961,7 +340951,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v4",
+				"name": "PlayRange",
 				"native": true,
 				"original_type": "via.Float2",
 				"size": 8,
@@ -344108,7 +344098,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "unused_v3",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -351679,7 +351669,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "AutoRelease",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -351787,7 +351777,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v15",
+				"name": "Speed",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -353979,7 +353969,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v5",
+				"name": "LookAtDistance",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -358343,7 +358333,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "AutoRelease",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -358442,7 +358432,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v14",
+				"name": "InterpolationFrame",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -358886,7 +358876,7 @@
 			{
 				"align": 2,
 				"array": false,
-				"name": "v0",
+				"name": "SectionID",
 				"native": true,
 				"original_type": "",
 				"size": 2,
@@ -358904,7 +358894,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v2",
+				"name": "ResourceTag",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -361271,7 +361261,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "AutoRelease",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -364458,7 +364448,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "AutoRelease",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -367883,7 +367873,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v0",
+				"name": "MultiBounceEnable",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -367901,7 +367891,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v2",
+				"name": "CameraDistanceMaxAxis",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -367910,7 +367900,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v3",
+				"name": "Priority",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -368935,7 +368925,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "AutoRelease",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -377169,7 +377159,7 @@
 			{
 				"align": 2,
 				"array": false,
-				"name": "v0",
+				"name": "SectionID",
 				"native": true,
 				"original_type": "",
 				"size": 2,
@@ -377187,7 +377177,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v2",
+				"name": "ResourceTag",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -379618,7 +379608,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "AutoRelease",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -383141,7 +383131,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "AutoRelease",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -388631,7 +388621,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "AutoRelease",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -393356,7 +393346,7 @@
 			{
 				"align": 2,
 				"array": false,
-				"name": "v0",
+				"name": "SectionID",
 				"native": true,
 				"original_type": "",
 				"size": 2,
@@ -393374,7 +393364,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v2",
+				"name": "ResourceTag",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -423920,7 +423910,7 @@
 			{
 				"align": 4,
 				"array": true,
-				"name": "v22",
+				"name": "ContactWorldNameHashs",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -435660,7 +435650,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v11",
+				"name": "CorrectScale",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -450245,7 +450235,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "AutoRelease",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -451652,7 +451642,7 @@
 			{
 				"align": 16,
 				"array": false,
-				"name": "v9",
+				"name": "Position",
 				"native": true,
 				"original_type": "via.vec3",
 				"size": 16,
@@ -451661,7 +451651,7 @@
 			{
 				"align": 16,
 				"array": false,
-				"name": "v10",
+				"name": "Normal",
 				"native": true,
 				"original_type": "via.vec3",
 				"size": 16,
@@ -451670,7 +451660,7 @@
 			{
 				"align": 16,
 				"array": false,
-				"name": "v11",
+				"name": "Forward",
 				"native": true,
 				"original_type": "via.vec3",
 				"size": 16,
@@ -452608,7 +452598,7 @@
 			{
 				"align": 2,
 				"array": false,
-				"name": "v0",
+				"name": "SectionID",
 				"native": true,
 				"original_type": "",
 				"size": 2,
@@ -452626,7 +452616,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v2",
+				"name": "ResourceTag",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -458908,7 +458898,7 @@
 			{
 				"align": 2,
 				"array": false,
-				"name": "v0",
+				"name": "SectionID",
 				"native": true,
 				"original_type": "",
 				"size": 2,
@@ -458926,7 +458916,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v2",
+				"name": "ResourceTag",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -506199,7 +506189,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "AutoRelease",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -506298,7 +506288,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v14",
+				"name": "Flag",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -522405,7 +522395,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v2",
+				"name": "unused_v2",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -522414,7 +522404,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "unused_v3",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -525140,7 +525130,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v7",
+				"name": "LodRate",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -525176,7 +525166,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v11",
+				"name": "BoundingLengthScale",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -525527,7 +525517,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v50",
+				"name": "unused_v50",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -534248,7 +534238,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v1",
+				"name": "unused_v1",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -535790,7 +535780,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "AutoRelease",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -538474,7 +538464,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "AutoRelease",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -541199,7 +541189,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "AutoRelease",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -543140,7 +543130,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "AutoRelease",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -543284,7 +543274,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v19",
+				"name": "StartFrame",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -547902,7 +547892,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "AutoRelease",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -548001,7 +547991,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v14",
+				"name": "InterpolationFrame",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -557597,7 +557587,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "AutoRelease",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -558857,7 +558847,7 @@
 			{
 				"align": 2,
 				"array": false,
-				"name": "v0",
+				"name": "SectionID",
 				"native": true,
 				"original_type": "",
 				"size": 2,
@@ -558875,7 +558865,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v2",
+				"name": "ResourceTag",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -559452,7 +559442,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "AutoRelease",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -573630,7 +573620,7 @@
 			{
 				"align": 16,
 				"array": false,
-				"name": "v0",
+				"name": "TempNormal",
 				"native": true,
 				"original_type": "via.vec3",
 				"size": 16,
@@ -576805,7 +576795,7 @@
 			{
 				"align": 2,
 				"array": false,
-				"name": "v0",
+				"name": "SectionID",
 				"native": true,
 				"original_type": "",
 				"size": 2,
@@ -576823,7 +576813,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v2",
+				"name": "ResourceTag",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -592296,7 +592286,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "AutoRelease",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -594976,7 +594966,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "AutoRelease",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -612479,7 +612469,7 @@
 			{
 				"align": 2,
 				"array": false,
-				"name": "v0",
+				"name": "SectionID",
 				"native": true,
 				"original_type": "",
 				"size": 2,
@@ -612497,7 +612487,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v2",
+				"name": "ResourceTag",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -639436,7 +639426,7 @@
 			{
 				"align": 2,
 				"array": false,
-				"name": "v0",
+				"name": "SectionID",
 				"native": true,
 				"original_type": "",
 				"size": 2,
@@ -639454,7 +639444,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v2",
+				"name": "ResourceTag",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -653018,7 +653008,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v24",
+				"name": "unused_v24",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -653027,7 +653017,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v25",
+				"name": "unused_v25",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -657120,7 +657110,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "AutoRelease",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -657138,7 +657128,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v5",
+				"name": "No00_Parameter",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -657147,7 +657137,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v6",
+				"name": "No01_Parameter",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -657156,7 +657146,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v7",
+				"name": "No02_Parameter",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -657165,7 +657155,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v8",
+				"name": "No03_Parameter",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -657174,7 +657164,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v9",
+				"name": "No04_Parameter",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -657183,7 +657173,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v10",
+				"name": "No05_Parameter",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -657192,7 +657182,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v11",
+				"name": "No06_Parameter",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -657201,7 +657191,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v12",
+				"name": "No07_Parameter",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -657210,7 +657200,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v13",
+				"name": "No08_Parameter",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -657219,7 +657209,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v14",
+				"name": "No09_Parameter",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -657228,7 +657218,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v15",
+				"name": "No10_Parameter",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -657237,7 +657227,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v16",
+				"name": "No11_Parameter",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -657246,7 +657236,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v17",
+				"name": "No12_Parameter",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -657255,7 +657245,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v18",
+				"name": "No13_Parameter",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -657264,7 +657254,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v19",
+				"name": "No14_Parameter",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -657273,7 +657263,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v20",
+				"name": "No15_Parameter",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -658309,7 +658299,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "AutoRelease",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -659509,7 +659499,7 @@
 			{
 				"align": 4,
 				"array": true,
-				"name": "Effector",
+				"name": "Link",
 				"native": true,
 				"original_type": "via.motion.IkJacobian.Effector",
 				"size": 4,
@@ -659518,7 +659508,7 @@
 			{
 				"align": 4,
 				"array": true,
-				"name": "Link",
+				"name": "Effector",
 				"native": true,
 				"original_type": "via.motion.IkJacobian.Link",
 				"size": 4,
@@ -660333,7 +660323,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "AutoRelease",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -660351,16 +660341,16 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v5",
+				"name": "InMin",
 				"native": true,
 				"original_type": "",
 				"size": 4,
-				"type": "Data"
+				"type": "F32"
 			},
 			{
 				"align": 4,
 				"array": false,
-				"name": "v6",
+				"name": "InMax",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -660925,7 +660915,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "MinNumber(?)",
+				"name": "MinNumber",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -660934,7 +660924,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "MaxNumber(?)",
+				"name": "MaxNumber",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -669598,7 +669588,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "AutoRelease",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -669697,7 +669687,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v14",
+				"name": "InterpolationFrame",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -672200,7 +672190,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "AutoRelease",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -679221,7 +679211,7 @@
 			{
 				"align": 2,
 				"array": false,
-				"name": "v0",
+				"name": "SectionID",
 				"native": true,
 				"original_type": "",
 				"size": 2,
@@ -679239,7 +679229,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v2",
+				"name": "ResourceTag",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -689584,7 +689574,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "AutoRelease",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -689683,16 +689673,16 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v14",
+				"name": "LayerFlags",
 				"native": true,
 				"original_type": "",
 				"size": 4,
-				"type": "Data"
+				"type": "U32"
 			},
 			{
 				"align": 4,
 				"array": false,
-				"name": "v15",
+				"name": "InterpolationFrame",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -690862,7 +690852,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "AutoRelease",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -699771,7 +699761,7 @@
 			{
 				"align": 2,
 				"array": false,
-				"name": "v0",
+				"name": "SectionID",
 				"native": true,
 				"original_type": "",
 				"size": 2,
@@ -699789,7 +699779,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v2",
+				"name": "ResourceTag",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -700815,7 +700805,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "AutoRelease",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -728867,7 +728857,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "DebugVolume",
+				"name": "Culled",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -730667,11 +730657,11 @@
 			{
 				"align": 16,
 				"array": false,
-				"name": "Rotation(?)",
+				"name": "LocalRotation",
 				"native": true,
-				"original_type": " via.Quaternion",
+				"original_type": "via.Quaternion",
 				"size": 16,
-				"type": " Quaternion"
+				"type": "Quaternion"
 			},
 			{
 				"align": 16,
@@ -730725,7 +730715,7 @@
 			{
 				"align": 2,
 				"array": false,
-				"name": "v0",
+				"name": "SectionID",
 				"native": true,
 				"original_type": "",
 				"size": 2,
@@ -730743,7 +730733,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v2",
+				"name": "ResourceTag",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -737013,7 +737003,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "DrawResolution",
+				"name": "DrawResolusion",
 				"native": true,
 				"original_type": "via.render.RayTraceLensFlare.DrawResolusion",
 				"size": 4,
@@ -744308,7 +744298,7 @@
 			{
 				"align": 16,
 				"array": false,
-				"name": "ChassisBox",
+				"name": "LocalChassisBox",
 				"native": true,
 				"original_type": "via.OBB",
 				"size": 80,
@@ -761536,15 +761526,6 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v1",
-				"native": true,
-				"original_type": "",
-				"size": 1,
-				"type": "Data"
-			},
-			{
-				"align": 1,
-				"array": false,
 				"name": "TextCheckEnabled",
 				"native": true,
 				"original_type": "",
@@ -762439,7 +762420,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "AutoRelease",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -764437,7 +764418,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "MaxUsedPhysicalPageCount",
+				"name": "PhysicalPageCapacity",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -771119,7 +771100,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "AutoRelease",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -774033,7 +774014,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "AutoRelease",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -775744,7 +775725,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v10",
+				"name": "AddBlend",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -775753,7 +775734,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v11",
+				"name": "StencilTest",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -781677,7 +781658,7 @@
 			{
 				"align": 2,
 				"array": false,
-				"name": "v0",
+				"name": "SectionID",
 				"native": true,
 				"original_type": "",
 				"size": 2,
@@ -781695,7 +781676,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v2",
+				"name": "ResourceTag",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -788071,7 +788052,7 @@
 			{
 				"align": 2,
 				"array": false,
-				"name": "v0",
+				"name": "SectionID",
 				"native": true,
 				"original_type": "",
 				"size": 2,
@@ -788089,7 +788070,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v2",
+				"name": "ResourceTag",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -792403,7 +792384,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "AutoRelease",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -792547,7 +792528,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v19",
+				"name": "StartFrame",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -795643,16 +795624,16 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v3",
+				"name": "OutputTargetOptionType",
 				"native": true,
-				"original_type": "",
+				"original_type": "via.render.OutputTargetOptionType",
 				"size": 4,
 				"type": "U32"
 			},
 			{
 				"align": 1,
 				"array": false,
-				"name": "DLSSGModeAuto(?)",
+				"name": "DLSSGModeAuto",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -803603,7 +803584,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v26",
+				"name": "unused_v26",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -803612,7 +803593,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v27",
+				"name": "unused_v27",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -803621,7 +803602,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v28",
+				"name": "unused_v28",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -803630,7 +803611,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v29",
+				"name": "unused_v29",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -803639,7 +803620,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v30",
+				"name": "unused_v30",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -803648,7 +803629,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v31",
+				"name": "unused_v31",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -803657,7 +803638,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v32",
+				"name": "unused_v32",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -803666,7 +803647,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v33",
+				"name": "unused_v33",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -803675,7 +803656,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v34",
+				"name": "unused_v34",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -803684,7 +803665,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v35",
+				"name": "unused_v35",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -803693,7 +803674,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v36",
+				"name": "unused_v36",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -803702,7 +803683,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v37",
+				"name": "unused_v37",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -803711,7 +803692,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v38",
+				"name": "unused_v38",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -803720,7 +803701,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v39",
+				"name": "unused_v39",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -803729,7 +803710,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v40",
+				"name": "unused_v40",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -803738,7 +803719,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v41",
+				"name": "unused_v41",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -803747,7 +803728,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v42",
+				"name": "unused_v42",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -803756,7 +803737,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v43",
+				"name": "unused_v43",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -803765,7 +803746,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v44",
+				"name": "unused_v44",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -803774,7 +803755,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v45",
+				"name": "unused_v45",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -803783,7 +803764,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v46",
+				"name": "unused_v46",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -803792,7 +803773,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v47",
+				"name": "unused_v47",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -803801,7 +803782,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v48",
+				"name": "unused_v48",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -803810,7 +803791,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v49",
+				"name": "unused_v49",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -803819,7 +803800,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v50",
+				"name": "unused_v50",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -803828,7 +803809,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v51",
+				"name": "unused_v51",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -803837,7 +803818,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v52",
+				"name": "unused_v52",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -803846,7 +803827,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v53",
+				"name": "unused_v53",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -803855,7 +803836,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v54",
+				"name": "unused_v54",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -803864,7 +803845,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v55",
+				"name": "unused_v55",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -803873,7 +803854,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v56",
+				"name": "unused_v56",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -803882,7 +803863,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v57",
+				"name": "unused_v57",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -803891,7 +803872,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v58",
+				"name": "unused_v58",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -803900,7 +803881,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v59",
+				"name": "unused_v59",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -803909,7 +803890,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v60",
+				"name": "unused_v60",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -803918,7 +803899,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v61",
+				"name": "unused_v61",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -803927,7 +803908,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v62",
+				"name": "unused_v62",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -803936,7 +803917,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v63",
+				"name": "unused_v63",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -803945,7 +803926,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v64",
+				"name": "unused_v64",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -811357,7 +811338,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "AutoRelease",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -815034,7 +815015,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "AutoRelease",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -815205,7 +815186,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v22",
+				"name": "ElapsedRateAtFirstFrame",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -827420,7 +827401,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v5",
+				"name": "unused_v5",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -827429,7 +827410,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v6",
+				"name": "unused_v6",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -834981,7 +834962,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "AutoRelease",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -835080,16 +835061,16 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v14",
+				"name": "LayerFlags",
 				"native": true,
 				"original_type": "",
 				"size": 4,
-				"type": "Data"
+				"type": "U32"
 			},
 			{
 				"align": 4,
 				"array": false,
-				"name": "v15",
+				"name": "InterpolationFrame",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -841772,7 +841753,7 @@
 			{
 				"align": 2,
 				"array": false,
-				"name": "ui",
+				"name": "type",
 				"native": false,
 				"original_type": "System.Int16",
 				"size": 2,
@@ -849069,7 +849050,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "AutoRelease",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -857205,7 +857186,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "AutoRelease",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -862404,7 +862385,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v0",
+				"name": "unused_v0",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -874231,7 +874212,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "AutoRelease",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -877168,7 +877149,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v9",
+				"name": "unused_v9",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -883679,7 +883660,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "STRUCT__Value__OptionFlags",
+				"name": "STRUCT__Value__DisconnectCurrentDevice",
 				"native": false,
 				"original_type": "System.Boolean",
 				"size": 1,
@@ -886117,7 +886098,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "AutoRelease",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -891327,6 +891308,15 @@
 	"a311af49": {
 		"crc": "9bd6eabe",
 		"fields": [
+			{
+				"align": 4,
+				"array": false,
+				"name": "ShaderName",
+				"native": true,
+				"original_type": "",
+				"size": 4,
+				"type": "RuntimeType"
+			},
 			{
 				"align": 4,
 				"array": false,
@@ -904120,11 +904110,11 @@
 			{
 				"align": 4,
 				"array": true,
-				"name": "MaterialIdColors",
+				"name": "v31",
 				"native": true,
-				"original_type": "via.Color",
+				"original_type": "",
 				"size": 4,
-				"type": "Color"
+				"type": "Object"
 			},
 			{
 				"align": 4,
@@ -916526,7 +916516,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "AutoRelease",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -916544,16 +916534,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v5",
-				"native": true,
-				"original_type": "",
-				"size": 4,
-				"type": "Data"
-			},
-			{
-				"align": 4,
-				"array": false,
-				"name": "v6",
+				"name": "InMax",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -916562,7 +916543,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v7",
+				"name": "InMin",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -916571,7 +916552,16 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v8",
+				"name": "OutMax",
+				"native": true,
+				"original_type": "",
+				"size": 4,
+				"type": "F32"
+			},
+			{
+				"align": 4,
+				"array": false,
+				"name": "OutMin",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -916580,7 +916570,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v9",
+				"name": "ClampMode",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -934519,7 +934509,7 @@
 			{
 				"align": 2,
 				"array": false,
-				"name": "v0",
+				"name": "SectionID",
 				"native": true,
 				"original_type": "",
 				"size": 2,
@@ -934537,7 +934527,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v2",
+				"name": "ResourceTag",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -934614,7 +934604,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v5",
+				"name": "SpeakerAngleLR",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -934623,7 +934613,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v6",
+				"name": "SpeakerAngleLsRs",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -934632,7 +934622,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v7",
+				"name": "SpeakerAngleLbRb",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -934641,7 +934631,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v8",
+				"name": "SpeakerAngleHeight",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -934668,7 +934658,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v11",
+				"name": "PlayAudioInputEventIdName",
 				"native": true,
 				"original_type": "via.string",
 				"size": 4,
@@ -935307,7 +935297,7 @@
 			{
 				"align": 8,
 				"array": false,
-				"name": "v82",
+				"name": "ApuSmallMemoryPoolElementSize",
 				"native": true,
 				"original_type": "",
 				"size": 8,
@@ -935316,7 +935306,7 @@
 			{
 				"align": 8,
 				"array": false,
-				"name": "v83",
+				"name": "ApuSmallMemoryPoolLength",
 				"native": true,
 				"original_type": "",
 				"size": 8,
@@ -935370,7 +935360,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v89",
+				"name": "MovementThreshold",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -935397,7 +935387,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v92",
+				"name": "MaxPathLength",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -937451,7 +937441,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "AutoRelease",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -941402,7 +941392,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "AutoRelease",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -951991,7 +951981,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v0",
+				"name": "SaveDataId",
 				"native": true,
 				"original_type": "via.string",
 				"size": 4,
@@ -952000,7 +951990,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v1",
+				"name": "SaveMountPath",
 				"native": true,
 				"original_type": "via.string",
 				"size": 4,
@@ -952009,7 +951999,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v2",
+				"name": "DevSaveMountPath",
 				"native": true,
 				"original_type": "via.string",
 				"size": 4,
@@ -952297,7 +952287,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v34",
+				"name": "SaveDirAtAppDataEGS",
 				"native": true,
 				"original_type": "via.string",
 				"size": 4,
@@ -953600,7 +953590,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "_OptionFlags",
+				"name": "_DisconnectCurrentDevice",
 				"native": false,
 				"original_type": "System.Boolean",
 				"size": 1,
@@ -958377,7 +958367,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "AutoRelease",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -962357,7 +962347,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "AutoRelease",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -975156,7 +975146,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "AutoRelease",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -976600,7 +976590,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "AutoRelease",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -985341,7 +985331,7 @@
 			{
 				"align": 2,
 				"array": false,
-				"name": "ui",
+				"name": "y",
 				"native": false,
 				"original_type": "System.Int16",
 				"size": 2,
@@ -1009573,7 +1009563,7 @@
 			{
 				"align": 2,
 				"array": false,
-				"name": "v0",
+				"name": "SectionID",
 				"native": true,
 				"original_type": "",
 				"size": 2,
@@ -1009591,7 +1009581,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v2",
+				"name": "ResourceTag",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -1010553,7 +1010543,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "AutoRelease",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1036547,7 +1036537,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v59",
+				"name": "ProbeVolumeBorder",
 				"native": true,
 				"original_type": "via.render.DynamicProbeGI.ProbeVolumeBorder",
 				"size": 4,
@@ -1038133,7 +1038123,7 @@
 			{
 				"align": 16,
 				"array": false,
-				"name": "LocalEditPosition",
+				"name": "GlobalEditPosition",
 				"native": true,
 				"original_type": "via.vec3",
 				"size": 16,
@@ -1038142,7 +1038132,7 @@
 			{
 				"align": 16,
 				"array": false,
-				"name": "LocalEditRotation",
+				"name": "GlobalEditRotation",
 				"native": true,
 				"original_type": "via.Quaternion",
 				"size": 16,
@@ -1053209,7 +1053199,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "AutoRelease",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1056047,7 +1056037,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "AutoRelease",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1064541,7 +1064531,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "AutoRelease",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1068124,7 +1068114,7 @@
 			{
 				"align": 2,
 				"array": false,
-				"name": "v0",
+				"name": "SectionID",
 				"native": true,
 				"original_type": "",
 				"size": 2,
@@ -1068142,7 +1068132,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v2",
+				"name": "ResourceTag",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -1069518,7 +1069508,7 @@
 			{
 				"align": 2,
 				"array": false,
-				"name": "v0",
+				"name": "SectionID",
 				"native": true,
 				"original_type": "",
 				"size": 2,
@@ -1069536,7 +1069526,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v2",
+				"name": "ResourceTag",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -1071003,7 +1070993,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "AutoRelease",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1072897,7 +1072887,7 @@
 			{
 				"align": 16,
 				"array": false,
-				"name": "Position",
+				"name": "LocalPosition",
 				"native": true,
 				"original_type": "via.vec3",
 				"size": 16,
@@ -1072906,7 +1072896,7 @@
 			{
 				"align": 16,
 				"array": false,
-				"name": "Rotation",
+				"name": "LocalRotation",
 				"native": true,
 				"original_type": "via.Quaternion",
 				"size": 16,
@@ -1072915,7 +1072905,7 @@
 			{
 				"align": 16,
 				"array": false,
-				"name": "Scale",
+				"name": "LocalScale",
 				"native": true,
 				"original_type": "via.vec3",
 				"size": 16,
@@ -1073924,7 +1073914,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v1",
+				"name": "unused_v1",
 				"native": true,
 				"original_type": "via.timeline.UserCurvePlayer.DevPlayState",
 				"size": 4,
@@ -1073933,7 +1073923,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v2",
+				"name": "unused_v2",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -1082961,7 +1082951,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "AutoRelease",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1091102,7 +1091092,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "AutoRelease",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1101692,7 +1101682,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "AutoRelease",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1117483,7 +1117473,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "AutoRelease",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1142985,7 +1142975,7 @@
 			{
 				"align": 8,
 				"array": false,
-				"name": "v5",
+				"name": "MaxSourceNum",
 				"native": true,
 				"original_type": "",
 				"size": 8,
@@ -1142994,7 +1142984,7 @@
 			{
 				"align": 8,
 				"array": false,
-				"name": "v6",
+				"name": "MaxFileStreamNum",
 				"native": true,
 				"original_type": "",
 				"size": 8,
@@ -1143003,7 +1142993,7 @@
 			{
 				"align": 8,
 				"array": false,
-				"name": "v7",
+				"name": "MaxBusNum",
 				"native": true,
 				"original_type": "",
 				"size": 8,
@@ -1143030,7 +1143020,7 @@
 			{
 				"align": 8,
 				"array": false,
-				"name": "v10",
+				"name": "MemoryPoolSize4KiB",
 				"native": true,
 				"original_type": "",
 				"size": 8,
@@ -1143039,7 +1143029,7 @@
 			{
 				"align": 8,
 				"array": false,
-				"name": "v11",
+				"name": "MemoryPoolSize16KiB",
 				"native": true,
 				"original_type": "",
 				"size": 8,
@@ -1143048,7 +1143038,7 @@
 			{
 				"align": 8,
 				"array": false,
-				"name": "v12",
+				"name": "MemoryPoolSize64KiB",
 				"native": true,
 				"original_type": "",
 				"size": 8,
@@ -1143057,7 +1143047,7 @@
 			{
 				"align": 8,
 				"array": false,
-				"name": "v13",
+				"name": "MemoryPoolSize256KiB",
 				"native": true,
 				"original_type": "",
 				"size": 8,
@@ -1143066,7 +1143056,7 @@
 			{
 				"align": 8,
 				"array": false,
-				"name": "v14",
+				"name": "MemoryPoolSize1024KiB",
 				"native": true,
 				"original_type": "",
 				"size": 8,
@@ -1143075,7 +1143065,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v15",
+				"name": "ExtSrcMstBusVolumeDb",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -1143093,7 +1143083,7 @@
 			{
 				"align": 8,
 				"array": false,
-				"name": "v17",
+				"name": "ExtSrcPoolFrames",
 				"native": true,
 				"original_type": "",
 				"size": 8,
@@ -1143102,61 +1143092,7 @@
 			{
 				"align": 8,
 				"array": false,
-				"name": "v18",
-				"native": true,
-				"original_type": "",
-				"size": 8,
-				"type": "Data"
-			},
-			{
-				"align": 1,
-				"array": false,
-				"name": "v19",
-				"native": true,
-				"original_type": "",
-				"size": 1,
-				"type": "Data"
-			},
-			{
-				"align": 8,
-				"array": false,
-				"name": "v20",
-				"native": true,
-				"original_type": "",
-				"size": 8,
-				"type": "Data"
-			},
-			{
-				"align": 8,
-				"array": false,
-				"name": "v21",
-				"native": true,
-				"original_type": "",
-				"size": 8,
-				"type": "Data"
-			},
-			{
-				"align": 8,
-				"array": false,
-				"name": "v22",
-				"native": true,
-				"original_type": "",
-				"size": 8,
-				"type": "Data"
-			},
-			{
-				"align": 8,
-				"array": false,
-				"name": "v23",
-				"native": true,
-				"original_type": "",
-				"size": 8,
-				"type": "Data"
-			},
-			{
-				"align": 8,
-				"array": false,
-				"name": "v24",
+				"name": "ExtSrcPoolWaitFrames",
 				"native": true,
 				"original_type": "",
 				"size": 8,
@@ -1143165,16 +1143101,16 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v25",
+				"name": "EnableMemoryPoolSettingsX64",
 				"native": true,
 				"original_type": "",
 				"size": 1,
-				"type": "Data"
+				"type": "Bool"
 			},
 			{
 				"align": 8,
 				"array": false,
-				"name": "v26",
+				"name": "MemoryPoolSize4KiBX64",
 				"native": true,
 				"original_type": "",
 				"size": 8,
@@ -1143183,7 +1143119,7 @@
 			{
 				"align": 8,
 				"array": false,
-				"name": "v27",
+				"name": "MemoryPoolSize16KiBX64",
 				"native": true,
 				"original_type": "",
 				"size": 8,
@@ -1143192,7 +1143128,7 @@
 			{
 				"align": 8,
 				"array": false,
-				"name": "v28",
+				"name": "MemoryPoolSize64KiBX64",
 				"native": true,
 				"original_type": "",
 				"size": 8,
@@ -1143201,7 +1143137,7 @@
 			{
 				"align": 8,
 				"array": false,
-				"name": "v29",
+				"name": "MemoryPoolSize256KiBX64",
 				"native": true,
 				"original_type": "",
 				"size": 8,
@@ -1143210,7 +1143146,61 @@
 			{
 				"align": 8,
 				"array": false,
-				"name": "v30",
+				"name": "MemoryPoolSize1024KiBX64",
+				"native": true,
+				"original_type": "",
+				"size": 8,
+				"type": "Data"
+			},
+			{
+				"align": 1,
+				"array": false,
+				"name": "EnableMemoryPoolSettingsPS4",
+				"native": true,
+				"original_type": "",
+				"size": 1,
+				"type": "Bool"
+			},
+			{
+				"align": 8,
+				"array": false,
+				"name": "MemoryPoolSize4KiBPS4",
+				"native": true,
+				"original_type": "",
+				"size": 8,
+				"type": "Data"
+			},
+			{
+				"align": 8,
+				"array": false,
+				"name": "MemoryPoolSize16KiBPS4",
+				"native": true,
+				"original_type": "",
+				"size": 8,
+				"type": "Data"
+			},
+			{
+				"align": 8,
+				"array": false,
+				"name": "MemoryPoolSize64KiBPS4",
+				"native": true,
+				"original_type": "",
+				"size": 8,
+				"type": "Data"
+			},
+			{
+				"align": 8,
+				"array": false,
+				"name": "MemoryPoolSize256KiBPS4",
+				"native": true,
+				"original_type": "",
+				"size": 8,
+				"type": "Data"
+			},
+			{
+				"align": 8,
+				"array": false,
+				"name": "MemoryPoolSize1024KiBPS4",
 				"native": true,
 				"original_type": "",
 				"size": 8,
@@ -1143309,16 +1143299,16 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v41",
+				"name": "EnableMemoryPoolSettingsPS5",
 				"native": true,
 				"original_type": "",
 				"size": 1,
-				"type": "Data"
+				"type": "Bool"
 			},
 			{
 				"align": 8,
 				"array": false,
-				"name": "v42",
+				"name": "MemoryPoolSize4KiBPS5",
 				"native": true,
 				"original_type": "",
 				"size": 8,
@@ -1143327,7 +1143317,7 @@
 			{
 				"align": 8,
 				"array": false,
-				"name": "v43",
+				"name": "MemoryPoolSize16KiBPS5",
 				"native": true,
 				"original_type": "",
 				"size": 8,
@@ -1143336,7 +1143326,7 @@
 			{
 				"align": 8,
 				"array": false,
-				"name": "v44",
+				"name": "MemoryPoolSize64KiBPS5",
 				"native": true,
 				"original_type": "",
 				"size": 8,
@@ -1143345,7 +1143335,7 @@
 			{
 				"align": 8,
 				"array": false,
-				"name": "v45",
+				"name": "MemoryPoolSize256KiBPS5",
 				"native": true,
 				"original_type": "",
 				"size": 8,
@@ -1143354,7 +1143344,7 @@
 			{
 				"align": 8,
 				"array": false,
-				"name": "v46",
+				"name": "MemoryPoolSize1024KiBPS5",
 				"native": true,
 				"original_type": "",
 				"size": 8,
@@ -1143498,16 +1143488,16 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v62",
+				"name": "EnableMemoryPoolSettingsXB1",
 				"native": true,
 				"original_type": "",
 				"size": 1,
-				"type": "Data"
+				"type": "Bool"
 			},
 			{
 				"align": 8,
 				"array": false,
-				"name": "v63",
+				"name": "MemoryPoolSize4KiBXB1",
 				"native": true,
 				"original_type": "",
 				"size": 8,
@@ -1143516,7 +1143506,7 @@
 			{
 				"align": 8,
 				"array": false,
-				"name": "v64",
+				"name": "MemoryPoolSize16KiBXB1",
 				"native": true,
 				"original_type": "",
 				"size": 8,
@@ -1143525,7 +1143515,7 @@
 			{
 				"align": 8,
 				"array": false,
-				"name": "v65",
+				"name": "MemoryPoolSize64KiBXB1",
 				"native": true,
 				"original_type": "",
 				"size": 8,
@@ -1143534,7 +1143524,7 @@
 			{
 				"align": 8,
 				"array": false,
-				"name": "v66",
+				"name": "MemoryPoolSize256KiBXB1",
 				"native": true,
 				"original_type": "",
 				"size": 8,
@@ -1143543,7 +1143533,7 @@
 			{
 				"align": 8,
 				"array": false,
-				"name": "v67",
+				"name": "MemoryPoolSize1024KiBXB1",
 				"native": true,
 				"original_type": "",
 				"size": 8,
@@ -1143579,16 +1143569,16 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v71",
+				"name": "EnableMemoryPoolSettingsXBS",
 				"native": true,
 				"original_type": "",
 				"size": 1,
-				"type": "Data"
+				"type": "Bool"
 			},
 			{
 				"align": 8,
 				"array": false,
-				"name": "v72",
+				"name": "MemoryPoolSize4KiBXBS",
 				"native": true,
 				"original_type": "",
 				"size": 8,
@@ -1143597,7 +1143587,7 @@
 			{
 				"align": 8,
 				"array": false,
-				"name": "v73",
+				"name": "MemoryPoolSize16KiBXBS",
 				"native": true,
 				"original_type": "",
 				"size": 8,
@@ -1143606,7 +1143596,7 @@
 			{
 				"align": 8,
 				"array": false,
-				"name": "v74",
+				"name": "MemoryPoolSize64KiBXBS",
 				"native": true,
 				"original_type": "",
 				"size": 8,
@@ -1143615,7 +1143605,7 @@
 			{
 				"align": 8,
 				"array": false,
-				"name": "v75",
+				"name": "MemoryPoolSize256KiBXBS",
 				"native": true,
 				"original_type": "",
 				"size": 8,
@@ -1143624,7 +1143614,7 @@
 			{
 				"align": 8,
 				"array": false,
-				"name": "v76",
+				"name": "MemoryPoolSize1024KiBXBS",
 				"native": true,
 				"original_type": "",
 				"size": 8,
@@ -1143669,16 +1143659,16 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v81",
+				"name": "EnableMemoryPoolSettingsNSW",
 				"native": true,
 				"original_type": "",
 				"size": 1,
-				"type": "Data"
+				"type": "Bool"
 			},
 			{
 				"align": 8,
 				"array": false,
-				"name": "v82",
+				"name": "MemoryPoolSize4KiBNSW",
 				"native": true,
 				"original_type": "",
 				"size": 8,
@@ -1143687,7 +1143677,7 @@
 			{
 				"align": 8,
 				"array": false,
-				"name": "v83",
+				"name": "MemoryPoolSize16KiBNSW",
 				"native": true,
 				"original_type": "",
 				"size": 8,
@@ -1143696,7 +1143686,7 @@
 			{
 				"align": 8,
 				"array": false,
-				"name": "v84",
+				"name": "MemoryPoolSize64KiBNSW",
 				"native": true,
 				"original_type": "",
 				"size": 8,
@@ -1143705,7 +1143695,7 @@
 			{
 				"align": 8,
 				"array": false,
-				"name": "v85",
+				"name": "MemoryPoolSize256KiBNSW",
 				"native": true,
 				"original_type": "",
 				"size": 8,
@@ -1143714,7 +1143704,7 @@
 			{
 				"align": 8,
 				"array": false,
-				"name": "v86",
+				"name": "MemoryPoolSize1024KiBNSW",
 				"native": true,
 				"original_type": "",
 				"size": 8,
@@ -1143732,16 +1143722,16 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v88",
+				"name": "EnableMemoryPoolSettingsSolstice",
 				"native": true,
 				"original_type": "",
 				"size": 1,
-				"type": "Data"
+				"type": "Bool"
 			},
 			{
 				"align": 8,
 				"array": false,
-				"name": "v89",
+				"name": "MemoryPoolSize4KiBSolstice",
 				"native": true,
 				"original_type": "",
 				"size": 8,
@@ -1143750,7 +1143740,7 @@
 			{
 				"align": 8,
 				"array": false,
-				"name": "v90",
+				"name": "MemoryPoolSize16KiBSolstice",
 				"native": true,
 				"original_type": "",
 				"size": 8,
@@ -1143759,7 +1143749,7 @@
 			{
 				"align": 8,
 				"array": false,
-				"name": "v91",
+				"name": "MemoryPoolSize64KiBSolstice",
 				"native": true,
 				"original_type": "",
 				"size": 8,
@@ -1143768,7 +1143758,7 @@
 			{
 				"align": 8,
 				"array": false,
-				"name": "v92",
+				"name": "MemoryPoolSize256KiBSolstice",
 				"native": true,
 				"original_type": "",
 				"size": 8,
@@ -1143777,7 +1143767,7 @@
 			{
 				"align": 8,
 				"array": false,
-				"name": "v93",
+				"name": "MemoryPoolSize1024KiBSolstice",
 				"native": true,
 				"original_type": "",
 				"size": 8,
@@ -1143786,16 +1143776,16 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v94",
+				"name": "EnableMemoryPoolSettingsUbitus",
 				"native": true,
 				"original_type": "",
 				"size": 1,
-				"type": "Data"
+				"type": "Bool"
 			},
 			{
 				"align": 8,
 				"array": false,
-				"name": "v95",
+				"name": "MemoryPoolSize4KiBUbitus",
 				"native": true,
 				"original_type": "",
 				"size": 8,
@@ -1143804,7 +1143794,7 @@
 			{
 				"align": 8,
 				"array": false,
-				"name": "v96",
+				"name": "MemoryPoolSize16KiBUbitus",
 				"native": true,
 				"original_type": "",
 				"size": 8,
@@ -1143813,7 +1143803,7 @@
 			{
 				"align": 8,
 				"array": false,
-				"name": "v97",
+				"name": "MemoryPoolSize64KiBUbitus",
 				"native": true,
 				"original_type": "",
 				"size": 8,
@@ -1143822,7 +1143812,7 @@
 			{
 				"align": 8,
 				"array": false,
-				"name": "v98",
+				"name": "MemoryPoolSize256KiBUbitus",
 				"native": true,
 				"original_type": "",
 				"size": 8,
@@ -1143831,7 +1143821,7 @@
 			{
 				"align": 8,
 				"array": false,
-				"name": "v99",
+				"name": "MemoryPoolSize1024KiBUbitus",
 				"native": true,
 				"original_type": "",
 				"size": 8,
@@ -1143840,16 +1143830,16 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v100",
+				"name": "EnableMemoryPoolSettingsAndroid",
 				"native": true,
 				"original_type": "",
 				"size": 1,
-				"type": "Data"
+				"type": "Bool"
 			},
 			{
 				"align": 8,
 				"array": false,
-				"name": "v101",
+				"name": "MemoryPoolSize4KiBAndroid",
 				"native": true,
 				"original_type": "",
 				"size": 8,
@@ -1143858,7 +1143848,7 @@
 			{
 				"align": 8,
 				"array": false,
-				"name": "v102",
+				"name": "MemoryPoolSize16KiBAndroid",
 				"native": true,
 				"original_type": "",
 				"size": 8,
@@ -1143867,7 +1143857,7 @@
 			{
 				"align": 8,
 				"array": false,
-				"name": "v103",
+				"name": "MemoryPoolSize64KiBAndroid",
 				"native": true,
 				"original_type": "",
 				"size": 8,
@@ -1143876,7 +1143866,7 @@
 			{
 				"align": 8,
 				"array": false,
-				"name": "v104",
+				"name": "MemoryPoolSize256KiBAndroid",
 				"native": true,
 				"original_type": "",
 				"size": 8,
@@ -1143885,7 +1143875,7 @@
 			{
 				"align": 8,
 				"array": false,
-				"name": "v105",
+				"name": "MemoryPoolSize1024KiBAndroid",
 				"native": true,
 				"original_type": "",
 				"size": 8,
@@ -1143912,16 +1143902,16 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v108",
+				"name": "EnableMemoryPoolSettingsIOS",
 				"native": true,
 				"original_type": "",
 				"size": 1,
-				"type": "Data"
+				"type": "Bool"
 			},
 			{
 				"align": 8,
 				"array": false,
-				"name": "v109",
+				"name": "MemoryPoolSize4KiBIOS",
 				"native": true,
 				"original_type": "",
 				"size": 8,
@@ -1143930,7 +1143920,7 @@
 			{
 				"align": 8,
 				"array": false,
-				"name": "v110",
+				"name": "MemoryPoolSize16KiBIOS",
 				"native": true,
 				"original_type": "",
 				"size": 8,
@@ -1143939,7 +1143929,7 @@
 			{
 				"align": 8,
 				"array": false,
-				"name": "v111",
+				"name": "MemoryPoolSize64KiBIOS",
 				"native": true,
 				"original_type": "",
 				"size": 8,
@@ -1143948,7 +1143938,7 @@
 			{
 				"align": 8,
 				"array": false,
-				"name": "v112",
+				"name": "MemoryPoolSize256KiBIOS",
 				"native": true,
 				"original_type": "",
 				"size": 8,
@@ -1143957,7 +1143947,7 @@
 			{
 				"align": 8,
 				"array": false,
-				"name": "v113",
+				"name": "MemoryPoolSize1024KiBIOS",
 				"native": true,
 				"original_type": "",
 				"size": 8,
@@ -1143966,16 +1143956,16 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v114",
+				"name": "EnableMemoryPoolSettingsMac",
 				"native": true,
 				"original_type": "",
 				"size": 1,
-				"type": "Data"
+				"type": "Bool"
 			},
 			{
 				"align": 8,
 				"array": false,
-				"name": "v115",
+				"name": "MemoryPoolSize4KiBMac",
 				"native": true,
 				"original_type": "",
 				"size": 8,
@@ -1143984,7 +1143974,7 @@
 			{
 				"align": 8,
 				"array": false,
-				"name": "v116",
+				"name": "MemoryPoolSize16KiBMac",
 				"native": true,
 				"original_type": "",
 				"size": 8,
@@ -1143993,7 +1143983,7 @@
 			{
 				"align": 8,
 				"array": false,
-				"name": "v117",
+				"name": "MemoryPoolSize64KiBMac",
 				"native": true,
 				"original_type": "",
 				"size": 8,
@@ -1144002,7 +1143992,7 @@
 			{
 				"align": 8,
 				"array": false,
-				"name": "v118",
+				"name": "MemoryPoolSize256KiBMac",
 				"native": true,
 				"original_type": "",
 				"size": 8,
@@ -1144011,7 +1144001,7 @@
 			{
 				"align": 8,
 				"array": false,
-				"name": "v119",
+				"name": "MemoryPoolSize1024KiBMac",
 				"native": true,
 				"original_type": "",
 				"size": 8,
@@ -1144047,7 +1144037,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v123",
+				"name": "AsioDriverName",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -1144182,7 +1144172,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v138",
+				"name": "OutputVolumeDbNSWHDMI",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -1144191,7 +1144181,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v139",
+				"name": "OutputVolumeDbNSWSpeaker",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -1144200,7 +1144190,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v140",
+				"name": "OutputVolumeDbNSWExternal",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -1144209,7 +1144199,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v141",
+				"name": "OutputVolumeDbPS4HDMI",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -1144218,7 +1144208,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v142",
+				"name": "OutputVolumeDbPS4Headphone",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -1144227,7 +1144217,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v143",
+				"name": "OutputVolumeDbPS5HDMI",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -1144236,7 +1144226,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v144",
+				"name": "OutputVolumeDbPS5Headphone",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -1144245,7 +1144235,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v145",
+				"name": "OutputVolumeDbXB1HDMI",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -1144254,7 +1144244,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v146",
+				"name": "OutputVolumeDbXB1Headphone",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -1144263,7 +1144253,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v147",
+				"name": "OutputVolumeDbXBSHDMI",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -1144281,7 +1144271,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v149",
+				"name": "OutputVolumeDbAndroidMain",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -1144290,7 +1144280,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v150",
+				"name": "OutputVolumeDbAndroidHeadphone",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -1144299,7 +1144289,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v151",
+				"name": "OutputVolumeDbiOSMain",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -1144308,7 +1144298,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v152",
+				"name": "OutputVolumeDbiOSHeadphone",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -1144317,7 +1144307,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v153",
+				"name": "OutputVolumeDbMacMain",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -1144389,7 +1144379,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v161",
+				"name": "unused_v161",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1144398,7 +1144388,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v162",
+				"name": "unused_v162",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1150814,7 +1150804,7 @@
 			{
 				"align": 2,
 				"array": false,
-				"name": "v0",
+				"name": "SectionID",
 				"native": true,
 				"original_type": "",
 				"size": 2,
@@ -1150832,7 +1150822,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v2",
+				"name": "ResourceTag",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -1150985,11 +1150975,11 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v0",
+				"name": "MeshletStreamingThreshold",
 				"native": true,
 				"original_type": "",
 				"size": 4,
-				"type": "RawBytes"
+				"type": "U32"
 			}
 		],
 		"name": "via.render.MeshResource"
@@ -1161757,7 +1161747,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "AutoRelease",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1168111,7 +1168101,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v24",
+				"name": "Vignetting",
 				"native": true,
 				"original_type": "via.render.ToneMapping.Vignetting",
 				"size": 4,
@@ -1206009,7 +1205999,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "AutoRelease",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1218026,7 +1218016,7 @@
 			{
 				"align": 16,
 				"array": false,
-				"name": "ParentWorldPosition",
+				"name": "ParentLocalPosition",
 				"native": true,
 				"original_type": "via.vec3",
 				"size": 16,
@@ -1218035,7 +1218025,7 @@
 			{
 				"align": 16,
 				"array": false,
-				"name": "ParentWorldRotation",
+				"name": "ParentLocalRotation",
 				"native": true,
 				"original_type": "via.Quaternion",
 				"size": 16,
@@ -1218062,7 +1218052,7 @@
 			{
 				"align": 16,
 				"array": false,
-				"name": "ChildWorldPosition",
+				"name": "ChildLocalPosition",
 				"native": true,
 				"original_type": "via.vec3",
 				"size": 16,
@@ -1218071,7 +1218061,7 @@
 			{
 				"align": 16,
 				"array": false,
-				"name": "ChildWorldRotation",
+				"name": "ChildLocalRotation",
 				"native": true,
 				"original_type": "via.Quaternion",
 				"size": 16,
@@ -1225309,7 +1225299,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v0",
+				"name": "PSOTelemetryName",
 				"native": true,
 				"original_type": "via.string",
 				"size": 4,
@@ -1225687,7 +1225677,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v42",
+				"name": "DisableBindlessDraw",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1226164,7 +1226154,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v95",
+				"name": "RenderTargetTextureScalePC",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -1226758,7 +1226748,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v161",
+				"name": "RenderTargetTextureScalePS4",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -1227028,7 +1227018,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v191",
+				"name": "RenderTargetTextureScalePS4Pro",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -1227316,7 +1227306,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v223",
+				"name": "RenderTargetTextureScalePS5",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -1227622,7 +1227612,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v257",
+				"name": "RenderTargetTextureScalePS5Pro",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -1227901,7 +1227891,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v288",
+				"name": "RenderTargetTextureScaleXB1",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -1228171,7 +1228161,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v318",
+				"name": "RenderTargetTextureScaleXB1X",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -1228450,7 +1228440,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v349",
+				"name": "RenderTargetTextureScaleXBSS",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -1228738,7 +1228728,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v381",
+				"name": "RenderTargetTextureScaleXBSX",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -1229008,7 +1228998,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v411",
+				"name": "RenderTargetTextureScaleSwitch",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -1229071,7 +1229061,7 @@
 			{
 				"align": 8,
 				"array": false,
-				"name": "v418",
+				"name": "NVNVirtualMemorySize",
 				"native": true,
 				"original_type": "",
 				"size": 8,
@@ -1229080,7 +1229070,7 @@
 			{
 				"align": 8,
 				"array": false,
-				"name": "v419",
+				"name": "NVNVirtualized4MiBPageAddressSpaceSize",
 				"native": true,
 				"original_type": "",
 				"size": 8,
@@ -1229089,7 +1229079,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "UseLegacyTextureStreamingForNSW",
+				"name": "UseNVNZCullStore",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1229098,7 +1229088,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v421",
+				"name": "UseNVNAdaptiveZCull",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1229107,7 +1229097,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v422",
+				"name": "UseNVPA",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1229116,7 +1229106,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v423",
+				"name": "DisableNVNSharedMemory",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1229125,7 +1229115,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v424",
+				"name": "UseVirtualized4MiBPage",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1229134,7 +1229124,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "UseLegacyTextureStreamingForNSW",
+				"name": "UseNVNGpuCrashReport",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1229143,7 +1229133,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "UseLegacyTextureStreamingForNSW",
+				"name": "UseNVNGpuFullMemoryDump",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1229359,7 +1229349,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v450",
+				"name": "RenderTargetTextureScaleSwitch2",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -1229413,7 +1229403,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v456",
+				"name": "UseNVNGpuCrashReportSwitch2",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1229422,7 +1229412,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v457",
+				"name": "UseNVNGpuFullMemoryDumpSwitch2",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1229431,7 +1229421,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v458",
+				"name": "UseNVNShaderExceptionsSwitch2",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1229458,7 +1229448,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v461",
+				"name": "CommandBufferAssertMac",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1229674,7 +1229664,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v485",
+				"name": "RenderTargetTextureScaleiOS",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -1229692,7 +1229682,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v487",
+				"name": "CommandBufferAssertiOS",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1229908,7 +1229898,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v511",
+				"name": "RenderTargetTextureScaleAndroid",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -1230178,7 +1230168,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v541",
+				"name": "LodMinimumSize",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -1230187,7 +1230177,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v542",
+				"name": "LodMaximumSize",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -1230196,7 +1230186,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v543",
+				"name": "DefaultShadowLodBias",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -1230295,7 +1230285,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v554",
+				"name": "Gamma",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -1230556,7 +1230546,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v583",
+				"name": "GeometryAOQuality",
 				"native": true,
 				"original_type": "via.render.GeometryAOQuality",
 				"size": 4,
@@ -1230709,7 +1230699,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v600",
+				"name": "HazeCompositorBlurRatio",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -1230718,7 +1230708,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v601",
+				"name": "HazeCompositorDetail",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -1230727,7 +1230717,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v602",
+				"name": "HazeCompositorIntensity",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -1230736,7 +1230726,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v603",
+				"name": "HazeCompositorLevel",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -1230781,7 +1230771,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v608",
+				"name": "MinimumShadowBias",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -1230790,7 +1230780,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v609",
+				"name": "MinimumShadowDepthBias",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -1230799,7 +1230789,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v610",
+				"name": "MinimumShadowSlopeBias",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -1231123,7 +1231113,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v646",
+				"name": "MeshLodRateHighest",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -1231132,7 +1231122,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v647",
+				"name": "MeshLodRateHigh",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -1231141,7 +1231131,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v648",
+				"name": "MeshLodRateStandard",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -1231150,7 +1231140,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v649",
+				"name": "MeshLodRateLow",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -1231159,7 +1231149,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v650",
+				"name": "MeshLodRateLowest",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -1238603,7 +1238593,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "AutoRelease",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1250356,7 +1250346,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v0",
+				"name": "EnableFoliageRayTracing",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1250365,7 +1250355,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v1",
+				"name": "EnableFoliageAssetDependencyLoad",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1250374,7 +1250364,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v2",
+				"name": "EnableFoliageLodComputationStrategy",
 				"native": true,
 				"original_type": "via.landscape.ProjectFoliageLodComputationStrategy",
 				"size": 4,
@@ -1250383,7 +1250373,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v3",
+				"name": "FoliageUnitPropertyPriority",
 				"native": true,
 				"original_type": "via.landscape.FoliageUnitPropertyPriority",
 				"size": 4,
@@ -1267569,7 +1267559,7 @@
 			{
 				"align": 2,
 				"array": false,
-				"name": "v0",
+				"name": "SectionID",
 				"native": true,
 				"original_type": "",
 				"size": 2,
@@ -1267587,7 +1267577,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v2",
+				"name": "ResourceTag",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -1278015,7 +1278005,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v1",
+				"name": "Frame",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -1278033,7 +1278023,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v3",
+				"name": "PlaySpeed",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -1278042,7 +1278032,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v4",
+				"name": "PlayRange",
 				"native": true,
 				"original_type": "via.Float2",
 				"size": 8,
@@ -1293664,7 +1293654,7 @@
 			{
 				"align": 2,
 				"array": false,
-				"name": "v0",
+				"name": "SectionID",
 				"native": true,
 				"original_type": "",
 				"size": 2,
@@ -1293682,7 +1293672,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v2",
+				"name": "ResourceTag",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -1298385,7 +1298375,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "Resource (.mot)",
+				"name": "Resource",
 				"native": true,
 				"original_type": "via.motion.MotionBaseResourceHolder",
 				"size": 4,
@@ -1298493,7 +1298483,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v18",
+				"name": "StopUpdate",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1298502,7 +1298492,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v19",
+				"name": "AutoStopUpdate",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1307507,7 +1307497,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "AutoRelease",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1313858,7 +1313848,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "AutoRelease",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1315818,7 +1315808,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v1",
+				"name": "unused_v1",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1340082,7 +1340072,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "AutoRelease",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1347721,7 +1347711,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "AutoRelease",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1357140,7 +1357130,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "AutoRelease",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1367317,7 +1367307,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "DeviceOrientation(?)",
+				"name": "DeviceOrientation",
 				"native": true,
 				"original_type": "via.DeviceOrientation",
 				"size": 4,
@@ -1367371,7 +1367361,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "FixMobileNavigationBarBottom(?)",
+				"name": "FixMobileNavigationBarBottom",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1367380,7 +1367370,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "DrawWireframe(?)",
+				"name": "DrawWireframe",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1372366,7 +1372356,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v60Refraction",
+				"name": "Refraction",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -1373573,7 +1373563,7 @@
 			{
 				"align": 8,
 				"array": false,
-				"name": "v1",
+				"name": "UlimitMember",
 				"native": true,
 				"original_type": "",
 				"size": 8,
@@ -1380190,7 +1380180,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "EnableDeformedMeshWarning",
+				"name": "AttractorDraw",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1380199,7 +1380189,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "EnableDeformedMeshWarning",
+				"name": "CullingDraw",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1380208,7 +1380198,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "EnableDeformedMeshWarning",
+				"name": "EmitterRangeDraw",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1380217,7 +1380207,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "EnableDeformedMeshWarning",
+				"name": "EmitterShapeDraw",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1380226,7 +1380216,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "EnableDeformedMeshWarning",
+				"name": "EnableHaze",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1380235,7 +1380225,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "EnableDeformedMeshWarning",
+				"name": "FadeByDraw",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1380244,7 +1380234,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "EnableDeformedMeshWarning",
+				"name": "FluidDebugDraw",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1380253,7 +1380243,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "EnableDeformedMeshWarning",
+				"name": "GpuLightningDebugDraw",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1380262,7 +1380252,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "EnableDeformedMeshWarning",
+				"name": "Lightning3DDebugDraw",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1380271,7 +1380261,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "EnableDeformedMeshWarning",
+				"name": "ProfileDraw",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1380280,7 +1380270,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "EnableDeformedMeshWarning",
+				"name": "StretchBlurDraw",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1380289,7 +1380279,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "EnableDeformedMeshWarning",
+				"name": "ScaleByDepthDraw",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1380298,7 +1380288,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "EnableDeformedMeshWarning",
+				"name": "TypeNodeBillboardDraw",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1380307,7 +1380297,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "EnableDeformedMeshWarning",
+				"name": "VanishAreaDraw",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1380325,7 +1380315,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "EnableDeformedMeshWarning",
+				"name": "ZTestDraw",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1380343,7 +1380333,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v25",
+				"name": "CullingDistance",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -1380532,7 +1380522,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v46",
+				"name": "VfxEVDefaultValue",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -1380577,7 +1380567,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v51",
+				"name": "UseUberShader",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1380622,7 +1380612,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v56",
+				"name": "TextureStreamingDistanceThreshold",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -1380649,7 +1380639,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v59",
+				"name": "DefaultSSRAlphaThreshold",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -1381585,7 +1381575,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v163",
+				"name": "ParticleDirectLightingCoef",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -1381594,7 +1381584,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v164",
+				"name": "ParticleIndirectLightingCoef",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -1381675,7 +1381665,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v173",
+				"name": "ParticlePerPixelLightingAtlasVarianceCoef",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -1381693,7 +1381683,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v175",
+				"name": "StochasticTransparentCoverage",
 				"native": true,
 				"original_type": "via.effect.StochasticTransparentCoverage",
 				"size": 4,
@@ -1381702,7 +1381692,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v176",
+				"name": "StochasticTransparentResolution",
 				"native": true,
 				"original_type": "via.effect.StochasticTransparentResolution",
 				"size": 4,
@@ -1381711,7 +1381701,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v177",
+				"name": "StochasticTransparentSample",
 				"native": true,
 				"original_type": "via.effect.StochasticTransparentSample",
 				"size": 4,
@@ -1381720,7 +1381710,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v178",
+				"name": "StochasticTransparentDepthInfluence",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -1387051,11 +1387041,11 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "TypingCondition(?)",
+				"name": "TypingTime",
 				"native": true,
-				"original_type": "via.gui.TypingCondition",
+				"original_type": "",
 				"size": 4,
-				"type": "S32"
+				"type": "F32"
 			},
 			{
 				"align": 4,
@@ -1387078,7 +1387068,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "AnimationEnable(?)",
+				"name": "AnimationEnable",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1406840,7 +1406830,7 @@
 			{
 				"align": 2,
 				"array": false,
-				"name": "v0",
+				"name": "SectionID",
 				"native": true,
 				"original_type": "",
 				"size": 2,
@@ -1406867,7 +1406857,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v3",
+				"name": "unused_v3",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -1411901,7 +1411891,7 @@
 			{
 				"align": 2,
 				"array": false,
-				"name": "v0",
+				"name": "SectionID",
 				"native": true,
 				"original_type": "",
 				"size": 2,
@@ -1411919,7 +1411909,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v2",
+				"name": "ResourceTag",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -1413372,7 +1413362,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v27",
+				"name": "unused_v27",
 				"native": true,
 				"original_type": "via.motion.Motion.DrawTarget",
 				"size": 4,
@@ -1413381,7 +1413371,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v28",
+				"name": "unused_v28",
 				"native": true,
 				"original_type": "via.motion.Motion.DrawTarget",
 				"size": 4,
@@ -1413390,7 +1413380,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v29",
+				"name": "unused_v29",
 				"native": true,
 				"original_type": "via.motion.Motion.DrawTarget",
 				"size": 4,
@@ -1444930,7 +1444920,7 @@
 			{
 				"align": 8,
 				"array": false,
-				"name": "v3",
+				"name": "SoundAllocatorMemorySizeXB1",
 				"native": true,
 				"original_type": "",
 				"size": 8,
@@ -1444948,7 +1444938,7 @@
 			{
 				"align": 8,
 				"array": false,
-				"name": "v5",
+				"name": "SoundAllocatorMemorySizeXBS",
 				"native": true,
 				"original_type": "",
 				"size": 8,
@@ -1448581,7 +1448571,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "AutoRelease",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1455385,7 +1455375,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "AutoRelease",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1455556,7 +1455546,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v22",
+				"name": "ElapsedRateAtFirstFrame",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -1455583,7 +1455573,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v25",
+				"name": "PlayMotionFrame",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -1456815,7 +1456805,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v3",
+				"name": "AutoRelease",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1460986,7 +1460976,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "JoinedIdStr",
+				"name": "JoinToIdStr",
 				"native": true,
 				"original_type": "via.string",
 				"size": 4,

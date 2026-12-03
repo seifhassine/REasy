@@ -23,7 +23,8 @@ FIELDS = {"enabled": "Enabled", "draw self": "DrawSelf", "draw default": "DrawDe
           "parent joint": "ParentJoint", "same joints constraint": "SameJointsContraint",
           "absolute scaling": "AbsoluteScaling", "joint segment scale": "JointSegmentScale",
           "parts enable": "PartsEnable", "composite transforms": "Transform", "motion layers": "Layer",
-          "joint map": "JointMap", "layer blend mode": "BlendMode", "layer blend rate": "BlendRate",
+          "joint map": "JointMap", "target bank type": "TargetBankType",
+          "layer blend mode": "BlendMode", "layer blend rate": "BlendRate",
           "layer bank": "MotionBankID", "layer motion": "MotionID", "layer joint mask": "JointMaskID",
           "layer joint mask mode": "JointMaskIDMode", "layer enabled": "Enabled", "layer stop update": "StopUpdate",
           "layer frame": "Frame", "layer speed": "Speed"}
