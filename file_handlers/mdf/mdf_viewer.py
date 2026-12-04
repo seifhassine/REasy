@@ -12,6 +12,8 @@ from PySide6.QtWidgets import (
 lazy from PySide6.QtGui import QPixmap
 from PySide6.QtCore import QT_TRANSLATE_NOOP, Qt, Signal
 lazy from file_handlers.mesh.material_resolver import MeshMaterialResolver
+lazy from file_handlers.mesh.material_resolver import surface_profile
+lazy from file_handlers.mesh.material_mesh_preview import MaterialMeshPreview
 lazy from file_handlers.mmtr.material_context import MaterialInstanceContext
 lazy from file_handlers.mmtr.material_family import bind_drawn_master, drawn_master, parsed_master
 lazy from file_handlers.mmtr.material_usage import native_input_usage
@@ -31,7 +33,8 @@ lazy from ui.mdf_template_export_dialog import MdfTemplateExportDialog
 lazy from ui.mdf_template_manager_dialog import MdfTemplateManagerDialog
 lazy from ui.icons import line_icon
 lazy from ui.styles import current_colors, set_style_role
-lazy from ui.editor_widgets import editor_strip, search_field, styled_label, tool_button
+lazy from ui.editor_widgets import editor_strip, search_field, styled_label, tool_button, toolbar_separator
+lazy from ui.qt_timers import call_later
 lazy from .material_graph import MdfMaterialGraph, layer_color_channel, pick_parameter_color
 lazy from .parameter_model import MdfParameterModel
 lazy from .texture_list import MdfTextureList
@@ -138,19 +141,38 @@ class MdfViewer(QWidget):
 		self.meshlet_check.stateChanged.connect(self._on_meshlet_changed)
 		head.addWidget(self.meshlet_check)
 		head.addStretch(1)
+		# Rarely touched once set, and the floating panel it replaced could overlap the viewport's own FPS/
+		# quality panel - collapsed by default like mesh_viewer.py's own Textures/Mesh data toggles, not a
+		# permanent fixture beside the material list.
+		self.shading_toggle_btn = tool_button(
+			"palette", self.tr("Shading mode and light intensity for the preview."),
+			self._toggle_shading_panel, text=self.tr("Shading"), parent=self,
+		)
+		self.shading_toggle_btn.setCheckable(True)
+		head.addWidget(self.shading_toggle_btn)
 		layout.addWidget(header)
 
 		splitter = QSplitter()
 		splitter.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Expanding)
+		self._main_splitter = splitter
 		body = QVBoxLayout()
 		body.setContentsMargins(6, 6, 6, 6)
 		body.addWidget(splitter)
 		layout.addLayout(body, 1)
 
+		# Built first: left_panel below adds this preview's shading_container above its own material list, the
+		# way a familiar material editor stacks its preview viewport over the selected asset's detail panel.
+		self.material_preview = MaterialMeshPreview(
+			self.handler, self._current_material_surface,
+			mdf_surfaces_provider=self._current_mdf_surfaces, parent=self,
+		)
+
 		left_panel = QWidget()
 		left_v = QVBoxLayout(left_panel)
 		left_v.setContentsMargins(0, 0, 0, 0)
 		left_v.setSpacing(0)
+		self.material_preview.shading_container.setVisible(False)
+		left_v.addWidget(self.material_preview.shading_container)
 		toolbar_strip, toolbar = editor_strip("header", margins=(4, 3, 4, 3), spacing=2)
 		self.filter_edit = search_field(QLineEdit())
 		self.filter_edit.setPlaceholderText(self.tr("Filter materials..."))
@@ -194,12 +216,26 @@ class MdfViewer(QWidget):
 		self.materials_table.setSelectionMode(QAbstractItemView.ExtendedSelection)
 		self.materials_table.itemChanged.connect(self._on_material_changed)
 		left_v.addWidget(self.materials_table)
-		splitter.addWidget(left_panel)
+
+		# A compact preview viewport over its own detail panel (shading controls + material list), mirroring a
+		# familiar material editor's own preview-over-details layout, rather than either column running the full
+		# height of the window.
+		left_column = QSplitter(Qt.Vertical)
+		left_column.addWidget(self.material_preview)
+		left_column.addWidget(left_panel)
+		left_column.setStretchFactor(0, 2)
+		left_column.setStretchFactor(1, 3)
+		left_column.setSizes([280, 420])
+		splitter.addWidget(left_column)
 
 		self.tabs = QTabWidget()
 		splitter.addWidget(self.tabs)
 		splitter.setStretchFactor(0, 1)
-		splitter.setStretchFactor(1, 3)
+		splitter.setStretchFactor(1, 2)
+		# A setSizes() call made before the widget's first real layout pass is replaced by Qt's own sizeHint-driven
+		# default once it's actually shown, regardless of what was requested here - deferred to the next event
+		# loop tick (after that first layout has settled), the same ratio is reliably honored.
+		call_later(self, 0, lambda: splitter.setSizes([375, 1130]))
 
 		self._texture_completer = TexturePathCompleter(self.handler, self)
 		self.material_graph = MdfMaterialGraph(texture_completer=self._texture_completer)
@@ -451,6 +487,12 @@ class MdfViewer(QWidget):
 			m.header.meshlet_material = enabled
 			self.modified = True
 		self._label_byte_2()
+
+	def _toggle_shading_panel(self, visible: bool) -> None:
+		self.material_preview.shading_container.setVisible(visible)
+		self.shading_toggle_btn.setToolTip(
+			self.tr("Hide shading mode and light intensity.") if visible else
+			self.tr("Shading mode and light intensity for the preview."))
 
 	def _refresh_material_row(self, r: int):
 		m = self.handler.mdf
@@ -805,6 +847,7 @@ class MdfViewer(QWidget):
 	def _refresh_details_for_current_material(self):
 		md = self._current_material()
 		self.parameter_model.set_material(md)
+		self.material_preview.refresh()
 		if md is None:
 			self.mmtr_edit.setText("")
 			self.matname_edit.setText("")
@@ -920,6 +963,21 @@ class MdfViewer(QWidget):
 		if m and 0 <= self._current_index < len(m.materials):
 			return m.materials[self._current_index]
 		return None
+
+	def _current_material_surface(self):
+		"""For MaterialMeshPreview's ``surface_provider``: a fresh read of whichever material is selected right
+		now, so edits anywhere in this editor reach the preview without this editor calling into it directly."""
+		md = self._current_material()
+		return None if md is None else surface_profile(md, self._current_file_version())
+
+	def _current_mdf_surfaces(self):
+		"""For MaterialMeshPreview's ``mdf_surfaces_provider``: every material in this MDF2 right now, keyed by
+		name, for its "Whole MDF2" toggle."""
+		m = self.handler.mdf
+		if not m:
+			return {}
+		version = self._current_file_version()
+		return {md.header.mat_name: surface_profile(md, version) for md in m.materials}
 
 	def _material_edited(self, md, *, textures=False):
 		self._refresh_material_row(self._current_index)
@@ -1056,6 +1114,7 @@ class MdfViewer(QWidget):
 
 	def cleanup(self):
 		self._master_jobs.close()
+		self.material_preview.cleanup()
 
 	def _master_error(self, error) -> str:
 		return self.tr("Could not resolve the compiled master material: {error}").format(error=error)

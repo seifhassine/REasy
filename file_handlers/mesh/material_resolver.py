@@ -25,6 +25,7 @@ lazy from utils.resource_file_utils import (
     ResourceLocation,
     ResourceResolutionContext,
     build_resource_path,
+    get_path_prefix_for_game,
     locate_handler_resource,
     locate_local_resource,
     resource_context_for_handler,
@@ -207,6 +208,75 @@ def surface_profile(material, file_version: int) -> MdfSurfaceProfile:
         components=sum(int(parameter.component_count) for parameter in material.parameters),
         floats=int(material.header.parameter_value_count),
     )
+
+
+# The RE Engine's own material editor's preview meshes. Capcom bakes these into every RE Engine game's PAKs at this
+# fixed path (confirmed, as of this writing, for every game REasy's mesh profiles cover, from DMC5 through MH
+# Wilds) so they need no asset of our own to ship or maintain.
+SHADEREDITOR_SHAPES: tuple[str, ...] = ("sphere", "box", "cylinder", "plane")
+
+
+def shadereditor_mesh_candidates(game: str) -> dict[str, tuple[str, ...]]:
+    """Candidate resource paths for each of ``SHADEREDITOR_SHAPES``, for ``game``'s mesh profile.
+
+    A profile with several resource (file) versions (e.g. one per game patch) yields one candidate per distinct
+    version, newest first; the caller tries them in order and keeps whichever resolves. Empty when ``game`` has no
+    registered mesh profile."""
+    profile = mesh_profile_for_game(game)
+    if profile is None:
+        return {}
+    prefix = get_path_prefix_for_game(game)
+    versions = sorted({version for _internal, version in profile.version_pairs}, reverse=True)
+    return {
+        shape: tuple(f"{prefix}/systems/develop/shadereditor/{shape}.mesh.{version}" for version in versions)
+        for shape in SHADEREDITOR_SHAPES
+    }
+
+
+def shadereditor_mesh_handler(handler, shape: str) -> "MeshHandler | None":
+    """Opens the RE Engine's own ``shape`` preview mesh (see ``SHADEREDITOR_SHAPES``) for ``handler``'s game, as a
+    ready ``MeshHandler`` (same resource context, same app) for its own resolution and rendering code to use.
+
+    ``None`` when the game has no registered mesh profile, or none of its candidate paths resolve (not in the
+    project, and not in the configured PAKs) or parse."""
+    from .mesh_handler import MeshHandler
+
+    context = resource_context_for_handler(handler)
+    game = str(getattr(handler, "game_version", "") or getattr(context, "game", ""))
+    for path in shadereditor_mesh_candidates(game).get(shape, ()):
+        resolved = MeshMaterialResolver._resolve_resource(handler, path)
+        if resolved is None:
+            continue
+        actual_path, data = resolved
+        try:
+            return MeshHandler.from_bytes(
+                actual_path, data, app=getattr(handler, "app", None), resource_context=context, game_version=game,
+            )
+        except Exception:
+            continue
+    return None
+
+
+def custom_mesh_handler(handler, resource_path: str) -> "MeshHandler | None":
+    """Opens an arbitrary mesh resource (e.g. one the user picked in the project browser) as a ready
+    ``MeshHandler``, the same way ``shadereditor_mesh_handler`` opens the RE Engine's own preview meshes.
+
+    ``None`` when ``resource_path`` does not resolve (not in the project, and not in the configured PAKs) or
+    does not parse as a mesh."""
+    from .mesh_handler import MeshHandler
+
+    context = resource_context_for_handler(handler)
+    game = str(getattr(handler, "game_version", "") or getattr(context, "game", ""))
+    resolved = MeshMaterialResolver._resolve_resource(handler, resource_path)
+    if resolved is not None:
+        actual_path, data = resolved
+        try:
+            return MeshHandler.from_bytes(
+                actual_path, data, app=getattr(handler, "app", None), resource_context=context, game_version=game,
+            )
+        except Exception:
+            pass
+    return None
 
 
 class MeshMaterialResolver:
