@@ -33,6 +33,7 @@ lazy from file_handlers.mesh.material_resolver import MeshMaterialResolver
 lazy from file_handlers.mmtr.draw_rules import MESH_COMPONENT, drawing_rules
 lazy from file_handlers.mmtr.profiles import mmtr_profile_for_game
 lazy from file_handlers.mmtr.wrinkle import wrinkle_catalog_for
+lazy from file_handlers.motion.scene_poser import ScenePoser
 lazy from file_handlers.sfur.scene import scene_shell_furs
 lazy from file_handlers.sfur.shell_fur import shell_fur_catalog_for
 lazy from ui.qt_timers import call_later
@@ -148,6 +149,7 @@ class ScnScenePreviewWidget(QWidget, ScnSceneTimePreview):
         self._pending_renderables: deque[_RenderableQueueItem] = deque()
         self._pending_material_renderables: OrderedDict[str, _RenderableQueueItem] = OrderedDict()
         self._draw_meshes: list[SceneDrawMesh] = []
+        self.start_poses: dict[str, ScenePose] = {}
         self._hidden_renderables: set[str] = set()
         self._camera_states: dict[int, bool] = {}
         self._range_states: dict[int, tuple[np.ndarray, np.ndarray]] = {}
@@ -940,8 +942,12 @@ class ScnScenePreviewWidget(QWidget, ScnSceneTimePreview):
             self._variation_values = {name: self._variation_values.get(name, {}) for mesh in self._draw_meshes
                                       if mesh.key in self._varied
                                       for name in {batch.material_name for batch in mesh.batches}}
-            self.preview.set_scene(self._shown_meshes(), reset_camera=not self._camera_initialized)
-            self._pose_started_meshes()
+            self.start_poses = self._started_poses()
+            self.preview.set_scene(self._shown_meshes(), reset_camera=not self._camera_initialized,
+                                   poses=self.start_poses)
+            for turns in self._time_turns:
+                turns.placed, turns.placed_joints = {}, {}
+            self._show_time()
             self._camera_initialized = True
             self.renderables_changed.emit()
         if self._pending_material_renderables and not self._material_timer.isActive():
@@ -957,15 +963,12 @@ class ScnScenePreviewWidget(QWidget, ScnSceneTimePreview):
             idle = not self._draw_meshes and not self.preview.device_components("effects")
             self.preview.refuse_game_lighting(self.tr("Game lighting needs a loaded mesh.") if idle else "")
 
-    def _pose_started_meshes(self) -> None:
+    def _started_poses(self) -> dict[str, ScenePose]:
         drawn = {mesh.key for mesh in self._draw_meshes}
-        for graph in self.graphs:
-            for renderable in graph.renderables:
-                if renderable.start_pose is not None and renderable.key in drawn:
-                    self.preview.set_mesh_pose(renderable.key, ScenePose(renderable.start_pose))
-        for turns in self._time_turns:
-            turns.placed, turns.placed_joints = {}, {}
-        self._show_time()
+        starts = {renderable.key: renderable.start_pose for graph in self.graphs for renderable in graph.renderables
+                  if renderable.start_pose is not None and renderable.key in drawn}
+        starts |= ScenePoser(self.graphs, self.loaded_meshes(), followers=True).rest_bones()
+        return {key: ScenePose(bones) for key, bones in starts.items()}
 
     def _resolve_material_step(self) -> None:
         deadline = time.perf_counter() + 0.02

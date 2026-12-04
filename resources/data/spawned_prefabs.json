@@ -50,7 +50,8 @@
                                           "_Mercenaries/AppSystem/Catalog/MainContents/CostumePresetCatalog_MC.user",
                                           "_Mercenaries/AppSystem/Catalog/MainContents/CostumePresetCatalog_MC_2nd.user"],
                              "list": ["_DataTable"], "file": ["_EnhancedCostumePresetUserData"], "key": ["_KindID"]}}],
-      "skeleton": "base"
+      "skeleton": "base",
+      "keeps scale": true
     },
     "chainsaw.TimelineEventPuppetChara": {
       "spawns": {"file": ["_CharacterKindID",

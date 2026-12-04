@@ -12,7 +12,8 @@ lazy from file_handlers.jcns.evaluate import Evaluation, MeshMaterials, Results
 lazy from file_handlers.jcns.rig import Rig as ConstraintRig
 lazy from file_handlers.jcns.rules import Enums, evaluated
 lazy from file_handlers.rsz.scn_scene_graph import (
-    compose_parented_transform, instance_world, joint_constraint_phases, mesh_joints,
+    compose_parented_transform, followed_frame, instance_world, joint_constraint_phases, joint_world, mesh_joints,
+    mesh_rests_bound, scale_out,
 )
 lazy from utils.hash_util import murmur3_hash_utf16le
 lazy from utils.resource_file_utils import resource_key
@@ -53,9 +54,10 @@ class _Rig:
     joints: MotionJoints | None = None
     stack: tuple = ()
     deforms: tuple[int, ...] = ()
-    hung: tuple[int, int, np.ndarray, np.ndarray, object] | None = None
+    hung: tuple[int, int, np.ndarray, np.ndarray, object, bool] | None = None
     copies: tuple[tuple[int, np.ndarray, np.ndarray], ...] = ()
     holder: object = None
+    space: np.ndarray | None = None
 
 
 @dataclass(slots=True)
@@ -67,7 +69,6 @@ class _Skinned:
     valid: np.ndarray
     inverse_binds: np.ndarray
     morphs: tuple[tuple[str, int], ...]
-    start: np.ndarray | None
     moves: bool = False
     slots: tuple[int, ...] = ()
 
@@ -83,6 +84,7 @@ class _RigBuild:
                     self.meshes.setdefault(renderable.source_object_id,
                                            getattr(loaded[renderable.key].handler, "mesh", None))
         self.built: dict[int, object] = {}
+        self.bound: dict[int, bool] = {}
         self.rows: dict[tuple[int, int | None], int] = {}
         self.items: dict[int, object] = {}
         self.places: dict[int, str | None] = {}
@@ -90,23 +92,23 @@ class _RigBuild:
         self.rigs: list[_Rig] = []
         self.skinned: list[_Skinned] = []
         self.hosts, self.held_by, self.hangers, self.named, self.forced, self.lifted = {}, {}, {}, {}, set(), set()
+        self.instances = {}
         for graph in graphs:
             for instance in graph.document_instances.values():
+                self.instances[instance.instance_id] = instance
                 if (hung := graph.hung_spawns.get(instance.instance_id)) is not None:
-                    host_instance, host_id, root_id = hung
+                    host_instance, host_id, root_id, kept = hung
                     hosting = graph.documents[host_id.document_id]
                     self.hangers[instance.instance_id] = (root_id, hosting, hosting.objects[host_id], host_instance,
                                                           instance_world(graph.document_instances[host_instance],
                                                                          hosting.objects[host_id]),
-                                                          instance.base_world_matrix)
+                                                          instance.base_world_matrix, kept)
                 link = None if instance.source_link_index is None else graph.links[instance.source_link_index]
-                owned = graph.spawned_owners.get(instance.instance_id)
-                held = owned or (link and link.source_folder_id)
+                at, held = graph.spawned_owners.get(instance.instance_id) or (
+                    link and (link.source_document_instance_id, link.source_folder_id)) or (None, None)
                 document = graph.documents.get(held.document_id) if held else None
                 if document is not None and (item := document.objects.get(held)) is not None:
-                    self.hosts[instance.document_id] = (document, item)
-                    self.held_by[instance.instance_id] = (document, item,
-                                                          None if owned else link.source_document_instance_id)
+                    self.hosts[instance.document_id] = self.held_by[instance.instance_id] = (document, item, at)
                 if instance.instance_id in graph.followed_joints:
                     self.named[instance.document_id] = {murmur3_hash_utf16le(name)
                                                         for name in graph.followed_joints[instance.instance_id]}
@@ -122,20 +124,28 @@ class _RigBuild:
             self.built[id(mesh)] = mesh_joints(mesh)
         return self.built[id(mesh)]
 
+    def holder_of(self, document, item, instance: str | None):
+        parent = None if (document.document_id, item.id) in self.lifted else document.objects.get(
+            document.object_by_local_id.get(item.parent_id))
+        listed = self.named.get(document.document_id) if parent is None else None
+        if item.transform is None or not (item.transform.same_joints_constraint or listed
+                                          or (document.document_id, item.id) in self.forced):
+            return None, listed
+        return (self.held_by.get(instance) or self.hosts.get(document.document_id)) if parent is None else (
+            document, parent, instance), listed
+
     def rig_of(self, document, item, instance: str | None = None) -> int | None:
         joints = self.joints_of(document, item)
         if joints is None:
             return None
-        owner = None
-        parent = None if (document.document_id, item.id) in self.lifted else document.objects.get(
-            document.object_by_local_id.get(item.parent_id))
-        listed = self.named.get(document.document_id) if parent is None else None
-        if item.transform is not None and (item.transform.same_joints_constraint or listed
-                                           or (document.document_id, item.id) in self.forced):
-            holder = (self.held_by.get(instance) or self.hosts.get(document.document_id)) if parent is None else (
-                document, parent, instance)
-            owner = None if holder is None else self.rig_of(*holder)
-        if (key := (id(joints), owner)) not in self.rows:
+        space = None
+        holder, listed = self.holder_of(document, item, instance)
+        owner = None if holder is None else self.rig_of(*holder)
+        if owner is not None:
+            space = followed_frame(*(instance_world(self.instances[at], found) if at in self.instances else
+                                     found.document_world_matrix for found, at in ((item, instance), holder[1:])))
+        if (key := (id(joints), owner, None if space is None else space.tobytes(),
+                    self.hangs(document, item) and (item.id, instance))) not in self.rows:
             rig = Rig.of_joints(joints)
             followed = {} if owner is None else {
                 value: row for row, value in enumerate(self.rigs[owner].rig.hashes)}
@@ -143,62 +153,91 @@ class _RigBuild:
                      if value in followed and (listed is None or value in listed)]
             self.rows[key], self.items[len(self.rigs)], self.places[len(self.rigs)] = len(self.rigs), item, instance
             self.rigs.append(_Rig(rig, owner, (np.array([row for row, _ in pairs], np.int64),
-                                               np.array([row for _, row in pairs], np.int64))))
+                                               np.array([row for _, row in pairs], np.int64)), space=space))
         if self.rows[key] not in (found := self.rigs_of.setdefault(item.id, [])):
             found.append(self.rows[key])
         self.objects[item.id] = self.rows[key]
         return self.rows[key]
 
-    def add_skinned(self, graphs) -> None:
+    def add_skinned(self, graphs, followers: bool) -> None:
         for graph in graphs:
             for renderable in graph.renderables:
                 document = graph.documents.get(renderable.source_object_id.document_id)
                 item = None if document is None else document.objects.get(renderable.source_object_id)
-                if item is None or renderable.key not in self.loaded:
+                if item is None or renderable.key not in self.loaded or followers and self.holder_of(
+                        document, item, renderable.document_instance_id)[0] is None and self.hang_of(
+                        document, item, renderable.document_instance_id, True) is None and self.rests_bound(item):
                     continue
                 joints = self.joints_of(document, item)
                 if joints is None or joints.inverse_binds is None or not joints.remap:
                     continue
                 index = self.rig_of(document, item, renderable.document_instance_id)
-                remap = np.array(joints.remap, np.int64)
+                named = self.loaded[renderable.key].drawn.bones
+                remap = np.full(max(len(joints.remap), 0 if named is None else int(named.max(initial=0)) + 1), -1,
+                                np.int64)
+                remap[:len(joints.remap)] = joints.remap
                 valid = (remap >= 0) & (remap < len(joints.names))
                 remap = np.where(valid, remap, 0)
                 inverse = np.asarray(joints.inverse_binds, np.float32)[remap].transpose(0, 2, 1)
                 mesh = getattr(self.loaded[renderable.key].handler, "mesh", None)
                 self.skinned.append(_Skinned(renderable.key, renderable.source_object_id, index, remap, valid, inverse,
-                                             _morphs(self.loaded[renderable.key].handler), renderable.start_pose,
+                                             _morphs(self.loaded[renderable.key].handler),
                                              slots=tuple(murmur3_hash_utf16le(mesh.names[at]) for at in getattr(
                                                  mesh, "blend_shape_indices", None) or ())))
 
-    def hang_of(self, document, item, instance):
+    def rests_bound(self, item) -> bool:
+        mesh = self.meshes.get(item.id)
+        if id(mesh) not in self.bound:
+            self.bound[id(mesh)] = mesh is None or mesh_rests_bound(mesh)
+        return self.bound[id(mesh)]
+
+    def hangs(self, document, item) -> bool:
+        seen = set()
+        while item is not None and item.transform is not None and not item.transform.parent_joint \
+                and item.id not in seen:
+            seen.add(item.id)
+            item = document.objects.get(document.object_by_local_id.get(item.parent_id))
+        return item is not None and item.transform is not None and bool(item.transform.parent_joint)
+
+    def led(self, document, item, instance) -> bool:
+        holder = self.holder_of(document, item, instance)[0]
+        return holder is not None and (holder[2] != instance or self.led(*holder))
+
+    def hang_of(self, document, item, instance, led_only: bool = False):
         parent = document.objects.get(document.object_by_local_id.get(item.parent_id))
         transform = item.transform
         if transform is None or transform.same_joints_constraint and any(
                 len(self.rigs[at].follows[0]) for at in self.rigs_of.get(item.id, ())):
             return None
         if not transform.parent_joint:
-            above = None if parent is None else self.hang_of(document, parent, instance)
+            above = self.hang_of(document, parent, instance, led_only) if self.hangs(document, parent) else None
             return None if above is None or transform.absolute_scaling or not isinstance(above[3], np.ndarray) \
-                else (*above[:3], transform_product(above[3], transform.local_matrix), above[4])
+                else (*above[:3], transform_product(above[3], transform.local_matrix), *above[4:])
+        placed = transform if transform.absolute_scaling else transform.local_matrix
         if parent is not None:
             hosting, host, held, world, base = document, parent, instance, parent.document_world_matrix, None
         elif (hung := self.hangers.get(instance)) is not None and hung[0] == item.id:
-            _root, hosting, host, held, world, base = hung
+            _root, hosting, host, held, world, base, kept = hung
+            if kept and not transform.absolute_scaling:
+                placed = transform_product(scale_out(joint_world(
+                    hosting, host, hosting.joints[host.id].index(transform.parent_joint),
+                    lambda owner: instance_world(self.instances[held], owner))), placed)
         else:
             return None
-        if (owner := self.rig_of(hosting, host, held)) is None or (row := next(
+        led = self.led(hosting, host, held)
+        if led_only and not led or (owner := self.rig_of(hosting, host, held)) is None or (row := next(
                 (row for row, value in enumerate(self.rigs[owner].rig.hashes)
                  if value == murmur3_hash_utf16le(transform.parent_joint)), None)) is None:
             return None
-        return owner, row, world, (transform if transform.absolute_scaling else transform.local_matrix), base
+        return owner, row, world, placed, base, led
 
     def add_hangs(self) -> None:
         for index, item in list(self.items.items()):
             if (hang := self.hang_of(self.documents[item.id.document_id], item, self.places[index])) is not None:
-                owner, row, world, placed, base = hang
+                owner, row, world, placed, base, led = hang
                 self.rigs[index].hung = owner, row, np.linalg.inv(
                     item.document_world_matrix if base is None else transform_product(
-                        base, item.document_world_matrix)), world, placed
+                        base, item.document_world_matrix)), world, placed, led
 
     def add_copies(self) -> None:
         for index, item in list(self.items.items()):
@@ -252,7 +291,8 @@ class _RigBuild:
 
 
 class ScenePoser:
-    def __init__(self, graphs, loaded_meshes, game: str = "", edited: tuple[str, object] | None = None, read=None):
+    def __init__(self, graphs, loaded_meshes, game: str = "", edited: tuple[str, object] | None = None, read=None,
+                 followers: bool = False):
         self.game, self._read, self._graphs = game, read, graphs
         self._banks: dict[object, list[str]] | None = None
         self._locals: dict[int, np.ndarray] = {}
@@ -274,7 +314,7 @@ class ScenePoser:
         self._shells = {host: shell for graph in graphs for host, shell in graph.shells.items()}
         self.phases = joint_constraint_phases()
         build = _RigBuild(graphs, {mesh.key: mesh for mesh in loaded_meshes}, self._documents)
-        build.add_skinned(graphs)
+        build.add_skinned(graphs, followers)
         build.add_hangs()
         build.add_copies()
         build.add_constraints(graphs, game, edited, self.phases)
@@ -412,7 +452,7 @@ class ScenePoser:
         while item is not None and motion_component(document, item, self.game) is None:
             parent = document.objects.get(document.object_by_local_id.get(item.parent_id))
             document, item = (document, parent) if parent is not None else self._hosts.get(
-                document.document_id, (None, None))
+                document.document_id, (None, None))[:2]
         return holder if item is None else item.id
 
     def _synced(self, sampler: MotionSampler, holders: tuple, path: str) -> tuple:
@@ -679,11 +719,8 @@ class ScenePoser:
         self._last_pose = sample, models, composed
         self._frame = values, deformed, {} if sample is None else {
             value: z for value, z, keyed in zip(sampler.hashes, sample[0][0][:, 2].tolist(), sample[1][0]) if keyed}
-        identity = np.eye(3, 4, dtype=np.float32)
         for skinned in shown:
-            bones = transform_product(self._models(skinned.rig, sample, models, composed)[skinned.joints],
-                                      skinned.inverse_binds)[:, :3]
-            bones[~skinned.valid] = identity
+            bones = self._bones(skinned, sample, models, composed)
             constraints = self.rigs[skinned.rig].constraints
             set_weights = constraints.weights if constraints is not None and constraints.holder == skinned.object_id \
                 else {}
@@ -691,8 +728,12 @@ class ScenePoser:
             weights = self._weights[skinned.object_id] = {
                 value: shaped.get(value, set_weights.get(value, given.get(value))) for _name, value in skinned.morphs
                 if value in given or value in set_weights or value in shaped}
-            yield skinned.key, np.ascontiguousarray(bones), tuple(
+            yield skinned.key, bones, tuple(
                 (name, weights[value]) for name, value in skinned.morphs if value in weights)
+
+    def rest_bones(self) -> dict[str, np.ndarray]:
+        models: list[np.ndarray | None] = [None] * len(self.rigs)
+        return {skinned.key: self._bones(skinned, None, models, {}) for skinned in self.skinned}
 
     def constrained(self, model) -> tuple[int, Evaluation] | None:
         return next(((index, evaluation) for index, entry in enumerate(self.rigs) if entry.constraints is not None
@@ -712,17 +753,17 @@ class ScenePoser:
         if models[index] is not None:
             return models[index]
         entry = self.rigs[index]
-        rig, rows, followed = entry.rig, *entry.follows
+        rig = entry.rig
         if entry.constraints is None and (not entry.moves or sample is None):
             if entry.rest is None:
                 local = rig.base_locals.copy()
                 for at, own, other in entry.copies:
                     local[own] = self.rigs[at].rig.base_locals[other]
-                entry.rest = rig.models(local, None if entry.owner is None else (
-                    rows, self._models(entry.owner, None, models, composed)[followed]))
+                entry.rest = self._hang(entry, rig.models(local, self._held(entry, None, models, composed)), None,
+                                        models, composed)
             models[index], self._locals[index] = entry.rest, rig.base_locals
             return entry.rest
-        held = None if entry.owner is None else (rows, self._models(entry.owner, sample, models, composed)[followed])
+        held = self._held(entry, sample, models, composed)
         if entry.constraints is not None:
             constrained = entry.constraints.rig
             local = rig.locals((constrained.positions, constrained.rotations, constrained.scales),
@@ -739,13 +780,29 @@ class ScenePoser:
         models[index], self._locals[index] = rig.models(local, held), local
         if (scale := self._scales.get(index)) is not None:
             models[index] = models[index] * np.array([scale, scale, scale, 1], np.float32)[:, None]
-        if entry.hung is not None and sample is not None:
-            parent, row, inverse, world, placed = entry.hung
-            joint = transform_product(world, self._models(parent, sample, models, composed)[row])
-            moved = transform_product(joint, placed) if isinstance(placed, np.ndarray) else \
-                compose_parented_transform(joint, placed, mathex_rotation(joint.T))
-            models[index] = transform_product(transform_product(inverse, moved), models[index])
+        models[index] = self._hang(entry, models[index], sample, models, composed)
         return models[index]
+
+    def _hang(self, entry: _Rig, found: np.ndarray, sample, models: list, composed: dict) -> np.ndarray:
+        if entry.hung is None or sample is None and not entry.hung[5]:
+            return found
+        parent, row, inverse, world, placed, _led = entry.hung
+        joint = transform_product(world, self._models(parent, sample, models, composed)[row])
+        moved = transform_product(joint, placed) if isinstance(placed, np.ndarray) else \
+            compose_parented_transform(joint, placed, mathex_rotation(joint.T))
+        return transform_product(transform_product(inverse, moved), found)
+
+    def _bones(self, skinned: _Skinned, sample, models: list, composed: dict) -> np.ndarray:
+        bones = transform_product(self._models(skinned.rig, sample, models, composed)[skinned.joints],
+                                  skinned.inverse_binds)[:, :3]
+        bones[~skinned.valid] = np.eye(3, 4, dtype=np.float32)
+        return np.ascontiguousarray(bones)
+
+    def _held(self, entry: _Rig, sample, models: list, composed: dict) -> tuple[np.ndarray, np.ndarray] | None:
+        if entry.owner is None:
+            return None
+        held = self._models(entry.owner, sample, models, composed)[entry.follows[1]]
+        return entry.follows[0], held if entry.space is None else transform_product(entry.space, held)
 
     def _constrain(self, sample, values: dict, deformed: dict, composed: dict) -> None:
         held: dict[int, tuple[list, Results]] = {}

@@ -11,6 +11,7 @@ from utils.native_build import ensure_fastmesh
 
 lazy from file_handlers.mmtr.engine_buffers import Camera
 lazy from file_handlers.mmtr.overlay import view_projection
+lazy from ui.scene.scene_buffers import posed_positions
 lazy from ui.scene.scene_view import SceneGeometry, ScenePlacement
 
 _fastmesh = ensure_fastmesh()
@@ -117,13 +118,7 @@ class ScenePicker:
         of = meshes[geometry.vertices]
         held = self._posed.get(number)
         if held is None or held[0] is not bones or held[1] is not positions:
-            rows = np.asarray(bones, np.float64).reshape(-1, 3, 4)
-            matrices = np.zeros((len(rows), 4, 4), "<f4")
-            matrices[:, :3, :4], matrices[:, 3, 3] = rows, 1
-            posed, _normals = _fastmesh.skin_vertices(
-                positions, None, np.ascontiguousarray(of.bones, "<u2"), np.ascontiguousarray(of.weights, "<f4"),
-                np.ascontiguousarray(matrices.transpose(0, 2, 1)))
-            self._posed[number] = held = bones, positions, np.frombuffer(posed, "<f4").reshape(-1, 3)
+            self._posed[number] = held = bones, positions, posed_positions(positions, of.bones, of.weights, bones)
         return held[2]
 
 

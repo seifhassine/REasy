@@ -10,7 +10,7 @@ lazy import numpy as np
 
 lazy from file_handlers.engine_math import (
     chain_rotation, chain_world, engine_scale, joint_descriptor, make_trs_matrix, mathex_rotation, quaternion_product,
-    transform_product,
+    row_lengths, transform_product,
 )
 lazy from file_handlers.fol.fol_file import FolFile, FolTransform
 lazy from file_handlers.jcns import JcnsFormatError, read_jcns
@@ -601,8 +601,8 @@ class ScnSceneGraph:
     spawned_meshes: dict[tuple[str, ScnComponentId], SpawnedMesh] = field(default_factory=dict)
     variations: list[MaterialVariation] = field(default_factory=list)
     spawn_choices: list[SpawnChoice] = field(default_factory=list)
-    spawned_owners: dict[str, ScnObjectId] = field(default_factory=dict)
-    hung_spawns: dict[str, tuple[str, ScnObjectId, ScnObjectId]] = field(default_factory=dict)
+    spawned_owners: dict[str, tuple[str, ScnObjectId]] = field(default_factory=dict)
+    hung_spawns: dict[str, tuple[str, ScnObjectId, ScnObjectId, bool]] = field(default_factory=dict)
     followed_joints: dict[str, tuple[str, ...]] = field(default_factory=dict)
     same_joints: dict[str, frozenset[ScnObjectId]] = field(default_factory=dict)
     reparented: dict[str, frozenset[ScnObjectId]] = field(default_factory=dict)
@@ -739,6 +739,22 @@ def mesh_joints(mesh) -> ScnJoints | None:
     return None if joints is None else ScnJoints.of_mesh(joints, binds, mesh.bone_remap_indices)
 
 
+def mesh_rests_bound(mesh) -> bool:
+    count = int(mesh.joint_count)
+    if not mesh.header.decoded_content_flags.has_joint or len(mesh.inverse_bind_matrices) != count:
+        return True
+    above = np.array([bone.parent_index for bone in mesh.bones[:count]], np.int64)
+    above[(above < 0) | (above >= count)] = -1
+    worlds, left = np.array(mesh.local_matrices[:count], np.float64).reshape(count, 4, 4), above >= 0
+    while (ready := left & ~left[above]).any():
+        worlds[ready] = worlds[ready] @ worlds[above[ready]]
+        left &= ~ready
+    used = [joint for joint in mesh.bone_remap_indices if 0 <= joint < count]
+    binds = np.array(mesh.inverse_bind_matrices, np.float64).reshape(count, 4, 4)[used]
+    return bool(np.abs(binds @ worlds[used] - np.eye(4)).max(initial=0) <= 1e-5 * max(
+        1, np.abs(worlds[:, 3, :3]).max(initial=0), np.abs(binds[:, 3, :3]).max(initial=0)))
+
+
 def shared_joint(document, item, index: int):
     if item.transform is None or not item.transform.same_joints_constraint:
         return None
@@ -783,16 +799,26 @@ def instance_world(instance, item) -> np.ndarray:
         instance.base_world_matrix, item.document_world_matrix)
 
 
+def followed_frame(world: np.ndarray, followed_world: np.ndarray) -> np.ndarray | None:
+    if np.array_equal(world, followed_world) or not np.linalg.det(wide := world.astype(np.float64)):
+        return None
+    return (np.linalg.inv(wide) @ followed_world).astype(np.float32)
+
+
+def scale_out(world: np.ndarray) -> np.ndarray:
+    return np.diag(np.append(1 / row_lengths(world.T), 1)).astype(np.float32)
+
+
 def linked_base(graph, instance_id: str, folder_world: np.ndarray, offset: np.ndarray) -> np.ndarray:
     if (hung := graph.hung_spawns.get(instance_id)) is None:
         return placed_matrix(folder_world, offset)
-    host_instance_id, host_id, root_id = hung
+    host_instance_id, host_id, root_id, kept = hung
     document, instance = graph.documents[host_id.document_id], graph.document_instances[host_instance_id]
     host, root = document.objects[host_id], graph.documents[root_id.document_id].objects[root_id]
     index = document.joints[host_id].index(root.transform.parent_joint)
     world = joint_world(document, host, index, lambda owner: instance_world(instance, owner))
     if not root.transform.absolute_scaling:
-        return world
+        return transform_product(world, scale_out(world)) if kept else world
     turn = mathex_rotation(instance.base_world_matrix.T)
     rotation = joint_rotation(document, host, index,
                               lambda owner: quaternion_product(owner.document_world_rotation, turn))

@@ -102,7 +102,8 @@ class Inspector(FieldPanel):
         setter = self._set(entry, self.tr("Edit Entry"))
         version = self.state.document.root.version
         stored = list_profile(version).records["row"].names
-        fields = [Field(self.tr("Motion ID"), "int", lambda: entry.motion_id, setter("motion_id")),
+        fields = [Field(self.tr("Motion ID"), "int", lambda: entry.motion_id, setter("motion_id"),
+                        tooltip=self.tr("The game finds the row by this ID (a binary search: the IDs must ascend).")),
                   Field(self.tr("Data type"), "enum", lambda: entry.type, setter("type"), display_names("DataType")),
                   Field(self.tr("Flags"), "hex", lambda: entry.flags, setter("flags"),
                         tooltip=self.tr("Bits: {0}").format(", ".join(

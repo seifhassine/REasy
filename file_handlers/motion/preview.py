@@ -330,7 +330,7 @@ class MotionPreview(ScnSceneFeatures, QWidget, MotionPreviewTracks):
         preview = self.scene.preview
         if self._sampler is None:
             for skinned in self._poser.skinned if everything else ():
-                preview.set_mesh_pose(skinned.key, None if skinned.start is None else ScenePose(skinned.start))
+                preview.set_mesh_pose(skinned.key, self.scene.start_poses.get(skinned.key))
             self.scene.set_mesh_materials({}, {})
             self.scene.set_track_state({}, {})
             preview.set_time_buffers({})

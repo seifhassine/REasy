@@ -178,6 +178,7 @@ class ScenePreviewWidget(OrbitCameraMixin, QWidget):
         # Picks the mesh at a texel of the frame shown, from what it drew.
         self._picker = ScenePicker()
         self._mesh_poses: dict[str, ScenePose] = {}
+        self._posed_corners: dict[str, tuple] = {}
 
         self._settings = settings if isinstance(settings, dict) else None
         self._controls = controls
@@ -783,8 +784,9 @@ class ScenePreviewWidget(OrbitCameraMixin, QWidget):
         self._settings[key] = value
         save_settings(self._settings)
 
-    def set_scene(self, meshes: list[SceneDrawMesh], highlighted_keys: set[str] | None = None, *, reset_camera: bool = True):
-        self._mesh_poses.clear()
+    def set_scene(self, meshes: list[SceneDrawMesh], highlighted_keys: set[str] | None = None, *,
+                  reset_camera: bool = True, poses: dict[str, ScenePose] | None = None):
+        self._mesh_poses, self._posed_corners = dict(poses or {}), {}
         self._meshes = meshes
         self._device_changed()
         self._highlighted_keys = set(self._selection_keys if highlighted_keys is None else highlighted_keys)
@@ -1391,7 +1393,7 @@ class ScenePreviewWidget(OrbitCameraMixin, QWidget):
         self.update()
 
     def _recompute_bounds(self):
-        self.center, self.extent = scene_bounds(self._meshes)
+        self.center, self.extent = scene_bounds(self._meshes, self._mesh_poses, self._posed_corners)
         self.scale = 1.0 / self.extent if self.extent > 1e-6 else 1.0
 
     def _refresh_selection_bounds(self) -> None:
@@ -1402,7 +1404,7 @@ class ScenePreviewWidget(OrbitCameraMixin, QWidget):
             return
         meshes = [mesh for mesh in self._meshes if mesh.key in self._selection_keys and mesh.key not in self._hidden_keys]
         chunks = []
-        mesh_points = mesh_bounds_points(meshes)
+        mesh_points = mesh_bounds_points(meshes, self._mesh_poses, self._posed_corners)
         if len(mesh_points):
             chunks.append(mesh_points)
         probe_points = self._selected_light_probe_points()

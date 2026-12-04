@@ -70,7 +70,8 @@ class ScnSceneAssembly:
         self._collect_object_joints(hosting, host, graph)
         if (joints := hosting.joints.get(host.id)) is not None and joints.index(
                 roots[0].transform.parent_joint) is not None:
-            graph.hung_spawns[child_instance_id] = (host_instance, host.id, roots[0].id)
+            graph.hung_spawns[child_instance_id] = (host_instance, host.id, roots[0].id,
+                                                    bool(spec and spec.get("keeps scale")))
 
     def _join_part_skeletons(self, graph: ScnSceneGraph) -> None:
         found, held = spawners(self.game_version), {}
@@ -107,8 +108,8 @@ class ScnSceneAssembly:
                     document.joints[host.id] = ScnJoints.joined(joints)
             elif spec.get("skeleton") == "base" and (leader := self._spawn_leaders.get(key)):
                 self._collect_object_joints(leader[1], leader[2], graph)
-                graph.spawned_owners.update((instance.instance_id, leader[2].id) for instance in instances
-                                            if instance.instance_id != leader[0])
+                graph.spawned_owners.update((instance.instance_id, (leader[0], leader[2].id))
+                                            for instance in instances if instance.instance_id != leader[0])
                 follows = spec.get("follows") or {}
                 graph.followed_joints.update(
                     (instance.instance_id, tuple(_strip_value(getattr(name, "value", "")) for name in getattr(

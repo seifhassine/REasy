@@ -16,7 +16,6 @@ from .model import (
     JointChannels,
     Motion,
     MotionListEntry,
-    MotionPackEntry,
     MotionTree,
     PropertyTrack,
     Sequence,
@@ -219,8 +218,8 @@ def duplicate(document: MotionDocument, items: list) -> list:
             if isinstance(made, TreeNode):
                 made.id = _free_id(owner)
             contents = list(getattr(owner, field))
-            # A pack's IDs ascend (the game binary-searches them), so its copy goes last.
-            contents.insert(len(contents) if isinstance(made, MotionPackEntry) else
+            # A list's or pack's IDs ascend (the game binary-searches them), so an entry's copy goes last.
+            contents.insert(len(contents) if isinstance(made, ENTRIES) else
                             next(index for index, held in enumerate(contents) if held is item) + 1, made)
             document.push(ReplaceContents(document, owner, field, contents, "Duplicate"))
             if isinstance(made, TreeNode) and (row := next((held for held in owner.motions if held.node is item),

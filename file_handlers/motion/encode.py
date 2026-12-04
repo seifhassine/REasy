@@ -491,6 +491,8 @@ class _ListWriter(_Writer):
 
     def write(self) -> bytes:
         lst, profile = self.list, self.profile
+        if any(a.motion_id >= b.motion_id for a, b in zip(lst.entries, lst.entries[1:])):
+            raise MotionFormatError("MOTLIST motion IDs must ascend: the game finds them by binary search")
         header = {"version": lst.version, "error_flags": lst.error_flags, "count": len(lst.entries),
                   "joint_mask_mode": lst.joint_mask_mode, "first_update": lst.first_update,
                   "motion_pack_count": len(lst.motion_packs), "motion_packs": 0}
