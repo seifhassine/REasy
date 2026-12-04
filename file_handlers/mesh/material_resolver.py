@@ -209,6 +209,17 @@ def surface_profile(material, file_version: int) -> MdfSurfaceProfile:
     )
 
 
+def material_match_counts(resolved_mdf: ResolvedMdf, material_names: Iterable[str]) -> tuple[int, int, tuple[str, ...]]:
+    """How many of ``material_names`` ``resolved_mdf`` has a surface for: ``(matched, total, missing_names)``.
+
+    Used when a user picks an MDF2 explicitly (rather than it being found by the usual same-folder, same-name match)
+    to warn them when its materials do not cover every slot the mesh uses."""
+    names = tuple(material_names)
+    missing = tuple(name for name in names if name not in resolved_mdf.surfaces)
+    return len(names) - len(missing), len(names), missing
+
+
+
 class MeshMaterialResolver:
     @classmethod
     def resource_cache_scope(cls, handler) -> tuple | None:

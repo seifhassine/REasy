@@ -14899,6 +14899,90 @@ Dimensiones base (X × Y × Z): {size} unidades de malla</translation>
         <translation>{path} está en los PAK del juego; abra los PAK del juego en el panel del proyecto para abrirlo.</translation>
     </message>
     <message>
+        <location filename="../../file_handlers/mesh/mesh_viewer.py" line="429"/>
+        <location filename="../../file_handlers/mesh/mesh_viewer.py" line="614"/>
+        <location filename="../../file_handlers/mesh/mesh_viewer.py" line="618"/>
+        <source>Use Selected</source>
+        <translation>Usar seleccionado</translation>
+    </message>
+    <message>
+        <location filename="../../file_handlers/mesh/mesh_viewer.py" line="430"/>
+        <source>Preview with the MDF2 currently selected in the project browser, instead of the one found automatically beside this mesh.</source>
+        <translation>Previsualizar con el MDF2 actualmente seleccionado en el navegador del proyecto, en lugar del que se encuentra automáticamente junto a esta malla.</translation>
+    </message>
+    <message>
+        <location filename="../../file_handlers/mesh/mesh_viewer.py" line="436"/>
+        <source>Nearby MDF2…</source>
+        <translation>MDF2 cercanos…</translation>
+    </message>
+    <message>
+        <location filename="../../file_handlers/mesh/mesh_viewer.py" line="437"/>
+        <source>MDF2 files found near this mesh (by folder layout, or by PAK path) whose material slots fully match this mesh. Choosing one previews with it instead of the automatic match.</source>
+        <translation>Archivos MDF2 encontrados cerca de esta malla (por la estructura de carpetas o por la ruta en el PAK) cuyas ranuras de material coinciden completamente con esta malla. Elegir uno lo usa para la previsualización en lugar de la coincidencia automática.</translation>
+    </message>
+    <message>
+        <location filename="../../file_handlers/mesh/mesh_viewer.py" line="445"/>
+        <source>Reset</source>
+        <translation>Restablecer</translation>
+    </message>
+    <message>
+        <location filename="../../file_handlers/mesh/mesh_viewer.py" line="446"/>
+        <source>Go back to the MDF2 found automatically beside this mesh.</source>
+        <translation>Volver al MDF2 encontrado automáticamente junto a esta malla.</translation>
+    </message>
+    <message>
+        <location filename="../../file_handlers/mesh/mesh_viewer.py" line="614"/>
+        <source>Select an MDF2 file in the project browser first.</source>
+        <translation>Seleccione primero un archivo MDF2 en el navegador del proyecto.</translation>
+    </message>
+    <message>
+        <location filename="../../file_handlers/mesh/mesh_viewer.py" line="618"/>
+        <source>{path} is not an MDF2 material asset.</source>
+        <translation>{path} no es un recurso de material MDF2.</translation>
+    </message>
+    <message>
+        <location filename="../../file_handlers/mesh/mesh_viewer.py" line="639"/>
+        <source>No fully matching nearby MDF2 files found</source>
+        <translation>No se encontraron archivos MDF2 cercanos que coincidan completamente</translation>
+    </message>
+    <message>
+        <location filename="../../file_handlers/mesh/mesh_viewer.py" line="650"/>
+        <location filename="../../file_handlers/mesh/mesh_viewer.py" line="653"/>
+        <source>MDF2 material</source>
+        <translation>Material MDF2</translation>
+    </message>
+    <message>
+        <location filename="../../file_handlers/mesh/mesh_viewer.py" line="653"/>
+        <source>{path} could not be found or read.</source>
+        <translation>No se pudo encontrar o leer {path}.</translation>
+    </message>
+    <message>
+        <location filename="../../file_handlers/mesh/mesh_viewer.py" line="660"/>
+        <source>Material slots do not fully match</source>
+        <translation>Las ranuras de material no coinciden completamente</translation>
+    </message>
+    <message>
+        <location filename="../../file_handlers/mesh/mesh_viewer.py" line="661"/>
+        <source>{matched}/{total} of this mesh&apos;s material slots were found in {path}.
+Missing: {missing}
+
+Apply it anyway? Slots it is missing keep showing as unresolved.</source>
+        <translation>{matched}/{total} ranuras de material de esta malla se encontraron en {path}.
+Faltantes: {missing}
+
+¿Aplicar de todos modos? Las ranuras que faltan seguirán mostrándose como no resueltas.</translation>
+    </message>
+    <message>
+        <location filename="../../file_handlers/mesh/mesh_viewer.py" line="684"/>
+        <source> (manually chosen)</source>
+        <translation> (elegido manualmente)</translation>
+    </message>
+    <message>
+        <location filename="../../file_handlers/mesh/mesh_viewer.py" line="686"/>
+        <source>MDF: {path}{manual}</source>
+        <translation>MDF: {path}{manual}</translation>
+    </message>
+    <message>
         <location filename="../../file_handlers/mesh/mesh_viewer.py" line="618"/>
         <source>Main LOD {}</source>
         <translation>LOD principal {}</translation>

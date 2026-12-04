@@ -14899,6 +14899,90 @@ Base dimensions (X × Y × Z): {size} mesh units</source>
         <translation>{path} 位于游戏 PAK 中；请在项目面板中打开游戏的 PAK 以打开它。</translation>
     </message>
     <message>
+        <location filename="../../file_handlers/mesh/mesh_viewer.py" line="429"/>
+        <location filename="../../file_handlers/mesh/mesh_viewer.py" line="614"/>
+        <location filename="../../file_handlers/mesh/mesh_viewer.py" line="618"/>
+        <source>Use Selected</source>
+        <translation>使用选中项</translation>
+    </message>
+    <message>
+        <location filename="../../file_handlers/mesh/mesh_viewer.py" line="430"/>
+        <source>Preview with the MDF2 currently selected in the project browser, instead of the one found automatically beside this mesh.</source>
+        <translation>使用项目浏览器中当前选中的 MDF2 进行预览，而不是在此网格旁自动找到的那个。</translation>
+    </message>
+    <message>
+        <location filename="../../file_handlers/mesh/mesh_viewer.py" line="436"/>
+        <source>Nearby MDF2…</source>
+        <translation>附近的 MDF2…</translation>
+    </message>
+    <message>
+        <location filename="../../file_handlers/mesh/mesh_viewer.py" line="437"/>
+        <source>MDF2 files found near this mesh (by folder layout, or by PAK path) whose material slots fully match this mesh. Choosing one previews with it instead of the automatic match.</source>
+        <translation>在此网格附近找到的 MDF2 文件（按文件夹布局或 PAK 路径），且其材质槐与此网格完全匹配。选择其中一个即可用它预览，替代自动匹配结果。</translation>
+    </message>
+    <message>
+        <location filename="../../file_handlers/mesh/mesh_viewer.py" line="445"/>
+        <source>Reset</source>
+        <translation>重置</translation>
+    </message>
+    <message>
+        <location filename="../../file_handlers/mesh/mesh_viewer.py" line="446"/>
+        <source>Go back to the MDF2 found automatically beside this mesh.</source>
+        <translation>恢复为在此网格旁自动找到的 MDF2。</translation>
+    </message>
+    <message>
+        <location filename="../../file_handlers/mesh/mesh_viewer.py" line="614"/>
+        <source>Select an MDF2 file in the project browser first.</source>
+        <translation>请先在项目浏览器中选中一个 MDF2 文件。</translation>
+    </message>
+    <message>
+        <location filename="../../file_handlers/mesh/mesh_viewer.py" line="618"/>
+        <source>{path} is not an MDF2 material asset.</source>
+        <translation>{path} 不是 MDF2 材质资产。</translation>
+    </message>
+    <message>
+        <location filename="../../file_handlers/mesh/mesh_viewer.py" line="639"/>
+        <source>No fully matching nearby MDF2 files found</source>
+        <translation>未找到完全匹配的附近 MDF2 文件</translation>
+    </message>
+    <message>
+        <location filename="../../file_handlers/mesh/mesh_viewer.py" line="650"/>
+        <location filename="../../file_handlers/mesh/mesh_viewer.py" line="653"/>
+        <source>MDF2 material</source>
+        <translation>MDF2 材质</translation>
+    </message>
+    <message>
+        <location filename="../../file_handlers/mesh/mesh_viewer.py" line="653"/>
+        <source>{path} could not be found or read.</source>
+        <translation>无法找到或读取 {path}。</translation>
+    </message>
+    <message>
+        <location filename="../../file_handlers/mesh/mesh_viewer.py" line="660"/>
+        <source>Material slots do not fully match</source>
+        <translation>材质槐未完全匹配</translation>
+    </message>
+    <message>
+        <location filename="../../file_handlers/mesh/mesh_viewer.py" line="661"/>
+        <source>{matched}/{total} of this mesh&apos;s material slots were found in {path}.
+Missing: {missing}
+
+Apply it anyway? Slots it is missing keep showing as unresolved.</source>
+        <translation>在 {path} 中找到了此网格 {matched}/{total} 个材质槐。
+缺失：{missing}
+
+仍要应用吗？缺失的槐位会继续显示为未解析。</translation>
+    </message>
+    <message>
+        <location filename="../../file_handlers/mesh/mesh_viewer.py" line="684"/>
+        <source> (manually chosen)</source>
+        <translation>（手动选择）</translation>
+    </message>
+    <message>
+        <location filename="../../file_handlers/mesh/mesh_viewer.py" line="686"/>
+        <source>MDF: {path}{manual}</source>
+        <translation>MDF：{path}{manual}</translation>
+    </message>
+    <message>
         <location filename="../../file_handlers/mesh/mesh_viewer.py" line="618"/>
         <source>Main LOD {}</source>
         <translation>主 LOD {}</translation>

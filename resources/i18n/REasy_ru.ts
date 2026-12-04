@@ -14899,6 +14899,90 @@ Base dimensions (X × Y × Z): {size} mesh units</source>
         <translation>{path} находится в PAK игры; откройте PAK игры на панели проекта, чтобы открыть его.</translation>
     </message>
     <message>
+        <location filename="../../file_handlers/mesh/mesh_viewer.py" line="429"/>
+        <location filename="../../file_handlers/mesh/mesh_viewer.py" line="614"/>
+        <location filename="../../file_handlers/mesh/mesh_viewer.py" line="618"/>
+        <source>Use Selected</source>
+        <translation>Использовать выбранное</translation>
+    </message>
+    <message>
+        <location filename="../../file_handlers/mesh/mesh_viewer.py" line="430"/>
+        <source>Preview with the MDF2 currently selected in the project browser, instead of the one found automatically beside this mesh.</source>
+        <translation>Предпросмотр с MDF2, который сейчас выбран в обзоре проекта, вместо найденного автоматически рядом с этим мешем.</translation>
+    </message>
+    <message>
+        <location filename="../../file_handlers/mesh/mesh_viewer.py" line="436"/>
+        <source>Nearby MDF2…</source>
+        <translation>Соседние MDF2…</translation>
+    </message>
+    <message>
+        <location filename="../../file_handlers/mesh/mesh_viewer.py" line="437"/>
+        <source>MDF2 files found near this mesh (by folder layout, or by PAK path) whose material slots fully match this mesh. Choosing one previews with it instead of the automatic match.</source>
+        <translation>Файлы MDF2, найденные рядом с этим мешем (по структуре папок или по пути в PAK), чьи слоты материалов полностью совпадают с этим мешем. Выбор одного из них использует его для предпросмотра вместо автоматического совпадения.</translation>
+    </message>
+    <message>
+        <location filename="../../file_handlers/mesh/mesh_viewer.py" line="445"/>
+        <source>Reset</source>
+        <translation>Сбросить</translation>
+    </message>
+    <message>
+        <location filename="../../file_handlers/mesh/mesh_viewer.py" line="446"/>
+        <source>Go back to the MDF2 found automatically beside this mesh.</source>
+        <translation>Вернуться к MDF2, найденному автоматически рядом с этим мешем.</translation>
+    </message>
+    <message>
+        <location filename="../../file_handlers/mesh/mesh_viewer.py" line="614"/>
+        <source>Select an MDF2 file in the project browser first.</source>
+        <translation>Сначала выберите файл MDF2 в обзоре проекта.</translation>
+    </message>
+    <message>
+        <location filename="../../file_handlers/mesh/mesh_viewer.py" line="618"/>
+        <source>{path} is not an MDF2 material asset.</source>
+        <translation>{path} не является ресурсом материала MDF2.</translation>
+    </message>
+    <message>
+        <location filename="../../file_handlers/mesh/mesh_viewer.py" line="639"/>
+        <source>No fully matching nearby MDF2 files found</source>
+        <translation>Полностью совпадающие соседние файлы MDF2 не найдены</translation>
+    </message>
+    <message>
+        <location filename="../../file_handlers/mesh/mesh_viewer.py" line="650"/>
+        <location filename="../../file_handlers/mesh/mesh_viewer.py" line="653"/>
+        <source>MDF2 material</source>
+        <translation>Материал MDF2</translation>
+    </message>
+    <message>
+        <location filename="../../file_handlers/mesh/mesh_viewer.py" line="653"/>
+        <source>{path} could not be found or read.</source>
+        <translation>Не удалось найти или прочитать {path}.</translation>
+    </message>
+    <message>
+        <location filename="../../file_handlers/mesh/mesh_viewer.py" line="660"/>
+        <source>Material slots do not fully match</source>
+        <translation>Слоты материалов не полностью совпадают</translation>
+    </message>
+    <message>
+        <location filename="../../file_handlers/mesh/mesh_viewer.py" line="661"/>
+        <source>{matched}/{total} of this mesh&apos;s material slots were found in {path}.
+Missing: {missing}
+
+Apply it anyway? Slots it is missing keep showing as unresolved.</source>
+        <translation>{matched}/{total} слотов материалов этого меша найдено в {path}.
+Отсутствуют: {missing}
+
+Применить всё равно? Отсутствующие слоты останутся неразрешёнными.</translation>
+    </message>
+    <message>
+        <location filename="../../file_handlers/mesh/mesh_viewer.py" line="684"/>
+        <source> (manually chosen)</source>
+        <translation> (выбрано вручную)</translation>
+    </message>
+    <message>
+        <location filename="../../file_handlers/mesh/mesh_viewer.py" line="686"/>
+        <source>MDF: {path}{manual}</source>
+        <translation>MDF: {path}{manual}</translation>
+    </message>
+    <message>
         <location filename="../../file_handlers/mesh/mesh_viewer.py" line="618"/>
         <source>Main LOD {}</source>
         <translation>Основной LOD {}</translation>

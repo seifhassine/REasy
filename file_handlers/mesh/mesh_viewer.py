@@ -50,7 +50,7 @@ from .mesh_file import VertexBufferType, joint_name
 lazy from .viewer_navigation import MeshNavigation
 lazy from .mesh_inspector import CAMERA_VIEWS, MeshInspection, MeshInspector
 lazy from .material_session import MeshMaterialCollection, MeshMaterialSession
-lazy from .material_resolver import MeshMaterialResolver
+lazy from .material_resolver import MeshMaterialResolver, material_match_counts
 lazy from .material_shader_preview import MaterialShaderControls
 lazy from .normal_recalc import INDICES_PER_WORKGROUP, VERTEX_INDEX_BITS
 lazy from .attributes_preview import AttributeView, AttributesPreview
@@ -428,6 +428,32 @@ class MeshViewer(QWidget):
         self.open_mdf_button.setEnabled(False)
         self.open_mdf_button.clicked.connect(self._open_mdf)
         side_layout.addWidget(self.open_mdf_button)
+        mdf_picker_row = QHBoxLayout()
+        mdf_picker_row.setContentsMargins(0, 0, 0, 0)
+        self.use_selected_mdf_button = QPushButton(self.tr("Use Selected"), self.material_panel)
+        self.use_selected_mdf_button.setToolTip(self.tr(
+            "Preview with the MDF2 currently selected in the project browser, instead of the one found automatically "
+            "beside this mesh."))
+        self.use_selected_mdf_button.clicked.connect(self._use_selected_mdf)
+        mdf_picker_row.addWidget(self.use_selected_mdf_button)
+        self.nearby_mdf_button = QToolButton(self.material_panel)
+        self.nearby_mdf_button.setText(self.tr("Nearby MDF2…"))
+        self.nearby_mdf_button.setToolTip(self.tr(
+            "MDF2 files found near this mesh (by folder layout, or by PAK path) whose material slots fully match "
+            "this mesh. Choosing one previews with it instead of the automatic match."))
+        self.nearby_mdf_button.setPopupMode(QToolButton.InstantPopup)
+        nearby_mdf_menu = QMenu(self.nearby_mdf_button)
+        nearby_mdf_menu.aboutToShow.connect(self._populate_nearby_mdf_menu)
+        self.nearby_mdf_button.setMenu(nearby_mdf_menu)
+        mdf_picker_row.addWidget(self.nearby_mdf_button)
+        self.reset_mdf_button = QPushButton(self.tr("Reset"), self.material_panel)
+        self.reset_mdf_button.setToolTip(self.tr(
+            "Go back to the MDF2 found automatically beside this mesh."))
+        self.reset_mdf_button.setEnabled(False)
+        self.reset_mdf_button.clicked.connect(self._reset_mdf)
+        mdf_picker_row.addWidget(self.reset_mdf_button)
+        mdf_picker_row.addStretch()
+        side_layout.addLayout(mdf_picker_row)
         self.material_table = QTableWidget(0, 5, self.material_panel)
         self.material_table.setHorizontalHeaderLabels(
             [
@@ -587,15 +613,84 @@ class MeshViewer(QWidget):
                 "{path} is in the game PAKs; open the game's PAKs in the project panel to open it.").format(
                 path=resolved.path))
 
+    def _use_selected_mdf(self) -> None:
+        dock = getattr(getattr(self.handler, "app", None), "proj_dock", None)
+        get_path = getattr(dock, "current_resource_path", None)
+        path = get_path() if callable(get_path) else ""
+        if not path:
+            QMessageBox.information(self, self.tr("Use Selected"), self.tr(
+                "Select an MDF2 file in the project browser first."))
+            return
+        if "mdf2" not in path.replace("\\", "/").lower():
+            QMessageBox.warning(self, self.tr("Use Selected"), self.tr(
+                "{path} is not an MDF2 material asset.").format(path=path))
+            return
+        self._apply_candidate_mdf(path)
+
+    def _populate_nearby_mdf_menu(self) -> None:
+        menu = self.nearby_mdf_button.menu()
+        menu.clear()
+        material_names = list(getattr(getattr(self.handler, "mesh", None), "material_names", ()) or ())
+        full_matches: list[str] = []
+        for path in MeshMaterialResolver.iter_nearby_mdf_paths(self.handler):
+            try:
+                resolved = MeshMaterialResolver.resolve_mdf_path_for_handler(self.handler, path)
+            except Exception:
+                continue
+            if resolved is None or not material_names:
+                continue
+            matched, total, missing = material_match_counts(resolved, material_names)
+            if not missing and matched == total:
+                full_matches.append(path)
+        if not full_matches:
+            action = menu.addAction(self.tr("No fully matching nearby MDF2 files found"))
+            action.setEnabled(False)
+            return
+        for path in full_matches:
+            action = menu.addAction(path)
+            action.triggered.connect(partial(self._apply_candidate_mdf, path))
+
+    def _apply_candidate_mdf(self, path: str) -> None:
+        try:
+            resolved = MeshMaterialResolver.resolve_mdf_path_for_handler(self.handler, path)
+        except Exception as exc:
+            QMessageBox.critical(self, self.tr("MDF2 material"), str(exc))
+            return
+        if resolved is None:
+            QMessageBox.warning(self, self.tr("MDF2 material"), self.tr(
+                "{path} could not be found or read.").format(path=path))
+            return
+        material_names = list(getattr(getattr(self.handler, "mesh", None), "material_names", ()) or ())
+        matched, total, missing = material_match_counts(resolved, material_names)
+        if missing:
+            choice = QMessageBox.warning(
+                self, self.tr("Material slots do not fully match"),
+                self.tr(
+                    "{matched}/{total} of this mesh's material slots were found in {path}.\nMissing: {missing}\n\n"
+                    "Apply it anyway? Slots it is missing keep showing as unresolved."
+                ).format(matched=matched, total=total, path=path, missing=", ".join(missing)),
+                QMessageBox.Yes | QMessageBox.No, QMessageBox.No,
+            )
+            if choice != QMessageBox.Yes:
+                return
+        self._material_session.explicit_mdf_path = path
+        self._material_session.reload()
+
+    def _reset_mdf(self) -> None:
+        self._material_session.explicit_mdf_path = ""
+        self._material_session.reload()
+
     def _on_material_reset(self):
         self.lit_preview.scene_changed()
         self.shader_preview.retry()
         self.textures_preview.scene_changed()
         resolved_mdf = self._material_session.resolved_mdf
         self.open_mdf_button.setEnabled(resolved_mdf is not None)
+        self.reset_mdf_button.setEnabled(bool(self._material_session.explicit_mdf_path))
         if resolved_mdf:
+            manual = self.tr(" (manually chosen)") if self._material_session.explicit_mdf_path else ""
             self.mdf_label.setText(
-                self.tr("MDF: {path}").format(path=resolved_mdf.path)
+                self.tr("MDF: {path}{manual}").format(path=resolved_mdf.path, manual=manual)
             )
         else:
             self.mdf_label.setText(self.tr("MDF: not found"))
