@@ -2261,17 +2261,22 @@ class ReEngineShaderGraphProfile:
         changed = _upgrade_surface_outputs(document, project, self) or changed
         expected = set(self.material_program_routes(document))
         routes = master.properties.get("program_routes", [])
+        # Stored digest per route: a master whose shaders changed since (rebuilt or edited elsewhere) is recovered
+        # again, or the stored semantics would rebuild the old shaders.
         represented = {
-            (int(item.get("target", -1)), int(item.get("program", -1)), str(item.get("role", "pixel")))
+            (int(item.get("target", -1)), int(item.get("program", -1)), str(item.get("role", "pixel"))):
+                str(item.get("source_sha256", ""))
             for item in routes
             if isinstance(item, dict)
-        } if isinstance(routes, list) else set()
+        } if isinstance(routes, list) else {}
         if (
             (
                 int(master.properties.get("semantic_bundle_version", 0)) >= SEMANTIC_BUNDLE_VERSION
                 or project._prepare_semantics is not None
             )
-            and expected.issubset(represented)
+            and all(
+                represented.get(route) == _route_record(document, *route)["source_sha256"] for route in expected
+            )
         ):
             return changed
         if document.material_family is not None:
