@@ -108239,7 +108239,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "EditProbeCulling",
+				"name": "unused_v47",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -108248,7 +108248,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "EditProbeCullingDistance",
+				"name": "unused_v48",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -423847,7 +423847,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v48",
+				"name": "unused_v48",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -423856,7 +423856,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v49",
+				"name": "unused_v49",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -424171,7 +424171,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v84",
+				"name": "unused_v84",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -424180,7 +424180,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v85",
+				"name": "unused_v85",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -424189,7 +424189,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v86",
+				"name": "ShadowMapResolution",
 				"native": true,
 				"original_type": "via.render.SparseShadowTreeResolution",
 				"size": 4,
@@ -747522,7 +747522,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v48",
+				"name": "unused_v48",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -747531,7 +747531,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v49",
+				"name": "unused_v49",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -748224,7 +748224,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v126",
+				"name": "SpecularResoultion",
 				"native": true,
 				"original_type": "via.render.ExperimentalRayTrace.RayTracingResoultion",
 				"size": 4,
@@ -748287,7 +748287,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v133",
+				"name": "unused_v133",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -748296,7 +748296,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v134",
+				"name": "unused_v134",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -748305,7 +748305,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v135",
+				"name": "unused_v135",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -748314,7 +748314,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v136",
+				"name": "unused_v136",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -748323,7 +748323,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v137",
+				"name": "unused_v137",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -748332,7 +748332,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v138",
+				"name": "unused_v138",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -748341,7 +748341,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v139",
+				"name": "unused_v139",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -748350,7 +748350,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v140",
+				"name": "unused_v140",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -748359,7 +748359,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v141",
+				"name": "unused_v141",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -748368,7 +748368,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v142",
+				"name": "unused_v142",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -748377,7 +748377,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v143",
+				"name": "unused_v143",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -748386,7 +748386,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v144",
+				"name": "unused_v144",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -748395,7 +748395,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v145",
+				"name": "unused_v145",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -748404,7 +748404,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v146",
+				"name": "unused_v146",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -748413,7 +748413,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v147",
+				"name": "unused_v147",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -748422,7 +748422,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v148",
+				"name": "unused_v148",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -748431,7 +748431,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v149",
+				"name": "unused_v149",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -748440,7 +748440,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v150",
+				"name": "unused_v150",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -748449,7 +748449,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v151",
+				"name": "unused_v151",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -748458,7 +748458,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v152",
+				"name": "unused_v152",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -748467,7 +748467,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v153",
+				"name": "unused_v153",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -748476,7 +748476,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v154",
+				"name": "unused_v154",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -748485,7 +748485,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v155",
+				"name": "unused_v155",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -748494,7 +748494,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v156",
+				"name": "unused_v156",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -748503,7 +748503,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v157",
+				"name": "unused_v157",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -748512,7 +748512,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v158",
+				"name": "unused_v158",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -748521,7 +748521,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v159",
+				"name": "unused_v159",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -748530,7 +748530,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v160",
+				"name": "unused_v160",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -748755,7 +748755,7 @@
 			{
 				"align": 4,
 				"array": true,
-				"name": "v185",
+				"name": "DynamicProbeSetting",
 				"native": true,
 				"original_type": "via.render.RayTracingDynamicProbeSetting",
 				"size": 4,
@@ -942284,7 +942284,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "ShadowMapResolution",
+				"name": "unused_v66",
 				"native": true,
 				"original_type": "via.render.SparseShadowTreeResolution",
 				"size": 4,
@@ -1303088,7 +1303088,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "DrawJoint(?)",
+				"name": "unused_v90",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1443122,7 +1443122,7 @@
 				"native": true,
 				"original_type": "",
 				"size": 4,
-				"type": "Data"
+				"type": "F32"
 			},
 			{
 				"align": 4,

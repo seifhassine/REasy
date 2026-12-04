@@ -62144,7 +62144,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v2",
+				"name": "LightProbes",
 				"native": true,
 				"original_type": "via.render.LightProbesResourceHandle",
 				"size": 4,
@@ -62153,7 +62153,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v3",
+				"name": "Probes",
 				"native": true,
 				"original_type": "via.render.ProbesResourceHolder",
 				"size": 4,
@@ -62234,7 +62234,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v12",
+				"name": "unused_v12",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -75457,7 +75457,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v9",
+				"name": "IES",
 				"native": true,
 				"original_type": "via.render.IESLightResourceHolder",
 				"size": 4,
@@ -75610,7 +75610,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v26",
+				"name": "ShadowDepthBias",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -75619,7 +75619,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v27",
+				"name": "ShadowSlopeBias",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -97783,7 +97783,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v2",
+				"name": "LightProbes",
 				"native": true,
 				"original_type": "via.render.LightProbesResourceHandle",
 				"size": 4,
@@ -97792,7 +97792,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v3",
+				"name": "Probes",
 				"native": true,
 				"original_type": "via.render.ProbesResourceHolder",
 				"size": 4,
@@ -97873,7 +97873,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v12",
+				"name": "unused_v12",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -104849,7 +104849,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v10",
+				"name": "TextureResource",
 				"native": true,
 				"original_type": "via.render.TextureResourceHolder",
 				"size": 4,
@@ -104858,7 +104858,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v11",
+				"name": "TextureResourcePath",
 				"native": true,
 				"original_type": "via.string",
 				"size": 4,
@@ -104867,7 +104867,7 @@
 			{
 				"align": 16,
 				"array": false,
-				"name": "v12",
+				"name": "TextureLocalPosition",
 				"native": true,
 				"original_type": "via.vec3",
 				"size": 16,
@@ -104948,7 +104948,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v21",
+				"name": "unused_v21",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -229269,7 +229269,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v17",
+				"name": "ShadowDepthBias",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -229278,7 +229278,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v18",
+				"name": "ShadowSlopeBias",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -229305,7 +229305,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v21",
+				"name": "unused_v21",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -229314,7 +229314,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v22",
+				"name": "unused_v22",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -229350,7 +229350,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v26",
+				"name": "BakedShadowMap",
 				"native": true,
 				"original_type": "via.render.SparseShadowTreeHolder",
 				"size": 4,
@@ -229377,7 +229377,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v29",
+				"name": "ShadowMapResolution",
 				"native": true,
 				"original_type": "via.render.SparseShadowTreeResolution",
 				"size": 4,
@@ -229395,7 +229395,7 @@
 			{
 				"align": 16,
 				"array": false,
-				"name": "v31",
+				"name": "ShadowMapBoundary",
 				"native": true,
 				"original_type": "via.OBB",
 				"size": 80,
@@ -355996,7 +355996,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v5",
+				"name": "Algorithm",
 				"native": true,
 				"original_type": "via.render.SoftBloom.Algorithm",
 				"size": 4,
@@ -356023,7 +356023,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v8",
+				"name": "BlurColor",
 				"native": true,
 				"original_type": "via.Color",
 				"size": 4,
@@ -356041,7 +356041,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v10",
+				"name": "DirtMask",
 				"native": true,
 				"original_type": "via.render.TextureResourceHolder",
 				"size": 4,
@@ -356059,7 +356059,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v12",
+				"name": "DirtMaskTintColor",
 				"native": true,
 				"original_type": "via.Color",
 				"size": 4,
@@ -356086,7 +356086,7 @@
 			{
 				"align": 4,
 				"array": true,
-				"name": "v15",
+				"name": "SizeScale",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -373392,7 +373392,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v1",
+				"name": "ColorCubeBlendRate",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -373401,7 +373401,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v2",
+				"name": "ColorCube0",
 				"native": true,
 				"original_type": "via.render.TextureResourceHolder",
 				"size": 4,
@@ -373410,7 +373410,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v3",
+				"name": "ColorCube1",
 				"native": true,
 				"original_type": "via.render.TextureResourceHolder",
 				"size": 4,
@@ -373428,7 +373428,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v5",
+				"name": "ColorCube2",
 				"native": true,
 				"original_type": "via.render.TextureResourceHolder",
 				"size": 4,
@@ -373464,7 +373464,7 @@
 			{
 				"align": 4,
 				"array": true,
-				"name": "v9",
+				"name": "LinearParamsAt",
 				"native": true,
 				"original_type": "via.render.ColorCorrectLinearParams",
 				"size": 4,
@@ -614669,7 +614669,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v1",
+				"name": "Cubemap",
 				"native": true,
 				"original_type": "via.render.TextureResourceHolder",
 				"size": 4,
@@ -614714,7 +614714,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v6",
+				"name": "BlendTargetCubemap",
 				"native": true,
 				"original_type": "via.render.TextureResourceHolder",
 				"size": 4,
@@ -716428,7 +716428,7 @@
 				"array": true,
 				"name": "Materials",
 				"native": true,
-				"original_type": "",
+				"original_type": "via.render.MaterialParam",
 				"size": 4,
 				"type": "Object"
 			},
@@ -787139,7 +787139,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v9",
+				"name": "Vignetting",
 				"native": true,
 				"original_type": "via.render.ToneMapping.Vignetting",
 				"size": 4,
@@ -787148,7 +787148,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v10",
+				"name": "AutoExposure",
 				"native": true,
 				"original_type": "via.render.ToneMapping.AutoExposure",
 				"size": 4,
@@ -787220,7 +787220,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v18",
+				"name": "MultiZoneMeteringTexture",
 				"native": true,
 				"original_type": "via.render.TextureResourceHolder",
 				"size": 4,
@@ -787247,7 +787247,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v21",
+				"name": "TemporalAAAlgorithm",
 				"native": true,
 				"original_type": "via.render.ToneMapping.TemporalAAAlgorithm",
 				"size": 4,
@@ -787256,7 +787256,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v22",
+				"name": "TemporalAA",
 				"native": true,
 				"original_type": "via.render.ToneMapping.TemporalAA",
 				"size": 4,
@@ -787265,7 +787265,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v23",
+				"name": "NeighborhoodClamp",
 				"native": true,
 				"original_type": "via.render.ToneMapping.NeighborhoodClamp",
 				"size": 4,
@@ -787319,7 +787319,7 @@
 			{
 				"align": 8,
 				"array": false,
-				"name": "v29",
+				"name": "InjectingGameObject",
 				"native": true,
 				"original_type": "via.GameObjectRef",
 				"size": 16,
@@ -910364,7 +910364,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v22",
+				"name": "IES",
 				"native": true,
 				"original_type": "via.render.IESLightResourceHolder",
 				"size": 4,

@@ -139378,7 +139378,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v22_SecondaryLightProbes",
+				"name": "SecondaryLightProbes",
 				"native": true,
 				"original_type": "via.render.LightProbesResourceHolder",
 				"size": 4,
@@ -139396,7 +139396,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v24_SubLinePrimaryLightProbes",
+				"name": "SubLinePrimaryLightProbes",
 				"native": true,
 				"original_type": "via.render.LightProbesResourceHolder",
 				"size": 4,
@@ -139405,7 +139405,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v25_SubLineSecondaryLightProbes",
+				"name": "SubLineSecondaryLightProbes",
 				"native": true,
 				"original_type": "via.render.LightProbesResourceHolder",
 				"size": 4,
@@ -168351,7 +168351,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v0_ColorCubeHandle",
+				"name": "ColorCubeHandle",
 				"native": true,
 				"original_type": "via.resource_handle",
 				"size": 4,
@@ -646523,7 +646523,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v1_Profile",
+				"name": "Profile",
 				"native": true,
 				"original_type": "via.resource_handle",
 				"size": 4,
@@ -1014000,7 +1014000,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "BVHDebug(?)",
+				"name": "unused_v15",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1014504,7 +1014504,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "DrawOccluder(?)",
+				"name": "unused_v71",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1044866,7 +1044866,7 @@
 			{
 				"align": 16,
 				"array": false,
-				"name": "v1_OBB",
+				"name": "OBB",
 				"native": true,
 				"original_type": "via.OBB",
 				"size": 80,
@@ -1315620,7 +1315620,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "UnlimitedNumSamples(?)",
+				"name": "unused_v38",
 				"native": true,
 				"original_type": "",
 				"size": 4,

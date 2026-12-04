@@ -83291,7 +83291,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v0_ColorCubeHandle",
+				"name": "ColorCubeHandle",
 				"native": true,
 				"original_type": "via.render.TextureResourceHandle",
 				"size": 4,
@@ -234031,7 +234031,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v11_ReferenceEffectiveRange",
+				"name": "ReferenceEffectiveRange",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -234148,7 +234148,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v24_ShadowDepthBias",
+				"name": "ShadowDepthBias",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -234157,7 +234157,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v25_ShadowSlopeBias",
+				"name": "ShadowSlopeBias",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -248387,7 +248387,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v1_ReductionLevel",
+				"name": "ReductionLevel",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -248396,7 +248396,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v2_Threshold",
+				"name": "Threshold",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -248405,7 +248405,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v3_Dispersion",
+				"name": "Dispersion",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -248414,7 +248414,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v4_OutputRatio",
+				"name": "OutputRatio",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -248423,7 +248423,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v5_Algorithm",
+				"name": "Algorithm",
 				"native": true,
 				"original_type": "via.render.SoftBloom.Algorithm",
 				"size": 4,
@@ -248432,7 +248432,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v6_UseUserDefinedBlurColor",
+				"name": "UseUserDefinedBlurColor",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -248441,7 +248441,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v7_BlurColor",
+				"name": "BlurColor",
 				"native": true,
 				"original_type": "via.Color",
 				"size": 4,
@@ -248450,7 +248450,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v8_IsHighPrecision",
+				"name": "IsHighPrecision",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -248459,7 +248459,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v9_DirtMask",
+				"name": "DirtMask",
 				"native": true,
 				"original_type": "via.render.TextureResourceHandle",
 				"size": 4,
@@ -248468,7 +248468,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v10_DirtMaskThreshold",
+				"name": "DirtMaskThreshold",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -248477,7 +248477,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v11_DirtMaskTintColor",
+				"name": "DirtMaskTintColor",
 				"native": true,
 				"original_type": "via.Color",
 				"size": 4,
@@ -248486,7 +248486,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v12_DirtMaskIntensity",
+				"name": "DirtMaskIntensity",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -248495,7 +248495,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v13_SizeRate",
+				"name": "SizeRate",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -248504,7 +248504,7 @@
 			{
 				"align": 4,
 				"array": true,
-				"name": "v14_SizeScale",
+				"name": "SizeScale",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -252116,7 +252116,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v1_KernelTex",
+				"name": "KernelTex",
 				"native": true,
 				"original_type": "via.render.TextureResourceHandle",
 				"size": 4,
@@ -252125,7 +252125,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v2_Threshold",
+				"name": "Threshold",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -252134,7 +252134,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v3_OutputRatio",
+				"name": "OutputRatio",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -252143,7 +252143,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v4_ForceResizeFactor",
+				"name": "ForceResizeFactor",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -252152,7 +252152,7 @@
 			{
 				"align": 16,
 				"array": false,
-				"name": "v5_ColorBoostCoef",
+				"name": "ColorBoostCoef",
 				"native": true,
 				"original_type": "via.vec3",
 				"size": 16,
@@ -252161,7 +252161,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v6_KernelRotate",
+				"name": "KernelRotate",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -252170,7 +252170,7 @@
 			{
 				"align": 16,
 				"array": false,
-				"name": "v7_KernelOffset",
+				"name": "KernelOffset",
 				"native": true,
 				"original_type": "via.vec2",
 				"size": 16,
@@ -252179,7 +252179,7 @@
 			{
 				"align": 16,
 				"array": false,
-				"name": "v8_KernelScale",
+				"name": "KernelScale",
 				"native": true,
 				"original_type": "via.vec2",
 				"size": 16,
@@ -252188,7 +252188,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v9_DisplayOnlyBloom",
+				"name": "DisplayOnlyBloom",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -252197,7 +252197,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v10_SceneFFTSize",
+				"name": "SceneFFTSize",
 				"native": true,
 				"original_type": "via.render.FFTBloom.SceneFFTSize",
 				"size": 4,
@@ -261421,7 +261421,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v11_ReferenceEffectiveRange",
+				"name": "ReferenceEffectiveRange",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -261538,7 +261538,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v24_ShadowDepthBias",
+				"name": "ShadowDepthBias",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -261547,7 +261547,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v25_ShadowSlopeBias",
+				"name": "ShadowSlopeBias",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -261583,7 +261583,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v29_Texture",
+				"name": "Texture",
 				"native": true,
 				"original_type": "via.render.TextureResourceHandle",
 				"size": 4,
@@ -284493,7 +284493,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v15_ShadowDepthBias",
+				"name": "ShadowDepthBias",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -284502,7 +284502,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v16_ShadowSlopeBias",
+				"name": "ShadowSlopeBias",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -311839,7 +311839,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v0_Profile",
+				"name": "Profile",
 				"native": true,
 				"original_type": "via.render.SSSProfileResourceHandle",
 				"size": 4,
@@ -343069,7 +343069,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v1_IBLTextureResource",
+				"name": "IBLTextureResource",
 				"native": true,
 				"original_type": "via.render.TextureResourceHandle",
 				"size": 4,
@@ -343123,7 +343123,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v7_AddBlendIBLTextureResource",
+				"name": "AddBlendIBLTextureResource",
 				"native": true,
 				"original_type": "via.render.TextureResourceHandle",
 				"size": 4,
@@ -349961,7 +349961,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v11_ReferenceEffectiveRange",
+				"name": "ReferenceEffectiveRange",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -350078,7 +350078,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v24_ShadowDepthBias",
+				"name": "ShadowDepthBias",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -350087,7 +350087,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v25_ShadowSlopeBias",
+				"name": "ShadowSlopeBias",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -456566,7 +456566,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v11_ReferenceEffectiveRange",
+				"name": "ReferenceEffectiveRange",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -456647,7 +456647,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v20_ShadowDepthBias",
+				"name": "ShadowDepthBias",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -456656,7 +456656,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v21_ShadowSlopeBias",
+				"name": "ShadowSlopeBias",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -487642,7 +487642,7 @@
 				"array": true,
 				"name": "Materials",
 				"native": true,
-				"original_type": "",
+				"original_type": "via.render.MaterialParam",
 				"size": 4,
 				"type": "Object"
 			},
@@ -515825,7 +515825,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v9_ShapeType",
+				"name": "ShapeType",
 				"native": true,
 				"original_type": "via.render.Primitive.ShapeType",
 				"size": 4,
@@ -515834,7 +515834,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v10_InterleaveGeometry",
+				"name": "InterleaveGeometry",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -515843,7 +515843,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v11_CullingGeometry",
+				"name": "CullingGeometry",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -515852,7 +515852,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v12_Color",
+				"name": "Color",
 				"native": true,
 				"original_type": "via.Color",
 				"size": 4,
@@ -515861,7 +515861,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v13_Metallic",
+				"name": "Metallic",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -515870,7 +515870,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v14_Roughness",
+				"name": "Roughness",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -515879,7 +515879,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v15_SpecularReflectance",
+				"name": "SpecularReflectance",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -515888,7 +515888,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v16_SubSurface",
+				"name": "unused_v16",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -515897,7 +515897,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v17_Translucency",
+				"name": "Translucency",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -515906,7 +515906,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v18_IgnoreDepthScale",
+				"name": "IgnoreDepthScale",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -623313,7 +623313,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v11_ReferenceEffectiveRange",
+				"name": "ReferenceEffectiveRange",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -623394,7 +623394,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v20_ShadowDepthBias",
+				"name": "ShadowDepthBias",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -623403,7 +623403,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v21_ShadowSlopeBias",
+				"name": "ShadowSlopeBias",
 				"native": true,
 				"original_type": "",
 				"size": 4,

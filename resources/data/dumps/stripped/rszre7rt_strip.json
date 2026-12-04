@@ -16879,7 +16879,7 @@
 				"native": true,
 				"original_type": "",
 				"size": 1,
-				"type": "Data"
+				"type": "Bool"
 			}
 		],
 		"name": "via.render.IBLBase",
@@ -84010,7 +84010,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v0_ColorCubeHandle",
+				"name": "ColorCubeHandle",
 				"native": true,
 				"original_type": "via.render.TextureResourceHandle",
 				"size": 4,
@@ -266454,7 +266454,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v36_Texture",
+				"name": "Texture",
 				"native": true,
 				"original_type": "via.render.TextureResourceHandle",
 				"size": 4,
@@ -292977,7 +292977,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v20_ShadowDepthBias",
+				"name": "ShadowDepthBias",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -292986,7 +292986,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v21_ShadowSlopeBias",
+				"name": "ShadowSlopeBias",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -355850,7 +355850,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v1_IBLTextureResource",
+				"name": "IBLTextureResource",
 				"native": true,
 				"original_type": "via.render.TextureResourceHolder",
 				"size": 4,
@@ -355886,7 +355886,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v5_TrimmingFor2DIBL",
+				"name": "TrimmingFor2DIBL",
 				"native": true,
 				"original_type": "via.Rect",
 				"size": 16,
@@ -355904,7 +355904,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v7_AddBlendIBLTextureResource",
+				"name": "AddBlendIBLTextureResource",
 				"native": true,
 				"original_type": "via.render.TextureResourceHolder",
 				"size": 4,
@@ -355949,7 +355949,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v12_CloudMaskTextureResource",
+				"name": "CloudMaskTextureResource",
 				"native": true,
 				"original_type": "via.render.TextureResourceHolder",
 				"size": 4,
@@ -507571,7 +507571,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "DebugDisableShadowModelShadow(?)",
+				"name": "unused_v58",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -538336,7 +538336,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "InterleaveGeometry(?)",
+				"name": "InterleaveGeometry",
 				"native": true,
 				"original_type": "",
 				"size": 1,

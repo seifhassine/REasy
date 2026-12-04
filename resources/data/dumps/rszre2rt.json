@@ -52912,7 +52912,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v12",
+				"name": "unused_v12",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -52921,7 +52921,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v13",
+				"name": "unused_v13",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -52930,7 +52930,7 @@
 			{
 				"align": 16,
 				"array": false,
-				"name": "v14",
+				"name": "OBB",
 				"native": true,
 				"original_type": "via.OBB",
 				"size": 80,
@@ -52939,7 +52939,7 @@
 			{
 				"align": 16,
 				"array": false,
-				"name": "v15",
+				"name": "EditOBB",
 				"native": true,
 				"original_type": "via.OBB",
 				"size": 80,
@@ -64485,7 +64485,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v25",
+				"name": "BackGroundShadowEnable",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -64548,7 +64548,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v32",
+				"name": "ShadowDepthBias",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -64557,7 +64557,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v33",
+				"name": "ShadowSlopeBias",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -85058,7 +85058,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v12",
+				"name": "unused_v12",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -85067,7 +85067,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v13",
+				"name": "unused_v13",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -85076,7 +85076,7 @@
 			{
 				"align": 16,
 				"array": false,
-				"name": "v14",
+				"name": "OBB",
 				"native": true,
 				"original_type": "via.OBB",
 				"size": 80,
@@ -85085,7 +85085,7 @@
 			{
 				"align": 16,
 				"array": false,
-				"name": "v15",
+				"name": "EditOBB",
 				"native": true,
 				"original_type": "via.OBB",
 				"size": 80,
@@ -91983,7 +91983,7 @@
 			{
 				"align": 8,
 				"array": false,
-				"name": "v10",
+				"name": "LightGameObject",
 				"native": true,
 				"original_type": "via.GameObjectRef",
 				"size": 16,
@@ -92010,7 +92010,7 @@
 			{
 				"align": 16,
 				"array": false,
-				"name": "v13",
+				"name": "TextureLocalPosition",
 				"native": true,
 				"original_type": "via.vec3",
 				"size": 16,
@@ -92091,7 +92091,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v22",
+				"name": "unused_v22",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -205085,7 +205085,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v22",
+				"name": "ShadowDepthBias",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -205094,7 +205094,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v23",
+				"name": "ShadowSlopeBias",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -205121,7 +205121,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v26",
+				"name": "SDSMEnable",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -205130,7 +205130,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v27",
+				"name": "unused_v27",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -205220,7 +205220,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v37",
+				"name": "ShadowMapResolution",
 				"native": true,
 				"original_type": "via.render.SparseShadowTreeResolution",
 				"size": 4,
@@ -205238,7 +205238,7 @@
 			{
 				"align": 16,
 				"array": false,
-				"name": "v39",
+				"name": "ShadowMapBoundary",
 				"native": true,
 				"original_type": "via.OBB",
 				"size": 80,
@@ -319387,7 +319387,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v5",
+				"name": "Algorithm",
 				"native": true,
 				"original_type": "via.render.SoftBloom.Algorithm",
 				"size": 4,
@@ -319414,7 +319414,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v8",
+				"name": "BlurColor",
 				"native": true,
 				"original_type": "via.Color",
 				"size": 4,
@@ -319450,7 +319450,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v12",
+				"name": "DirtMaskTintColor",
 				"native": true,
 				"original_type": "via.Color",
 				"size": 4,
@@ -319477,7 +319477,7 @@
 			{
 				"align": 4,
 				"array": true,
-				"name": "v15",
+				"name": "SizeScale",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -324436,7 +324436,7 @@
 			{
 				"align": 16,
 				"array": false,
-				"name": "v5",
+				"name": "ColorBoostCoef",
 				"native": true,
 				"original_type": "via.vec3",
 				"size": 16,
@@ -324454,7 +324454,7 @@
 			{
 				"align": 16,
 				"array": false,
-				"name": "v7",
+				"name": "KernelOffset",
 				"native": true,
 				"original_type": "via.vec2",
 				"size": 16,
@@ -324463,7 +324463,7 @@
 			{
 				"align": 16,
 				"array": false,
-				"name": "v8",
+				"name": "KernelScale",
 				"native": true,
 				"original_type": "via.vec2",
 				"size": 16,
@@ -324481,7 +324481,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v10",
+				"name": "SceneFFTSize",
 				"native": true,
 				"original_type": "via.render.FFTBloom.SceneFFTSize",
 				"size": 4,
@@ -330113,7 +330113,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v1",
+				"name": "ColorCubeBlendRate",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -330185,7 +330185,7 @@
 			{
 				"align": 4,
 				"array": true,
-				"name": "v9",
+				"name": "LinearParamsAt",
 				"native": true,
 				"original_type": "via.render.ColorCorrectLinearParams",
 				"size": 4,
@@ -360419,7 +360419,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v15",
+				"name": "DiffuseResolution",
 				"native": true,
 				"original_type": "via.render.ExperimentalRayTrace.RayTracingResolution",
 				"size": 4,
@@ -360428,7 +360428,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v16",
+				"name": "SpecularResolution",
 				"native": true,
 				"original_type": "via.render.ExperimentalRayTrace.RayTracingResolution",
 				"size": 4,
@@ -360437,7 +360437,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v17",
+				"name": "DiffuseResoultion",
 				"native": true,
 				"original_type": "via.render.ExperimentalRayTrace.RayTracingResoultion",
 				"size": 4,
@@ -360446,7 +360446,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v18",
+				"name": "SpecularResoultion",
 				"native": true,
 				"original_type": "via.render.ExperimentalRayTrace.RayTracingResoultion",
 				"size": 4,
@@ -360464,7 +360464,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v20",
+				"name": "SpecularSeconaryBounce",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -360473,7 +360473,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v21",
+				"name": "SpecularSecondaryBounce",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -360770,7 +360770,7 @@
 			{
 				"align": 8,
 				"array": false,
-				"name": "v54",
+				"name": "EmitPhotonLight",
 				"native": true,
 				"original_type": "via.GameObjectRef",
 				"size": 16,
@@ -360977,7 +360977,7 @@
 			{
 				"align": 8,
 				"array": false,
-				"name": "v77",
+				"name": "CameraObject",
 				"native": true,
 				"original_type": "via.GameObjectRef",
 				"size": 16,
@@ -542652,7 +542652,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v3",
+				"name": "unused_v3",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -542661,7 +542661,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v4",
+				"name": "unused_v4",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -542688,7 +542688,7 @@
 			{
 				"align": 8,
 				"array": false,
-				"name": "v7",
+				"name": "IBLGameObject",
 				"native": true,
 				"original_type": "via.GameObjectRef",
 				"size": 16,
@@ -542697,7 +542697,7 @@
 			{
 				"align": 16,
 				"array": false,
-				"name": "v8",
+				"name": "OBB",
 				"native": true,
 				"original_type": "via.OBB",
 				"size": 80,
@@ -633190,7 +633190,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v7",
+				"name": "unused_v7",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -633388,11 +633388,11 @@
 			{
 				"align": 4,
 				"array": true,
-				"name": "v29",
+				"name": "Materials",
 				"native": true,
-				"original_type": "",
+				"original_type": "via.render.MaterialParam",
 				"size": 4,
-				"type": "Data"
+				"type": "Object"
 			},
 			{
 				"align": 1,
@@ -633460,7 +633460,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v37",
+				"name": "unused_v37",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -633514,7 +633514,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v43",
+				"name": "LodEffectiveRange",
 				"native": true,
 				"original_type": "via.RangeI",
 				"size": 8,
@@ -633550,7 +633550,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v47",
+				"name": "ShadowLodEffectiveRange",
 				"native": true,
 				"original_type": "via.RangeI",
 				"size": 8,
@@ -633568,11 +633568,11 @@
 			{
 				"align": 1,
 				"array": true,
-				"name": "v49",
+				"name": "PartsEnable",
 				"native": true,
 				"original_type": "",
 				"size": 1,
-				"type": "Data"
+				"type": "Bool"
 			},
 			{
 				"align": 1,
@@ -633622,7 +633622,7 @@
 			{
 				"align": 4,
 				"array": true,
-				"name": "v55",
+				"name": "BlendShapeChannelWeights",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -633649,7 +633649,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v58",
+				"name": "unused_v58",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -669734,7 +669734,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v10",
+				"name": "ShapeType",
 				"native": true,
 				"original_type": "via.render.Primitive.ShapeType",
 				"size": 4,
@@ -669788,7 +669788,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v16",
+				"name": "unused_v16",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -697672,7 +697672,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v9",
+				"name": "Vignetting",
 				"native": true,
 				"original_type": "via.render.ToneMapping.Vignetting",
 				"size": 4,
@@ -697681,7 +697681,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v10",
+				"name": "AutoExposure",
 				"native": true,
 				"original_type": "via.render.ToneMapping.AutoExposure",
 				"size": 4,
@@ -697834,7 +697834,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v27",
+				"name": "TemporalAAAlgorithm",
 				"native": true,
 				"original_type": "via.render.ToneMapping.TemporalAAAlgorithm",
 				"size": 4,
@@ -697843,7 +697843,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v28",
+				"name": "TemporalAA",
 				"native": true,
 				"original_type": "via.render.ToneMapping.TemporalAA",
 				"size": 4,
@@ -697852,7 +697852,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v29",
+				"name": "NeighborhoodClamp",
 				"native": true,
 				"original_type": "via.render.ToneMapping.NeighborhoodClamp",
 				"size": 4,
@@ -697906,7 +697906,7 @@
 			{
 				"align": 8,
 				"array": false,
-				"name": "v35",
+				"name": "InjectingGameObject",
 				"native": true,
 				"original_type": "via.GameObjectRef",
 				"size": 16,
@@ -740967,7 +740967,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v1",
+				"name": "InscatteringColor",
 				"native": true,
 				"original_type": "via.Float3",
 				"size": 12,
@@ -741039,7 +741039,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v9",
+				"name": "BlendInscatteringColor",
 				"native": true,
 				"original_type": "via.Float3",
 				"size": 12,
@@ -741138,7 +741138,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v20",
+				"name": "FMTInscatteringColor",
 				"native": true,
 				"original_type": "via.Float3",
 				"size": 12,
@@ -741273,7 +741273,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v35",
+				"name": "FSRayleighColor",
 				"native": true,
 				"original_type": "via.Float3",
 				"size": 12,
@@ -741291,7 +741291,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v37",
+				"name": "FSMieColor",
 				"native": true,
 				"original_type": "via.Float3",
 				"size": 12,
@@ -741309,7 +741309,7 @@
 			{
 				"align": 8,
 				"array": false,
-				"name": "v39",
+				"name": "FSSunPosGameObject",
 				"native": true,
 				"original_type": "via.GameObjectRef",
 				"size": 16,
@@ -741318,7 +741318,7 @@
 			{
 				"align": 16,
 				"array": false,
-				"name": "v40",
+				"name": "FSSunPos",
 				"native": true,
 				"original_type": "via.vec3",
 				"size": 16,

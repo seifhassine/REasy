@@ -12806,7 +12806,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "HighResolutionIBL",
+				"name": "unused_v45",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -87285,7 +87285,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "EditProbeCulling",
+				"name": "unused_v42",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -87294,7 +87294,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "EditProbeCullingDistance",
+				"name": "unused_v43",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -598113,7 +598113,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v17",
+				"name": "RayBounce",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -598122,7 +598122,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v18",
+				"name": "Bounce",
 				"native": true,
 				"original_type": "via.render.ExperimentalRayTrace.Bounce",
 				"size": 4,
@@ -652990,7 +652990,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "EnableOverwriteUseRayTracingUserShader",
+				"name": "unused_v22",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -652999,7 +652999,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "UseRayTracingUserShader",
+				"name": "unused_v23",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1057963,7 +1057963,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "DrawJoint(?)",
+				"name": "unused_v89",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1265079,7 +1265079,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "StaticMesh(?)",
+				"name": "unused_v13",
 				"native": true,
 				"original_type": "",
 				"size": 1,

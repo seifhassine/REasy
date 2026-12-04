@@ -10717,7 +10717,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v1_Exposure",
+				"name": "Exposure",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -10735,7 +10735,7 @@
 			{
 				"align": 8,
 				"array": false,
-				"name": "v3_Sun",
+				"name": "Sun",
 				"native": true,
 				"original_type": "via.GameObjectRef",
 				"size": 16,
@@ -101149,7 +101149,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v1_Type",
+				"name": "Type",
 				"native": true,
 				"original_type": "via.render.ShadowQualityControl.ShadowQualityType",
 				"size": 4,
@@ -174973,7 +174973,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v21_SecondaryLightProbes",
+				"name": "SecondaryLightProbes",
 				"native": true,
 				"original_type": "via.resource_handle",
 				"size": 4,
@@ -174991,7 +174991,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v23_SubLinePrimaryLightProbes",
+				"name": "SubLinePrimaryLightProbes",
 				"native": true,
 				"original_type": "via.resource_handle",
 				"size": 4,
@@ -175000,7 +175000,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v24_SubLineSecondaryLightProbes",
+				"name": "SubLineSecondaryLightProbes",
 				"native": true,
 				"original_type": "via.resource_handle",
 				"size": 4,
@@ -175018,7 +175018,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v26_CrossOverBlendRate",
+				"name": "CrossOverBlendRate",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -295486,7 +295486,7 @@
 				"array": false,
 				"name": "MaterialController",
 				"native": true,
-				"original_type": "",
+				"original_type": "via.render.VolumetricFogMaterialController",
 				"size": 4,
 				"type": "Object"
 			}
@@ -919883,7 +919883,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v1_IBLTextureResource",
+				"name": "IBLTextureResource",
 				"native": true,
 				"original_type": "via.resource_handle",
 				"size": 4,
@@ -919892,7 +919892,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v2_Exposure",
+				"name": "Exposure",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -919919,7 +919919,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v5_TrimmingFor2DIBL",
+				"name": "TrimmingFor2DIBL",
 				"native": true,
 				"original_type": "via.Rect",
 				"size": 16,
@@ -919937,7 +919937,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v7_AddBlendIBLTextureResource",
+				"name": "AddBlendIBLTextureResource",
 				"native": true,
 				"original_type": "via.resource_handle",
 				"size": 4,
@@ -919982,7 +919982,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v12_CloudMaskTextureResource",
+				"name": "CloudMaskTextureResource",
 				"native": true,
 				"original_type": "via.resource_handle",
 				"size": 4,
@@ -1310964,7 +1310964,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "BVHDebug(?)",
+				"name": "unused_v11",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1311477,7 +1311477,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "DrawOccluder(?)",
+				"name": "unused_v68",
 				"native": true,
 				"original_type": "",
 				"size": 1,

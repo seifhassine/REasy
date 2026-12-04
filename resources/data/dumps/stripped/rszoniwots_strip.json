@@ -84067,7 +84067,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v14",
+				"name": "TopHemisphereColor",
 				"native": true,
 				"original_type": "via.Float3",
 				"size": 12,
@@ -84076,7 +84076,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v15",
+				"name": "BottomHemisphereColor",
 				"native": true,
 				"original_type": "via.Float3",
 				"size": 12,
@@ -200421,7 +200421,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v96",
+				"name": "MaterialController",
 				"native": true,
 				"original_type": "via.render.SingleClusterMaterialController",
 				"size": 4,
@@ -233714,7 +233714,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v5",
+				"name": "Radius",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -233732,7 +233732,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v7",
+				"name": "Color",
 				"native": true,
 				"original_type": "via.Color",
 				"size": 4,
@@ -233741,7 +233741,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v8",
+				"name": "Density",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -233750,7 +233750,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v9",
+				"name": "Eccenticity",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -233759,7 +233759,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v10",
+				"name": "DensityAttenuationByHeight",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -233786,7 +233786,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v13",
+				"name": "EmissionStrength",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -233795,7 +233795,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v14",
+				"name": "EmissionColor",
 				"native": true,
 				"original_type": "via.Color",
 				"size": 4,
@@ -233813,7 +233813,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v16",
+				"name": "MaterialController",
 				"native": true,
 				"original_type": "via.render.VolumetricFogMaterialController",
 				"size": 4,
@@ -233822,7 +233822,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v17",
+				"name": "ExpHeightFogProperty",
 				"native": true,
 				"original_type": "via.render.VolumetricFogExpHeightFogProperty",
 				"size": 4,
@@ -315547,7 +315547,7 @@
 			{
 				"align": 16,
 				"array": false,
-				"name": "v3",
+				"name": "MieScatteringCoeff",
 				"native": true,
 				"original_type": "via.vec3",
 				"size": 16,
@@ -315565,7 +315565,7 @@
 			{
 				"align": 16,
 				"array": false,
-				"name": "v5",
+				"name": "MieAbsorptionCoeff",
 				"native": true,
 				"original_type": "via.vec3",
 				"size": 16,
@@ -315583,7 +315583,7 @@
 			{
 				"align": 16,
 				"array": false,
-				"name": "v7",
+				"name": "RayleighScatteringCoeff",
 				"native": true,
 				"original_type": "via.vec3",
 				"size": 16,
@@ -315601,7 +315601,7 @@
 			{
 				"align": 16,
 				"array": false,
-				"name": "v9",
+				"name": "AbsorptionCoeff",
 				"native": true,
 				"original_type": "via.vec3",
 				"size": 16,
@@ -315655,7 +315655,7 @@
 			{
 				"align": 16,
 				"array": false,
-				"name": "v15",
+				"name": "GroundAlbedo",
 				"native": true,
 				"original_type": "via.vec3",
 				"size": 16,
@@ -315682,7 +315682,7 @@
 			{
 				"align": 16,
 				"array": false,
-				"name": "v18",
+				"name": "IndependentSunRotation",
 				"native": true,
 				"original_type": "via.Quaternion",
 				"size": 16,
@@ -315727,7 +315727,7 @@
 			{
 				"align": 16,
 				"array": false,
-				"name": "v23",
+				"name": "SunColor",
 				"native": true,
 				"original_type": "via.vec3",
 				"size": 16,
@@ -315826,7 +315826,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v34",
+				"name": "AerialPerspectiveStartDepth",
 				"native": true,
 				"original_type": "via.Range",
 				"size": 8,
@@ -315871,7 +315871,7 @@
 			{
 				"align": 16,
 				"array": false,
-				"name": "v39",
+				"name": "FakeSunInIBLColor",
 				"native": true,
 				"original_type": "via.vec3",
 				"size": 16,
@@ -315961,7 +315961,7 @@
 			{
 				"align": 16,
 				"array": false,
-				"name": "v49",
+				"name": "SeparateIBLGroundAlbedo",
 				"native": true,
 				"original_type": "via.vec3",
 				"size": 16,
@@ -335122,7 +335122,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v47",
+				"name": "unused_v47",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -335131,7 +335131,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v48",
+				"name": "unused_v48",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -335167,7 +335167,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v52",
+				"name": "SDFShadowStartIndex",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -335248,7 +335248,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v61",
+				"name": "WorldPartition",
 				"native": true,
 				"original_type": "via.Float4",
 				"size": 16,
@@ -335284,7 +335284,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v65",
+				"name": "FillCascadeToFarClipIndex",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -335401,7 +335401,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v78",
+				"name": "SSTCompressAlgorithm",
 				"native": true,
 				"original_type": "via.render.CompressAlgorismForQuadTree",
 				"size": 1,
@@ -335410,7 +335410,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v79",
+				"name": "unused_v79",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -335419,7 +335419,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v80",
+				"name": "unused_v80",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -335428,7 +335428,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v81",
+				"name": "ShadowMapResolution",
 				"native": true,
 				"original_type": "via.render.SparseShadowTreeResolution",
 				"size": 4,
@@ -335446,7 +335446,7 @@
 			{
 				"align": 16,
 				"array": false,
-				"name": "v83",
+				"name": "ShadowMapBoundary",
 				"native": true,
 				"original_type": "via.OBB",
 				"size": 80,
@@ -335455,7 +335455,7 @@
 			{
 				"align": 16,
 				"array": true,
-				"name": "v84",
+				"name": "unused_v84",
 				"native": true,
 				"original_type": "via.OBB",
 				"size": 80,
@@ -398711,7 +398711,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v2",
+				"name": "GBufferCubemap0",
 				"native": true,
 				"original_type": "via.ResourceHolder",
 				"size": 4,
@@ -398720,7 +398720,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v3",
+				"name": "GBufferCubemap1",
 				"native": true,
 				"original_type": "via.ResourceHolder",
 				"size": 4,
@@ -398729,7 +398729,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v4",
+				"name": "GBufferCubemap2",
 				"native": true,
 				"original_type": "via.ResourceHolder",
 				"size": 4,
@@ -398738,7 +398738,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v5",
+				"name": "GBufferCubemap3",
 				"native": true,
 				"original_type": "via.ResourceHolder",
 				"size": 4,
@@ -398747,7 +398747,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v6",
+				"name": "GBufferCubemap4",
 				"native": true,
 				"original_type": "via.ResourceHolder",
 				"size": 4,
@@ -398837,7 +398837,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v16",
+				"name": "OutputPath",
 				"native": true,
 				"original_type": "via.string",
 				"size": 4,
@@ -520046,7 +520046,7 @@
 			{
 				"align": 4,
 				"array": true,
-				"name": "v19",
+				"name": "SizeScale",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -538674,7 +538674,7 @@
 			{
 				"align": 4,
 				"array": true,
-				"name": "v9",
+				"name": "LinearParamsAt",
 				"native": true,
 				"original_type": "via.render.ColorCorrectLinearParams",
 				"size": 4,
@@ -589594,7 +589594,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v16",
+				"name": "RayBounce",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -589603,7 +589603,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v17",
+				"name": "Bounce",
 				"native": true,
 				"original_type": "via.render.ExperimentalRayTrace.Bounce",
 				"size": 4,
@@ -589621,7 +589621,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v19",
+				"name": "UseLightAS",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -589639,7 +589639,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v21",
+				"name": "UseEmissive",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -589648,7 +589648,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v22",
+				"name": "UseEmissiveTyrantRathalos",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -589657,7 +589657,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v23",
+				"name": "IndirectOnly",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -589666,7 +589666,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v24",
+				"name": "DisableDiffuse",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -589675,7 +589675,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v25",
+				"name": "DisableSpecular",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -589711,7 +589711,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v29",
+				"name": "EnableCustomAttenuation",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -589720,7 +589720,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v30",
+				"name": "IndirectOnlyTyrantRathalos",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -589729,7 +589729,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v31",
+				"name": "DisableDiffuseTyrantRathalos",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -589738,7 +589738,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v32",
+				"name": "DisableSpecularTyrantRathalos",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -589747,7 +589747,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v33",
+				"name": "EnableCustomAttenuationTyrantRathalos",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -589765,7 +589765,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v35",
+				"name": "DiffuseResolution",
 				"native": true,
 				"original_type": "via.render.ExperimentalRayTrace.RayTracingResolution",
 				"size": 4,
@@ -589774,7 +589774,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v36",
+				"name": "SpecularResolution",
 				"native": true,
 				"original_type": "via.render.ExperimentalRayTrace.RayTracingResolution",
 				"size": 4,
@@ -589936,7 +589936,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v54",
+				"name": "SpecularSecondaryBounce",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -590359,7 +590359,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v101",
+				"name": "DiffuseResoultion",
 				"native": true,
 				"original_type": "via.render.ExperimentalRayTrace.RayTracingResoultion",
 				"size": 4,
@@ -590368,7 +590368,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v102",
+				"name": "SpecularResoultion",
 				"native": true,
 				"original_type": "via.render.ExperimentalRayTrace.RayTracingResoultion",
 				"size": 4,
@@ -590377,7 +590377,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v103",
+				"name": "SpecularSeconaryBounce",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -590431,7 +590431,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v109",
+				"name": "ExecutionResolutionRatio",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -590476,7 +590476,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v114",
+				"name": "DiffuseVarianceClippingFactor",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -590485,7 +590485,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v115",
+				"name": "SpecularVarianceClippingFactor",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -590503,7 +590503,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v117",
+				"name": "PSRMaxRoughness",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -590512,7 +590512,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v118",
+				"name": "PSRMinMetallic",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -590521,7 +590521,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v119",
+				"name": "ExecutionProbabilitySecondaryRay",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -590530,7 +590530,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v120",
+				"name": "ExecutionProbabilityTertiaryRay",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -590584,7 +590584,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v126",
+				"name": "ReSTIRDISpatialReusingRadiusCoef",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -590638,7 +590638,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v132",
+				"name": "ReSTIRGISpatialReusingRadiusCoef",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -590872,7 +590872,7 @@
 			{
 				"align": 4,
 				"array": true,
-				"name": "v158",
+				"name": "DynamicProbeSetting",
 				"native": true,
 				"original_type": "via.render.RayTracingDynamicProbeSetting",
 				"size": 4,
@@ -591223,7 +591223,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v197",
+				"name": "CameraCulling",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -591232,7 +591232,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v198",
+				"name": "UseSolidAngleCulling",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -591241,7 +591241,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v199",
+				"name": "CullingAngle",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -591250,7 +591250,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v200",
+				"name": "SolidAngleCullingThreshold",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -673470,7 +673470,7 @@
 			{
 				"align": 4,
 				"array": true,
-				"name": "v5",
+				"name": "Parameters",
 				"native": true,
 				"original_type": "via.render.MaterialParam",
 				"size": 4,
@@ -748561,7 +748561,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v31",
+				"name": "AttenuationCurve",
 				"native": true,
 				"original_type": "via.string",
 				"size": 4,
@@ -748615,7 +748615,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v37",
+				"name": "IES",
 				"native": true,
 				"original_type": "via.render.IESLightResourceHolder",
 				"size": 4,
@@ -836734,7 +836734,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v3",
+				"name": "unused_v3",
 				"native": true,
 				"original_type": "via.render.VolumetricFogControl.ShadowQuality",
 				"size": 4,
@@ -980160,7 +980160,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v31",
+				"name": "AttenuationCurve",
 				"native": true,
 				"original_type": "via.string",
 				"size": 4,
@@ -980187,7 +980187,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v34",
+				"name": "IES",
 				"native": true,
 				"original_type": "via.render.IESLightResourceHolder",
 				"size": 4,
@@ -1042401,7 +1042401,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v40",
+				"name": "unused_v40",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1042410,7 +1042410,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v41",
+				"name": "unused_v41",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1042554,7 +1042554,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v57",
+				"name": "unused_v57",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1042788,11 +1042788,11 @@
 			{
 				"align": 4,
 				"array": true,
-				"name": "v83",
+				"name": "BlendShapeChannelWeights",
 				"native": true,
 				"original_type": "",
 				"size": 4,
-				"type": "Data"
+				"type": "F32"
 			},
 			{
 				"align": 1,
@@ -1093502,7 +1093502,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v24",
+				"name": "VolumetricScatteringIntensity",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -1105554,7 +1105554,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v19",
+				"name": "unused_v19",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -1152535,7 +1152535,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v34",
+				"name": "unused_v34",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1152544,7 +1152544,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v35",
+				"name": "unused_v35",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -1152832,7 +1152832,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v67",
+				"name": "unused_v67",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1152841,7 +1152841,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v68",
+				"name": "unused_v68",
 				"native": true,
 				"original_type": "",
 				"size": 1,
@@ -1152958,7 +1152958,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v81",
+				"name": "unused_v81",
 				"native": true,
 				"original_type": "",
 				"size": 4,
@@ -1218498,7 +1218498,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v30",
+				"name": "WindDirection",
 				"native": true,
 				"original_type": "via.Float3",
 				"size": 12,
@@ -1218525,7 +1218525,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v33",
+				"name": "FMTMovementCoefficient",
 				"native": true,
 				"original_type": "via.Float3",
 				"size": 12,
@@ -1218534,7 +1218534,7 @@
 			{
 				"align": 4,
 				"array": false,
-				"name": "v34",
+				"name": "FMTDirectionCoefficient",
 				"native": true,
 				"original_type": "via.Float3",
 				"size": 12,
@@ -1333042,7 +1333042,7 @@
 			{
 				"align": 1,
 				"array": false,
-				"name": "v57",
+				"name": "UpdateIESCache",
 				"native": true,
 				"original_type": "",
 				"size": 1,
