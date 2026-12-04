@@ -177,14 +177,14 @@
   "literals": {},
   "wrappers": {
    "own_capsules": {
-    "enabled": "v1_Enable",
-    "follow": "v5_FollowParentTransform",
+    "enabled": "Enable",
+    "follow": "FollowParentTransform",
     "joint": "v6_JointName",
     "world": "v0_Capsule",
     "local": [
      "v2_LocalPos0",
      "v3_LocalPos1",
-     "v4_LocalRadius"
+     "LocalRadius"
     ]
    }
   },

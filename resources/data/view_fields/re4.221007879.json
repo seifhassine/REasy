@@ -22,25 +22,25 @@
    "output_id": "RenderOutputID"
   },
   "via.render.LDRHazeFilter": {
-   "haze": "v0_Enabled"
+   "haze": "Enabled"
   },
   "via.render.LDRLensDistortion": {
-   "lens_distortion": "v0_Enabled"
+   "lens_distortion": "Enabled"
   },
   "via.render.LDRFilmGrain": {
-   "film_grain": "v0_Enabled"
+   "film_grain": "Enabled"
   },
   "via.render.LDRColorCorrect": {
-   "colour_correct": "v0_Enabled"
+   "colour_correct": "Enabled"
   },
   "via.render.LDRColorDeficiencySimulation": {
-   "colour_deficiency": "v0_Enabled"
+   "colour_deficiency": "Enabled"
   },
   "via.render.LDRImagePlane": {
-   "image_plane": "v0_Enabled"
+   "image_plane": "Enabled"
   },
   "via.render.LDRRadialBlur": {
-   "radial_blur": "v0_Enabled"
+   "radial_blur": "Enabled"
   }
  },
  "renderer": {
