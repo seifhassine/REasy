@@ -114,7 +114,7 @@
           "PLAY_SPEED": "play_speed",
           "EM_INIRAND": "start_random",
           "EM_INIRAND_SHARED": "shared_random",
-          "#3CA4D5D1": "first_random",
+          "VAR_INIRAND": "first_random",
           "RAND": "random",
           "SRAND": "signed_random",
           "WIND_SPEED": "scene",
@@ -970,7 +970,7 @@
           "PLAY_SPEED": "play_speed",
           "EM_INIRAND": "start_random",
           "EM_INIRAND_SHARED": "shared_random",
-          "#3CA4D5D1": "first_random",
+          "VAR_INIRAND": "first_random",
           "RAND": "random",
           "SRAND": "signed_random"
         },
@@ -1242,7 +1242,7 @@
           "PLAY_SPEED": "play_speed",
           "EM_INIRAND": "start_random",
           "EM_INIRAND_SHARED": "shared_random",
-          "#3CA4D5D1": "first_random",
+          "VAR_INIRAND": "first_random",
           "RAND": "random",
           "SRAND": "signed_random",
           "WIND_SPEED": "scene"
@@ -1536,7 +1536,7 @@
           "PLAY_SPEED": "play_speed",
           "EM_INIRAND": "start_random",
           "EM_INIRAND_SHARED": "shared_random",
-          "#3CA4D5D1": "first_random",
+          "VAR_INIRAND": "first_random",
           "RAND": "random",
           "SRAND": "signed_random",
           "WIND_SPEED": "scene",
@@ -1860,7 +1860,7 @@
           "PLAY_SPEED": "play_speed",
           "EM_INIRAND": "start_random",
           "EM_INIRAND_SHARED": "shared_random",
-          "#3CA4D5D1": "first_random_once",
+          "VAR_INIRAND": "first_random_once",
           "RAND": "random",
           "SRAND": "signed_random",
           "WIND_SPEED": "scene",
@@ -1945,7 +1945,7 @@
         "degrees": [57.2957763671875, 0.0055555556900799274, 3.1415927410125732],
         "variables": {
           "TIMER": "timer", "PLAY_SPEED": "play_speed", "EM_INIRAND": "start_random",
-          "EM_INIRAND_SHARED": "shared_random", "#3CA4D5D1": "first_random", "RAND": "random", "SRAND": "signed_random",
+          "EM_INIRAND_SHARED": "shared_random", "VAR_INIRAND": "first_random", "RAND": "random", "SRAND": "signed_random",
           "WIND_SPEED": "scene", "EM_SPEED": "emitter_speed"
         },
         "passes": {
