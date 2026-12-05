@@ -9,7 +9,7 @@ from PySide6.QtCore import (
 )
 
 
-from PySide6.QtGui import QStandardItemModel
+from PySide6.QtGui import QKeySequence, QShortcut, QStandardItemModel
 
 from PySide6.QtWidgets import (
 	QDialog, QVBoxLayout, QHBoxLayout, QLabel, QPushButton, QListWidget,
@@ -27,6 +27,7 @@ lazy from app_config import GAMES
 
 lazy from file_handlers.pak import scan_pak_files
 lazy from file_handlers.pak.reader import CachedPakReader
+lazy from ui.project_manager.bookmarks import display_bookmark_path
 lazy from ui.project_manager.constants import BASE_DIR
 lazy from ui.project_manager.pak_file_lists import (
 	choose_pak_list_file, find_suggested_pak_list_paths_for_directory,
@@ -229,6 +230,8 @@ class PakBrowserDialog(QDialog):
 		self.icon_view.viewport().setContextMenuPolicy(Qt.CustomContextMenu)
 		self.icon_view.viewport().customContextMenuRequested.connect(self._show_icon_context_menu)
 		self.icon_view.doubleClicked.connect(self._open_icon_entry)
+		for view in (self.tree, self.icon_view):
+			QShortcut(QKeySequence.StandardKey.Copy, view, self._copy_paths).setContext(Qt.WidgetShortcut)
 		self._thumbnail_provider = PakThumbnailProvider(thumbnail_cache_directory(), settings, self)
 		self._icon_model = PakIconModel(self._thumbnail_provider, self)
 		self.icon_view.setModel(self._icon_model)
@@ -658,6 +661,11 @@ class PakBrowserDialog(QDialog):
 			path = index.data(self._ITEM_EXTRACT_PATH_ROLE)
 		if isinstance(path, str) and path:
 			self._open_file_entry(path)
+
+	def _copy_paths(self):
+		rows = self.view_stack.currentWidget().selectedIndexes()
+		if paths := [index.data(self._ITEM_EXTRACT_PATH_ROLE) or index.data() for index in rows]:
+			QApplication.clipboard().setText("\n".join(map(display_bookmark_path, paths)))
 
 	def _open_file_entry(self, path: str) -> bool:
 		try:

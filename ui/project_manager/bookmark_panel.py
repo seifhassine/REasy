@@ -416,7 +416,7 @@ class BookmarksPanel(QWidget):
         ]
 
     def _copy_selected(self) -> None:
-        paths = [bookmark.path for bookmark in self._selected_bookmarks()]
+        paths = [bookmark.display_path for bookmark in self._selected_bookmarks()]
         if paths:
             QApplication.clipboard().setText("\n".join(paths))
 
@@ -463,7 +463,7 @@ class BookmarksPanel(QWidget):
         elif chosen is edit_action:
             self.edit_bookmark(bookmark=bookmark)
         elif chosen is copy_action:
-            QApplication.clipboard().setText(bookmark.path)
+            QApplication.clipboard().setText(bookmark.display_path)
         elif chosen is remove_action:
             if self._tree.selectionModel().isSelected(self._tree.indexAt(position)):
                 self._remove_selected()

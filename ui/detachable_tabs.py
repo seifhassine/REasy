@@ -38,6 +38,7 @@ from PySide6.QtWidgets import (
 )
 
 lazy from ui.editor_groups import EditorGroupHost
+lazy from ui.project_manager.bookmarks import display_bookmark_path
 lazy from ui.qt_timers import call_later
 lazy from ui.styles import current_colors
 lazy from ui.tab_preview import TabPreview
@@ -470,7 +471,7 @@ class CustomNotebook(QTabWidget):
                 if not bool(getattr(getattr(self.widget(i), "parent_tab", None), "modified", False))
             ])
         elif chosen is copy_path:
-            QGuiApplication.clipboard().setText(str(path))
+            QGuiApplication.clipboard().setText(display_bookmark_path(str(path).removeprefix("pak://")))
         elif chosen is reveal:
             self.app_instance.reveal_tab_in_project(tab)
 

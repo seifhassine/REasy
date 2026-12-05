@@ -36,6 +36,7 @@ lazy from PySide6.QtWidgets import (
 lazy from file_handlers.msg.msg_handler import MsgHandler
 lazy from ui.editor_widgets import editor_strip, styled_label
 lazy from ui.styles import set_style_role
+lazy from ui.project_manager.bookmarks import display_bookmark_path
 lazy from app_config import GAMES
 lazy from utils.binary_search import create_binary_matcher, create_search_patterns
 lazy from file_handlers.pak.reader import CachedPakReader
@@ -317,7 +318,7 @@ def search_items_with_progress(
 
     def handle_copy(self, event: QKeyEvent):
         if event.matches(QKeySequence.Copy):
-            data = "\n".join([i.text() for i in self.selectedItems()])
+            data = "\n".join([display_bookmark_path(i.text()) for i in self.selectedItems()])
             QApplication.clipboard().setText(data)
         else:
             QListWidget.keyPressEvent(self, event)

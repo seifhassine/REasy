@@ -14,8 +14,8 @@ from PySide6.QtCore import (
     qInstallMessageHandler,
 )
 from PySide6.QtGui import (
-    QAbstractFileIconProvider, QColor, QDesktopServices, QPainter, QPen, QStandardItem,
-    QStandardItemModel,
+    QAbstractFileIconProvider, QColor, QDesktopServices, QGuiApplication, QKeySequence, QPainter, QPen, QShortcut,
+    QStandardItem, QStandardItemModel,
 )
 from PySide6.QtWidgets import (
     QAbstractItemView, QComboBox, QDialog, QDialogButtonBox,
@@ -47,6 +47,7 @@ lazy from .bookmarks import (
     BookmarksStore,
     ScopedBookmarksStore,
     bookmarks_path,
+    display_bookmark_path,
     project_bookmarks_path,
     resolve_filesystem_target,
 )
@@ -542,6 +543,8 @@ class ProjectManager(QDockWidget):
         self.tree_proj.doubleClicked.connect(self._on_double)
         self.tree_pak.doubleClicked.connect(self._on_pak_double)
         self.tree_pak.setItemDelegate(_PakActionsDelegate(self))
+        for tree, copy in ((self.tree_proj, self._copy_project_paths), (self.tree_pak, self._copy_pak_paths)):
+            QShortcut(QKeySequence.StandardKey.Copy, tree, copy).setContext(Qt.WidgetShortcut)
 
         lay.addWidget(self.tree_proj)
         lay.addWidget(self.tree_pak)
@@ -1298,6 +1301,11 @@ class ProjectManager(QDockWidget):
         self.tree_pak.setModel(proxy)
         self.tree_pak.setEditTriggers(QAbstractItemView.NoEditTriggers)
 
+    def _copy_pak_paths(self):
+        rows = self.tree_pak.selectedIndexes()
+        if paths := [index.data(Qt.UserRole + 1) or index.data(Qt.UserRole + 2) or index.data() for index in rows]:
+            QGuiApplication.clipboard().setText("\n".join(map(display_bookmark_path, paths)))
+
     def _collect_selected_pak_paths(self) -> list[str]:
         paths: list[str] = []
         model = self.tree_pak.model()
@@ -1547,6 +1555,10 @@ class ProjectManager(QDockWidget):
         base = self.project_dir or ""
         rel = os.path.relpath(path, base).replace("\\", "/") if base else str(path).replace("\\", "/")
         return "project", rel, base, self.current_game or ""
+
+    def _copy_project_paths(self):
+        if paths := [self._bookmark_info(self._index_path(index))[1] for index in self.tree_proj.selectedIndexes()]:
+            QGuiApplication.clipboard().setText("\n".join(map(display_bookmark_path, paths)))
 
     def _show_proj_tree(self):
         self.tree_proj.setModel(self._proj_proxy)
