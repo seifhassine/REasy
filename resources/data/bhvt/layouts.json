@@ -40,7 +40,8 @@
                                   "PuppetSyncPriority01": 8}},
     "callback": {"node": "CallbackNode", "function_parameter": "CallbackFunctionID", "function": 0,
                  "type_parameter": "CallbackID", "guid_parameter": "CallbackGuid", "guid_field": "GUID",
-                 "blocks": ["expression_tree_conditions", "static_expression_tree_conditions"]},
+                 "blocks": ["expression_tree_conditions", "static_expression_tree_conditions"],
+                 "join": ["LogicNode", {"Operation": "And"}]},
     "variables": {"condition": ["via.behaviortree.ConditionUserVariable", "Expression"],
                   "node": ["VariableReferenceNode", "VariableID"]}
    },

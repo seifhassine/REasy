@@ -4,11 +4,14 @@ from __future__ import annotations
 
 import bisect
 import copy
+import uuid
 
 from PySide6.QtCore import QCoreApplication
 from PySide6.QtGui import QUndoCommand
 
-lazy from file_handlers.uvar.expression_nodes import expression_parameter_names
+lazy from file_handlers.uvar.expression_nodes import expression_node, expression_parameter_names
+lazy from file_handlers.uvar.uvar_expression import UvarExpression
+lazy from file_handlers.uvar.uvar_types import NodeConnection
 lazy from utils.hex_util import guid_le_to_str
 
 from file_handlers.document_commands import ReplaceContents, SetFields
@@ -126,18 +129,41 @@ def remove_items(document: BhvtDocument, model: Tree | Hfsm, nodes: list, transi
                 remove_node(document, model, node)
 
 
+def _add_called(document: BhvtDocument, tree: Tree, graph: dict, type_name: str, guid: bytes,
+                created=None) -> tuple[str, int]:
+    block = object_block(tree, graph["blocks"][0], type_name)
+    created = created or built(tree.blocks[block], type_name)
+    field = created[-1][1][field_key(created[-1][1], graph["guid_field"])]
+    field.raw_bytes, field.guid_str = guid, guid_le_to_str(guid)
+    return block, add_object(document, tree, block, type_name, created=created)
+
+
 def add_callback_object(document: BhvtDocument, tree: Tree, node) -> tuple[str, int]:
     graph, names = Structure(tree).graph["callback"], expression_parameter_names()
     params = {names.get(parameter.name_hash): parameter.value for parameter in node.parameters}
     info = tree.blocks[graph["blocks"][0]].type_registry.get_type_info(params[graph["type_parameter"]] & 0xFFFFFFFF)
     if info is None:
         raise BhvtFormatError("the called condition class is not in the RSZ dump")
-    block = object_block(tree, graph["blocks"][0], info["name"])
-    created = built(tree.blocks[block], info["name"])
-    field = created[-1][1][field_key(created[-1][1], graph["guid_field"])]
-    field.raw_bytes = params[graph["guid_parameter"]].bytes
-    field.guid_str = guid_le_to_str(field.raw_bytes)
-    return block, add_object(document, tree, block, info["name"], created=created)
+    return _add_called(document, tree, graph, info["name"], params[graph["guid_parameter"]].bytes)
+
+
+def add_condition(document: BhvtDocument, tree: Tree, variable, type_name: str, created=None) -> None:
+    graph, guid, text = Structure(tree).graph["callback"], uuid.uuid4(), translate("BhvtDocument", "Add condition")
+    type_id = tree.blocks[graph["blocks"][0]].type_registry.find_type_by_name(type_name)[1]
+    with document.macro(text):
+        _add_called(document, tree, graph, type_name, guid.bytes, created)
+        if variable.expression is None:
+            document.push(SetFields(document, [(variable, {"expression": UvarExpression()})], text))
+        expression, at = variable.expression, len(variable.expression.nodes)
+        nodes = [*expression.nodes, expression_node(graph["node"], at, **{
+            graph["type_parameter"]: signed(type_id), graph["function_parameter"]: graph["function"],
+            graph["guid_parameter"]: guid})]
+        links = [*expression.relations]
+        if at:
+            nodes.append(expression_node(graph["join"][0], at + 1, **graph["join"][1]))
+            links += [NodeConnection(at + 1, 0, expression.root, 0), NodeConnection(at + 1, 1, at, 0)]
+        document.push(SetFields(document, [(expression, {"nodes": nodes, "relations": links,
+                                                         "root": len(nodes) - 1})], text))
 
 
 def set_target(document: BhvtDocument, model: Tree | Hfsm, transition: Transition, target) -> None:

@@ -8,6 +8,7 @@ from PySide6.QtCore import Qt, QTimer, Signal
 from PySide6.QtGui import QCursor
 from PySide6.QtWidgets import QScrollArea, QVBoxLayout, QWidget
 
+lazy from file_handlers.uvar.uvar_types import TypeKind
 lazy from ui.editor_widgets import styled_label
 lazy from ui.styles import set_style_role
 
@@ -448,17 +449,23 @@ class Inspector(QScrollArea):
         fields = [Field(self.tr("Name"), "readonly", partial(getattr, variable, "name")),
                   Field(self.tr("Type"), "readonly", partial(getattr, variable.type, "name")),
                   Field(self.tr("Value"), "readonly", partial(getattr, variable, "value"))]
-        if id(source) in summaries.own:
+        own = id(source) in summaries.own
+        if own:
             fields.append(Field("", "button", partial(str, self.tr("Open in the variable editor")),
                                 partial(self._edit_variables, source)))
-        parts = [("fields", fields)]
-        nodes = [] if variable.expression is None or self.state.structure.hfsm else variable.expression.nodes
-        for node, found in callbacks(model) if nodes else ():
-            if any(node is item for item in nodes):
-                parts.append(("rows", self.tr("Calls"), [
-                    Row(short_name(summaries.type_name(*ref)), summaries.detail(*ref, 3), ref) for ref in found[:1]],
-                    self.tr("No condition object"), {} if found else {
-                        "add": partial(graph_edits.add_callback_object, self.state.document, model, node)}))
+        parts, hfsm = [("fields", fields)], self.state.structure.hfsm
+        nodes = [] if variable.expression is None or hfsm else variable.expression.nodes
+        calls = [(node, found) for node, found in (callbacks(model) if nodes else ())
+                 if any(node is item for item in nodes)]
+        addable = own and not hfsm and variable.type is TypeKind.Boolean
+        if calls or addable:
+            parts.append(self._objects(
+                self.tr("Conditions"), [found[0] for _node, found in calls if found], "expression_tree_conditions",
+                "expression_conditions", empty=self.tr("None"),
+                add=partial(graph_edits.add_condition, self.state.document, model, variable) if addable else None))
+        parts += [("rows", self.tr("Calls"), [], self.tr("No condition object"), {
+            "add": partial(graph_edits.add_callback_object, self.state.document, model, node)})
+            for node, found in calls if not found]
         return self.tr("Variable"), parts
 
     def _edit_variables(self, source, _value) -> None:

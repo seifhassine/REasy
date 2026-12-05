@@ -6,6 +6,7 @@ from PySide6.QtCore import Qt, QTimer
 from PySide6.QtWidgets import QSplitter, QStackedWidget, QWidget
 
 lazy from file_handlers.rsz.rsz_data_types import _DataValue
+lazy from file_handlers.uvar.base_model import BaseModel
 
 from ..document import BhvtDocument
 from ..rules import rules_of
@@ -51,6 +52,8 @@ class RawView(QSplitter):
     def _changed(self, change) -> None:
         if isinstance(change.target, _DataValue):
             self.embedded.forget()
+        elif isinstance(change.target, BaseModel):
+            self.embedded.forget(kind="uvar")
         elif change.structural:
             self.embedded.forget(change.target)
         self._stale |= change.structural or change.field in ("name", "children", "selector")

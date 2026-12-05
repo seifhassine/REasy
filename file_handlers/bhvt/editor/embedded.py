@@ -25,8 +25,8 @@ class EmbeddedViewers(QObject):
                                               "timeline": self._timeline}[kind](model))
         return self._parts[id(model)][2]
 
-    def forget(self, model: object | None = None) -> None:
-        for key in [key for key, part in self._parts.items() if part[0] == "rsz"] if model is None else [id(model)]:
+    def forget(self, model: object | None = None, kind: str = "rsz") -> None:
+        for key in [key for key, part in self._parts.items() if part[0] == kind] if model is None else [id(model)]:
             if key in self._parts:
                 _kind, part, viewer = self._parts.pop(key)
                 viewer.hide()
