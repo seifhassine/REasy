@@ -92,6 +92,10 @@ class EfxField:
     terminators: int = 1
     elements: list[EfxField] | None = field(default=None, repr=False)
 
+    @property
+    def display_name(self):
+        return self.definition.get("DisplayName", self.name)
+
     def unchanged(self):
         return signature(self.value) == self.original
 

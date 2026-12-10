@@ -8,6 +8,33 @@ Names marked unknown retain the template's unresolved semantics.
 def extend_schema(schema, version):
     if version != 2818730:
         return
+    # Sunbreak stores this render scalar after the particle size/range pairs.
+    # Billboard reader RVA 0x431af30: Rotation at body+24, SizeScalar at +32.
+    for name, after in (("TypeRibbonLength", "ShadowMultiplier"),
+                        ("TypeGpuRibbonLength", "TextureRepeatNum"),
+                        ("TypeBillboard3D", "SizeY")):
+        fields = schema["AttributeTypes"][name]["Fields"]
+        alpha = next(field for field in fields if field["Name"] == "AlphaRate")
+        fields.remove(alpha)
+        fields.insert(next(i for i, field in enumerate(fields) if field["Name"] == after) + 1, alpha)
+    # Native Sunbreak image SHA256: 901750507545b54c7238969c77239205a30bebbf5a6273eb22eb87772285c281.
+    # Setters at RVA 0x432827a / 0x4328389, reader 0x4328be0 and runtime copy
+    # 0x4328dca map these serialized fields to their native shader parameters.
+    # Keep the imported keys stable for existing JSON and mod-building scripts.
+    shader_labels = {
+        "Saturation": ("SoftParticleDistance", "Fade distance where particles intersect scene depth."),
+        "LayerNegative": ("DepthBias", "Offsets rendered depth without moving the effect in world space."),
+    }
+    for descriptor in schema["AttributeTypes"]["ShaderSettings"]["Fields"]:
+        if descriptor["Name"] in shader_labels:
+            label, description = shader_labels[descriptor["Name"]]
+            descriptor.update(DisplayName=label, Description=description)
+    # CPU RibbonLength: RVA 0x43f1570 reads repeat bit 4 and front-direction bit 5;
+    # RVA 0x43f07e4 names front modes ParallelCamera (0) and ToCamera (1).
+    ribbon_flags = next(f for f in schema["AttributeTypes"]["TypeRibbonLength"]["Fields"]
+                        if f["Name"] == "BlendFlags")
+    ribbon_flags["BitNames"] = {"4": "Use TextureRepeatNum", "5": "ToCamera (unchecked: ParallelCamera)"}
+    ribbon_flags["Description"] = "Bits 4 and 5 control texture repetition and camera facing."
     definitions = {
         # Nine native instances share this 124-byte layout; field meanings are unresolved.
         "Transform2DModifier": (7, [{"Name": "unknown0", "FieldType": "U32"}] + [

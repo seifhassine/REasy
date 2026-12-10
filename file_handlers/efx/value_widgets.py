@@ -13,6 +13,7 @@ class ValueWidget(QWidget):
     def __init__(self, kind, value, definition=None, version=2818730, parent=None):
         super().__init__(parent)
         self.kind, self.definition = kind, definition or {}
+        self.setToolTip(self.definition.get('Description', ''))
         self.layout = QHBoxLayout(self); self.layout.setContentsMargins(0, 0, 0, 0)
         self.color_value = value
         enum = schema_for_version(version)['Enums'].get(self.definition.get('Classname'))
@@ -64,7 +65,11 @@ class ValueWidget(QWidget):
         dialog = QDialog(self); dialog.setWindowTitle('Flags'); layout = QVBoxLayout(dialog); grid = QGridLayout()
         boxes = []
         for i in range(count):
-            box = QCheckBox(f'{i} (0x{1 << i:X})'); box.setChecked(bool(current & (1 << i)))
+            label = f'{i} (0x{1 << i:X})'
+            name = self.definition.get('BitNames', {}).get(str(i))
+            if name:
+                label += f': {name}'
+            box = QCheckBox(label); box.setChecked(bool(current & (1 << i)))
             boxes.append(box); grid.addWidget(box, i // 4, i % 4)
         layout.addLayout(grid); buttons = QDialogButtonBox(QDialogButtonBox.Ok | QDialogButtonBox.Cancel)
         buttons.accepted.connect(dialog.accept); buttons.rejected.connect(dialog.reject); layout.addWidget(buttons)
@@ -118,7 +123,7 @@ class ParameterDialog(QDialog):
                     record_form(field.value, prefix + (name,), form, label + name + '.')
                 elif field.kind in PRIMITIVES or field.kind == 'String':
                     widget = ValueWidget(field.kind, field.value, field.definition, version)
-                    form.addRow(label + name, widget); self.controls.append((prefix + (name,), widget))
+                    form.addRow(label + field.display_name, widget); self.controls.append((prefix + (name,), widget))
 
         for ai, attribute in enumerate(entry.attributes):
             widget = QWidget(); form = QFormLayout(widget)

@@ -69,6 +69,10 @@ class EfxViewer(QWidget):
         for label, callback in [('Parameters', self._parameters), ('Curves', lambda: self._channels('curve')),
                                 ('Expressions', lambda: self._channels('expression')), ('Sequence', self._sequence), ('Linked UVS', self._linked_uvs), ('Preview', self._preview)]:
             button = QPushButton(self.tr(label)); button.clicked.connect(callback); authoring.addWidget(button); self.buttons[label] = button
+        if handler.efx.version in (2621987, 2818730):
+            hit_preview = QPushButton(self.tr('Hit preview'))
+            hit_preview.clicked.connect(self._hit_preview)
+            authoring.addWidget(hit_preview)
         authoring.addStretch(); layout.addLayout(authoring)
         layout.addWidget(self.tree)
         self._file(self.tree.invisibleRootItem(), handler.efx)
@@ -140,7 +144,7 @@ class EfxViewer(QWidget):
         structural = structural_fields(record)
         for name, item in record.fields.items():
             readonly = metadata or name in structural or item.definition.get("Flag") in ("StructSize", "StringLength") or "CountOf" in item.definition or "ByteCountOf" in item.definition
-            self._value(parent, name, item.value, item.kind, item, readonly=readonly, prefix=prefix + (name,))
+            self._value(parent, item.display_name, item.value, item.kind, item, readonly=readonly, prefix=prefix + (name,))
 
     def _value(self, parent, name, value, kind, field, *, readonly=False, path=(), prefix=()):
         if isinstance(value, EfxFile):
@@ -155,7 +159,8 @@ class EfxViewer(QWidget):
                             readonly=readonly, path=path + (component,), prefix=prefix + (component,))
         else:
             binding = None if readonly else (field, path, kind)
-            self._row(parent, name, value, kind, binding, path=prefix)
+            row = self._row(parent, name, value, kind, binding, path=prefix)
+            row.setToolTip(0, field.definition.get("Description", ""))
 
     def _edit(self, row, column):
         binding = row.data(1, Qt.ItemDataRole.UserRole)
@@ -567,6 +572,30 @@ class EfxViewer(QWidget):
                 QMessageBox.information(self, 'Linked bundle saved', str(dialog.output_path))
         except (ValueError, OSError, KeyError) as error:
             QMessageBox.warning(self, 'Linked UVS', str(error))
+
+    def _hit_preview(self):
+        from .hit_preview_window import HitPreviewWindow
+        from utils.resource_file_utils import resolve_handler_resource_data
+
+        document = self.editor.document
+        dialog = QDialog(self)
+        dialog.setWindowTitle(self.tr('Rise hit effect preview'))
+        dialog.resize(1100, 650)
+        panel = HitPreviewWindow(
+            document,
+            lambda path: resolve_handler_resource_data(self.handler, path, self, allow_selection_dialog=False),
+            parent=dialog,
+        )
+        selection = self._selected_path()
+        if selection and len(selection) > 1:
+            branch, index = selection[:2]
+            if branch in ('entries', 'groups'):
+                name = getattr(document, branch)[index].name
+                item = panel.layer_set.findText(f'{"发射器" if branch == "entries" else "组"} · {name}')
+                if item >= 0:
+                    panel.layer_set.setCurrentIndex(item)
+        QVBoxLayout(dialog).addWidget(panel)
+        dialog.exec()
 
     def _edit_value(self):
         from .value_widgets import ValueWidget

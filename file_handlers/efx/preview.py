@@ -10,33 +10,39 @@ from PySide6.QtWidgets import QWidget, QVBoxLayout, QHBoxLayout, QPushButton, QS
 
 
 def load_entry_frames(handler, entry, parent=None):
-    from utils.resource_file_utils import resolve_handler_resource_data, resource_version_from_path
+    from utils.resource_file_utils import resolve_handler_resource_data
+    uv = next((a.body for a in entry.attributes if a.name == 'UVSequence'), None)
+    return load_uv_frames(uv, lambda path: resolve_handler_resource_data(handler, path, parent))
+
+
+def load_uv_frames(uv, resolve, *, textures=None):
+    from utils.resource_file_utils import resource_version_from_path
     from file_handlers.uvs.uvs_file import UvsFile
     from file_handlers.tex.tex_file import TexFile
     from file_handlers.tex.texture_decoder import decode_tex_mip
-    uv = next((a.body for a in entry.attributes if a.name == 'UVSequence'), None)
     if uv is None or not uv['UVSPath']:
         return [], 60.
-    found = resolve_handler_resource_data(handler, uv['UVSPath'], parent)
+    found = resolve(uv['UVSPath'])
     if not found:
         raise ValueError(f"UVS resource is unavailable: {uv['UVSPath']}")
     uvs = UvsFile(); uvs.read(found[1], version=resource_version_from_path(found[0], 'uvs') or 7)
     index = uv['SequenceNo'][0]
     if not 0 <= index < len(uvs.sequences):
         raise ValueError(f'UVS sequence {index} is outside the sequence table')
-    textures, frames = {}, []
+    textures = {} if textures is None else textures
+    frames = []
     for pattern in uvs.sequences[index].patterns:
-        if pattern.texture_index not in textures:
-            texture_path = uvs.textures[pattern.texture_index].path
-            found = resolve_handler_resource_data(handler, texture_path, parent)
+        texture_path = uvs.textures[pattern.texture_index].path
+        if texture_path not in textures:
+            found = resolve(texture_path)
             if not found:
                 raise ValueError(f'Texture resource is unavailable: {texture_path}')
             tex = TexFile()
             if not tex.read(found[1], file_version=resource_version_from_path(found[0], 'tex') or 28):
                 raise ValueError(f'Invalid texture: {texture_path}')
             decoded = decode_tex_mip(tex)
-            textures[pattern.texture_index] = np.frombuffer(decoded.rgba, np.uint8).reshape(decoded.height, decoded.width, 4)
-        image = textures[pattern.texture_index]; h, w = image.shape[:2]
+            textures[texture_path] = np.frombuffer(decoded.rgba, np.uint8).reshape(decoded.height, decoded.width, 4)
+        image = textures[texture_path]; h, w = image.shape[:2]
         x1, y1, x2, y2 = round(pattern.left*w), round(pattern.top*h), round(pattern.right*w), round(pattern.bottom*h)
         if not 0 <= x1 < x2 <= w or not 0 <= y1 < y2 <= h:
             raise ValueError('Preview requires non-repeating UV rectangles inside the texture')
