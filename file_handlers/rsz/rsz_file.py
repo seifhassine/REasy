@@ -537,7 +537,7 @@ class TypeRegistryValidationError(ValueError):
 
     def __init__(self, issues):
         self.issues = issues
-        super().__init__("RSZ type registry validation failed. Please make sure you selected the correct RSZ dump (rszxxx.json)")
+        super().__init__(f"RSZ type registry validation failed: {issues[0]}")
 
 
 _LAZY_PRIMITIVE_ARRAY_THRESHOLD = 128
@@ -1082,7 +1082,7 @@ class RszFile:
         return max_align
 
     def _skip_fixed_structs(self, pos: int, count: int, fields_def: list, base_mod: int) -> int:
-        current = pos
+        current, end = pos, len(self.data)
         for _ in range(count):
             for field in fields_def:
                 (
@@ -1096,6 +1096,8 @@ class RszFile:
                     _default_element_class,
                 ) = field["_parse_cache"]
                 current = self._aligned_pos(current, field_align, base_mod) + fsize
+            if current > end:
+                raise ValueError(f"{count} structs at data offset {pos} run past the data block")
         return current
 
     def _lazy_primitive_values(
@@ -2425,6 +2427,8 @@ class RszFile:
                             raw_end = self._skip_repeated_fixed_values(
                                 pos, count, fsize, field_align, base_mod
                             )
+                            if raw_end > len(data):
+                                raise ValueError(f"{count} values at data offset {pos} run past the data block")
                             values = self._lazy_primitive_values(
                                 count,
                                 raw_start,

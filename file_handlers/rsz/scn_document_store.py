@@ -102,7 +102,7 @@ class ScnDocumentStore:
         handler.game_version = game_version
         handler.auto_resource_management = bool(getattr(source_handler, "auto_resource_management", False))
         handler._scn_background_handler = True
-        handler.read(data)
+        handler.read(data, validate_type_registry=True)
         return handler
 
     def get(self, document_id: str) -> ScnDocument | None:

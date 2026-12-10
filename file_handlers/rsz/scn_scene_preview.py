@@ -47,6 +47,7 @@ from utils.resource_file_utils import held_folder_lookups, resource_version_from
 lazy from .campaign_state import CampaignChoice, CampaignChoices
 lazy from .scn_scene_loader import ScnSceneLoader, ScnSceneSource, read_scene_resource, scene_source_file
 lazy from .scn_document_store import ScnDocumentStore
+lazy from .rsz_file import TypeRegistryValidationError
 lazy from .material_variations import VariationEntry, set_entry
 lazy from .spawn_rules import SpawnChoice
 lazy from .spawned_parts import MaterialVariation, PartColours
@@ -498,8 +499,12 @@ class ScnScenePreviewWidget(QWidget, ScnSceneTimePreview):
         if not self.graphs or self._stale or self._pending_renderables:
             self.request_refresh()
             return
-        graphs = self.loader.build_graphs([source], max_depth=16, kept=self.graphs, campaign=self.campaign,
-                                          variations=self.variations, choices=self.spawn_choices)
+        try:
+            graphs = self.loader.build_graphs([source], max_depth=16, kept=self.graphs, campaign=self.campaign,
+                                              variations=self.variations, choices=self.spawn_choices)
+        except TypeRegistryValidationError:
+            self.request_refresh()
+            return
         if not graphs:
             return
         self.graphs.extend(graphs)
@@ -728,10 +733,14 @@ class ScnScenePreviewWidget(QWidget, ScnSceneTimePreview):
         self.status_label.setText(
             self.tr("Building source-aware SCN scene graph...")
         )
-        self.graphs = self.loader.build_graphs(self.scene_sources(), max_depth=16, campaign=self.campaign,
-                                               variations=self.variations, choices=self.spawn_choices)
+        refused = ""
+        try:
+            self.graphs = self.loader.build_graphs(self.scene_sources(), max_depth=16, campaign=self.campaign,
+                                                   variations=self.variations, choices=self.spawn_choices)
+        except TypeRegistryValidationError as exc:
+            self.graphs, refused = [], self.tr("Scene refused: {issue}").format(issue=exc.issues[0])
         if not self.graphs:
-            self.status_label.setText(self.tr("No SCN is loaded."))
+            self.status_label.setText(refused or self.tr("No SCN is loaded."))
             self.preview.set_light_probe_instances([])
             self.preview.set_scene(self._shown_meshes())
             self._sync_preview_materials()

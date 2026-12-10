@@ -35,7 +35,7 @@ lazy from file_handlers.rsz.rsz_data_types import (
     StringData,
     StructData,
 )
-lazy from file_handlers.rsz.rsz_file import RszFile
+lazy from file_handlers.rsz.rsz_file import RszFile, TypeRegistryValidationError
 lazy from file_handlers.rsz.utils.rsz_instance_defaults import type_table
 lazy from file_handlers.sdf.profiles.enum_tables import decal_receive_modes
 lazy from utils.enum_manager import EnumDefinitionError, game_enum_definitions
@@ -2420,6 +2420,8 @@ class ScnSceneGraphBuilder(ScnSceneAssembly, ScnPartSwapper, ScnSceneFolders, Sc
         resolved = None
         try:
             resolved = self.resource_resolver(folder_reference.linked_path, document.document_id)
+        except TypeRegistryValidationError as exc:
+            raise TypeRegistryValidationError([f"{folder_reference.linked_path}: {issue}" for issue in exc.issues])
         except Exception as exc:
             self._warn_link(
                 graph, "link_resolve_error",

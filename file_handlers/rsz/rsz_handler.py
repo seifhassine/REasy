@@ -83,6 +83,7 @@ class RszHandler(BaseFileHandler):
         self.type_registry = None
         self.auto_resource_management = False
         self.suppress_load_error_dialog = False
+        self._scn_background_handler = False
 
     @property
     def game_version(self):
@@ -128,7 +129,7 @@ class RszHandler(BaseFileHandler):
         try:
             self.rsz_file.read(data, validate_type_registry=validate_type_registry)
         except TypeRegistryValidationError as exc:
-            if not self._prompt_validation_continue(exc.issues):
+            if self._scn_background_handler or not self._prompt_validation_continue(exc.issues):
                 self.suppress_load_error_dialog = True
                 raise
             self.rsz_file.read(data, validate_type_registry=False)
