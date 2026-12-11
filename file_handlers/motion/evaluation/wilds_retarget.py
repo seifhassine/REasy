@@ -11,10 +11,12 @@ A shielded model's Rise part hangs off ``R_Weapon_00`` while its Wilds driver is
 transform instead of the source local translation, so the shield stays on the arm.
 """
 from functools import lru_cache
+from dataclasses import replace
 
 import numpy as np
 
 from ..wilds.weapons import weapon_attach
+from ..mot.model import Skeleton
 from .binding import bind_motion
 from .composition import compose_evaluated_pose
 from .math3d import decompose_row_srt, transform_matrix
@@ -111,10 +113,22 @@ class RetargetEvaluator:
     def __init__(self, binding, sampling, composition, strategy, mapping=None):
         self.binding, self.motion = binding, binding.motion
         self.mapping = dict(RISE_TO_WILDS if mapping is None else mapping)
-        self.source_rig = rig_from_motion_skeleton(self.motion, scale=(1, 1, 1), joint_binding=strategy)
-        self.source = MotionEvaluator(bind_motion(self.motion, self.source_rig, strategy), sampling, composition)
+        # A list can animate separate mesh rigs. Only mapped hunter joints and
+        # their ancestors contribute to the Rise pose; external model channels
+        # must not require invented rest transforms on this source rig.
+        required = set()
+        for bound in binding.joints:
+            joint = bound.motion_joint
+            while joint is not None and id(joint) not in required:
+                required.add(id(joint))
+                joint = joint.parent
+        source_joints = [joint for joint in self.motion.skeleton.joints if id(joint) in required]
+        source_motion = replace(self.motion, skeleton=Skeleton(source_joints),
+            animation_nodes=[node for node in self.motion.animation_nodes if id(node.joint) in required])
+        self.source_rig = rig_from_motion_skeleton(source_motion, scale=(1, 1, 1), joint_binding=strategy)
+        self.source = MotionEvaluator(bind_motion(source_motion, self.source_rig, strategy), sampling, composition)
         self.time_invariant = self.source.time_invariant
-        source_indices = {id(j): i for i, j in enumerate(self.motion.skeleton.joints)}
+        source_indices = {id(j): i for i, j in enumerate(source_joints)}
         self.source_indices = [source_indices.get(id(j.motion_joint)) for j in binding.joints]
         self.world_carried = frozenset(self._world_carried_carriers())
         self.order = []

@@ -5,6 +5,7 @@ import struct
 import numpy as np
 
 from .data import LprbData
+from utils.format_version import LayoutCandidate, resolve_layout
 
 
 _LEGACY_HEADER_SIZE = 16
@@ -15,10 +16,23 @@ _ICOSAHEDRAL_TERM_COUNT = 12
 
 
 def parse_lprb(data: bytes, *, version: int | None = None) -> LprbData:
-    if version is None:
-        version = _detect_version(data)
-    if version not in (3, 4, 6, 8):
-        raise ValueError(f"Unsupported LPRB version: {version}")
+    candidates = [LayoutCandidate(layout, layout) for layout in (3, 4, 6, 8)]
+    known = {entry.key: entry for entry in candidates}
+    def read(layout):
+        if version not in known:
+            header = _read_header(data, version=layout)
+            if header[3] != len(data):
+                raise ValueError('LPRB layout leaves trailing data')
+        return _parse_lprb(data, version=layout)
+    resolved = resolve_layout('LPRB', version, known, candidates, read)
+    model = resolved.value
+    model.version_match = resolved.match
+    if version is not None:
+        model.version = version
+    return model
+
+
+def _parse_lprb(data: bytes, *, version: int) -> LprbData:
     header = _read_header(data, version=version)
     if version == 3:
         return _parse_direct_payload(data, header, version=3, term_count=_V3_TERM_COUNT)
@@ -36,17 +50,6 @@ def parse_lprb(data: bytes, *, version: int | None = None) -> LprbData:
         version=version,
         range_compression_ev=range_compression_ev,
     )
-
-
-def _detect_version(data: bytes) -> int:
-    probe_count, probe_data_size = _read_header_prefix(data)
-    if len(data) == _V8_HEADER_SIZE + probe_data_size:
-        return 8
-    if probe_data_size == probe_count * _V3_TERM_COUNT * _PACKED_TERM_SIZE:
-        return 3
-    if probe_data_size == probe_count * _ICOSAHEDRAL_TERM_COUNT * _PACKED_TERM_SIZE:
-        return 4
-    return 6
 
 
 def _read_header_prefix(data: bytes) -> tuple[int, int]:

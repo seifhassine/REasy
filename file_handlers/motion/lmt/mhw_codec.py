@@ -129,7 +129,7 @@ class MhwLmtMotionFormatCodec:
 
     def matches(self, data):
         return (len(data) >= 8 and bytes(data[:4]) == b'LMT\0'
-                and struct.unpack_from('<H', data, 4)[0] == 95)
+                and struct.unpack_from('<H', data, 4)[0] == self.profile.motlist.version)
 
     def parse(self, data, *, label='MHW LMT', skeleton_data=None):
         c = ReadContext.from_bytes(data, label)

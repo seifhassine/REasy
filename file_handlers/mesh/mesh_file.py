@@ -10,6 +10,7 @@ import numpy as np
 
 from utils.binary_handler import BinaryHandler
 from utils.native_build import ensure_fastmesh
+from utils.format_version import LayoutCandidate, resolve_layout
 
 if TYPE_CHECKING:
     from .blend_shape import BlendShapeData
@@ -165,14 +166,14 @@ class Header:
         self.bone_indices_offset = h.read_int64()
         self.blend_shape_indices_offset = h.read_int64()
 
-    def read(self, h: BinaryHandler, *, file_version: int) -> bool:
+    def read(self, h: BinaryHandler, *, file_version: int, layout=None) -> bool:
         self.magic = h.read_uint32()
         if self.magic not in (MESH_MAGIC, MPLY_MAGIC):
             return False
         self.version = h.read_uint32()
         self.file_size = h.read_uint32()
         self.lod_hash = h.read_uint32()
-        self.format_version = get_mesh_version(self.version, file_version)
+        self.format_version = layout if layout is not None else get_mesh_version(self.version, file_version)
 
         if self.format_version < MeshMainVersion.RE4:
             self.flags = h.read_int16()
@@ -1339,6 +1340,7 @@ class JointNode:
 
 class MeshFile:
     def __init__(self):
+        self.version_match = None
         self.header = Header()
         self.streaming_info: Optional[MeshStreamingInfo] = None
         self.mesh_buffer: Optional[MeshBuffer] = None
@@ -1493,7 +1495,32 @@ class MeshFile:
         file_version: int,
         read_extras: bool = False,
         streaming_data: Optional[bytes] = None,
+        game: str | None = None,
     ) -> bool:
+        if len(data) < 16 or struct.unpack_from('<I', data)[0] not in (MESH_MAGIC, MPLY_MAGIC):
+            raise ValueError('Not a mesh file')
+        internal = struct.unpack_from('<I', data, 4)[0]
+        pair = (internal, file_version)
+        known = {key: LayoutCandidate(value.name, value, (value.name,)) for key, value in MESH_VERSION_PAIRS.items()}
+        # An unchanged internal tag narrows the search even when the filename tag is new.
+        layouts = {value for (tag, _), value in MESH_VERSION_PAIRS.items() if tag == internal}
+        if not layouts:
+            layouts = set(MESH_VERSION_PAIRS.values())
+
+        def read(layout):
+            candidate = MeshFile()
+            candidate._read_layout(data, file_version=file_version, read_extras=read_extras,
+                                   streaming_data=streaming_data, layout=layout,
+                                   probe=pair not in known)
+            return candidate
+
+        resolved = resolve_layout('MESH', pair, known,
+            [LayoutCandidate(layout.name, layout, (layout.name,)) for layout in sorted(layouts)], read, game=game)
+        self.__dict__.update(resolved.value.__dict__)
+        self.version_match = resolved.match
+        return True
+
+    def _read_layout(self, data, *, file_version, read_extras, streaming_data, layout, probe):
         from .blend_shape import parse_blend_shapes, read_blend_shape_name_indices
 
         self.joint_count = 0
@@ -1502,8 +1529,19 @@ class MeshFile:
         self.blend_shape_data = None
         self.normal_recalc_data = None
         h = BinaryHandler(data, file_version=file_version)
-        if not self.header.read(h, file_version=file_version):
+        if not self.header.read(h, file_version=file_version, layout=layout):
             raise ValueError("Not a mesh file")
+        if probe:
+            header_end = h.tell
+            if not header_end <= self.header.file_size <= len(data):
+                raise ValueError('Invalid MESH file extent')
+            for name, value in vars(self.header).items():
+                if name == 'vertices_offset' and value == -1:
+                    continue
+                if name.endswith('_offset') and value and not header_end <= value < self.header.file_size:
+                    raise ValueError(f'Invalid MESH {name}: {value}')
+            if self.header.name_count < 0 or self.header.name_count * 8 > len(data):
+                raise ValueError('Invalid MESH name count')
 
         if self.header.streaming_info_offset:
             h.seek(self.header.streaming_info_offset)

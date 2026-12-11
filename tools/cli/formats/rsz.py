@@ -2,7 +2,7 @@
 from collections import Counter
 from pathlib import Path
 
-from file_handlers.rsz.inspection import fields_record, instance_records, load_rsz, type_name
+from file_handlers.rsz.inspection import instance_records, load_rsz, type_name
 from file_handlers.rsz.scalar_editing import set_scalar_fields
 from utils.type_registry import TypeRegistry
 from tools.cli.runtime import integer
@@ -56,16 +56,37 @@ def scan(args):
 
 def elements(args):
     rsz = load_rsz(args.source, TypeRegistry(str(args.registry)))
-    roots = [i for i in rsz.parsed_elements if type_name(rsz, i) == 'via.effect.script.EPVStandardData']
-    if len(roots) != 1:
-        raise ValueError(f'Expected one effect container, found {len(roots)}')
-    rows, enums = [], {}
-    for position, item in enumerate(rsz.parsed_elements[roots[0]]['Elements'].values):
-        fields = rsz.parsed_elements[item.value]
-        if args.element_id is None or fields['ID'].value == args.element_id:
-            rows.append({'position': position, 'instance': item.value, 'id': fields['ID'].value,
-                         'fields': fields_record(fields, rsz.type_registry, enums)})
-    return {'source': str(args.source.resolve()), 'root': roots[0], 'elements': rows, 'enums': enums}
+    from file_handlers.rsz.effect_inspection import effect_catalog
+    catalog = effect_catalog(rsz, root=getattr(args, 'root', None), element_id=args.element_id, include_fields=True)
+    roots = [container['instance'] for container in catalog['containers']]
+    if not roots:
+        raise ValueError('No EPV element containers found')
+    if len(roots) == 1:
+        catalog['elements'] = [{key: row[key] for key in ('position', 'instance', 'id', 'fields')}
+                               for row in catalog['elements']]
+    return {'source': str(args.source.resolve()), 'root': roots[0] if len(roots) == 1 else None,
+            'roots': roots, **catalog}
+
+
+def effects(args):
+    from file_handlers.rsz.effect_inspection import effect_catalog
+    from services.rsz.rsz_field_value_finder import is_rsz_path
+    if args.source.is_file():
+        paths = [args.source]
+    elif args.source.is_dir():
+        paths = sorted(p for p in (args.source.rglob('*') if args.recursive else args.source.iterdir())
+                       if p.is_file() and is_rsz_path(p))
+    else:
+        raise ValueError(f'Input does not exist: {args.source}')
+    registry = TypeRegistry(str(args.registry))
+    files = []
+    for path in paths:
+        rsz = load_rsz(path, registry)
+        catalog = effect_catalog(rsz, root=args.root, element_id=args.element_id,
+                                  fixed_id=args.fixed_id, include_fields=args.fields)
+        files.append({'source': str(path.resolve()), **catalog})
+    return {'source': str(args.source.resolve()), 'registry': str(args.registry.resolve()),
+            'files_scanned': len(paths), 'element_count': sum(len(f['elements']) for f in files), 'files': files}
 
 
 def references(args):

@@ -16,6 +16,8 @@ For agent workflows, run `.\.venv\Scripts\python.exe -m tools --help` from the r
 The [resource CLI](docs/cli.md) provides typed JSON queries, verified edits, dry runs, and batch plans for FSM, motion/CLIP, PFB/RSZ, RCOL, EFX, and audio graphs.
 For Rise MOTLIST 528, it supports structural CLIP sequence, node, property, and key copy/delete, including slot overrides and cross-file donors.
 
+Resource version tags select known game/layout profiles directly. Unknown tags are probed against implemented readers with structural validation; ambiguous or incompatible data fails with the candidate errors. The declared tag is retained separately from the selected layout and preserved on save. This applies to RCOL, MOTLIST/LMT and embedded MOT/CLIP, MOTFSM transition records, EFX, GUIR, MESH, GCF/IFT/OFT, PRB/LPRB, WEL, UCLS and PAK entry tables. It does not add decoding or writing for layouts that are not implemented.
+
 The FSM editor resolves node, condition, and transition-event references inline. All parsed array types use the same expandable property tree, including object references, structs, and nested arrays. Typed element edits and array add/duplicate/remove operations support undo/redo and verified native RSZ serialization.
 
 ## Scripts and reusable APIs
@@ -88,7 +90,7 @@ resource selection, build history and deployment belong in the consuming project
 | File Type | Support | Tested On |
 |-----------|---------|-----------|
 | UVAR      | ✅       | Most Titles  |
-| RCOL      | ✅    <sub><sup>[RE7, Wilds NOT SUPPORTED]</sup></sub>   | Most titles       |
+| RCOL      | ✅ <sub><sup>[RE7 unsupported; Wilds .38 uses layout 27 and a matching RSZ registry]</sup></sub> | Most titles |
 | SCN/PFB/User       | ✅       | Most titles       |
 | LPRB/PRB       | ✅ <sub><sup>[Read-only probe data; SCN OBB transform editing]</sup></sub>      |  Most titles      |
 | MSG       | ✅       | Most titles      |

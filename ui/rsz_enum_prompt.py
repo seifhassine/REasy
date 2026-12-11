@@ -1,4 +1,4 @@
-from pathlib import Path
+from utils.rsz_game import infer_registry_game
 
 from PySide6.QtWidgets import QMessageBox
 
@@ -7,37 +7,9 @@ from PySide6.QtWidgets import QMessageBox
 class RszEnumPromptController:
     """Handles RSZ registry/enums mismatch prompting flow."""
 
-    _ALIASES = (
-        ("re2rt", "RE2RT"), 
-        ("re3rt", "RE3RT"), 
-        ("re7rt", "RE7RT"),
-        ("reresistance", "REResistance"), 
-        ("mhws", "MHWilds"),
-        ("mhwilds", "MHWilds"), 
-        ("mhrise", "MHRise"), 
-        ("mhst3", "MHST3"), 
-        ("pragmata", "Pragmata"), 
-        ("kunitsugami", "KunitsuGami"),
-        ("dmc5", "DMC5"), 
-        ("sf6", "SF6"), 
-        ("dd2", "DD2"), 
-        ("o2", "O2"),
-        ("oniwots", "OnimushaWOTS"),
-        ("re8", "RE8"), 
-        ("re7", "RE7"), 
-        ("re4", "RE4"), 
-        ("re3", "RE3"), 
-        ("re2", "RE2"),
-        ("re9", "RE9"),
-    )
-
     @classmethod
     def infer_game_version(cls, json_path: str):
-        key = Path(json_path).stem.lower().replace("_", "")
-        for token, version in cls._ALIASES:
-            if token in key:
-                return version
-        return None
+        return infer_registry_game(json_path)
 
     @classmethod
     def maybe_prompt_for_loaded_rsz(cls, app):

@@ -16,8 +16,10 @@ from PySide6.QtWidgets import (
     QLabel,
     QLineEdit,
     QMessageBox,
+    QMenu,
     QPushButton,
     QTabWidget,
+    QToolButton,
     QVBoxLayout,
     QWidget,
 )
@@ -84,7 +86,17 @@ class SettingsDialog(QDialog):
         json_path_layout.setContentsMargins(0, 0, 0, 0)
         self.json_entry = QLineEdit(self.settings.get("rcol_json_path", ""))
         self.json_browse_button = QPushButton(self.tr("Browse..."))
+        self.json_preset_button = QToolButton(self)
+        self.json_preset_button.setText(self.tr('Presets'))
+        self.json_preset_button.setPopupMode(QToolButton.ToolButtonPopupMode.InstantPopup)
+        presets = QMenu(self.json_preset_button)
+        from ui.project_manager.rsz_jsons import builtin_rsz_json_presets
+        for label, game, path in builtin_rsz_json_presets():
+            action = presets.addAction(label)
+            action.triggered.connect(lambda _checked=False, p=path, g=game: self._use_registry_preset(p, g))
+        self.json_preset_button.setMenu(presets)
         json_path_layout.addWidget(self.json_entry)
+        json_path_layout.addWidget(self.json_preset_button)
         json_path_layout.addWidget(self.json_browse_button)
         general_layout.addLayout(json_path_layout)
 
@@ -256,6 +268,10 @@ class SettingsDialog(QDialog):
         )
         if file_path:
             self.json_entry.setText(file_path)
+
+    def _use_registry_preset(self, path, game):
+        self.json_entry.setText(str(path))
+        self.game_version_combo.setCurrentText(game)
 
     def _browse_vgmstream(self):
         file_path, _ = QFileDialog.getOpenFileName(

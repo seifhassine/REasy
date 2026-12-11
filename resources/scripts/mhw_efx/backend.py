@@ -15,9 +15,6 @@ import sys
 from efx_format.efxfile import EFXFile, EFXHeader
 from efx_format.assembly.efx import efx_to_json
 
-SUPPORTED_VERSIONS = {711800}
-
-
 def inspect(data: bytes) -> dict:
     if len(data) < EFXHeader.SIZE:
         raise ValueError("Truncated MHW EFX header")
@@ -25,8 +22,6 @@ def inspect(data: bytes) -> dict:
     if fields[0] != b"EFX\0" or fields[7] != b"efxr":
         raise ValueError("Invalid MHW EFX header signature")
     version = fields[1]
-    if version not in SUPPORTED_VERSIONS:
-        raise ValueError(f"Unsupported MHW EFX version {version}")
     if fields[8] not in (0, 1):
         raise ValueError(f"Invalid MHW EFX dimension {fields[8]}")
     for index in range(10, 17):

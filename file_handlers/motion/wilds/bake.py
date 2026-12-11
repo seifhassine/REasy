@@ -23,20 +23,26 @@ def _source_document(document, source, sources):
 
 
 def segment_timeline(document, segments, *, root_transform='relative', sources=None):
+    return _timeline(document, segments, root_transform=root_transform, sources=sources)[:3]
+
+
+def _timeline(document, segments, *, root_transform='relative', sources=None):
     segments = list(segments)
-    motions = []
+    motions, slots = [], []
     for segment in segments:
         source = _source_document(document, segment.source, sources)
-        motions.append(_slot(source, segment.motion_id).payload.value)
+        slot = _slot(source, segment.motion_id)
+        slots.append(slot)
+        motions.append(slot.payload.value)
     samples, ranges = sample_schedule(motions, segments, root_transform=root_transform)
-    return BAKE_FPS, [(motions[index], frame) for index, frame in samples], ranges
+    return BAKE_FPS, [(motions[index], frame) for index, frame in samples], ranges, [slots[index] for index, _ in samples]
 
 
 def bake_wilds_segments(document, donor, segments, rig, hold_document, motion_id, *,
                         replace_existing=False, name=None, family=None, root_transform='relative',
-                        align_waist=True, blend_frames=3, sources=None, transition=None):
+                        align_waist=True, blend_frames=3, sources=None, transition=None, events='weapon-hold'):
     validate_import_target(document, motion_id, replace_existing=replace_existing)
-    fps, samples, ranges = segment_timeline(donor, segments, root_transform=root_transform, sources=sources)
+    fps, samples, ranges, sample_slots = _timeline(donor, segments, root_transform=root_transform, sources=sources)
     evaluators = {}
     poses = []
     def evaluator(source_motion):
@@ -48,7 +54,8 @@ def bake_wilds_segments(document, donor, segments, rig, hold_document, motion_id
         return evaluators[key]
     transition_motion = None
     if transition is not None:
-        transition_motion = _slot(_source_document(donor, transition.source, sources), transition.motion_id).payload.value
+        transition_slot = _slot(_source_document(donor, transition.source, sources), transition.motion_id)
+        transition_motion = transition_slot.payload.value
         if not math.isfinite(transition.frame) or not 0 <= transition.frame <= transition_motion.end_frame:
             raise MotionWriteError('Transition reference frame must be within its source motion')
         if isinstance(transition.frames, bool) or not isinstance(transition.frames, int) or transition.frames <= 0:
@@ -65,6 +72,7 @@ def bake_wilds_segments(document, donor, segments, rig, hold_document, motion_id
         # Hold the outgoing attachment during the synthetic frames, then adopt
         # the target pose's discrete attachment state at the final frame.
         samples.extend([samples[-1]]*(transition.frames-1) + [(transition_motion, transition.frame)])
+        sample_slots.extend([sample_slots[-1]]*(transition.frames-1) + [transition_slot])
         transition_report = dict(motion_id=transition.motion_id, source=transition.source,
                                  reference_frame=transition.frame, frames=transition.frames,
                                  output_start=first, output_end=len(poses)-1, root_transform='hold',
@@ -74,18 +82,25 @@ def bake_wilds_segments(document, donor, segments, rig, hold_document, motion_id
                        frames_per_second=fps, looping=False)
     hold_keys = None
     sequence_source = None
-    from ..lmt.codec import LmtMotion
-    if isinstance(samples[0][0], LmtMotion):
-        from ..lmt.events import sampled_weapon_hold_keys
+    from ..mhr.importing import source_hold_keys
+    timelines = {}
+    for slot in sample_slots:
+        if id(slot) not in timelines:
+            timelines[id(slot)] = source_hold_keys(slot.payload.value, hold_document,
+                                                   overrides=slot.overrides, events=events)
+    if any(value is not None for value in timelines.values()):
+        from .events import default_hold_keys, sampled_hold_keys
         from ..mhr.attachments import weapon_hold_properties
         from ..mhr.importing import idle_template
         from ..lmt.holds import rewrite_hold_clips
         hold = hold_document.slots[idle_template(hold_document)].payload.value
-        hold_keys = sampled_weapon_hold_keys(samples, weapon_hold_properties(hold))
+        defaults = default_hold_keys(weapon_hold_properties(hold), motion.end_frame)
+        hold_keys = sampled_hold_keys(samples, [timelines[id(slot)] for slot in sample_slots], defaults)
         if replace_existing:
             document = rewrite_hold_clips(document, motion_id, hold_keys, motion.end_frame)
             sequence_source = document, motion_id
-    payload = bake_evaluated_motion(motion, poses, rig, hold_document, sequence_source=sequence_source, hold_keys=hold_keys)
+    payload = bake_evaluated_motion(motion, poses, rig, hold_document, sequence_source=sequence_source,
+                                    hold_keys=hold_keys, events=events)
     result = install_motion(document, payload, hold_document, motion_id, replace_existing=replace_existing,
                             preserve_overrides=sequence_source is not None)
     raw = RISE.write(result)
@@ -103,7 +118,7 @@ def bake_wilds_segments(document, donor, segments, rig, hold_document, motion_id
                       'waist_alignment': 'first_start_rotation' if align_waist else 'authored',
                       'blend_frames': blend_frames, 'blend_windows': windows,
                       'max_matrix_error': error, 'max_ik_goal_error': goals,
-                      'events': ('LMT main-weapon events converted to WeaponHold; other target CLIP tracks preserved on replacement'
+                      'events': ('Known source weapon mounts converted to WeaponHold; other target CLIP tracks preserved on replacement'
                                  if hold_keys is not None else 'Only native 001_Loop WeaponHold; source events are not converted')}
     if transition_report is not None:
         details['transition'] = transition_report

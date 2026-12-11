@@ -61,12 +61,10 @@ class MeshHandler(BaseFileHandler):
         return False
 
     @staticmethod
-    def _file_version_from_path(filepath: str) -> int:
+    def _file_version_from_path(filepath: str) -> int | None:
         version = resource_version_from_path(filepath, "mesh")
         if version is None:
             version = resource_version_from_path(filepath, "mply")
-        if version is None:
-            raise ValueError(f"Mesh filename needs a numeric version suffix: {filepath}")
         return version
 
     def _find_streaming_mesh_path(self) -> Optional[Path]:
@@ -131,8 +129,11 @@ class MeshHandler(BaseFileHandler):
 
         mf = MeshFile()
         stream_data = self._load_streaming_mesh_data()
-        mf.read(data, file_version=file_version, streaming_data=stream_data)
+        settings = getattr(self.app, 'settings', {})
+        game = getattr(self, 'game_version', None) or settings.get('game_version')
+        mf.read(data, file_version=file_version, streaming_data=stream_data, game=game)
         self.mesh = mf
+        self.version_match = mf.version_match
         self.modified = False
 
     def create_viewer(self):

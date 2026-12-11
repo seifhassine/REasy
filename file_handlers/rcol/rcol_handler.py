@@ -32,7 +32,11 @@ class RcolHandler(BaseFileHandler):
 
     def _infer_file_version(self) -> int:
         version = resource_version_from_path(self.filepath, "rcol")
-        return 25 if version is None else version
+        return 0 if version is None else version
+
+    @property
+    def layout_version(self):
+        return self.rcol.layout_version if self.rcol else self.file_version
 
     def supports_editing(self) -> bool:
         return True
@@ -47,6 +51,10 @@ class RcolHandler(BaseFileHandler):
             raise ValueError("Failed to parse RCOL file")
 
         self.rcol = rcol
+        self.file_version = rcol.file_version
+        self.version_match = rcol.version_match
+        if len(rcol.version_match.games) == 1:
+            self.game_version = rcol.version_match.games[0]
         self.modified = False
 
     def rebuild(self) -> bytes:

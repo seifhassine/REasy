@@ -107,7 +107,7 @@ def run(args):
         result, details = bake_lmt_segments(document, sources, segments, rig, hold, target_id(args, document),
                                             replace_existing=args.replace, name=args.name, family=family,
                                             root_transform=args.root_transform, align_waist=args.waist_rotation == 'align',
-                                            blend_frames=args.blend_frames, transition=transition)
+                                            blend_frames=args.blend_frames, transition=transition, events=args.events)
         details.update(lmt_sources=aliases, hold_template=hold_path, attach_family=family,
                        mode='replace' if args.replace else 'append')
         return EditResult(CODEC.write(result), details)
@@ -117,7 +117,7 @@ def run(args):
         result, details = bake_wilds_segments(document, donor, segments, rig, hold, target_id(args, document),
                                              replace_existing=args.replace, name=args.name, family=family,
                                              root_transform=args.root_transform, align_waist=args.waist_rotation == 'align',
-                                             blend_frames=args.blend_frames, transition=transition)
+                                             blend_frames=args.blend_frames, transition=transition, events=args.events)
         details.update(donor=str(args.donor.resolve()), hold_template=hold_path, attach_family=family)
         return EditResult(CODEC.write(result), details)
     if args.game_dir or args.hold_template is not None or args.skeleton is not None:

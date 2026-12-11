@@ -1058,7 +1058,7 @@ class RcolViewer(QWidget):
         rows = []
         shape = group.shapes[payload.shape_index]
         # Base shape object-id mapping is independent of request-set assignments.
-        if self.handler.file_version < 25:
+        if self.handler.layout_version < 25:
             base_index = shape.info.user_data_index
             if isinstance(base_index, int) and 0 <= base_index < len(object_table):
                 base_instance_id = object_table[base_index]
@@ -1072,7 +1072,7 @@ class RcolViewer(QWidget):
         for req_idx, request_set in enumerate(self.rcol.request_sets):
             if request_set.info.group_index != payload.group_index:
                 continue
-            if self.handler.file_version < 25:
+            if self.handler.layout_version < 25:
                 same_group_sets = [
                     rs for rs in self.rcol.request_sets
                     if rs.info.group_index == payload.group_index
@@ -1194,7 +1194,7 @@ class RcolViewer(QWidget):
     def _legacy_request_shape_start_indices(self) -> tuple[dict[int, int], dict[int, int]]:
         legacy_request_start_indices: dict[int, int] = {}
         legacy_group_base_min_indices: dict[int, int] = {}
-        if self.handler.file_version >= 25:
+        if self.handler.layout_version >= 25:
             return legacy_request_start_indices, legacy_group_base_min_indices
 
         for request_set in self.rcol.request_sets:
@@ -1252,7 +1252,7 @@ class RcolViewer(QWidget):
         remove_from_object_table(self.rcol.rsz, object_index)
 
         # Every object-table index after the removed index shifts by -1.
-        if self.handler.file_version < 25:
+        if self.handler.layout_version < 25:
             for group in self.rcol.groups:
                 for shape in group.shapes:
                     idx = getattr(shape.info, "user_data_index", -1)
@@ -1273,7 +1273,7 @@ class RcolViewer(QWidget):
 
         for request_set in self.rcol.request_sets:
             info = request_set.info
-            if self.handler.file_version >= 25:
+            if self.handler.layout_version >= 25:
                 if isinstance(info.request_set_userdata_index, int) and info.request_set_userdata_index > object_index:
                     info.request_set_userdata_index -= 1
                 if isinstance(info.group_userdata_index_start, int) and info.group_userdata_index_start > object_index:
@@ -1294,7 +1294,7 @@ class RcolViewer(QWidget):
         shape_count = len(request_set.group.shapes)
         indices = []
         for shape_index in range(shape_count):
-            if self.handler.file_version >= 25:
+            if self.handler.layout_version >= 25:
                 obj_index = request_set.info.group_userdata_index_start + shape_index
             else:
                 shape = request_set.group.shapes[shape_index]
@@ -1317,7 +1317,7 @@ class RcolViewer(QWidget):
 
         instance_ids = []
         for shape_index in range(len(group.shapes)):
-            if self.handler.file_version >= 25:
+            if self.handler.layout_version >= 25:
                 obj_index = template_request.info.group_userdata_index_start + shape_index
             else:
                 shape = group.shapes[shape_index]
@@ -1580,13 +1580,13 @@ class RcolViewer(QWidget):
         return group.extra_shapes if mirror else group.shapes
 
     def _supports_mirror_shapes(self) -> bool:
-        return getattr(self.handler, "file_version", 25) >= 25
+        return self.handler.layout_version >= 25
 
     def _supports_ignore_tags(self) -> bool:
-        return getattr(self.handler, "file_version", 25) > 11
+        return self.handler.layout_version > 11
 
     def _supports_auto_joints(self) -> bool:
-        return getattr(self.handler, "file_version", 25) > 11
+        return self.handler.layout_version > 11
 
     def _get_shape(self, payload: NavPayload) -> RcolShape:
         return self._shape_list(payload.group_index, payload.mirror)[payload.shape_index]
@@ -1980,7 +1980,7 @@ class RcolViewer(QWidget):
                 ).format(group=group_index, count=assigned_request_count),
             )
             return
-        if self.rcol.rsz and self.handler.file_version < 25:
+        if self.rcol.rsz and self.handler.layout_version < 25:
             group = self.rcol.groups[group_index]
             base_userdata_indices = [
                 idx for idx in (
@@ -2029,7 +2029,7 @@ class RcolViewer(QWidget):
         shape.shape = create_shape(ShapeType.Sphere)
         prefix = "MirrorShape" if mirror else "Shape"
         shape.info.name = f"{prefix}_{len(self._shape_list(group_index, mirror))}"
-        if self.handler.file_version < 25 and not mirror:
+        if self.handler.layout_version < 25 and not mirror:
             if self.rcol.rsz and selected_userdata_type:
                 target_requests = [
                     rs for rs in self.rcol.request_sets
@@ -2068,7 +2068,7 @@ class RcolViewer(QWidget):
                 shape.info.user_data_index = old_shape_count
 
         self._shape_list(group_index, mirror).append(shape)
-        if self.rcol.rsz and selected_userdata_type and self.handler.file_version >= 25 and not mirror:
+        if self.rcol.rsz and selected_userdata_type and self.handler.layout_version >= 25 and not mirror:
             target_requests = [
                 rs for rs in self.rcol.request_sets
                 if rs.info.group_index == group_index
@@ -2109,7 +2109,7 @@ class RcolViewer(QWidget):
                 if rs.info.group_index == payload.group_index
             ]
             object_indices_to_remove = []
-            if self.handler.file_version < 25:
+            if self.handler.layout_version < 25:
                 base_object_index = shape_list[payload.shape_index].info.user_data_index
                 if isinstance(base_object_index, int) and base_object_index >= 0:
                     object_indices_to_remove.append(base_object_index)
@@ -2180,7 +2180,7 @@ class RcolViewer(QWidget):
         is_first_group_request = len(existing_group_requests) == 0
 
         reserve_shape_userdata_slots = (
-            self.handler.file_version >= 25
+            self.handler.layout_version >= 25
             and not is_first_group_request
             and group_shape_count > 0
         )
@@ -2204,7 +2204,7 @@ class RcolViewer(QWidget):
             )
             return
 
-        if self.handler.file_version < 25:
+        if self.handler.layout_version < 25:
             new_request_table_index = len(self.rcol.request_sets)
             self._insert_root_object_id_at(new_request_table_index, request_set_userdata_index)
             request_set_userdata_index = new_request_table_index
@@ -2214,7 +2214,7 @@ class RcolViewer(QWidget):
         new_shape_offset = 0
         if is_first_group_request:
             new_shape_offset = 0
-        elif self.handler.file_version < 25:
+        elif self.handler.layout_version < 25:
             new_shape_offset = max(
                 (
                     int(getattr(rs.info, "shape_offset", 0) or 0)
@@ -2223,7 +2223,7 @@ class RcolViewer(QWidget):
                 default=0,
             ) + group_shape_count
         if template_shape_instance_ids:
-            if self.handler.file_version < 25 and target_group:
+            if self.handler.layout_version < 25 and target_group:
                 target_object_indices = [
                     shape.info.user_data_index + new_shape_offset
                     for shape in target_group.shapes
@@ -2243,7 +2243,7 @@ class RcolViewer(QWidget):
         request_set.info.group_userdata_index_start = group_userdata_index_start
         request_set.info.request_set_index = new_request_id
         request_set.info.field0 = request_set.info.request_set_index
-        if self.handler.file_version < 25:
+        if self.handler.layout_version < 25:
             request_set.info.shape_offset = new_shape_offset
         elif is_first_group_request:
             request_set.info.shape_offset = 0
@@ -2263,7 +2263,7 @@ class RcolViewer(QWidget):
         request_set = self.rcol.request_sets[request_index]
         root_object_index = (
             request_set.info.request_set_userdata_index
-            if self.handler.file_version >= 25
+            if self.handler.layout_version >= 25
             else request_index
         )
         same_group_requests = [
@@ -2276,7 +2276,7 @@ class RcolViewer(QWidget):
             target_indices.extend(self._get_request_shape_object_indices(request_set))
 
         removed_indices = sorted(set(target_indices))
-        if self.handler.file_version < 25:
+        if self.handler.layout_version < 25:
             shape_windows = {id(rs): self._get_request_shape_object_indices(rs) for rs in self.rcol.request_sets}
             group_bases = [[shape.info.user_data_index for shape in group.shapes] for group in self.rcol.groups]
             if should_remove_shape_objects and same_group_requests[0] is request_set:
@@ -2288,7 +2288,7 @@ class RcolViewer(QWidget):
             self._remove_request_root_object_id_at(object_index)
         del self.rcol.request_sets[request_index]
 
-        if self.handler.file_version < 25:
+        if self.handler.layout_version < 25:
             def shifted(index):
                 return index - sum(removed < index for removed in removed_indices)
 

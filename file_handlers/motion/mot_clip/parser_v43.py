@@ -18,8 +18,8 @@ class CompactClipV43Parser(CompactClipV27Parser):
 
     def parse_result(self, c, clip_offset, following_data_offset=None, *, pointer_base=0, **_):
         c.require(clip_offset, 112, 'compact CLIP v43 header')
-        if c.u32(clip_offset) != CLIP_MAGIC or c.u32(clip_offset+4) != 43:
-            raise MotionParseError(f'{c.label}: expected compact CLIP v43')
+        if c.u32(clip_offset) != CLIP_MAGIC or c.u32(clip_offset+4) != self.profile.mot_clip.version:
+            raise MotionParseError(f'{c.label}: expected compact CLIP v{self.profile.mot_clip.version}')
         counts = [c.u32(clip_offset+12+i*4) for i in range(3)]
         names = ('nodes', 'properties', 'keys', 'speed_points', 'hermite_curves',
                  'bezier3d_curves', 'last_keys', 'ascii_strings', 'unicode_strings', 'owords', 'extra_ranges')

@@ -174,8 +174,25 @@ def decode_ift(data: bytes) -> IftData:
     version, magic = struct.unpack_from("<I4s", data, 0)
     if magic != IFT_MAGIC:
         raise IftFormatError(f"expected IFNT magic, got {magic!r}")
-    return ift_codec(version).read(data)
+    from copy import copy
+    from dataclasses import replace
+    from utils.format_version import LayoutCandidate, resolve_layout
+
+    candidates = [LayoutCandidate(key, codec, ('DMC5',)) for key, codec in IFT_CODECS.items()]
+    def read(codec):
+        bound = copy(codec)
+        bound.profile = replace(codec.profile, version=version)
+        return bound.read(data)
+    resolved = resolve_layout('IFT', version, {entry.key: entry for entry in candidates}, candidates, read)
+    model = resolved.value
+    model.version_match = resolved.match
+    return model
 
 
 def encode_ift(model: IftData) -> bytes:
-    return ift_codec(model.version).write(model)
+    from copy import copy
+    from dataclasses import replace
+    version = model.version_match.layout if model.version_match else model.version
+    codec = copy(ift_codec(version))
+    codec.profile = replace(codec.profile, version=model.version)
+    return codec.write(model)

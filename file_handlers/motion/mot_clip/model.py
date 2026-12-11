@@ -68,6 +68,7 @@ class ClipKey:
     offset_frame: bool = False
     value: ClipValue = None
     curve: Curve | None = None
+    frame_span: int = 0
 
 
 @dataclass(slots=True)
@@ -96,6 +97,8 @@ class ClipProperty:
     keys: list[ClipKey] = field(default_factory=list)
     last_key: ClipKey | None = None
     speed_points: list[SpeedPoint] = field(default_factory=list)
+    name_hash: int = 0
+    extra_keys: list[ClipKey] = field(default_factory=list)
 
 
 @dataclass(slots=True, eq=False)
@@ -107,6 +110,7 @@ class ClipNode:
     extra_guid: bytes = bytes(16)
     properties: list[ClipProperty] = field(default_factory=list)
     children: list["ClipNode"] = field(default_factory=list)
+    name_hash: int = 0
 
 
 @dataclass(slots=True)
@@ -117,8 +121,11 @@ class ClipInterval:
 
 @dataclass(slots=True)
 class ClipExtraRange:
-    owner: ClipNode
+    owner: ClipNode | ClipProperty | None
     intervals: list[ClipInterval] = field(default_factory=list)
+    list_index: int = 0
+    owner_hash: int = 0
+    track_index: int = -1
 
 
 @dataclass(slots=True)

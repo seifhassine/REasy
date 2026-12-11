@@ -27,6 +27,15 @@ DEFAULT_RSZ_JSONS: dict[str, str] = {
 }
 
 
+def builtin_rsz_json_presets():
+    """Explicit build choices; a beta registry does not replace retail defaults."""
+    from utils.app_paths import resource_path
+    entries = [(game, game, filename) for game, filename in DEFAULT_RSZ_JSONS.items()]
+    entries.append(('MHWilds OBT', 'MHWilds', 'rszmhwilds_obt.json'))
+    return [(label, game, path) for label, game, filename in sorted(entries)
+            if (path := resource_path('resources/data/dumps/' + filename)).is_file()]
+
+
 def find_default_rsz_json_path(game: str | None, base_dir: Path) -> Path | None:
     json_name = DEFAULT_RSZ_JSONS.get(game or "")
     if not json_name:

@@ -10,7 +10,7 @@ from typing import Any
 from .codec import parse_gui
 from .errors import GuiFormatError
 from .model import GUI_MAGIC, GuiAnimation, GuiDocument, GuiObject, GuiSymbol
-from .profiles import GuiFormatProfile, gui_profile_from_data
+from .profiles import GuiFormatProfile, gui_profile_for_document
 from .serializer import serialize_gui
 
 
@@ -88,13 +88,7 @@ class GuiFile:
 
     @classmethod
     def can_handle(cls, data: bytes) -> bool:
-        if len(data) < 8 or data[4:8] != GUI_MAGIC:
-            return False
-        try:
-            gui_profile_from_data(data)
-        except ValueError:
-            return False
-        return True
+        return len(data) >= 8 and data[4:8] == GUI_MAGIC
 
     @classmethod
     def from_bytes(cls, data: bytes, source: str = "<bytes>") -> "GuiFile":
@@ -109,11 +103,8 @@ class GuiFile:
 
     def read(self, data: bytes, source: str = "<bytes>") -> None:
         payload = bytes(data)
-        try:
-            profile = gui_profile_from_data(payload)
-        except ValueError as exc:
-            raise GuiFormatError(f"{source}: {exc}") from exc
-        self.document = parse_gui(payload, source, profile=profile)
+        self.document = parse_gui(payload, source)
+        profile = gui_profile_for_document(self.document)
         self.source = source
         self.profile = profile
         self._saved_bytes = payload

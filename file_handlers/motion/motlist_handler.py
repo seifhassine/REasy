@@ -6,6 +6,7 @@ from PySide6.QtCore import Signal
 from .errors import MotionWriteError
 from .format_registry import require_motion_format
 from .motlist_file import MotListFile
+from .format_codec import base_motion_codec
 
 
 class MotListHandler(BaseFileHandler):
@@ -22,19 +23,22 @@ class MotListHandler(BaseFileHandler):
         return MotListFile.can_handle(data)
 
     def supports_editing(self) -> bool:
-        from .wilds.codec import WILDS_MOTION_FORMAT_CODEC
+        from .wilds.codec import WILDS_MOTION_FORMAT_CODECS
         from .lmt.codec import LMT_MOTION_FORMAT_CODEC
         from .lmt.mhw_codec import MHW_LMT_MOTION_FORMAT_CODEC
-        return self.motlist_file is not None and self.motlist_file.codec not in (WILDS_MOTION_FORMAT_CODEC, LMT_MOTION_FORMAT_CODEC, MHW_LMT_MOTION_FORMAT_CODEC)
+        return self.motlist_file is not None and base_motion_codec(self.motlist_file.codec) not in (*WILDS_MOTION_FORMAT_CODECS, LMT_MOTION_FORMAT_CODEC, MHW_LMT_MOTION_FORMAT_CODEC)
 
     def read(self, data: bytes) -> None:
-        facade = MotListFile(require_motion_format(data))
+        settings = getattr(self.app, 'settings', {})
+        game = getattr(self, 'game_version', None) or settings.get('game_version')
+        facade = MotListFile(require_motion_format(data, game=game, label=self.filepath or 'MOTLIST'))
         facade.read(data, label=self.filepath or "MOTLIST")
         self.adopt_document(facade, data)
 
     def adopt_document(self, facade, data, *, notify=True):
         """Install an already parsed document on the handler's UI thread."""
         self.motlist_file = facade
+        self.version_match = facade.version_match
         self.raw_data = data
         self.modified = False
         if notify:
@@ -62,15 +66,15 @@ class MotListHandler(BaseFileHandler):
 
     def create_viewer(self):
         from .lmt.mhw_codec import MHW_LMT_MOTION_FORMAT_CODEC
-        if self.motlist_file.codec is MHW_LMT_MOTION_FORMAT_CODEC:
+        if base_motion_codec(self.motlist_file.codec) is MHW_LMT_MOTION_FORMAT_CODEC:
             from .preview.mhw_lmt_preview import MhwLmtPreview
             return MhwLmtPreview(self)
         from .lmt.codec import LMT_MOTION_FORMAT_CODEC
-        if self.motlist_file.codec is LMT_MOTION_FORMAT_CODEC:
+        if base_motion_codec(self.motlist_file.codec) is LMT_MOTION_FORMAT_CODEC:
             from .preview.lmt_preview import LmtPreview
             return LmtPreview(self)
-        from .wilds.codec import WILDS_MOTION_FORMAT_CODEC
-        if self.motlist_file.codec is WILDS_MOTION_FORMAT_CODEC:
+        from .wilds.codec import WILDS_MOTION_FORMAT_CODECS
+        if base_motion_codec(self.motlist_file.codec) in WILDS_MOTION_FORMAT_CODECS:
             from .preview.wilds_preview import WildsPreview
             return WildsPreview(self)
         from .mhr.storage import MhrMotList

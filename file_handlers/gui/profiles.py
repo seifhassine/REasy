@@ -1,13 +1,13 @@
 """Version profiles for RE Engine GUIR resources.
 
-The outer GUI version and the embedded compact-CLIP version are dispatched
-together. Unsupported versions fail closed
+The outer tag selects a known profile or a structurally validated layout.
+Embedded compact-CLIP versions remain part of that layout.
 """
 
 from __future__ import annotations
 
 import struct
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 from file_handlers.motion.profiles import MotionFormatProfile
 
@@ -30,6 +30,11 @@ class GuiFormatProfile:
     config_resource_paths: tuple[str, ...]
     controller_index_path: str | None = None
     preview_scenario_catalog_path: str | None = None
+    layout_version: int | None = None
+
+    @property
+    def structural_version(self):
+        return self.version if self.layout_version is None else self.layout_version
 
 
 GUI_PROFILES: dict[int, GuiFormatProfile] = {}
@@ -60,7 +65,29 @@ def gui_profile_from_data(
 
     if len(data) < 4:
         raise ValueError("file is too small for a GUIR version")
-    return gui_profile(struct.unpack_from("<I", data, 0)[0])
+    version = struct.unpack_from("<I", data, 0)[0]
+    if version in GUI_PROFILES:
+        return GUI_PROFILES[version]
+    from .codec import parse_gui
+    return gui_profile_for_document(parse_gui(data))
+
+
+def bind_gui_profile(profile, declared_version):
+    if profile.version == declared_version:
+        return profile
+    return replace(profile, version=declared_version, layout_version=profile.structural_version)
+
+
+def gui_profile_for_document(document):
+    match = document.version_match
+    selected = gui_profile(match.layout if match else document.version)
+    selected = bind_gui_profile(selected, document.version)
+    clip = document.clip_version_match
+    if clip is not None and clip.declared_version != selected.motion.mot_clip.version:
+        motion = replace(selected.motion, mot_clip=replace(selected.motion.mot_clip,
+            version=clip.declared_version, layout_version=clip.layout))
+        selected = replace(selected, motion=motion)
+    return selected
 
 
 from .dmc5.profile import DMC5_GUI_PROFILE

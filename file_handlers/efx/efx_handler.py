@@ -17,7 +17,9 @@ class EfxHandler(BaseFileHandler):
         return not isinstance(self.efx, MhwEfxFile)
 
     def read(self, data: bytes):
-        self.efx = read_efx(data, self.filepath)
+        settings = getattr(self.app, 'settings', {})
+        game = getattr(self, 'game_version', None) or settings.get('game_version')
+        self.efx = read_efx(data, self.filepath, game=game)
         self.modified = False
 
     def rebuild(self) -> bytes:

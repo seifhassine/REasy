@@ -30,11 +30,15 @@ class MhrParser:
     container_version = 528
     motion_version = 495
     decode_track = staticmethod(decode_track)
+    clip_parser_type = CompactClipV43Parser
 
-    def __init__(self, data, label):
+    def __init__(self, data, label, profile=MHR_PROFILE):
+        self.profile = profile
+        self.container_version = profile.motlist.version
+        self.motion_version = profile.mot.version
         self.c = ReadContext.from_bytes(data, label)
         self.model = MhrMotList('', source=bytes(data))
-        self.clip_parser = CompactClipV43Parser(MHR_PROFILE)
+        self.clip_parser = self.clip_parser_type(profile)
         self.skeleton = None
         self.joint_hashes = {}
         self.sequence_cache = {}
@@ -117,6 +121,8 @@ class MhrParser:
             r = rows+i*72
             try: kind=MotionSlotType(c.u8(r+20))
             except ValueError as exc: raise MotionParseError(f'{c.label}: unsupported slot payload type') from exc
+            if kind == MotionSlotType.EMPTY and address:
+                raise MotionParseError(f'{c.label}: empty slot owns a payload')
             if address and ((kind==MotionSlotType.MOT_TREE)!=(c.bytes(address+4,4)==b'mtre')):
                 raise MotionParseError(f'{c.label}: slot type disagrees with embedded payload')
             slot = MotionSlot(c.u16(r+8), kind, payloads.get(address))
@@ -524,10 +530,10 @@ class MhrMotionFormatCodec:
     profile = MHR_PROFILE
 
     def matches(self, data):
-        return len(data) >= 52 and struct.unpack_from('<I', data)[0] == 528 and bytes(data[4:8]) == b'mlst'
+        return len(data) >= 52 and struct.unpack_from('<I', data)[0] == self.profile.motlist.version and bytes(data[4:8]) == b'mlst'
 
     def parse(self, data, *, label='MOTLIST'):
-        return MhrParser(data, label).parse()
+        return MhrParser(data, label, self.profile).parse()
 
     def write(self, model):
         return write_document(model)

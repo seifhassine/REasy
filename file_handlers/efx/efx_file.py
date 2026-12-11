@@ -6,6 +6,7 @@ generated from REE-Lib; parsing/writing runs entirely in Python.
 from __future__ import annotations
 
 import copy
+import ast
 import json
 import operator
 import struct
@@ -16,6 +17,7 @@ from utils.app_paths import resource_path
 from utils.hash_util import murmur3_hash, murmur3_hash_utf16le
 
 EFX_MAGIC = b"efxr"
+SIZED_ATTRIBUTE_VERSIONS = frozenset((6227468,))
 SCHEMA_ROOT = resource_path("resources/data/efx")
 PRIMITIVES = {
     "F32": "f", "S32": "i", "U32": "I", "ukn_type": "I",
@@ -53,11 +55,12 @@ class Reader:
     def __init__(self, data: bytes, version: int):
         self.data = data
         self.pos = 0
+        self.end = len(data)
         self.version = version
         self.schema = schema_for_version(version)
 
     def take(self, count: int) -> bytes:
-        if count < 0 or count > len(self.data) - self.pos:
+        if count < 0 or count > self.end - self.pos:
             raise EfxParseError(f"EFX read outside file at 0x{self.pos:X}: {count} bytes")
         start = self.pos
         self.pos += count
@@ -68,7 +71,7 @@ class Reader:
         return values[0] if len(values) == 1 else values
 
     def count(self, value: int) -> int:
-        if value < 0 or value > len(self.data) - self.pos:
+        if value < 0 or value > self.end - self.pos:
             raise EfxParseError(f"Invalid EFX count {value} at 0x{self.pos:X}")
         return value
 
@@ -141,6 +144,26 @@ def evaluate(arguments, scope):
     raise EfxParseError(f"Unsupported EFX length expression {arguments!r}")
 
 
+def condition_enabled(definition, scope):
+    conditions = definition.get("Conditional", [])
+    if not conditions:
+        return True
+    binary = {ast.BitAnd: operator.and_, ast.BitOr: operator.or_, ast.LShift: operator.lshift,
+              ast.RShift: operator.rshift}
+    comparisons = {ast.Eq: operator.eq, ast.NotEq: operator.ne}
+    def resolve(node):
+        if isinstance(node, ast.Constant) and isinstance(node.value, int):
+            return node.value
+        if isinstance(node, ast.Name) and node.id in scope:
+            return scope[node.id]
+        if isinstance(node, ast.BinOp) and type(node.op) in binary:
+            return binary[type(node.op)](resolve(node.left), resolve(node.right))
+        if isinstance(node, ast.Compare) and len(node.ops) == 1 and type(node.ops[0]) in comparisons:
+            return comparisons[type(node.ops[0])](resolve(node.left), resolve(node.comparators[0]))
+        raise EfxParseError(f"Unsupported EFX condition {conditions!r}")
+    return all(resolve(ast.parse(expression, mode="eval").body) for expression in conditions)
+
+
 def field_class(definition, scope):
     choices = definition.get("Switch", [])
     if not choices:
@@ -198,13 +221,11 @@ def read_record(reader: Reader, classname: str, context=None, definition=None):
         base = "PtBehaviorVariableDataWString" if simple_name.endswith("PrefabPath") else "PtBehaviorVariableInteger"
         definition = reader.schema["Structs"]["ReeLib.Efx.Structs.Pt." + base]
     fields = {}
-    # Particle variable records include their base class's unknown/size words.
+    # Subclass schemas omit the serialized fields of their particle variable base.
     if simple_name.startswith("PtBehaviorVariable") and simple_name not in ("PtBehaviorVariable", "PtBehaviorVariableDataBase"):
-        for name in ("unkn", "size"):
-            start = reader.pos
-            value = reader.unpack("i")
-            fields[name] = EfxField(name, "S32", value, raw=reader.data[start:reader.pos], original=signature(value), offset=start)
-            scope[name] = value
+        base = read_record(reader, "ReeLib.Efx.Structs.Pt.PtBehaviorVariableDataBase", scope)
+        fields.update(base.fields)
+        scope.update({name: item.value for name, item in base.fields.items()})
     if simple_name == "EfxMaterialClipData":
         # The generated field list omits the implicit pre-RE4 material count.
         scope["mdfPropertyCount"] = None
@@ -212,6 +233,8 @@ def read_record(reader: Reader, classname: str, context=None, definition=None):
                if f.get("Flag") == "StructSize" and "ByteCountOf" not in f
                and not f["Name"].lower().endswith("size")}
     for descriptor in definition.get("Fields", []):
+        if not condition_enabled(descriptor, scope):
+            continue
         name = descriptor["Name"]
         start = reader.pos
         kind = descriptor["FieldType"]
@@ -240,6 +263,8 @@ def read_record(reader: Reader, classname: str, context=None, definition=None):
 def read_value(reader, definition, scope):
     name, kind = definition["Name"], definition["FieldType"]
     start = reader.pos
+    if definition.get("Flag") == "TableBinding":
+        return EfxField(name, "String", "", definition, original=signature(""), offset=start)
     if kind == "String":
         return read_string(reader, name, definition, scope)
     if definition.get("Flag") == "EmbeddedEFX":
@@ -304,7 +329,7 @@ def write_record(record: EfxRecord, context=None) -> bytes:
     for name, item in record.fields.items():
         if item.definition.get("CountOf") in record.fields:
             target = record.fields[item.definition["CountOf"]].value
-            count = len(target["clips"]) if isinstance(target, EfxRecord) else len(target)
+            count = len(target[item.definition.get("CountMember", "clips")]) if isinstance(target, EfxRecord) else len(target)
             item.value = count * item.definition.get("CountMultiplier", 1) | (item.value & item.definition.get('CountLowMask', 0))
             scope[name] = item.value
         target = item.definition.get("FlagTarget")
@@ -317,9 +342,18 @@ def write_record(record: EfxRecord, context=None) -> bytes:
             unit = 2 if string.definition.get("StringEncoding", "utf-16le") == "utf-16le" else 1
             item.value = len(string.string_data()) if string.definition.get("StringLengthIsBytes") else len(string.string_data()) // unit
             scope[name] = item.value
-    encoded = {name: write_value(item, scope) for name, item in record.fields.items()}
+    descriptors = {item["Name"]: item for item in record.definition.get("Fields", [])}
+    active = {name: item for name, item in record.fields.items()
+              if item.definition.get("Flag") != "TableBinding"
+              and condition_enabled(descriptors.get(name, item.definition), scope)}
+    missing = [name for name, descriptor in descriptors.items()
+               if name not in record.fields and condition_enabled(descriptor, scope)]
+    if missing:
+        raise EfxParseError(f"Missing enabled EFX fields for {record.classname}: {', '.join(missing)}")
+    encoded = {name: write_value(item, scope) for name, item in active.items()}
     if simple_name.startswith("PtBehaviorVariable") and simple_name not in ("PtBehaviorVariable", "PtBehaviorVariableDataBase"):
-        record["size"] = sum(len(raw) for name, raw in encoded.items() if name not in ("unkn", "size"))
+        record["size"] = sum(len(raw) for name, raw in encoded.items()
+                             if name not in ("unkn", "size", "re4_unkn0", "re4_unkn1"))
         encoded["size"] = write_value(record.fields["size"], scope)
     if simple_name == "PtBehaviorVariable":
         record["varSize"] = sum(len(raw) for name, raw in encoded.items() if name != "varSize")
@@ -409,6 +443,11 @@ class EfxFile:
     uvar_groups: list[EfxRecord]
     parent_bones: list[EfxBone] = field(default_factory=list, repr=False)
     inherits_bones: bool = False
+    version_match: object | None = field(default=None, repr=False, compare=False)
+
+    @property
+    def resource_version(self):
+        return self.version_match.declared_version if self.version_match else self.version
 
     @property
     def effective_bones(self):
@@ -435,7 +474,29 @@ class EfxFile:
         return data[:4] == EFX_MAGIC
 
     @classmethod
-    def from_bytes(cls, data: bytes, *, version: int, parent_bones=None):
+    def from_bytes(cls, data: bytes, *, version: int | None, parent_bones=None, game=None):
+        from utils.format_version import LayoutCandidate, VersionResolutionError, resolve_layout
+        games = {2621987: ('MHRise',), 2818730: ('MHRise',),
+                 5571972: ('MHWilds',), 6227468: ('MHWilds',)}
+        if version is not None and (SCHEMA_ROOT / f'{version}.json').is_file():
+            candidate = LayoutCandidate(version, version, games.get(version, ()))
+            candidates = [candidate]
+            known = {version: candidate}
+        else:
+            candidates = [LayoutCandidate(int(path.stem), int(path.stem), games.get(int(path.stem), ()))
+                          for path in sorted(SCHEMA_ROOT.glob('*.json')) if path.stem.isdecimal()]
+            known = {}
+        try:
+            resolved = resolve_layout('EFX', version, known, candidates,
+                lambda layout: cls._read_layout(data, version=layout, parent_bones=parent_bones), game=game)
+        except VersionResolutionError as exc:
+            raise EfxParseError(str(exc)) from exc
+        document = resolved.value
+        document.version_match = resolved.match
+        return document
+
+    @classmethod
+    def _read_layout(cls, data: bytes, *, version: int, parent_bones=None):
         reader = Reader(data, version)
         if reader.take(4) != EFX_MAGIC:
             raise EfxParseError("Invalid EFX magic")
@@ -480,16 +541,31 @@ class EfxFile:
             count = reader.count(reader.unpack("i"))
             attributes = []
             for _ in range(count):
-                type_id, unique = reader.unpack("ii")
+                attribute_start = reader.pos
+                type_id = reader.unpack("i")
+                attribute_end = None
+                if version in SIZED_ATTRIBUTE_VERSIONS:
+                    size = reader.count(reader.unpack("I"))
+                    if size < 4:
+                        raise EfxParseError(f"Invalid EFX attribute size {size} at 0x{attribute_start:X}")
+                    attribute_end = reader.pos + size
+                unique = reader.unpack("i")
                 definition = reader.schema["by_id"].get(type_id)
                 if definition is None:
                     previous = attributes[-1].name if attributes else 'entry header'
-                    raise EfxParseError(f"Unsupported EFX attribute ID {type_id} at 0x{reader.pos - 8:X}, after {previous}")
+                    raise EfxParseError(f"Unsupported EFX attribute ID {type_id} at 0x{attribute_start:X}, after {previous}")
                 body_start = reader.pos
+                outer_end = reader.end
+                if attribute_end is not None:
+                    reader.end = attribute_end
                 try:
                     body = read_record(reader, definition["Classname"], definition=definition)
+                    if attribute_end is not None and reader.pos != attribute_end:
+                        raise EfxParseError(f"attribute size mismatch: {attribute_end - reader.pos} unconsumed bytes")
                 except (EfxParseError, KeyError, struct.error, UnicodeError) as exc:
                     raise EfxParseError(f"{definition['Name']} (start 0x{body_start:X}) at 0x{reader.pos:X}: {exc}") from exc
+                finally:
+                    reader.end = outer_end
                 attributes.append(EfxAttribute(type_id, definition["Name"], unique, body))
             return EfxEntry(index, name.value, assignment, hash_value, attributes, name.value)
         actions = [read_entry(name, True) for name in names["actions"]]
@@ -536,7 +612,12 @@ class EfxFile:
         for (attribute, slot, name), index in zip(bound, relations):
             if not -1 <= index < len(effective_bones):
                 raise EfxParseError(f"Invalid EFX bone reference {index}")
-            attribute.set_bone_reference(slot, None if index == -1 else effective_bones[index], attribute.body[name])
+            bone = None if index == -1 else effective_bones[index]
+            item = attribute.body.fields[name]
+            if item.definition.get("Flag") == "TableBinding":
+                item.value = bone.name if bone else ""
+                item.original = signature(item.value)
+            attribute.set_bone_reference(slot, bone, item.value)
         return cls(version, header, names, expressions, bones, fields, actions, entries, groups, uvars,
                    parent_bones if parent_bones is not None else [], parent_bones is not None)
 
@@ -623,8 +704,11 @@ class EfxFile:
             for attribute in entry.attributes:
                 if attribute.type_id not in schema["by_id"]:
                     raise EfxParseError(f"Unsupported EFX attribute ID {attribute.type_id}")
-                result.extend(struct.pack("<ii", attribute.type_id, attribute.unique_id))
-                result.extend(write_record(attribute.body))
+                payload = struct.pack("<i", attribute.unique_id) + write_record(attribute.body)
+                result.extend(struct.pack("<i", attribute.type_id))
+                if self.version in SIZED_ATTRIBUTE_VERSIONS:
+                    result.extend(struct.pack("<I", len(payload)))
+                result.extend(payload)
             return result
         for action in self.actions:
             body.extend(write_entry(action, True))

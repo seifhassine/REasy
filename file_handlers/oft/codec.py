@@ -94,7 +94,14 @@ def decode_oft(
     version: int = 1,
     validate_sfnt: bool = True,
 ) -> bytes:
-    return oft_codec(version).decode(data, validate_sfnt=validate_sfnt)
+    return resolve_oft(data, version=version, validate_sfnt=validate_sfnt).value
+
+
+def resolve_oft(data: bytes, *, version: int = 1, validate_sfnt: bool = True):
+    from utils.format_version import LayoutCandidate, resolve_layout
+    candidates = [LayoutCandidate(key, codec, ('DMC5',)) for key, codec in OFT_CODECS.items()]
+    return resolve_layout('OFT', version, {entry.key: entry for entry in candidates}, candidates,
+                          lambda codec: codec.decode(data, validate_sfnt=validate_sfnt))
 
 
 def encode_oft(

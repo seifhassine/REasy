@@ -139,7 +139,7 @@ def parse_tree(parser,c,base,end,group):
         covered[start-base:start-base+size]=b'\1'*size
     c.require(base,80,'MTRE v14 header')
     cover(base,80)
-    if c.u32(base)!=14 or c.u64(base+8) or c.u64(base+16) or c.u64(base+24):
+    if c.u32(base)!=parser.profile.mot_tree.version or c.u64(base+8) or c.u64(base+16) or c.u64(base+24):
         raise MotionParseError(f'{c.label}: unsupported MTRE header/resources/variables')
     if any(c.u16(base+p) for p in (70,74,76,78)):
         raise MotionParseError(f'{c.label}: unsupported MTRE header counts')

@@ -391,8 +391,13 @@ class RcolGroup(BaseModel):
     def do_read(self, handler: FileHandler) -> bool:
         self.shapes.clear()
         total_shapes = self.info.num_shapes + self.info.num_mirror_shapes
-        if total_shapes <= 0:
+        if self.info.num_shapes < 0 or self.info.num_mirror_shapes < 0:
+            raise ValueError('Negative RCOL shape count')
+        if total_shapes == 0:
             return True
+        stride = 184 if handler.file_version >= 28 else 168 if handler.file_version >= 27 else 160
+        if self.info.shapes_offset < 0 or self.info.shapes_offset + total_shapes * stride > len(handler.data):
+            raise ValueError('RCOL shape table exceeds the file boundary')
         if self.info.shapes_offset <= 0:
             return False
         if self.info.shapes_offset >= len(handler.data):

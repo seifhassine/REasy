@@ -1,24 +1,33 @@
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 from utils.hash_util import murmur3_hash_utf16le
 
 from .strategies import MotTreeParameterTableStrategy, SkeletonTopologyIndexStrategy
 
 
+class VersionedLayout:
+    __slots__ = ()
+
+    @property
+    def structural_version(self):
+        return self.version if self.layout_version is None else self.layout_version
+
+
 @dataclass(frozen=True, slots=True)
-class MotListLayout:
+class MotListLayout(VersionedLayout):
     version: int
     header_size: int
     row_size: int
     main_alignment: int
     override_table_alignment: int
     sequence_alignment: int
+    layout_version: int | None = field(default=None, kw_only=True)
 
 
 @dataclass(frozen=True, slots=True)
-class MotLayout:
+class MotLayout(VersionedLayout):
     version: int
     header_size: int
     sequence_wrapper_size: int
@@ -26,21 +35,24 @@ class MotLayout:
     tracks_data_size: int
     sequence_categories: frozenset[int]
     skeleton_topology_index: SkeletonTopologyIndexStrategy
+    layout_version: int | None = field(default=None, kw_only=True)
 
 
 @dataclass(frozen=True, slots=True)
-class CompactClipLayout:
+class CompactClipLayout(VersionedLayout):
     version: int
     header_size: int
     node_size: int
     property_size: int
     key_size: int
+    layout_version: int | None = field(default=None, kw_only=True)
 
 
 @dataclass(frozen=True, slots=True)
-class MotTreeLayout:
+class MotTreeLayout(VersionedLayout):
     version: int
     parameter_tables: MotTreeParameterTableStrategy
+    layout_version: int | None = field(default=None, kw_only=True)
 
 
 @dataclass(frozen=True, slots=True)
@@ -69,10 +81,10 @@ class MotionFormatProfile:
         mot_tree: int | None = None,
     ) -> None:
         for name, expected, actual in (
-            ("MOTLIST", motlist, self.motlist.version),
-            ("MOT", mot, self.mot.version),
-            ("MotClip", mot_clip, self.mot_clip.version),
-            ("MotTree", mot_tree, self.mot_tree.version),
+            ("MOTLIST", motlist, self.motlist.structural_version),
+            ("MOT", mot, self.mot.structural_version),
+            ("MotClip", mot_clip, self.mot_clip.structural_version),
+            ("MotTree", mot_tree, self.mot_tree.structural_version),
         ):
             if expected is not None and actual != expected:
                 raise ValueError(

@@ -56,7 +56,7 @@ class EfxTests(unittest.TestCase):
                 self.assertIs(parent.parent_bone, document.bones[0])
                 self.assertEqual(parent.body["BoneName"], "L_Nose_00")
 
-    def test_version_is_explicit_and_layout_specific(self):
+    def test_known_versions_are_direct_and_unknown_versions_probe(self):
         handler = get_handler_for_data(golden(), "effect.efx.2818730")
         self.assertIsInstance(handler, EfxHandler)
         handler.app = SimpleNamespace(settings={"game_version": "RE4"})
@@ -69,8 +69,13 @@ class EfxTests(unittest.TestCase):
         self.assertNotIn("ConstFrame", handler.efx.entries[0].attributes[-1].body.fields)
         for path in ("effect.efx", "effect.efx.9999999"):
             handler.filepath = path
+            handler.read(golden())
+            self.assertEqual(handler.efx.version, 2818730)
+            self.assertEqual(handler.efx.version_match.method, 'probe')
+            self.assertEqual(handler.efx.build_validated(), golden())
+            self.assertEqual(handler.efx.resource_version, 9999999 if path.endswith('9999999') else None)
             with self.assertRaises(EfxParseError):
-                handler.read(golden())
+                handler.read(golden()[:-1])
         with self.assertRaises(EfxParseError):
             EfxFile.from_bytes(golden(), version=2621987)
 

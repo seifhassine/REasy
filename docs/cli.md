@@ -24,9 +24,31 @@ Run from the repository root with its Python environment:
 | `move` | `check`, `retime`: validate or retime an explicit MOTLIST/FSM/RCOL bundle |
 
 Motion/CLIP and effect/attack recipes target MHR MOTLIST 528, MOT 495, CLIP 43,
-PFB 17, and RCOL 20. Wilds import reads MOTLIST 992 and writes a Rise target.
+PFB 17, and RCOL 20. Wilds import reads MOTLIST 992/1296 and writes a Rise target.
 RSZ commands accept `--registry PATH`; the default is the bundled MHRise registry.
 They use the existing format handlers and reject registry mismatches.
+
+Wilds OBT resources use `resources/data/dumps/rszmhwilds_obt.json`; the retail
+`rszmhwilds.json` remains separate. In Settings, **RSZ JSON Path → Presets → MHWilds OBT**
+selects the bundled beta registry. EPV providers and ShellEffectParam USER files have an
+**Effects (read only)** tab with filtering, joint controls, resource paths, and raw fields.
+Right-click an element to copy paths or open a referenced resource through the current
+project's resource context.
+Stripped `v0`/`v1` names are retained. The read-only view does not apply retail enum labels.
+
+```powershell
+$obt = 'resources/data/dumps/rszmhwilds_obt.json'
+& $py -m tools rsz effects epvr_it03.pfb.18 --registry $obt --json
+& $py -m tools rsz effects epvr_it03.pfb.18 --registry $obt --root 74 --fixed-id 6 --fields --json
+& $py -m tools rsz effects unpacked/natives/stm --registry $obt --recursive --json
+```
+
+`rsz effects` reports every EPV container, its selectors, element array position, base
+`ID`, Expert `ElementID_Fixed`, mount/timing controls, and EFX/PFB/USER references with
+their physical instance/field paths. `--id` filters the base ID; `--fixed-id` filters
+the separate Expert field. IDs can repeat across containers; `--root` selects a container
+instance. `--fields` includes full typed element fields. This command reads resources;
+the existing PFB editing recipes retain their Rise format contract.
 Native edit APIs and JSON inspection views live under `file_handlers`; MHR composition
 and audio toolchain APIs live under `services/mhr` and `services/audio`. CLI modules
 under `tools/cli/formats` adapt those APIs.
@@ -73,6 +95,11 @@ EFX paths use **zero-based list positions**, not native entry IDs. Attribute fie
 are addressed as `entries/0/attributes/1/fields/LocalPosition`; append `/1` for one
 vector component. Actions, bones, groups and embedded `PlayEmitter` files use the
 same path vocabulary. Numeric file versions are taken from the source filename.
+Known resource tags select their registered layout directly. Unknown tags (or
+missing suffixes where the container can be identified) are tested against the
+implemented layouts with structural validation. A failed or ambiguous match is
+an error; it is never replaced with the numerically closest version. Readers
+retain the declared tag separately from the chosen layout, including on save.
 
 ```powershell
 .\.venv\Scripts\python.exe -m tools efx copy effect.efx.2818730 --from entries/1 --path entries --name FlameCopy -o candidate.efx.2818730 --dry-run --json
@@ -287,7 +314,7 @@ Save. Duplicate the target first if a new slot is desired.
 
 ### Bake Wilds ranges directly into Rise
 
-Pass a 992 `--donor` to `motion bake` to retarget selected source frames directly
+Pass a 992/1296 `--donor` to `motion bake` to retarget selected source frames directly
 into one 528 slot. No intermediate imported animation slots are created. It uses
 the same hunter rig, weapon-family carriers, IK goal baking and native payload
 verification as `motion import-wilds`. `--game-dir` and `--hold-template` select
@@ -317,8 +344,11 @@ Root normalization, or introducing another blend. All resulting keys use the
 60 FPS integer grid.
 
 Root transforms are processed after retargeting; world matrices and native IK goals
-are rebuilt from the adjusted pose. Only the native WeaponHold sequence is installed;
-source CLIP 85 events and existing target events are not carried into a donor import.
+are rebuilt from the adjusted pose. Explicit Wilds `WeaponVisual` and `SubWeaponVisual`
+`_OverwriteWpConstType` mount keys become native WeaponHold keys at sampled output times.
+Other source events are omitted. When holding keys are converted, replacement preserves
+other target CLIP tracks and overrides at their original times. `--events none` uses
+the native idle hold instead.
 This command does not change FSM/RCOL, deploy to the game, or create a playback link.
 
 ### Bake LMT segments from multiple files
@@ -402,13 +432,16 @@ PFB element IDs can repeat: cloning an ambiguous ID requires `--clone-position`,
 PFB cloning preserves rotation unless a rotation option is given.
 RSZ `field-edit` edits scalar values; arrays and object references require their native structural operations.
 
-Wilds import takes the Rise target as its primary source and the Wilds list as `--donor`:
+Wilds import accepts MOTLIST 992 and Ascendance MOTLIST 1296. It takes the Rise 528 target as its primary source and the Wilds list as `--donor`. Main `wp03_00` and EX `wpEX03_00` list names, for example, select the same weapon family and preview meshes:
 
 ```powershell
 & $py -m tools motion import-wilds $mot --donor source.motlist.992 --motion 203:620 --hold-template $mot -o out\imported.motlist.528 --json
+& $py -m tools motion import-wilds $mot --donor wpEX03_00.motlist.1296 --motion 60:620 --hold-template $mot -o out\imported_ex.motlist.528 --json
 ```
 
-It retains native rig, IK, payload-layout, and WeaponHold verification. Source CLIP 85 events are not converted.
+It retains native rig, IK, payload-layout, and WeaponHold verification. Retarget evaluation includes mapped hunter joints and their complete ancestor chains; separate weapon/prop mesh channels are not transferred to the Rise hunter rig. CLIP 85/95 graphs, typed key tables and slot overrides are readable through `motion dump` and `motion layout`; CLIP 95 stripped names use the bundled hash dictionary, with unresolved hashes shown explicitly. Wilds preview includes a read-only CLIP tree and known mount switching.
+
+Only explicit `_OverwriteWpConstType` keys in `WeaponVisual`/`SubWeaponVisual` are transferred. Left/right/back mounts and `NONE` (return to the target idle mount) are supported, including simultaneous main/sub mounts and slot overrides. Conditional filters, porter mounts and unsupported timing fail explicitly; `--events none` omits conversion. Reserve mounts, visibility, weapon animation/state, damage, sound and effect events are parsed but not transferred. The same donors work with `motion bake` for frame ranges, speed changes, and segment transitions. Source 992/1296 writing remains unavailable.
 
 ## Structural CLIP edits
 

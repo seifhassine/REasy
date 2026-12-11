@@ -1,4 +1,4 @@
-"""Version-gated client for the standalone MHW EFX parser."""
+"""Validated client for the standalone MHW EFX parser."""
 from __future__ import annotations
 
 import base64
@@ -10,6 +10,7 @@ import sys
 from dataclasses import dataclass, field
 
 from utils.app_paths import resource_path
+from utils.format_version import LayoutCandidate, VersionMatch, VersionResolutionError, resolve_layout
 from .efx_file import EfxParseError
 
 MHW_EFX_MAGIC = b"EFX\0"
@@ -44,6 +45,7 @@ class MhwEfxFile:
     version: int
     data: bytes = field(repr=False)
     _document: dict = field(repr=False)
+    version_match: VersionMatch | None = field(default=None, compare=False)
 
     @property
     def document(self):
@@ -51,12 +53,18 @@ class MhwEfxFile:
 
     @classmethod
     def from_bytes(cls, data: bytes, *, version: int):
-        if version not in MHW_EFX_VERSIONS:
-            raise EfxParseError(f"Unsupported MHW EFX version {version}")
-        document = inspect_mhw_efx(data)
-        if document["version"] != version:
-            raise EfxParseError("MHW EFX header version differs from the selected profile")
-        return cls(version, bytes(data), document)
+        layout = LayoutCandidate(711800, 711800, ('MHWorld',))
+        def read(_layout):
+            document = inspect_mhw_efx(data)
+            if document['version'] != version:
+                raise EfxParseError('MHW EFX header version differs from the declared version')
+            return document
+        try:
+            resolved = resolve_layout('MHW EFX', version,
+                {tag: layout for tag in MHW_EFX_VERSIONS}, [layout], read)
+        except VersionResolutionError as exc:
+            raise EfxParseError(str(exc)) from exc
+        return cls(version, bytes(data), resolved.value, resolved.match)
 
     def build_validated(self):
         # The backend already checked parse/serialize byte equality. This model

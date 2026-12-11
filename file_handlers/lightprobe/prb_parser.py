@@ -5,9 +5,9 @@ import struct
 import numpy as np
 
 from .data import PrbData
+from utils.format_version import LayoutCandidate, resolve_layout
 
 
-_SUPPORTED_VERSIONS = frozenset((9, 10, 11))
 _LEGACY_TETRAHEDRON_DTYPE = np.dtype(
     [
         ("probe_indices", "<u4", (4,)),
@@ -21,13 +21,24 @@ _BSP_HEADER = struct.Struct("<3fI3fHH")
 
 
 def parse_prb(data: bytes, *, version: int | None = None) -> PrbData:
-    """Parse PRB based on version from file suffix.
+    """Use known suffixes directly; identify unknown/unversioned payloads."""
+    legacy, compact = LayoutCandidate(9, 9), LayoutCandidate(11, 11)
+    known = {9: legacy, 10: legacy, 11: compact}
+    def fingerprint(model):
+        return (model.probe_positions.tobytes(), model.tetra_probe_indices.tobytes(),
+                model.tetra_neighbors.tobytes(),
+                model.tetra_transforms.tobytes() if model.tetrahedron_count and model.tetra_transforms is not None else None,
+                model.grid_bias, model.inv_cell_size, model.grid_dimensions, model.grid_indices.tobytes())
+    resolved = resolve_layout('PRB', version, known, (legacy, compact),
+                              lambda layout: _parse_prb(data, version=layout), equivalent=fingerprint)
+    model = resolved.value
+    model.version_match = resolved.match
+    if version is not None:
+        model.version = version
+    return model
 
-    ``None`` retains the original v9/v10 layout for unversioned callers; v11
-    must be selected explicitly because the payload has no internla version.
-    """
-    if version is not None and version not in _SUPPORTED_VERSIONS:
-        raise ValueError(f"Unsupported PRB version: {version}")
+
+def _parse_prb(data: bytes, *, version: int) -> PrbData:
     if len(data) < 4:
         raise ValueError("PRB data is too small")
 

@@ -47,7 +47,7 @@ class Dmc5GuiAdapter:
     )
 
     def require_profile(self, profile: "GuiFormatProfile", source: str) -> None:
-        if profile.adapter is not self or profile.version != self.version:
+        if profile.adapter is not self or profile.structural_version != self.version:
             raise GuiFormatError(
                 f"{source}: {self.name} cannot use profile {profile.name!r}"
             )

@@ -421,8 +421,25 @@ def decode_gcf(data: bytes) -> tuple[GcfData, GcfLayout]:
     version, magic = struct.unpack_from("<I4s", data, 0)
     if magic != GCF_MAGIC:
         raise GcfFormatError(f"expected GCFG magic, got {magic!r}")
-    return gcf_codec(version).read(data)
+    from copy import copy
+    from dataclasses import replace
+    from utils.format_version import LayoutCandidate, resolve_layout
+
+    candidates = [LayoutCandidate(key, codec, ('DMC5',)) for key, codec in GCF_CODECS.items()]
+    def read(codec):
+        bound = copy(codec)
+        bound.profile = replace(codec.profile, version=version)
+        return bound.read(data)
+    resolved = resolve_layout('GCF', version, {entry.key: entry for entry in candidates}, candidates, read)
+    model, layout = resolved.value
+    model.version_match = resolved.match
+    return model, layout
 
 
 def encode_gcf(model: GcfData) -> bytes:
-    return gcf_codec(model.version).write(model)
+    from copy import copy
+    from dataclasses import replace
+    version = model.version_match.layout if model.version_match else model.version
+    codec = copy(gcf_codec(version))
+    codec.profile = replace(codec.profile, version=model.version)
+    return codec.write(model)

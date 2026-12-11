@@ -4,6 +4,10 @@ from typing import TYPE_CHECKING, Protocol
 
 from .mot_list.model import MotList
 
+
+def base_motion_codec(codec):
+    return getattr(codec, 'base_codec', codec)
+
 if TYPE_CHECKING:
     from .profiles import MotionFormatProfile
 

@@ -26,7 +26,7 @@ from .model import (
     iter_clip_nodes,
     resolve_properties,
 )
-from .profiles import GuiFormatProfile, gui_profile
+from .profiles import GuiFormatProfile, gui_profile_for_document
 
 
 def normalize_gui_resource_path(value: str) -> str:
@@ -123,7 +123,7 @@ class GuiWorkspace:
         *,
         profile: GuiFormatProfile | None = None,
     ) -> "GuiWorkspace":
-        selected = profile or gui_profile(document.version)
+        selected = profile or gui_profile_for_document(document)
         root_key = normalize_gui_resource_path(resource_path)
         resources = [GuiResource(root_key, document.source, document)]
         loaded = {root_key}

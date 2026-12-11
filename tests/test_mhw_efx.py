@@ -45,15 +45,19 @@ class MhwEfxTests(unittest.TestCase):
         self.assertFalse(handler.supports_editing())
         self.assertEqual(handler.rebuild(), raw)
 
-    def test_version_mismatches_and_unregistered_versions_fail(self):
-        for data, path in ((golden(), "mouth.efx.2818730"),
-                           (golden(version=2818730), "mouth.efx"),
-                           (golden(version=711799), "mouth.efx")):
-            with self.subTest(path=path), self.assertRaises(EfxParseError):
-                read_efx(data, path)
-        with self.assertRaisesRegex(EfxParseError, "numeric file version"):
+    def test_unknown_version_probes_and_header_mismatch_fails(self):
+        with self.assertRaises(EfxParseError):
+            read_efx(golden(), 'mouth.efx.2818730')
+        for version in (2818730, 711799):
+            raw = golden(version=version)
+            document = read_efx(raw, 'mouth.efx')
+            self.assertEqual(document.version, version)
+            self.assertEqual(document.version_match.layout, 711800)
+            self.assertEqual(document.version_match.method, 'probe')
+            self.assertEqual(document.build_validated(), raw)
+        with self.assertRaises(EfxParseError):
             read_efx(b"efxr" + bytes(68), "mouth.efx")
-        with self.assertRaisesRegex(EfxParseError, "Unsupported EFX version 711800"):
+        with self.assertRaises(EfxParseError):
             read_efx(b"efxr" + bytes(68), "mouth.efx.711800")
 
     def test_fields_labels_and_joint_are_decoded(self):

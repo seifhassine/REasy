@@ -52,8 +52,8 @@ WILDS_WEAPON_ATTACH = {
 
 
 def wilds_weapon_family(name) -> str | None:
-    """Return the weapon family of a ``wp09_00`` style Wilds list name."""
-    match = re.match(r'wp(\d{2})(?:_|\.|$)', str(name).strip(), re.IGNORECASE)
+    """Return the weapon family of a main or EX Wilds motion list."""
+    match = re.match(r'wp(?:ex)?(\d{2})(?:_|\.|$)', str(name).strip(), re.IGNORECASE)
     if match is None:
         return None
     index = int(match[1])

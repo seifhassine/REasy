@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+from utils.format_version import VersionMatch
 
 
 @dataclass
@@ -23,6 +24,7 @@ class IftData:
     uv_sequence_path: str
     entries: list[IftEntry]
     uv_sequence_path_offset: int = field(default=0, compare=False)
+    version_match: VersionMatch | None = field(default=None, compare=False, repr=False)
 
 
 @dataclass(frozen=True, slots=True)

@@ -5,6 +5,7 @@ import threading
 from dataclasses import dataclass
 import zstandard as zstd
 from typing import TYPE_CHECKING, Optional, BinaryIO, List, Sequence
+from utils.format_version import LayoutCandidate, resolve_layout
 
 if TYPE_CHECKING:
     from .resolution import PakReaderInfo
@@ -115,18 +116,73 @@ class PakFile:
         self.resolution_info: Optional["PakReaderInfo"] = None
         self.remap_pairs: List[tuple[int, int]] = []
         self.remap_stored_to_public: dict[int, int] = {}
+        self.version_match = None
 
 
     def read_contents(self, f: BinaryIO, expected_paths: Optional[dict[int, str]] = None) -> None:
+        start = f.tell()
+        raw = f.read(16)
+        if len(raw) != 16:
+            raise IOError('Invalid PAK header size')
+        magic, major, minor, *_ = struct.unpack('<IBBHII', raw)
+        if magic != MAGIC:
+            raise IOError('File is not a valid PAK file')
+        declared = (major, minor)
+        layouts = [LayoutCandidate(4, 4), LayoutCandidate(2, 2)]
+        known = {(4, 0): layouts[0], (4, 1): layouts[0], (4, 2): layouts[0], (2, 0): layouts[1]}
+        metadata_ends = {}
+
+        def read(layout):
+            f.seek(start)
+            candidate = PakFile()
+            candidate.filepath = self.filepath
+            candidate._fs = self._fs
+            candidate.resolution_info = self.resolution_info
+            candidate._read_contents(f, layout=layout,
+                                     expected_paths=expected_paths if declared in known else None)
+            if declared not in known:
+                candidate._validate_layout(f)
+            metadata_ends[id(candidate)] = f.tell()
+            return candidate
+
+        resolved = resolve_layout('PAK', declared, known, layouts, read,
+            equivalent=lambda pak: (tuple(tuple(vars(entry).values()) for entry in pak.entries), pak.chunk_table),
+            errors=(OSError, ValueError, EOFError, struct.error, OverflowError))
+        f.seek(metadata_ends[id(resolved.value)])
+        self.__dict__.update(resolved.value.__dict__)
+        self.version_match = resolved.match
+        if expected_paths is not None:
+            entries = []
+            for entry in self.entries:
+                entry.path = self._resolve_expected_path(expected_paths, entry.combined_hash)
+                if entry.path is not None:
+                    entries.append(entry)
+            self.entries = entries
+            self.availability_entries = [entry for entry in entries if entry.attributes & 0x70]
+
+    def _validate_layout(self, f):
+        metadata_end = f.tell()
+        f.seek(0, io.SEEK_END)
+        size = f.tell()
+        f.seek(metadata_end)
+        for chunk in self.chunk_table:
+            if chunk.offset < metadata_end or chunk.size < 0 or chunk.offset + chunk.size > size:
+                raise IOError('PAK chunk range exceeds its data region')
+        for entry in self.entries:
+            if entry.compressed_size < 0 or entry.decompressed_size < 0:
+                raise IOError('PAK entry has a negative size')
+            if _is_chunked_entry(entry, self.chunk_table):
+                continue
+            if entry.offset < metadata_end or entry.offset + entry.stored_size > size:
+                raise IOError('PAK entry range exceeds its data region')
+
+    def _read_contents(self, f, *, layout, expected_paths=None):
         data = f.read(4 + 1 + 1 + 2 + 4 + 4)
         if len(data) != 16:
             raise IOError("Invalid PAK header size")
         magic, maj, minr, features, file_count, fingerprint = struct.unpack("<IBBHII", data)
         if magic != MAGIC:
             raise IOError("File is not a valid PAK file")
-
-        if (maj, minr) not in {(4, 0), (4, 1), (4, 2), (2, 0)}:
-            raise IOError(f"Unsupported PAK version {maj}.{minr}")
 
         unknown_flags = features & ~PAK_SUPPORTED_FLAGS
         if unknown_flags:
@@ -144,7 +200,13 @@ class PakFile:
         if file_count == 0:
             return
 
-        entry_size = 48 if maj == 4 else 24
+        entry_size = 48 if layout == 4 else 24
+        table_start = f.tell()
+        f.seek(0, io.SEEK_END)
+        remaining = f.tell() - table_start
+        f.seek(table_start)
+        if file_count * entry_size > remaining:
+            raise IOError('Unexpected EOF reading PAK entry table')
         entry_table = bytearray(f.read(file_count * entry_size))
         if len(entry_table) != file_count * entry_size:
             raise IOError("Unexpected EOF reading PAK entry table")
@@ -177,7 +239,7 @@ class PakFile:
 
         buf = memoryview(entry_table)
         off = 0
-        if maj == 4:
+        if layout == 4:
             for _ in range(file_count):
 
                 hash_lower, hash_upper, offset, csize, dsize, attrib, checksum = struct.unpack_from(

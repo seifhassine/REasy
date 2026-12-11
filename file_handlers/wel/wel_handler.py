@@ -1,8 +1,9 @@
 from typing import Any
 
 from file_handlers.base_handler import BaseFileHandler
-from file_handlers.sound.sound_profile import sound_profile_for_handler
+from file_handlers.sound.sound_profile import sound_profile_for_handler, sound_profiles
 from utils.resource_file_utils import resource_version_from_path
+from utils.format_version import LayoutCandidate, resolve_layout
 from .wel_file import WELFile, WELEventEntry
 from PySide6.QtGui import QStandardItem
 
@@ -24,17 +25,23 @@ class WelHandler(BaseFileHandler):
     def read(self, data: bytes):
         profile = sound_profile_for_handler(self)
         version = resource_version_from_path(self.filepath, "wel")
-        if profile is None or version not in profile.wel_versions:
-            game = profile.display_name if profile else "this game"
-            raise ValueError(
-                f"WEL version {version or 'unknown'} is not supported for {game}"
-            )
-
-        parsed = WELFile()
-        if not parsed.read(data):
-            raise ValueError("Failed to parse WEL file")
-
-        self.wel = parsed
+        profiles = sound_profiles()
+        known = {value: LayoutCandidate('event-table', WELFile,
+                    tuple(entry.game for entry in profiles if value in entry.wel_versions))
+                 for entry in profiles for value in entry.wel_versions}
+        candidate = LayoutCandidate('event-table', WELFile,
+                                    tuple(entry.game for entry in profiles if entry.wel_versions))
+        def read(model_type):
+            parsed = model_type()
+            if not parsed.read(data):
+                raise ValueError('Invalid WEL header')
+            if parsed.write() != data:
+                raise ValueError('WEL layout does not preserve the payload')
+            return parsed
+        resolved = resolve_layout('WEL', version, known, (candidate,), read,
+                                  game=profile.game if profile else None)
+        self.wel = resolved.value
+        self.version_match = resolved.match
         self.modified = False
 
     def rebuild(self) -> bytes:

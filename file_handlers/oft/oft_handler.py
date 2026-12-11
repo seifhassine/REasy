@@ -3,7 +3,6 @@ from __future__ import annotations
 from file_handlers.base_handler import BaseFileHandler
 from utils.resource_file_utils import resource_version_from_path
 
-from .codec import OFT_CODECS
 from .oft_file import OftFile
 
 
@@ -18,13 +17,6 @@ class OftHandler(BaseFileHandler):
 
     def read(self, data: bytes) -> None:
         version = resource_version_from_path(self.filepath, "oft")
-        if version is None:
-            if len(OFT_CODECS) != 1:
-                raise ValueError(
-                    "cannot determine OFT version from the filename; multiple "
-                    "codecs are registered"
-                )
-            version = next(iter(OFT_CODECS))
         self.oft = OftFile.from_bytes(data, version=version)
         self.modified = False
 

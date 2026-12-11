@@ -56,6 +56,8 @@ class MotListV85Validator:
                 self._fail("DMC5 v85 physics flags and joint-mask ID must be zero")
             if not 0 <= slot.tag_hash <= 0xFFFFFFFF:
                 self._fail("MOTLIST tag hash exceeds u32")
+            if slot_type not in (MotionSlotType.MOT, MotionSlotType.MOT_TREE):
+                self._fail("unsupported DMC5 v85 slot payload type")
             if slot_type == MotionSlotType.MOT_TREE and slot.overrides:
                 self._fail("v85 MotTree slots cannot own sequence overrides")
             if (

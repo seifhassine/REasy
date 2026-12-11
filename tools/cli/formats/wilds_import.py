@@ -3,7 +3,7 @@
 Run with REasy's Python environment. --motion takes SOURCE_ID[:TARGET_ID] and
 can be repeated. --replace requires explicit, existing target IDs. XX imports
 convert known main-weapon events into WeaponHold and preserve other target CLIPs
-on replacement. Wilds imports retain the native idle hold; CLIP 85 is not converted.
+on replacement. Wilds imports convert explicit WeaponVisual mount overrides only.
 Native poses, IK goals and the imported hold timeline are verified before writing.
 """
 from __future__ import annotations
@@ -15,11 +15,11 @@ import sys
 
 from file_handlers.motion.errors import MotionParseError, MotionWriteError
 from file_handlers.motion.mhr.codec import MHR_MOTION_FORMAT_CODEC as RISE
-from file_handlers.motion.wilds.codec import WILDS_MOTION_FORMAT_CODEC as WILDS
+from file_handlers.motion.wilds.codec import WILDS_MOTION_FORMAT_CODECS
 from file_handlers.motion.lmt.codec import LMT_MOTION_FORMAT_CODEC as LMT
 from file_handlers.motion.format_registry import require_motion_format
 from file_handlers.motion.mhr.editing import next_motion_id
-from file_handlers.motion.mhr.importing import import_motion, verify_imported_motion, verify_native_contract
+from file_handlers.motion.mhr.importing import import_motion, verify_imported_motion, verify_native_contract, source_hold_keys
 from file_handlers.motion.motlist_handler import MotListHandler
 from file_handlers.motion.preview.mhr_assets import MhrPreviewAssets, preview_context, weapon_family
 from file_handlers.motion.wilds.weapons import wilds_weapon_family
@@ -41,10 +41,12 @@ from tools.cli.runtime import EditResult
 
 
 def configure_donor(parser, *, required=True):
-    parser.add_argument('--donor', required=required, type=Path, help='source Wilds MOTLIST 992 or XX LMT v67')
+    parser.add_argument('--donor', required=required, type=Path, help='source Wilds MOTLIST 992/1296 or XX LMT v67')
     parser.add_argument('--skeleton', type=Path, help='override the bundled XX hunter rig with a MOD v230 (LMT sources only)')
     parser.add_argument('--game-dir', default='', help='Rise installation or unpacked natives directory; defaults to the Steam installation')
     parser.add_argument('--hold-template', type=Path, help='528 file containing 001_Loop; defaults to the target weapon family in Rise game resources')
+    parser.add_argument('--events', choices=('weapon-hold', 'none'), default='weapon-hold',
+                        help='transfer known weapon mounts (default), or use the native idle hold')
 
 
 def configure(parser):
@@ -56,11 +58,12 @@ def configure(parser):
 
 def load_inputs(args):
     raw = args.donor.read_bytes()
-    codec = require_motion_format(raw)
-    if codec not in (WILDS, LMT):
-        raise MotionParseError('Donor must be Wilds MOTLIST 992 or XX LMT v67')
+    codec = require_motion_format(raw, label=str(args.donor))
+    from file_handlers.motion.format_codec import base_motion_codec
+    if base_motion_codec(codec) not in (*WILDS_MOTION_FORMAT_CODECS, LMT):
+        raise MotionParseError('Donor must use a Wilds MOTLIST or XX LMT layout')
     skeleton = getattr(args, 'skeleton', None)
-    if skeleton is not None and codec is not LMT:
+    if skeleton is not None and base_motion_codec(codec) is not LMT:
         raise MotionParseError('--skeleton requires an LMT donor')
     source = codec.parse(raw, label=str(args.donor), **({'skeleton_data': skeleton.read_bytes()} if skeleton else {}))
     target, rig, hold, family, hold_path = load_target(args)
@@ -107,22 +110,26 @@ def run(args):
         selected_targets.add(target_id)
         motion = slots[0].payload.value
         target = import_motion(target, motion, rig, hold, target_id, family=attach,
-                               replace_existing=args.replace, name=args.name)
-        imported.append((source_id, target_id, motion))
+                               replace_existing=args.replace, name=args.name,
+                               source_overrides=slots[0].overrides, events=args.events)
+        imported.append((source_id, target_id, motion, slots[0].overrides))
     data = RISE.write(target)
     reopened = RISE.parse(data, label='verified output')
     report = []
-    for source_id, target_id, motion in imported:
+    for source_id, target_id, motion, overrides in imported:
         result = next(slot.payload.value for slot in reopened.slots if slot.motion_id == target_id)
-        error = verify_imported_motion(motion, result, rig, family=attach, hold_document=hold)
+        error = verify_imported_motion(motion, result, rig, family=attach, hold_document=hold,
+                                       source_overrides=overrides, events=args.events)
         contract = verify_native_contract(reopened, target_id, result, rig)
         report.append(dict(source_id=source_id, target_id=target_id, attach_family=attach,
                            name=result.name,
                            end_frame=result.end_frame, fps=result.frames_per_second,
                            looping=result.looping, max_matrix_error=error,
-                           max_ik_goal_error=contract))
-    from file_handlers.motion.lmt.codec import LmtDocument
-    events = ('LMT main-weapon events converted to WeaponHold; other target CLIP tracks preserved on replacement'
-              if isinstance(source, LmtDocument) else 'Only native 001_Loop WeaponHold; source events are not converted')
+                           max_ik_goal_error=contract,
+                           weapon_hold=source_hold_keys(motion, hold, overrides=overrides, events=args.events)))
+    transferred = sum(item['weapon_hold'] is not None for item in report)
+    events = ('Only native 001_Loop WeaponHold; source events omitted' if args.events == 'none' else
+              f'WeaponHold timelines converted: {transferred}; other source events omitted; '
+              'other target CLIP tracks preserved when replacing a converted timeline')
     return EditResult(data, dict(mode='replace' if args.replace else 'append', hold_template=hold_path, imported=report,
                                  events=events))

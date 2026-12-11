@@ -200,6 +200,13 @@ class RszHandler(BaseFileHandler):
         motion_preview = create_pfb_motion_preview(self)
         if motion_preview is not None:
             viewer.add_preview_tab(motion_preview, viewer.tr("3D"))
+        from .effect_browser import create_effect_browser
+        effect_browser = create_effect_browser(self.rsz_file, viewer, handler=self)
+        if effect_browser is not None:
+            viewer.add_preview_tab(effect_browser, viewer.tr('Effects (read only)'))
+            viewer._preview_tabs.currentChanged.connect(
+                lambda index: effect_browser.refresh()
+                if viewer._preview_tabs.widget(index) is effect_browser else None)
         viewer.destroyed.connect(viewer.cleanup)
         viewer.modified_changed.connect(self.modified_changed.emit)
         self._viewer = viewer

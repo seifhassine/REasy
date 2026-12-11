@@ -137,7 +137,7 @@ class WildsCorpusTests(unittest.TestCase):
                 self.assertEqual(sum(j.animation_node is not None for j in binding.joints), len(motion.animation_nodes))
                 evaluator = MotionEvaluator(binding, PROFILE.sampling_policy, PROFILE.pose_composition_policy)
                 self.assertNotEqual(evaluator.sample_frame(0).world_matrices, evaluator.sample_frame(motion.end_frame/2).world_matrices)
-                with self.assertRaisesRegex(MotionWriteError, 'preview-only'):
+                with self.assertRaisesRegex(MotionWriteError, 'read-only'):
                     codec.write(document)
                 with self.assertRaisesRegex(MotionParseError, 'expected MOTLIST 528'):
                     MHR_MOTION_FORMAT_CODEC.parse(source)

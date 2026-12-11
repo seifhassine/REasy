@@ -5,6 +5,10 @@ from .rcol_structures import Header, RcolGroup, RCOL_MAGIC, calc_hash
 from .request_set import RequestSet, RequestSetInfo, IgnoreTag
 from file_handlers.rsz.rsz_file import RszFile as RSZFile
 from io import BytesIO
+from utils.format_version import resolve_layout
+from utils.resource_file_utils import resource_version_from_path
+from utils.rsz_game import infer_registry_game
+from .profiles import RCOL_LAYOUTS, RCOL_VERSIONS
 
 class RcolFile:
     """Main RCOL file handler"""
@@ -14,7 +18,6 @@ class RcolFile:
     REQUEST_SET_INFO_SIZE = 48
     GUID_SIZE = 16
     GROUP_INFO_SIZE = 80
-    SHAPE_RECORD_SIZE = 160
     
     def __init__(self, option=None, file_handler: Optional[FileHandler] = None):
         self.header = Header()
@@ -30,7 +33,13 @@ class RcolFile:
         self.option = option
         self.file_handler = file_handler
         self.file_version = 25
+        self._layout_version = None
+        self.version_match = None
         self._source_file_size = 0
+
+    @property
+    def layout_version(self):
+        return self.file_version if self._layout_version is None else self._layout_version
         
     def get_rsz(self) -> Optional[RSZFile]:
         """Get the RSZ file instance"""
@@ -39,14 +48,31 @@ class RcolFile:
 
         
     def read(self, data: bytes | bytearray, file_version: int = 0, file_path: str = "") -> bool:
-        """Read RCOL file from bytes"""
-        self.file_version = file_version if file_version > 0 else 25
-        if self.file_version < 10 or self.file_version == 38:
-            raise ValueError(f"Unsupported RCOL version {self.file_version}; rcol 2 and 38 are not supported")
-        handler = FileHandler(data, file_version=self.file_version, file_path=file_path)
-        return self.do_read(handler)
+        """Resolve the declared tag, validating unknown tags against known layouts."""
+        declared = file_version if file_version and file_version > 0 else resource_version_from_path(file_path, 'rcol')
+
+        def probe(layout):
+            candidate = RcolFile(self.option, self.file_handler)
+            candidate.type_registry = self.type_registry
+            candidate.file_version = declared if declared is not None else layout
+            candidate._layout_version = layout
+            handler = FileHandler(data, file_version=layout, file_path=file_path)
+            if not candidate.do_read(handler, read_rsz=False):
+                raise ValueError('Invalid RCOL structure')
+            return candidate
+
+        game = infer_registry_game(self.type_registry.json_path) if self.type_registry else None
+        resolved = resolve_layout('RCOL', declared, RCOL_VERSIONS, RCOL_LAYOUTS, probe,
+                                  game=game, errors=(ValueError, EOFError, struct.error, RuntimeError))
+        candidate = resolved.value
+        candidate.version_match = resolved.match
+        handler = FileHandler(data, file_version=candidate.layout_version, file_path=file_path)
+        candidate.read_rsz(handler, candidate.header.data_offset)
+        candidate.setup_references(candidate.layout_version)
+        self.__dict__.update(candidate.__dict__)
+        return True
         
-    def do_read(self, handler: FileHandler) -> bool:
+    def do_read(self, handler: FileHandler, *, read_rsz=True) -> bool:
         """Read RCOL file"""
         self.groups.clear()
         self.request_sets.clear()
@@ -58,15 +84,27 @@ class RcolFile:
         self.auto_generate_joint_entry_size = 8
         self._source_file_size = len(handler.data)
             
-        if len(handler.data) < 100:
-            raise ValueError(f"File too small ({len(handler.data)} bytes) to be a valid RCOL file")
-            
         header = self.header
         if not header.read(handler):
             return False
             
         if header.magic != self.MAGIC:
             raise ValueError(f"{handler.file_path} Not a RCOL file (magic: 0x{header.magic:08X}, expected: 0x{self.MAGIC:08X})")
+
+        def check_table(offset, count, stride, label):
+            if count < 0 or (count and (offset < handler.tell or offset + count * stride > len(handler.data))):
+                raise ValueError(f'Invalid RCOL {label} table: offset={offset}, count={count}')
+
+        check_table(header.groups_ptr_offset, header.num_groups, self.GROUP_INFO_SIZE, 'groups')
+        check_table(header.request_set_offset, header.num_request_sets, self.REQUEST_SET_INFO_SIZE, 'requests')
+        check_table(header.ignore_tag_offset, header.num_ignore_tags, 16, 'ignore tags')
+        check_table(header.auto_generate_joint_desc_offset, header.num_auto_generate_joints,
+                    64 if handler.file_version >= 20 else 8, 'auto joints')
+        if header.user_data_size < 0 or (header.user_data_size and
+                (header.data_offset < handler.tell or header.data_offset + header.user_data_size > len(handler.data))):
+            raise ValueError('Invalid RCOL RSZ range')
+        if header.user_data_size and handler.data[header.data_offset:header.data_offset + 4] != b'RSZ\0':
+            raise ValueError('RCOL RSZ section has an invalid signature')
             
         if header.num_groups > 0:
             read_groups = False
@@ -89,7 +127,8 @@ class RcolFile:
                     if not group.read(handler):
                         return False
                     
-        self.read_rsz(handler, header.data_offset)
+        if read_rsz:
+            self.read_rsz(handler, header.data_offset)
         
         # Read request sets
         if header.num_request_sets > 0 and header.request_set_offset > 0:
@@ -98,17 +137,12 @@ class RcolFile:
             else:
                 handler.seek(header.request_set_offset)
                 for i in range(header.num_request_sets):
-                    try:
-                        request_set_info = RequestSetInfo()
-                        if not request_set_info.read(handler):
-                            print(f"Failed to read request set {i}")
-                            break
-                            
-                        request_set = RequestSet(i, request_set_info)
-                        self.request_sets.append(request_set)
-                    except Exception as e:
-                        print(f"Error reading request set {i}: {e}")
-                        break
+                    request_set_info = RequestSetInfo()
+                    if not request_set_info.read(handler):
+                        raise ValueError(f'Failed to read RCOL request set {i}')
+                    if not 0 <= request_set_info.group_index < len(self.groups):
+                        raise ValueError(f'RCOL request set {i} has an invalid group')
+                    self.request_sets.append(RequestSet(i, request_set_info))
                 
                 # For v10+, read shape userdata GUIDs AFTER all RequestSetInfo structures
                 # The GUIDs come as a block after all the RequestSetInfo, not interleaved
@@ -141,9 +175,8 @@ class RcolFile:
                         ignore_tag = IgnoreTag()
                         ignore_tag.read(handler)
                         self.ignore_tags.append(ignore_tag)
-                    except Exception as e:
-                        print(f"Error reading ignore tag {i}: {e}")
-                        break
+                    except (ValueError, EOFError, struct.error) as e:
+                        raise ValueError(f'Invalid RCOL ignore tag {i}: {e}') from e
                 
         # Read auto generate joints
         if header.num_auto_generate_joints > 0 and header.auto_generate_joint_desc_offset > 0:
@@ -174,9 +207,8 @@ class RcolFile:
                         else:
                             self.auto_generate_joint_entry_meta.append({})
                         self.auto_generate_joint_descs.append(joint_name)
-                    except Exception as e:
-                        print(f"Error reading auto generate joint {i}: {e}")
-                        break
+                    except (ValueError, EOFError, struct.error) as e:
+                        raise ValueError(f'Invalid RCOL auto generate joint {i}: {e}') from e
                 
         self.setup_references(handler.file_version)
         
@@ -224,7 +256,8 @@ class RcolFile:
             for shape_index in range(max(0, num_shapes)):
                 if guid_block_end == request_set_info_end:
                     break
-                shape_info_offset = shapes_offset + (shape_index * self.SHAPE_RECORD_SIZE)
+                stride = 184 if handler.file_version >= 28 else 168 if handler.file_version >= 27 else 160
+                shape_info_offset = shapes_offset + (shape_index * stride)
                 add_candidate(read_i64(shape_info_offset + 16))
                 add_candidate(read_i64(shape_info_offset + 48))
                 add_candidate(read_i64(shape_info_offset + 56))
@@ -745,9 +778,10 @@ class RcolFile:
         
     def write(self, file_version: int = 0) -> bytes:
         """Write RCOL file to bytes"""
-        if 0 < file_version < 10:
-            raise ValueError(f"Unsupported RCOL version {file_version}; only rcol.10+ is supported")
-        handler = FileHandler(bytearray(), file_version=file_version)
+        declared = file_version or self.file_version
+        selected = RCOL_VERSIONS.get(declared)
+        layout = self.layout_version if declared == self.file_version or selected is None else selected.profile
+        handler = FileHandler(bytearray(), file_version=layout)
         self.do_write(handler)
         return handler.get_bytes()
         
@@ -756,15 +790,13 @@ class RcolFile:
         if offset == 0 or self.header.user_data_size == 0:
             return
             
-        if offset >= len(handler.data):
-            print(f"User data offset ({offset}) is beyond file size")
-            return
+        if offset < 0 or offset >= len(handler.data):
+            raise ValueError(f'Invalid RCOL RSZ offset {offset}')
             
         handler.seek(offset)
         user_data_size = self.header.user_data_size
         if handler.tell + user_data_size > len(handler.data):
-            user_data_size = len(handler.data) - handler.tell
-            print(f"User data size adjusted to {user_data_size}")
+            raise ValueError('RCOL RSZ section exceeds the file')
         
         if user_data_size > 0:
             self.user_data_bytes = handler.read_bytes(user_data_size)
@@ -772,7 +804,9 @@ class RcolFile:
                 self.rsz = RSZFile()
                 self.rsz.type_registry = self.type_registry
                 self.rsz.filepath = handler.file_path
-                self.rsz.read_headless(self.user_data_bytes)
+                if self.type_registry:
+                    self.rsz.game_version = infer_registry_game(self.type_registry.json_path) or self.rsz.game_version
+                self.rsz.read_headless(self.user_data_bytes, validate_type_registry=True, absolute_offset=offset)
             else:
                 raise RuntimeError("RSZ magic not found in RSZ section.")
         else:

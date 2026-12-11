@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 from typing import Iterator
+from utils.format_version import VersionMatch
 
 
 @dataclass
@@ -69,6 +70,7 @@ class GcfData:
     asset_language_triplets: list[AssetLanguageTriplet] = field(default_factory=list)
     localize_section_reserved: int = 0
     localize_assets: list[LocalizeAsset] = field(default_factory=list)
+    version_match: VersionMatch | None = field(default=None, compare=False, repr=False)
 
     @property
     def delay_language_font_load(self) -> bool:

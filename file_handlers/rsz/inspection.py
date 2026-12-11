@@ -5,6 +5,7 @@ from file_handlers.rsz.rsz_file import RszFile
 from file_handlers.rsz.rsz_data_types import ArrayData, StructData, ObjectData, UserDataData
 from file_handlers.rsz.utils.rsz_field_utils import VALUE_COMPONENTS
 from utils.enum_manager import registry_enums
+from utils.rsz_game import infer_registry_game
 
 
 def scalar(field):
@@ -117,6 +118,7 @@ def load_rsz(path, registry) -> RszFile:
     rsz = RszFile()
     rsz.filepath = str(path)
     rsz.type_registry = registry
+    rsz.game_version = infer_registry_game(registry.json_path) or rsz.game_version
     rsz.read(path.read_bytes(), validate_type_registry=True)
     return rsz
 

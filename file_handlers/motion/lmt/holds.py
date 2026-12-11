@@ -1,4 +1,4 @@
-"""Convert known XX hold states while preserving unrelated native CLIP data."""
+"""Shared native WeaponHold rewriting used by XX and Wilds imports."""
 import struct
 from ..errors import MotionWriteError
 from ..mot_clip.model import ClipInterpolation, ClipPropertyType
@@ -58,7 +58,7 @@ def rewrite_hold_clips(document, motion_id, keys, end_frame):
             start, stop = record.parsed.clip_offset, record.parsed.physical_end
             data = graph.build(origin_offset=start, pointer_base=owner.base)
             layout = Layout(document, [Splice(start, stop, bytearray(data))], motion_base=owner.base)
-            document = CODEC.parse(layout.build(), label='converted LMT WeaponHold')
+            document = CODEC.parse(layout.build(), label='converted WeaponHold')
     return document
 
 
@@ -83,10 +83,10 @@ def verify_hold_keys(imported_motion, expected):
                 prop = properties[name]
                 if [(k.frame, k.value) for k in prop.keys] != keys or any(
                         k.interpolation != ClipInterpolation.DISCRETE for k in prop.keys):
-                    raise MotionWriteError(f'Imported {name} differs from the LMT attachment timeline')
+                    raise MotionWriteError(f'Imported {name} differs from the source attachment timeline')
         for child in node.children:
             visit(child)
     for sequence in imported_motion.sequences:
         visit(sequence.clip.root)
     if not found:
-        raise MotionWriteError('Imported LMT motion has no WeaponHold')
+        raise MotionWriteError('Imported motion has no WeaponHold')

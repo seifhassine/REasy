@@ -11,6 +11,7 @@ from ..sequence.model import SequenceData
 class MotionSlotType(IntEnum):
     MOT = 1
     MOT_TREE = 2
+    EMPTY = 255
 
 
 class MotionSlotFlags(IntFlag):

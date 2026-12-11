@@ -8,6 +8,7 @@ import math
 import struct
 
 from utils.enum_manager import registry_enums
+from utils.format_version import LayoutCandidate, resolve_layout
 from .serialization import splice_document
 
 
@@ -41,10 +42,24 @@ ORDER = ('interpolationFrame', 'InterpolationMode', 'InterpolationCurve', 'Start
 class TransitionTables:
     def __init__(self, document):
         self.document = document
-        if document.version not in (31, 43):
-            raise ValueError(f'Unsupported transition-data layout: MOTFSM {document.version}')
-        self.stride = 24 if document.version == 31 else 36
+        candidates = [LayoutCandidate(31, 24), LayoutCandidate(43, 36)]
+        def read(stride):
+            if document.transition_data_count < 0 or document.transition_data_tbl_offset < 0:
+                raise ValueError('Invalid transition-data count or offset')
+            end = document.transition_data_tbl_offset + document.transition_data_count * stride
+            if end != len(document.source):
+                raise ValueError('Transition-data extent does not match the native record layout')
+            return stride
+        resolved = resolve_layout('MOTFSM transition data', document.version,
+            {entry.key: entry for entry in candidates}, candidates, read,
+            equivalent=lambda stride: tuple(document.source[document.transition_data_tbl_offset + i * stride:
+                document.transition_data_tbl_offset + (i + 1) * stride] for i in range(document.transition_data_count)))
+        self.stride = resolved.value
+        self.version_match = resolved.match
         self.maps = {}
+        if (document.transition_map_count < 0 or document.transition_map_tbl_offset < 0 or
+                document.transition_map_tbl_offset + document.transition_map_count * 8 > len(document.source)):
+            raise ValueError('Invalid transition-map range')
         for index in range(document.transition_map_count):
             offset = document.transition_map_tbl_offset+index*8
             identity, target = struct.unpack_from('<Ii', document.source, offset)
@@ -53,9 +68,6 @@ class TransitionTables:
             if not 0 <= target < document.transition_data_count:
                 raise ValueError(f'Transition map {identity} has invalid data index {target}')
             self.maps[identity] = (index, target)
-        end = document.transition_data_tbl_offset+document.transition_data_count*self.stride
-        if end != len(document.source):
-            raise ValueError('Transition-data extent does not match the native record layout')
 
     def resolve(self, identity):
         if identity == 0 and identity not in self.maps:

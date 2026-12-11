@@ -112,6 +112,7 @@ class Dmc5GuiCodec:
         self.r = Reader(self.data, source)
         self._clip_parser = CompactClipV27Parser(profile.motion)
         self._clip_context = ReadContext.from_bytes(self.data, source)
+        self._clip_version_match = None
         self._objects: dict[int, GuiObject] = {}
         self._animations: dict[int, GuiAnimation] = {}
         self._animation_ends: dict[int, int] = {}
@@ -158,6 +159,7 @@ class Dmc5GuiCodec:
             source=self.source,
             objects=[self._objects[value] for value in object_offsets],
             animations=[self._animations[value] for value in animation_offsets],
+            clip_version_match=self._clip_version_match,
         )
         try:
             document.validate_relationships()
@@ -294,6 +296,24 @@ class Dmc5GuiCodec:
         if loop not in (0, 1):
             raise GuiFormatError(f"{self.source}: animation loop flag is not Boolean")
         payload = offset + 0x28
+        from dataclasses import replace
+        from utils.format_version import VersionMatch
+        from file_handlers.motion.format_registry import MOTION_FORMAT_CODECS
+        declared = r.u32(payload + 4, 'CLIP version')
+        if self._clip_version_match is not None:
+            if declared != self._clip_version_match.declared_version:
+                raise GuiFormatError(f'{self.source}: mixed GUI animation CLIP versions')
+        else:
+            layout = self.profile.motion.mot_clip
+            if declared != layout.version:
+                known = {codec.profile.mot_clip.version for codec in MOTION_FORMAT_CODECS}
+                if declared in known:
+                    raise GuiFormatError(f'{self.source}: CLIP {declared} belongs to a different GUI layout')
+                motion = replace(self.profile.motion, mot_clip=replace(layout,
+                    version=declared, layout_version=layout.structural_version))
+                self._clip_parser = CompactClipV27Parser(motion)
+            self._clip_version_match = VersionMatch(declared, layout.structural_version,
+                'known' if declared == layout.version else 'probe', (self.profile.name,))
         try:
             result = self._clip_parser.parse_result(
                 self._clip_context,

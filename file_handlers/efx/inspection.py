@@ -26,7 +26,7 @@ def document_data(document):
                                 "parent_bone": attribute.parent_bone.name if attribute.parent_bone else None,
                                 "fields": record_data(attribute.body)} for ai, attribute in enumerate(entry.attributes)]}
 
-    return {"format": "RE_EFX", "version": document.version, "dimension": document.header[1],
+    return {"format": "RE_EFX", "version": document.resource_version, "layout_version": document.version, "dimension": document.header[1],
             "header_u32": [value & 0xFFFFFFFF for value in document.header],
             "bones": [{"name": bone.name, "hash": bone.name_hash, "value": bone.value} for bone in document.bones],
             "expression_parameters": record_data(document.expression_parameters),

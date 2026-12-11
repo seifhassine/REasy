@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from utils.format_version import VersionMatch
 
 import numpy as np
 
@@ -22,6 +23,7 @@ class PrbData:
     bsp_data_size: int
     bsp_padding_size: int
     version: int | None = None
+    version_match: VersionMatch | None = None
 
 
 @dataclass(slots=True)
@@ -30,6 +32,7 @@ class LprbData:
     terms_rgb: np.ndarray
     range_compression_ev: int = 0
     version: int | None = None
+    version_match: VersionMatch | None = None
 
 
 @dataclass(slots=True)

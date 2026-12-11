@@ -195,13 +195,15 @@ def _bake_frames(source_motion, rig):
     return list(range(math.ceil(end)+1))
 
 
-def bake_motion(source_motion, rig, hold_document, *, name=None, family=None, sequence_source=None):
+def bake_motion(source_motion, rig, hold_document, *, name=None, family=None, sequence_source=None,
+                hold_keys=None, events='weapon-hold'):
     frames = _bake_frames(source_motion, rig)
     retarget = source_retarget(source_motion, hold_document, family)
     binding = retarget.bind(source_motion, rig)
     evaluator = retarget.evaluator(binding, PROFILE.sampling_policy, PROFILE.pose_composition_policy, PROFILE.joint_binding)
     poses = [evaluator.sample_frame(frame, wrap_looping=False) for frame in frames]
-    return bake_evaluated_motion(source_motion, poses, rig, hold_document, name=name, sequence_source=sequence_source)
+    return bake_evaluated_motion(source_motion, poses, rig, hold_document, name=name, sequence_source=sequence_source,
+                                 hold_keys=hold_keys, events=events)
 
 
 def source_retarget(motion, hold_document, family=None):
@@ -214,7 +216,8 @@ def source_retarget(motion, hold_document, family=None):
     return wilds_to_rise(family)
 
 
-def bake_evaluated_motion(source_motion, poses, rig, hold_document, *, name=None, sequence_source=None, hold_keys=None):
+def bake_evaluated_motion(source_motion, poses, rig, hold_document, *, name=None, sequence_source=None,
+                          hold_keys=None, events='weapon-hold'):
     """Return one MOT 495 payload that follows the native v528 layout.
 
     Native payloads keep the animation block at ``+0x80``, the sequences after
@@ -233,7 +236,7 @@ def bake_evaluated_motion(source_motion, poses, rig, hold_document, *, name=None
     template_index = idle_template(hold_document)
     template_base, _ = _template_offsets(hold_document, template_index)
     if hold_keys is None:
-        hold_keys = lmt_hold_keys(source_motion, hold_document)
+        hold_keys = source_hold_keys(source_motion, hold_document, events=events)
     goals = bake_ik_goal_tracks(poses, rig)
     name = source_motion.name if name is None else name
     if not name or '\0' in name:
@@ -306,28 +309,45 @@ def bake_evaluated_motion(source_motion, poses, rig, hold_document, *, name=None
 
 
 def import_motion(document, source_motion, rig, hold_document, motion_id, *, replace_existing=False,
-                  name=None, family=None):
+                  name=None, family=None, source_overrides=(), events='weapon-hold'):
     validate_import_target(document, motion_id, replace_existing=replace_existing)
-    hold_keys = lmt_hold_keys(source_motion, hold_document)
+    hold_keys = source_hold_keys(source_motion, hold_document, overrides=source_overrides, events=events)
     preserve_clips = replace_existing and hold_keys is not None
     if preserve_clips:
         from ..lmt.holds import rewrite_hold_clips
         document = rewrite_hold_clips(document, motion_id, hold_keys, source_motion.end_frame)
     payload = bake_motion(source_motion, rig, hold_document, family=family,
                           name=default_motion_name(document, motion_id) if name is None else name,
-                          sequence_source=(document, motion_id) if preserve_clips else None)
+                          sequence_source=(document, motion_id) if preserve_clips else None,
+                          hold_keys=hold_keys, events=events)
     return install_motion(document, payload, hold_document, motion_id, replace_existing=replace_existing,
                           preserve_overrides=preserve_clips)
 
 
-def lmt_hold_keys(motion, hold_document):
-    from ..lmt.codec import LmtMotion
-    if not isinstance(motion, LmtMotion):
+def source_hold_keys(motion, hold_document, *, overrides=(), events='weapon-hold'):
+    if events not in ('weapon-hold', 'none'):
+        raise MotionWriteError(f'Unknown event transfer mode: {events}')
+    if events == 'none':
         return None
-    from ..lmt.events import weapon_hold_keys
+    from ..lmt.codec import LmtMotion
+    from .storage import MhrMotion
+    from ..wilds.events import weapon_hold_keys as wilds_hold_keys, _tracks
+    if not isinstance(motion, LmtMotion) and not (
+            isinstance(motion, MhrMotion) and (_tracks(motion.sequences) or _tracks(overrides))):
+        return None
+    if hold_document is None:
+        raise MotionWriteError('WeaponHold conversion requires a native 001_Loop hold template')
     from .attachments import weapon_hold_properties
     hold = hold_document.slots[idle_template(hold_document)].payload.value
-    return weapon_hold_keys(motion, weapon_hold_properties(hold))
+    if isinstance(motion, LmtMotion):
+        from ..lmt.events import weapon_hold_keys
+        return weapon_hold_keys(motion, weapon_hold_properties(hold))
+    return wilds_hold_keys(motion, weapon_hold_properties(hold), overrides=overrides)
+
+
+def lmt_hold_keys(motion, hold_document):
+    from ..lmt.codec import LmtMotion
+    return source_hold_keys(motion, hold_document) if isinstance(motion, LmtMotion) else None
 
 
 def validate_import_target(document, motion_id, *, replace_existing=False):
@@ -426,15 +446,18 @@ def install_motion(document, payload, hold_document, motion_id, *, replace_exist
     return order_slots(CODEC.parse(bytes(output), label='imported MOTLIST 528'))
 
 
-def verify_imported_motion(source_motion, imported_motion, rig, *, family=None, hold_document=None):
+def verify_imported_motion(source_motion, imported_motion, rig, *, family=None, hold_document=None,
+                           source_overrides=(), events='weapon-hold'):
     """Check every baked deform frame against the existing preview evaluator.
 
     The IK goal joints are control bones: an import deliberately replaces their
     authored values with the native goal convention, so they are excluded here
     and covered by :func:`verify_native_contract` instead.
     """
-    from ..lmt.holds import verify_weapon_hold
-    verify_weapon_hold(source_motion, imported_motion, hold_document)
+    from ..lmt.holds import verify_hold_keys
+    expected = source_hold_keys(source_motion, hold_document, overrides=source_overrides, events=events)
+    if expected is not None:
+        verify_hold_keys(imported_motion, expected)
     retarget = source_retarget(source_motion, hold_document, family)
     source = retarget.evaluator(retarget.bind(source_motion, rig), PROFILE.sampling_policy,
                                 PROFILE.pose_composition_policy, PROFILE.joint_binding)

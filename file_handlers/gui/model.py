@@ -8,6 +8,7 @@ import copy
 import uuid
 from dataclasses import dataclass, field
 from typing import Any, Iterable, Iterator, Protocol
+from utils.format_version import VersionMatch
 
 from file_handlers.clip.enums import PropertyType
 from file_handlers.motion.mot_clip.model import (
@@ -199,6 +200,8 @@ class GuiDocument:
     source: str = "<bytes>"
     objects: list[GuiObject] = field(default_factory=list, repr=False)
     animations: list[GuiAnimation] = field(default_factory=list, repr=False)
+    version_match: VersionMatch | None = field(default=None, repr=False)
+    clip_version_match: VersionMatch | None = field(default=None, repr=False)
 
     def __post_init__(self) -> None:
         self.objects = self.objects or self._owned_objects()

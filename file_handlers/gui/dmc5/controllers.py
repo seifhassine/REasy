@@ -405,7 +405,7 @@ def build_dmc5_preview_scenarios(
     captures, capture_errors = captured_dmc5_previews(
         gui_path,
         profile.preview_scenario_catalog_path,
-        profile.version,
+        profile.structural_version,
     )
     authored_context = replace(
         context,
@@ -697,7 +697,7 @@ def discover_dmc5_controller_context(
     expected = normalize_gui_resource_path(gui_path)
     catalog, index_error = _controller_catalog(
         profile.controller_index_path,
-        profile.version,
+        profile.structural_version,
     )
     if index_error:
         return Dmc5GuiControllerContext(errors=(index_error,))
