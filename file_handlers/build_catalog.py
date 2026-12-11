@@ -34,7 +34,7 @@ def catalog_reader(directory: str, from_dict, error: type[Exception], label: str
         return catalog
 
     def catalog_for(profile):
-        version = profile.build_resource_version
+        version = None if profile is None else profile.build_resource_version
         return None if version is None else read(str(profile.game), int(version))
 
     return catalog_for

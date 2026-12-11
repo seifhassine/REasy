@@ -9,6 +9,7 @@ DEFAULT_RSZ_JSONS: dict[str, str] = {
     "MHRise": "rszmhrise.json",
     "MHST3": "rszmhst3.json",
     "MHWilds": "rszmhwilds.json",
+    "MHWA": "rszmhwa.json",
     "O2": "rszo2.json",
     "OnimushaWOTS": "rszoniwots.json",
     "Pragmata": "rszpragmata.json",

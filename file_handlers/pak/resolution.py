@@ -111,6 +111,7 @@ _GAME_PROFILES = {
     "dd2": _PROFILES["modern"],
     "kunitsugami": _PROFILES["numbered"],
     "mhwilds": _PROFILES["modern"],
+    "mhwa": _PROFILES["modern"],
     "pragmata": _PROFILES["modern"],
     "mhst3": _PROFILES["modern"],
     "o2": _PROFILES["modern"],

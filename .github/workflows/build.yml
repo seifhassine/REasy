@@ -29,6 +29,7 @@ jobs:
       with:
         token: ${{ secrets.GITHUB_TOKEN }}
         submodules: recursive
+        lfs: true
         sparse-checkout: |
           /*
           !/resources/data/dumps/stripped/

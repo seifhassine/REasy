@@ -29,6 +29,7 @@ PAK_LIST_SPECS = (
         ("MONSTER_HUNTER_STORIES_3_TWISTED_REFLECTION",),
     ),
     PakListSpec("MHWilds", "MHWS_STM.list", ("MonsterHunterWilds",)),
+    PakListSpec("MHWA", "MHWA.list", ("MonsterHunterWildsBetatest",)),
     PakListSpec("O2", "O2_STM.list", ("Onimusha2",)),
     PakListSpec("OnimushaWOTS", "ONIWOTS_STM.list", ("OnimushaWotS",)),
     PakListSpec("Pragmata", "PRAGMATA_STM.list", ("PRAGMATA",)),

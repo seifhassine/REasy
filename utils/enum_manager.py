@@ -16,6 +16,7 @@ _ENUM_PATHS = {
     "RE7": "resources/data/enums/re7_enums.json",
     "RE7RT": "resources/data/enums/re7rt_enums.json",
     "MHWilds": "resources/data/enums/mhws_enums.json",
+    "MHWA": "resources/data/enums/mhwa_enums.json",
     "MHRise": "resources/data/enums/mhrise_enums.json",
     "MHST3": "resources/data/enums/mhst3_enums.json",
     "Pragmata": "resources/data/enums/pragmata_enums.json",

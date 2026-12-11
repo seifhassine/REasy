@@ -15,6 +15,7 @@ class RszEnumPromptController:
         ("reresistance", "REResistance"), 
         ("mhws", "MHWilds"),
         ("mhwilds", "MHWilds"), 
+        ("mhwa", "MHWA"),
         ("mhrise", "MHRise"), 
         ("mhst3", "MHST3"), 
         ("pragmata", "Pragmata"), 
