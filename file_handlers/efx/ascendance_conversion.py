@@ -182,13 +182,15 @@ def depth_values(source):
 
 
 class Converter:
-    def __init__(self, native_documents, *, allow_approximations=False):
+    def __init__(self, native_documents, *, allow_approximations=False, mesh_port=None):
         self.schema = schema_for_version(TARGET_VERSION)
         self.allow_approximations = allow_approximations
         self.issues = []
         self.records = {}
         self.attributes = {}
         self.shaders = NativeShaders()
+        self.mesh_port = mesh_port
+        self.mesh_templates = []
         # Also stabilize control words and target-only field defaults in case
         # more than one native file supplies an otherwise equivalent example.
         templates = {}
@@ -203,6 +205,8 @@ class Converter:
                 for entry in (*doc.entries, *doc.actions):
                     self.shaders.add(entry)
                     for attribute in entry.attributes:
+                        if attribute.name == 'TypeMesh':
+                            self.mesh_templates.append(attribute.body)
                         self.attributes.setdefault(attribute.name, attribute.body)
                         self._collect(attribute.body)
 
@@ -540,13 +544,19 @@ class Converter:
                     for attr in entry.attributes:
                         if attr.name == 'TypeGpuPolygon':
                             attr.name = 'TypePolygon'
+                static_mesh = (self.mesh_port is not None and 'TypeMesh' in names and not
+                               names.intersection({'TypeMeshClip', 'EffectShader'}))
                 unsupported = [a.name for a in entry.attributes
-                               if a.name in ('TypeMesh', 'TypeGpuMesh', 'TypeBillboard3DMaterial')
+                               if (a.name == 'TypeMesh' and not static_mesh)
+                               or a.name in ('TypeGpuMesh', 'TypeBillboard3DMaterial')
                                or (a.name.startswith('Type') and a.name not in self.schema['AttributeTypes'])]
                 if unsupported:
                     output.append(self._excluded(source, category, i, path, 'unsupported render emitter',
                                   f'Excluded {entry.name} from groups: {", ".join(unsupported)}'))
                     continue
+                if static_mesh:
+                    attributes.extend(self.mesh_port.convert(self, entry, f'{path}/{category}/{i}/TypeMesh'))
+                    entry.attributes = [a for a in entry.attributes if a.name not in ('TypeMesh', 'TypeMeshExpression')]
                 if 'EffectShader' in names:
                     try:
                         self.target_shader(entry, path)

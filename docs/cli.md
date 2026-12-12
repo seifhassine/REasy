@@ -201,7 +201,7 @@ converted files under `natives/STM`.
 | `.tex.241106027` | `.tex.28` | A resident single-image 2D texture with all mip levels. |
 | `.uvs.8` | `.uvs.7` | Valid texture indices and UV frames. Texture links are preserved. |
 | `.uvar.3` | `.uvar.3` | The external variable table must round-trip byte for byte. |
-| `.mesh.241111606` | `.mesh.2109148288` | One compatible native Rise MESH template. Only static single-LOD, single-material VFX meshes with UV0 and 16-bit indices are supported. |
+| `.mesh.241111606` | `.mesh.2109148288` | One compatible native Rise MESH template. Extracts one static LOD with one material, UV0 and 16-bit indices. Supply the streaming companion for streamed geometry. |
 
 ```powershell
 .\.venv\Scripts\python.exe -m tools efx convert-sunbreak beta/flare.efx.6227468 --template rise/sparks.efx.2818730 --template rise/ribbons.efx.2818730 -o output/flare.efx.2818730 --dry-run --json
@@ -231,6 +231,60 @@ trail when the split RGB shader is unavailable. Check the selected shader,
 tint and original channel settings in `details.issues`. Excluded emitters keep
 their original attributes and group names in the report. A successful audit
 does not imply visual parity.
+
+### Static mesh emitters
+
+For a standalone MESH use `--mesh-stream` with the matching file under
+`streaming/`. The default `--lod-index 0` selects the highest detail.
+If the source omits vertex colors, the converter adds opaque white to the
+Rise vertex stream. The source positions, normals, tangents, UVs and triangle
+indices are kept. A missing stream or invalid LOD fails conversion.
+
+```powershell
+& $py -m tools efx convert-sunbreak beta/model.mesh.241111606 --mesh-stream beta/streaming/model.mesh.241111606 --template rise/model.mesh.2109148288 -o output/model.mesh.2109148288 --json
+```
+
+For a static `TypeMesh` layer use `--mesh-plan` on the **EFX** conversion.
+The plan binds each source MDF2 to an explicit Rise material. Supply at least
+one `--template` EFX containing a native TypeMesh with that material path
+and matching constant buffer size. Supply other renderer templates as usual.
+Use extracted resource directories containing the referenced versioned files.
+Both roots are relative to the plan file unless absolute. Other paths in
+the plan are game resource names without version numbers.
+
+```json
+{
+  "source_root": "beta/natives/STM",
+  "rise_root": "rise/natives/STM",
+  "mesh_template": "vfx/models/reference.mesh",
+  "materials": {
+    "Art/VFX/Mesh/Example/surface.mdf2": {
+      "template": "vfx/shader/reference.mdf2",
+      "parameters": {"OpacityPower": "AlphaPow"},
+      "textures": {"BaseDielectricMap": "BaseMap"}
+    }
+  }
+}
+```
+
+```powershell
+& $py -m tools efx convert-sunbreak beta/natives/STM/Art/VFX/Example.efx.6227468 --template rise/reference.efx.2818730 --mesh-plan bindings.json --vfx-root vfx/custom --allow-approximations --dry-run -o output/effect.zip --json
+```
+
+Omit the optional `parameters` and `textures` maps for exact name matching.
+Use a null destination to leave a slot at its Rise default. Numeric parameters
+must have the same component count. The converter matches EFX overrides by
+property hash and rewrites indices to match the new material and override array.
+Supported scalar material curves keep their expression data. Check
+`details.issues` for unmapped slots, overrides and animation channels.
+
+Remove `--dry-run` to write a ZIP under the `natives/STM` layout. It includes
+the converted EFX, static meshes, MDF2 files and converted render dependencies.
+Rise master materials and stock textures remain native references. A bundle
+does not include external gameplay bindings or other EFX files. GPU meshes,
+geometry expression channels, mesh clips and skinned meshes are outside this
+conversion path. A compatible target shader and in-game visual testing are
+still required.
 
 ### Importing effect provider elements
 

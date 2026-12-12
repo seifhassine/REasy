@@ -40,7 +40,11 @@ def register_edits(commands):
                         help='apply hit direction correction to Transform3D and EmitterShape3D')
     parser.add_argument('--vfx-root', help='remap Art/VFX links in EFX and UVS to this relative Rise directory')
     parser.add_argument('--bone-map', type=json.loads, help='JSON joint map, use null to detach a binding')
-    parser.set_defaults(run=convert_sunbreak, extra_inputs=lambda args: args.template)
+    parser.add_argument('--mesh-stream', type=Path, help='streaming companion for a standalone static MESH')
+    parser.add_argument('--lod-index', type=int, help='extract one MESH LOD, default 0 (highest detail)')
+    parser.add_argument('--mesh-plan', type=Path, help='static TypeMesh materials and resource roots, produces a ZIP')
+    parser.set_defaults(run=convert_sunbreak,
+                        extra_inputs=lambda args: [p for p in (*args.template, args.mesh_stream, args.mesh_plan) if p])
     channel_commands = ('curve-set', 'curve-delete', 'expression-set', 'expression-delete')
     for command in ('set', 'insert', 'copy', 'delete', 'move', 'replace', 'parameter-value', 'material-value', 'import', 'preset-export', 'preset-import', 'apply', 'new', *channel_commands):
         parser = mutation_parser(commands, command, f'{command.title()} EFX data with verified structural editing')
@@ -111,6 +115,38 @@ def audit_sunbreak(args):
     return result
 
 
+def _mesh_port(args):
+    from file_handlers.efx.ascendance_materials import MeshPort, resource_name
+    plan = json.loads(args.mesh_plan.read_text(encoding='utf-8-sig'))
+    if not isinstance(plan, dict) or set(plan) != {'source_root', 'rise_root', 'mesh_template', 'materials'}:
+        raise ValueError('Mesh plan requires source_root, rise_root, mesh_template and materials')
+    if not args.allow_approximations or not args.vfx_root:
+        raise ValueError('Static mesh adaptation requires --allow-approximations and --vfx-root')
+
+    def directory(key):
+        value = plan[key]
+        if not isinstance(value, str) or not value:
+            raise ValueError(f'Invalid directory for {key}')
+        result = (args.mesh_plan.parent / value).resolve()
+        if not result.is_dir():
+            raise ValueError(f'Missing resource directory {result}')
+        return result
+
+    def reader(root):
+        def read(path):
+            file = (root / resource_name(path)).resolve()
+            if not file.is_relative_to(root):
+                raise ValueError(f'Resource outside {root}: {path}')
+            return file.read_bytes()
+        return read
+
+    origin = directory('source_root')
+    relative = args.source.resolve().relative_to(origin).as_posix()
+    port = MeshPort(reader(origin), reader(directory('rise_root')), args.vfx_root,
+                    plan['mesh_template'], plan['materials'])
+    return port, port.paths(relative.rsplit('.', 1)[0])
+
+
 def convert_sunbreak(args):
     from file_handlers.efx.ascendance_assets import EffectPaths, convert_tex, convert_uvs, preserve_uvar
     from file_handlers.efx.ascendance_conversion import Converter
@@ -120,8 +156,13 @@ def convert_sunbreak(args):
     suffix = next((v for k, v in formats.items() if args.source.name.lower().endswith(k)), None)
     if suffix is None:
         raise ValueError('Unsupported Ascendance effect asset or source version')
-    if not args.output.name.lower().endswith(suffix):
-        raise ValueError(f'Output filename must end with {suffix}')
+    if args.mesh_plan and suffix != '.efx.2818730':
+        raise ValueError('--mesh-plan requires an Ascendance EFX input')
+    if (args.mesh_stream or args.lod_index is not None) and suffix != '.mesh.2109148288':
+        raise ValueError('--mesh-stream and --lod-index require a MESH input')
+    output_suffix = '.zip' if args.mesh_plan else suffix
+    if not args.output.name.lower().endswith(output_suffix):
+        raise ValueError(f'Output filename must end with {output_suffix}')
     raw = args.source.read_bytes()
     paths = EffectPaths(args.vfx_root)
     if paths.root and suffix not in ('.efx.2818730', '.uvs.7'):
@@ -130,15 +171,23 @@ def convert_sunbreak(args):
         source = EfxFile.from_bytes(raw, version=6227468)
         if source.build_validated() != raw:
             raise ValueError('Ascendance EFX changed on round trip')
+        port, effect_path = _mesh_port(args) if args.mesh_plan else (None, None)
         converter = Converter([load_editable(p) for p in args.template],
-                              allow_approximations=args.allow_approximations)
+                              allow_approximations=args.allow_approximations, mesh_port=port)
         document = converter.document(source, direction=args.rotate_y_180, bone_map=args.bone_map)
-        paths.rebase(document)
-        result = document.build_validated()
+        if port:
+            result, counts = port.package(document, effect_path)
+            paths = port.paths
+            details = {'effect_path': effect_path, 'mesh_layers': port.layers, 'render_assets': counts,
+                       'files': sorted(port.files)}
+        else:
+            paths.rebase(document)
+            result = document.build_validated()
+            details = audit(result)
         if converter.issues and not getattr(args, 'json', False):
             import sys
             print(f'EFX approximations: {converter.summary()}. Use --json for affected paths.', file=sys.stderr)
-        return EditResult(result, {**audit(result), 'issues': converter.issues, 'links': paths.links,
+        return EditResult(result, {**details, 'issues': converter.issues, 'links': paths.links,
                                    'bone_map': args.bone_map, 'rotate_y_180': args.rotate_y_180,
                                    'external_assets_verified': False})
     if args.rotate_y_180 or args.allow_approximations or args.bone_map is not None:
@@ -147,7 +196,9 @@ def convert_sunbreak(args):
         from file_handlers.efx.ascendance_mesh import build_rise_static_mesh
         if len(args.template) != 1 or not args.template[0].name.lower().endswith(suffix):
             raise ValueError('Specify one native Rise .mesh.2109148288 template')
-        result = build_rise_static_mesh(raw, args.template[0].read_bytes())
+        result = build_rise_static_mesh(raw, args.template[0].read_bytes(),
+                                        streaming=args.mesh_stream.read_bytes() if args.mesh_stream else None,
+                                        lod_index=args.lod_index or 0)
     else:
         if args.template:
             raise ValueError('UVS, UVAR and TEX conversion do not use templates')

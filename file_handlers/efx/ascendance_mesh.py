@@ -1,14 +1,15 @@
-"""Unskinned beta MESH -> Rise MESH, retaining the resident vertex/index streams."""
+"""Extract one unskinned beta VFX LOD into a resident Rise MESH."""
 import math
 import struct
 
 import numpy as np
 
-from file_handlers.mesh.mesh_file import MeshBuffer, MeshData, MeshFile, MeshMainVersion
+from file_handlers.mesh.mesh_file import (MeshBuffer, MeshBufferItemHeader, MeshData, MeshFile,
+                                          MeshMainVersion, MeshStreamingInfo, VertexBufferType)
 from utils.binary_handler import BinaryHandler
 
 
-def beta_static_mesh(raw):
+def beta_static_mesh(raw, *, streaming=None, lod_index=0):
     def q(at):
         return struct.unpack_from('<Q', raw, at)[0]
 
@@ -17,22 +18,40 @@ def beta_static_mesh(raw):
     # This beta moved the vertex/LOD pointers ahead of the optional-section table.
     # The stock released-Wilds header parser places them eight bytes earlier.
     if any(q(at) for at in (0x40, 0x48, 0x50, 0x58, 0x68, 0x78, 0x80, 0x90, 0x98, 0xb0)):
-        raise ValueError('Static VFX MESH has skeletal/streaming/unsupported sections')
+        raise ValueError('Static VFX MESH has skeletal/unsupported sections')
     if not all(184 <= q(at) < len(raw) for at in (0x30, 0x38, 0x60, 0x88, 0xa0)):
         raise ValueError('Invalid beta static MESH section pointer')
     h = BinaryHandler(raw)
+    info = MeshStreamingInfo()
+    if q(0xa8):
+        offset = q(0xa8)
+        if not 184 <= offset <= len(raw) - 16:
+            raise ValueError('Invalid VFX streaming info offset')
+        count, table = struct.unpack_from('<I4xQ', raw, offset)
+        if count and (table < 184 or table + 8 * count > len(raw)):
+            raise ValueError('Invalid VFX streaming table')
+        h.seek(offset)
+        info.read(h)
+    if info.entries:
+        if streaming is None:
+            raise ValueError('Supply the matching streaming MESH companion with --mesh-stream')
+        if any(row.start + row.size > len(streaming) for row in info.entries):
+            raise ValueError('Truncated VFX streaming companion')
+    elif streaming is not None:
+        raise ValueError('Unexpected streaming companion for a resident MESH')
     h.seek(q(0x60))
     buffer = MeshBuffer(MeshMainVersion.MHWILDS)
-    buffer.read(h)
+    buffer.read(h, streaming_info=info, streaming_data=streaming)
+    if buffer.vertex_buffer_offset != q(0x30):
+        raise ValueError('Inconsistent VFX vertex buffer pointer')
     h.seek(q(0x38))
     data = MeshData(buffer, MeshMainVersion.MHWILDS)
     data.read(h, read_all_lods=True)
-    if (len(data.lods), data.material_count, data.uv_count, data.integer_faces) != (1, 1, 1, 0):
-        raise ValueError('Only one-LOD, one-material, UV0, 16-bit static VFX meshes are supported')
-    if len(buffer.buffer_headers) != 4 or {(int(x.type), x.size) for x in buffer.buffer_headers} != {(0, 12), (1, 8), (2, 4), (5, 4)}:
-        raise ValueError('Unsupported static VFX vertex streams')
-    if buffer.vertex_buffer_offset != q(0x30) or set(buffer.buffer_payloads) != {0}:
-        raise ValueError('MESH has additional/nonresident vertex buffers')
+    if (data.material_count, data.uv_count, data.integer_faces) != (1, 1, 0):
+        raise ValueError('Only one-material, UV0, 16-bit static VFX meshes are supported')
+    if not 0 <= lod_index < len(data.lods):
+        raise ValueError(f'MESH has no LOD {lod_index}')
+    select_lod(buffer, data, lod_index)
     material_index = struct.unpack_from('<H', raw, q(0x88))[0]
     name_ptr = struct.unpack_from('<Q', raw, q(0xa0) + material_index*8)[0]
     if name_ptr < 184 or name_ptr >= len(raw):
@@ -42,6 +61,42 @@ def beta_static_mesh(raw):
         raise ValueError("Missing static mesh material name")
     validate_static(buffer, data)
     return buffer, data, name
+
+
+def select_lod(buffer, data, lod_index):
+    lod = data.lods[lod_index]
+    draws = [s for g in lod.mesh_groups for s in g.submeshes]
+    indices = {s.buffer_index for s in draws}
+    if len(indices) != 1:
+        raise ValueError('A static effect LOD must use a single vertex/index buffer')
+    payload = buffer.buffer_payloads[indices.pop()]
+    streams = [(int(x.type), x.size) for x in payload.buffer_headers]
+    base = [(0, 12), (1, 8), (2, 4)]
+    if sorted(streams) not in (base, base + [(5, 4)]):
+        raise ValueError('Unsupported static VFX vertex streams')
+    vertices = len(payload.positions) // 3
+    if any(x.offset < 0 or x.offset + vertices * x.size > len(payload.vertex_bytes)
+           for x in payload.buffer_headers):
+        raise ValueError('Truncated VFX vertex stream')
+    if (5, 4) not in streams:
+        # The native effect layout expects RGBA. White is the multiplicative identity.
+        color = b'\xff' * (vertices * 4)
+        end = max(h.offset + vertices * h.size for h in payload.buffer_headers)
+        payload.buffer_headers.append(MeshBufferItemHeader(VertexBufferType.Colors, 4, end))
+        payload.vertex_bytes = payload.vertex_bytes[:end] + color + bytes(-(end + len(color)) % 16)
+    for draw in draws:
+        draw.buffer_index = 0
+    data.lods = [lod]
+    buffer.buffer_headers = payload.buffer_headers
+    buffer.buffer_payloads = {0: payload}
+    buffer.streaming_buffer_headers.clear()
+    buffer.streaming_buffer_count = 0
+    buffer.index_counts_by_buffer = {0: len(payload.faces)}
+    buffer.vertex_buffer_size = len(payload.vertex_bytes)
+    buffer.index_buffer_size = len(payload.face_bytes)
+    buffer.total_buffer_size = buffer.vertex_buffer_size + buffer.index_buffer_size
+    buffer.element_count = buffer.total_element_count = len(buffer.buffer_headers)
+    buffer.finalize_payloads()
 
 
 def validate_static(buffer, data):
@@ -95,8 +150,8 @@ def validate_rise_buffers(raw, document=None):
     return declared_vertex_bytes, declared_index_bytes
 
 
-def build_rise_static_mesh(raw, native):
-    buffer, data, name = beta_static_mesh(raw)
+def build_rise_static_mesh(raw, native, *, streaming=None, lod_index=0):
+    buffer, data, name = beta_static_mesh(raw, streaming=streaming, lod_index=lod_index)
     sample = MeshFile()
     if not sample.read(native, file_version=2109148288, read_extras=True, game='MHRise'):
         raise ValueError('Invalid donor MESH')
