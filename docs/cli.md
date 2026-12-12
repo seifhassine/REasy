@@ -281,10 +281,15 @@ Supported scalar material curves keep their expression data. Check
 Remove `--dry-run` to write a ZIP under the `natives/STM` layout. It includes
 the converted EFX, static meshes, MDF2 files and converted render dependencies.
 Rise master materials and stock textures remain native references. A bundle
-does not include external gameplay bindings or other EFX files. GPU meshes,
-geometry expression channels, mesh clips and skinned meshes are outside this
-conversion path. A compatible target shader and in-game visual testing are
-still required.
+does not include external gameplay bindings or other EFX files.
+
+**Experimental VFX may not work in game.** Add `--experimental-vfx` with
+`--allow-approximations --mesh-plan` and a matching native `TypeGpuMesh`
+or `TypeMeshClip` template. Use `--json` for diagnostics.
+An explicit scalar target can use `{"name":"Packed","component":1}` in
+`parameters`. For a billboard, use `{"billboard_texture":"BaseMap"}` or
+`{"billboard_texture":null}` to keep its UV sequence. GPU trails and skinned
+meshes remain unsupported.
 
 ### Importing effect provider elements
 

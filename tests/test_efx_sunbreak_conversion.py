@@ -40,6 +40,45 @@ def ribbon(capacity, interval):
 
 
 class SunbreakWireTests(unittest.TestCase):
+    def test_gpu_mesh_controls_and_properties_have_separate_roles(self):
+        from file_handlers.efx.ascendance_materials import gpu_controls, gpu_properties
+        prop = struct.pack('<IiHhI4f', 1234, 2, 1, 2, 0, 0., 0., .25, .75)
+        body = (struct.pack('<4I', 1, 1, 64, 80) + bytes(112) + bytes(12) +
+                struct.pack('<I', len(prop)) + prop + bytes(4))
+        doc = EfxFile.from_bytes(effect((229, body)), version=2818730)
+        native = doc.entries[0].attributes[0].body
+        source = dict(uknWilds1=30, BufferNum=0, ParticleNum=0)
+        self.assertEqual(gpu_controls(source, native, 80), dict(ParticleNum=1, cbSize=30, unkn3=80))
+        with self.assertRaisesRegex(ValueError, 'capacity or material'):
+            gpu_controls(source, native, 64)
+        with self.assertRaisesRegex(ValueError, 'capacity or material'):
+            gpu_controls(dict(source, uknWilds1=0), native, 80)
+        self.assertEqual(gpu_properties(native)[0]['PropertyNameUTF8Hash'], 1234)
+        native['unknData'] = list(prop[:-1])
+        native['unknDataSize'] = 31
+        with self.assertRaisesRegex(ValueError, 'property block'):
+            gpu_properties(native)
+
+    def test_material_clip_reindexes_override_without_changing_frames(self):
+        from file_handlers.efx.ascendance_materials import MeshPort
+        header = struct.pack('<if6I', 2, 13., 1, 3, 0, 8, 36, 0)
+        curves = (struct.pack('<II', 3, 5) +
+                  b''.join(struct.pack('<fIf', t, 2, v) for t, v in [(0, 900), (7, 800), (13, 20)]))
+        src = struct.pack('<II', 1, 0) + header + struct.pack('<II', 1, 1) + curves + struct.pack('<5I', 75, 0, 0, 5, 1)
+        dst = struct.pack('<II', 0, 2) + header + struct.pack('<I', 1) + curves + struct.pack('<5I', 77, 0, 0, 5, 0)
+        clip = EfxFile.from_bytes(effect((31, src), beta=True), version=6227468).entries[0].attributes[0].body
+        template = EfxFile.from_bytes(effect((27, dst)), version=2818730)
+        converter = Converter([template], allow_approximations=True, experimental_vfx=True)
+        mesh = {'properties': [{}, {'PropertyNameUTF8Hash': 75}]}
+        mapped = {1: (0, {'PropertyNameUTF8Hash': 81})}
+        converted = MeshPort.clip(converter, mesh, mapped, clip, 'effect')
+        template.entries[0].attributes[0].body = converted
+        raw = template.build_validated()
+        audit_sunbreak(raw)
+        self.assertEqual(raw, effect((27, dst[:-20] + struct.pack('<5I', 81, 0, 0, 5, 0))))
+        self.assertIsNone(MeshPort.clip(converter, mesh, {}, clip, 'effect'))
+        self.assertEqual(converter.issues[-1]['feature'], 'TypeMeshClip')
+
     def test_obt_ribbons_use_source_ranges_and_divisions(self):
         for tag, size, flag, count_key, range_key in (
                 (34, 164, 0x442, 'ShapeDivision', 'Length'),
@@ -298,6 +337,19 @@ class ConversionCliTests(unittest.TestCase):
             src.write_bytes(depth(4))
             self.assertEqual(self.run_cli(*cmd, '--allow-approximations')[0], 2)
             self.assertEqual(dst.read_bytes(), saved)
+
+    def test_experimental_vfx_requires_opt_in_and_marks_the_report(self):
+        with tempfile.TemporaryDirectory() as directory:
+            src = Path(directory) / 'source.efx.6227468'
+            dst = Path(directory) / 'output.efx.2818730'
+            src.write_bytes(depth(2))
+            cmd = ('convert-sunbreak', src, '-o', dst, '--dry-run')
+            self.assertNotIn('warning', self.run_cli(*cmd)[1]['details'])
+            self.assertEqual(self.run_cli(*cmd, '--experimental-vfx')[0], 2)
+            status, report = self.run_cli(*cmd, '--experimental-vfx', '--allow-approximations')
+            self.assertEqual(status, 0)
+            self.assertIn('may not work', report['details']['warning'])
+            self.assertFalse(dst.exists())
 
     def test_protect_template_and_reject_wrong_suffix(self):
         with tempfile.TemporaryDirectory() as directory:

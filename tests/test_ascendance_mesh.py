@@ -4,7 +4,7 @@ from types import SimpleNamespace
 import unittest
 
 from file_handlers.efx.ascendance_mesh import beta_static_mesh
-from file_handlers.efx.ascendance_materials import check_bindings, resource_name, slots
+from file_handlers.efx.ascendance_materials import check_bindings, resource_name, slots, vector_override
 from utils.hash_util import murmur3_hash_ascii
 
 
@@ -102,6 +102,25 @@ class EffectMeshTests(unittest.TestCase):
         mesh['properties'][0]['mdfPropertyIndex'] = 0
         with self.assertRaisesRegex(ValueError, 'parameter binding'):
             check_bindings(mesh, mat, None)
+
+    def test_scalar_mapping_changes_only_the_requested_component(self):
+        src = SimpleNamespace(name='Strength', component_count=1)
+        dst = SimpleNamespace(name='Packed', component_count=4, parameter=(1., 2., 3., 4.))
+        mapping = {'Strength': {'name': 'Packed', 'component': 1}}
+        components = {}
+        slots([src], [dst], mapping, 'name', components=components)
+        self.assertEqual(components, {murmur3_hash_ascii('Strength'): 1})
+        item = dict(parameterType=2, rawValue=list(struct.pack('<4f', 0, 0, .5, .5)))
+        vector_override(item, dst, 1)
+        self.assertEqual(struct.unpack('<4f', bytes(item['rawValue'])), (1., .5, 3., 4.))
+        self.assertEqual((item['parameterType'], item['mdfParameterValueCount']), (1, 4))
+        with self.assertRaisesRegex(ValueError, 'experimental'):
+            slots([src], [dst], mapping, 'name')
+        with self.assertRaisesRegex(ValueError, 'randomized'):
+            vector_override(dict(parameterType=2, rawValue=struct.pack('<4f', 0., 0., .25, .75)), dst, 1)
+        mapping['Strength']['component'] = 4
+        with self.assertRaisesRegex(ValueError, 'component'):
+            slots([src], [dst], mapping, 'name', components={})
 
     def test_rejects_paths_outside_asset_roots(self):
         self.assertEqual(resource_name('@Art/VFX/Fx.mesh'), 'art/vfx/fx.mesh')

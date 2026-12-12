@@ -182,7 +182,11 @@ def depth_values(source):
 
 
 class Converter:
-    def __init__(self, native_documents, *, allow_approximations=False, mesh_port=None):
+    def __init__(self, native_documents, *, allow_approximations=False, mesh_port=None,
+                 experimental_vfx=False):
+        if experimental_vfx and not allow_approximations:
+            raise ConversionError('Experimental VFX requires --allow-approximations')
+        self.experimental_vfx = experimental_vfx
         self.schema = schema_for_version(TARGET_VERSION)
         self.allow_approximations = allow_approximations
         self.issues = []
@@ -191,6 +195,8 @@ class Converter:
         self.shaders = NativeShaders()
         self.mesh_port = mesh_port
         self.mesh_templates = []
+        self.gpu_mesh_templates = []
+        self.mesh_clip_templates = []
         # Also stabilize control words and target-only field defaults in case
         # more than one native file supplies an otherwise equivalent example.
         templates = {}
@@ -207,6 +213,10 @@ class Converter:
                     for attribute in entry.attributes:
                         if attribute.name == 'TypeMesh':
                             self.mesh_templates.append(attribute.body)
+                        elif attribute.name == 'TypeGpuMesh':
+                            self.gpu_mesh_templates.append(attribute.body)
+                        elif attribute.name == 'TypeMeshClip':
+                            self.mesh_clip_templates.append(attribute.body)
                         self.attributes.setdefault(attribute.name, attribute.body)
                         self._collect(attribute.body)
 
@@ -526,7 +536,17 @@ class Converter:
                     output.append(self._excluded(source, category, i, path, 'TypeGpuPolygon',
                                   'Emitter excluded: no Rise GPU polygon template or CPU polygon shader binding'))
                     continue
-                attributes = self._native_layer(entry, f'{path}/{category}/{i}')
+                if (self.experimental_vfx and self.mesh_port is not None and
+                        'TypeBillboard3DMaterial' in names and 'UVSequence' in names and
+                        'EffectShader' not in names):
+                    attributes = self.mesh_port.billboard(self, entry, f'{path}/{category}/{i}', next_uid)
+                    if attributes:
+                        next_uid += 1
+                        entry.attributes = [a for a in entry.attributes
+                                            if a.name not in ('TypeBillboard3DMaterial', 'TypeBillboard3DMaterialExpression',
+                                                              'TypeBillboard3DMaterialClip')]
+                else:
+                    attributes = self._native_layer(entry, f'{path}/{category}/{i}')
                 names = {a.name for a in entry.attributes}
                 cpu_follow = ('TypeGpuRibbonFollow' in names and
                               ('TypeGpuRibbonFollow' not in self.attributes or
@@ -544,19 +564,26 @@ class Converter:
                     for attr in entry.attributes:
                         if attr.name == 'TypeGpuPolygon':
                             attr.name = 'TypePolygon'
-                static_mesh = (self.mesh_port is not None and 'TypeMesh' in names and not
-                               names.intersection({'TypeMeshClip', 'EffectShader'}))
+                mesh_kind = None
+                if self.mesh_port is not None and 'EffectShader' not in names:
+                    if 'TypeMesh' in names and ('TypeMeshClip' not in names or self.experimental_vfx):
+                        mesh_kind = 'TypeMesh'
+                    elif (self.experimental_vfx and 'TypeGpuMesh' in names and not
+                          names.intersection({'TypeGpuMeshExpression', 'TypeGpuMeshClip'})):
+                        mesh_kind = 'TypeGpuMesh'
                 unsupported = [a.name for a in entry.attributes
-                               if (a.name == 'TypeMesh' and not static_mesh)
-                               or a.name in ('TypeGpuMesh', 'TypeBillboard3DMaterial')
+                               if (a.name in ('TypeMesh', 'TypeGpuMesh') and a.name != mesh_kind)
+                               or a.name == 'TypeBillboard3DMaterial'
+                               or (self.experimental_vfx and a.name == 'TypeGpuMeshTrail')
                                or (a.name.startswith('Type') and a.name not in self.schema['AttributeTypes'])]
                 if unsupported:
                     output.append(self._excluded(source, category, i, path, 'unsupported render emitter',
                                   f'Excluded {entry.name} from groups: {", ".join(unsupported)}'))
                     continue
-                if static_mesh:
-                    attributes.extend(self.mesh_port.convert(self, entry, f'{path}/{category}/{i}/TypeMesh'))
-                    entry.attributes = [a for a in entry.attributes if a.name not in ('TypeMesh', 'TypeMeshExpression')]
+                if mesh_kind:
+                    attributes.extend(self.mesh_port.convert(self, entry, f'{path}/{category}/{i}/{mesh_kind}'))
+                    entry.attributes = [a for a in entry.attributes
+                                        if a.name not in (mesh_kind, 'TypeMeshExpression', 'TypeMeshClip')]
                 if 'EffectShader' in names:
                     try:
                         self.target_shader(entry, path)

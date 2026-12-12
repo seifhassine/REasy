@@ -8,6 +8,8 @@ from file_handlers.efx.format_registry import read_efx
 from file_handlers.efx.editing import EfxEditor, empty_file, references
 from tools.cli.runtime import EditResult, mutation_parser, read_parser
 
+EXPERIMENTAL_WARNING = 'Experimental VFX may not work in game.'
+
 
 def query(args):
     if args.game_dir:
@@ -42,7 +44,8 @@ def register_edits(commands):
     parser.add_argument('--bone-map', type=json.loads, help='JSON joint map, use null to detach a binding')
     parser.add_argument('--mesh-stream', type=Path, help='streaming companion for a standalone static MESH')
     parser.add_argument('--lod-index', type=int, help='extract one MESH LOD, default 0 (highest detail)')
-    parser.add_argument('--mesh-plan', type=Path, help='static TypeMesh materials and resource roots, produces a ZIP')
+    parser.add_argument('--mesh-plan', type=Path, help='material bindings and resource roots, produces a ZIP')
+    parser.add_argument('--experimental-vfx', action='store_true', help=EXPERIMENTAL_WARNING)
     parser.set_defaults(run=convert_sunbreak,
                         extra_inputs=lambda args: [p for p in (*args.template, args.mesh_stream, args.mesh_plan) if p])
     channel_commands = ('curve-set', 'curve-delete', 'expression-set', 'expression-delete')
@@ -118,8 +121,11 @@ def audit_sunbreak(args):
 def _mesh_port(args):
     from file_handlers.efx.ascendance_materials import MeshPort, resource_name
     plan = json.loads(args.mesh_plan.read_text(encoding='utf-8-sig'))
-    if not isinstance(plan, dict) or set(plan) != {'source_root', 'rise_root', 'mesh_template', 'materials'}:
-        raise ValueError('Mesh plan requires source_root, rise_root, mesh_template and materials')
+    required = {'source_root', 'rise_root', 'materials'}
+    if not isinstance(plan, dict) or not required <= plan.keys() or plan.keys() - required - {'mesh_template'}:
+        raise ValueError('Expected source_root, rise_root, materials and optional mesh_template')
+    if not args.experimental_vfx and not plan.get('mesh_template'):
+        raise ValueError('Mesh plan requires mesh_template')
     if not args.allow_approximations or not args.vfx_root:
         raise ValueError('Static mesh adaptation requires --allow-approximations and --vfx-root')
 
@@ -143,7 +149,7 @@ def _mesh_port(args):
     origin = directory('source_root')
     relative = args.source.resolve().relative_to(origin).as_posix()
     port = MeshPort(reader(origin), reader(directory('rise_root')), args.vfx_root,
-                    plan['mesh_template'], plan['materials'])
+                    plan.get('mesh_template'), plan['materials'])
     return port, port.paths(relative.rsplit('.', 1)[0])
 
 
@@ -158,6 +164,8 @@ def convert_sunbreak(args):
         raise ValueError('Unsupported Ascendance effect asset or source version')
     if args.mesh_plan and suffix != '.efx.2818730':
         raise ValueError('--mesh-plan requires an Ascendance EFX input')
+    if args.experimental_vfx and (suffix != '.efx.2818730' or not args.allow_approximations):
+        raise ValueError('--experimental-vfx requires EFX and --allow-approximations')
     if (args.mesh_stream or args.lod_index is not None) and suffix != '.mesh.2109148288':
         raise ValueError('--mesh-stream and --lod-index require a MESH input')
     output_suffix = '.zip' if args.mesh_plan else suffix
@@ -173,20 +181,28 @@ def convert_sunbreak(args):
             raise ValueError('Ascendance EFX changed on round trip')
         port, effect_path = _mesh_port(args) if args.mesh_plan else (None, None)
         converter = Converter([load_editable(p) for p in args.template],
-                              allow_approximations=args.allow_approximations, mesh_port=port)
+                              allow_approximations=args.allow_approximations, mesh_port=port,
+                              experimental_vfx=args.experimental_vfx)
         document = converter.document(source, direction=args.rotate_y_180, bone_map=args.bone_map)
         if port:
             result, counts = port.package(document, effect_path)
             paths = port.paths
             details = {'effect_path': effect_path, 'mesh_layers': port.layers, 'render_assets': counts,
                        'files': sorted(port.files)}
+            if port.billboards:
+                details['billboards'] = port.billboards
         else:
             paths.rebase(document)
             result = document.build_validated()
             details = audit(result)
-        if converter.issues and not getattr(args, 'json', False):
+        if args.experimental_vfx:
+            details['warning'] = EXPERIMENTAL_WARNING
+        if (converter.issues or args.experimental_vfx) and not getattr(args, 'json', False):
             import sys
-            print(f'EFX approximations: {converter.summary()}. Use --json for affected paths.', file=sys.stderr)
+            if args.experimental_vfx:
+                print(EXPERIMENTAL_WARNING, file=sys.stderr)
+            else:
+                print(f'EFX approximations: {converter.summary()}. Use --json for affected paths.', file=sys.stderr)
         return EditResult(result, {**details, 'issues': converter.issues, 'links': paths.links,
                                    'bone_map': args.bone_map, 'rotate_y_180': args.rotate_y_180,
                                    'external_assets_verified': False})

@@ -38,8 +38,11 @@ def set_material_value(prop, value):
 def synchronize_textures(record):
     if not {'properties', 'texPaths'} <= record.fields.keys():
         return
-    paths = record['texPaths']
-    for prop in record['properties']:
+    synchronize_texture_paths(record['properties'], record['texPaths'])
+
+
+def synchronize_texture_paths(properties, paths):
+    for prop in properties:
         if prop['parameterType'] != 3:
             continue
         words = list(struct.unpack('<4i', bytes(prop['rawValue'])))
