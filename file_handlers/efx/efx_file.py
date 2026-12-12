@@ -389,6 +389,7 @@ class EfxAttribute:
     binding_name: str | None = field(default=None, repr=False)
     extra_bones: list[EfxBone | None] = field(default_factory=list, repr=False)
     extra_binding_names: list[str | None] = field(default_factory=list, repr=False)
+    source_span: tuple[int, int] | None = field(default=None, compare=False, repr=False)
 
     @property
     def bone_fields(self):
@@ -566,7 +567,8 @@ class EfxFile:
                     raise EfxParseError(f"{definition['Name']} (start 0x{body_start:X}) at 0x{reader.pos:X}: {exc}") from exc
                 finally:
                     reader.end = outer_end
-                attributes.append(EfxAttribute(type_id, definition["Name"], unique, body))
+                attributes.append(EfxAttribute(type_id, definition["Name"], unique, body,
+                                               source_span=(attribute_start, reader.pos)))
             return EfxEntry(index, name.value, assignment, hash_value, attributes, name.value)
         actions = [read_entry(name, True) for name in names["actions"]]
         fields = []
@@ -704,6 +706,8 @@ class EfxFile:
             for attribute in entry.attributes:
                 if attribute.type_id not in schema["by_id"]:
                     raise EfxParseError(f"Unsupported EFX attribute ID {attribute.type_id}")
+                if self.version == 2818730 and schema["by_id"][attribute.type_id]["Name"] != attribute.name:
+                    raise EfxParseError(f"Sunbreak attribute ID {attribute.type_id} does not match {attribute.name}")
                 payload = struct.pack("<i", attribute.unique_id) + write_record(attribute.body)
                 result.extend(struct.pack("<i", attribute.type_id))
                 if self.version in SIZED_ATTRIBUTE_VERSIONS:
@@ -741,4 +745,7 @@ class EfxFile:
         reopened = EfxFile.from_bytes(result, version=self.version, parent_bones=self.parent_bones if self.inherits_bones else None)
         if reopened.write() != result:
             raise EfxParseError("EFX serialization is not stable after reopening")
+        if self.version == 2818730:
+            from .sunbreak_validation import check_spawn_groups
+            check_spawn_groups(reopened)
         return result

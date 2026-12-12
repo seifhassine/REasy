@@ -18,6 +18,24 @@ def selection(pair, count):
     return [low] if low == high else list(range(low, high))
 
 
+def validate_atlas(uvs):
+    import math
+    for texture in uvs.textures:
+        for path in (texture.path, texture.normal_path, texture.specular_path, texture.alpha_path):
+            if not isinstance(path, str) or '\0' in path:
+                raise ValueError('Texture paths must be strings without null characters')
+    for seq in uvs.sequences:
+        if not seq.patterns:
+            raise ValueError('UVS sequences must contain at least one frame')
+        for pattern in seq.patterns:
+            if type(pattern.texture_index) is not int or not 0 <= pattern.texture_index < len(uvs.textures):
+                raise ValueError('UVS texture index is outside the texture table')
+            if any(not math.isfinite(v) for v in (pattern.left, pattern.top, pattern.right, pattern.bottom)):
+                raise ValueError('UV coordinates must be finite')
+            if any(len(point) != 2 or any(not math.isfinite(v) for v in point) for point in pattern.cutout_uvs):
+                raise ValueError('Cutout UVs must contain finite coordinate pairs')
+
+
 def _remap_range(pair, order):
     mapping = {old: new for new, old in enumerate(order) if old is not None}
     low, high = pair
@@ -96,21 +114,7 @@ class SequenceProject:
             self._undo.append(before); self._redo.clear()
 
     def validate(self):
-        import math
-        for texture in self.uvs.textures:
-            for path in (texture.path, texture.normal_path, texture.specular_path, texture.alpha_path):
-                if not isinstance(path, str) or '\0' in path:
-                    raise ValueError('Texture paths must be strings without null characters')
-        for seq in self.uvs.sequences:
-            if not seq.patterns:
-                raise ValueError('UVS sequences must contain at least one frame')
-            for pattern in seq.patterns:
-                if type(pattern.texture_index) is not int or not 0 <= pattern.texture_index < len(self.uvs.textures):
-                    raise ValueError('UVS texture index is outside the texture table')
-                if any(not math.isfinite(v) for v in (pattern.left, pattern.top, pattern.right, pattern.bottom)):
-                    raise ValueError('UV coordinates must be finite')
-                if any(len(point) != 2 or any(not math.isfinite(v) for v in point) for point in pattern.cutout_uvs):
-                    raise ValueError('Cutout UVs must contain finite coordinate pairs')
+        validate_atlas(self.uvs)
         for binding in self.bindings():
             for index in selection(binding['SequenceNo'], len(self.uvs.sequences)):
                 selection(binding['PatternNo'], len(self.uvs.sequences[index].patterns))

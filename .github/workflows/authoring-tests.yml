@@ -36,4 +36,5 @@ jobs:
           test_motfsm_native_writer test_motfsm_map_ownership test_motfsm_selectors
           test_rsz_inspection test_rsz_clipboard_structs test_clip_graph_v43 test_clip_cli
           test_resource_cli.CliContractTests test_fsm_cli.SelectorAndDisplayTests
+          test_efx_sunbreak_conversion
           test_wwise_graph_validation test_wwise_playback_graph.PlaybackGraphTests

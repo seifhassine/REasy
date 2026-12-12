@@ -3,6 +3,11 @@
 Layout reference: https://github.com/NSACloud/MHR-EFX-Template/blob/master/RISE_EFX.bt
 Names marked unknown retain the template's unresolved semantics.
 """
+from copy import deepcopy
+
+
+DEPTH_SCALARS = ('ModeValue1', 'ModeValue2', 'ModeValue3', 'ParameterPair0', 'ParameterPair1',
+                 'DripSpeed0', 'DripSpeed1', 'DripLength0', 'DripLength1', 'DripThreshold')
 
 
 def extend_schema(schema, version):
@@ -12,7 +17,8 @@ def extend_schema(schema, version):
     # Billboard reader RVA 0x431af30: Rotation at body+24, SizeScalar at +32.
     for name, after in (("TypeRibbonLength", "ShadowMultiplier"),
                         ("TypeGpuRibbonLength", "TextureRepeatNum"),
-                        ("TypeBillboard3D", "SizeY")):
+                        ("TypeBillboard3D", "SizeY"),
+                        ("TypeGpuBillboard", "SizeScalar")):
         fields = schema["AttributeTypes"][name]["Fields"]
         alpha = next(field for field in fields if field["Name"] == "AlphaRate")
         fields.remove(alpha)
@@ -35,7 +41,18 @@ def extend_schema(schema, version):
                         if f["Name"] == "BlendFlags")
     ribbon_flags["BitNames"] = {"4": "Use TextureRepeatNum", "5": "ToCamera (unchecked: ParallelCamera)"}
     ribbon_flags["Description"] = "Bits 4 and 5 control texture repetition and camera facing."
+    # ID 168 reads one bitset word, twelve assignments and a length-prefixed
+    # solver. ID 169 reads a mode word and ten floats, with no solver.
+    expression = deepcopy(schema['AttributeTypes']['LifeExpression']['Fields'])
+    bits, assignment, *_, solver = expression
     definitions = {
+        "DirectionalFieldParameterExpression": (168, [
+            dict(bits, FlagTarget="12"),
+            *(dict(assignment, Name=f"Assignment{i}") for i in range(12)), solver,
+        ]),
+        "DepthOperator": (169, [{"Name": "Flags", "FieldType": "U32"}] + [
+            {"Name": name, "FieldType": "F32"} for name in DEPTH_SCALARS
+        ]),
         # Nine native instances share this 124-byte layout; field meanings are unresolved.
         "Transform2DModifier": (7, [{"Name": "unknown0", "FieldType": "U32"}] + [
             {"Name": f"unknown{index}", "FieldType": "F32"} for index in range(1, 31)
@@ -51,6 +68,18 @@ def extend_schema(schema, version):
             "TypeID": type_id, "Name": name, "Classname": f"REasy.Efx.Sunbreak.{name}",
             "Fields": fields, "BoneRelation": False,
         }
+    # In Rise the GPU mesh has the same nine playback words as TypeMesh.
+    # Its texture count and first UTF-16 length are at body +124 and +128.
+    gpu_mesh = schema['AttributeTypes']['TypeGpuMesh']['Fields']
+    playback = ('PartsStartNo', 'PlaySpeed', 'PlaySpeedCoef', 'PlayType', 'PlayOrder', 'RotationOrder')
+    cpu_fields = {f['Name']: f for f in schema['AttributeTypes']['TypeMesh']['Fields']}
+    start = next(i for i, f in enumerate(gpu_mesh) if f['Name'] == 'RotationX')
+    gpu_mesh[start:start] = [deepcopy(cpu_fields[key]) for key in playback]
+    for descriptor in gpu_mesh:
+        if descriptor['Name'] == 'texBlockLength':
+            descriptor.update(ByteCountOf='texturePaths')
+        elif descriptor['Name'] == 'texCount':
+            descriptor.update(CountOf='texturePaths')
     lightning = schema["AttributeTypes"]["TypeGpuLightning3D"]
     lightning["BoneRelation"] = True
     lightning["BoneFields"] = ["str1", "str2", "str3"]

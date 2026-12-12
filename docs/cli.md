@@ -189,6 +189,45 @@ collision, sub-effect simulation, curves, expressions and bone attachment are ou
 this preview renderer. Existing data for those features remains editable. A stable
 serialization or editor preview does not certify an arbitrary effect's game behavior.
 
+### Ascendance to Sunbreak effect conversion
+
+`efx convert-sunbreak` converts one asset per command. Use the exact version
+suffixes below. Keep the resource paths referenced by the effect when placing
+converted files under `natives/STM`.
+
+| Input | Output | Requirements |
+| --- | --- | --- |
+| `.efx.6227468` | `.efx.2818730` | Supply native Rise effects with matching primitives and shaders using repeated `--template` options. |
+| `.tex.241106027` | `.tex.28` | A resident single-image 2D texture with all mip levels. |
+| `.uvs.8` | `.uvs.7` | Valid texture indices and UV frames. Texture links are preserved. |
+| `.mesh.241111606` | `.mesh.2109148288` | One compatible native Rise MESH template. Only static single-LOD, single-material VFX meshes with UV0 and 16-bit indices are supported. |
+
+```powershell
+.\.venv\Scripts\python.exe -m tools efx convert-sunbreak beta/flare.efx.6227468 --template rise/sparks.efx.2818730 --template rise/ribbons.efx.2818730 -o output/flare.efx.2818730 --dry-run --json
+.\.venv\Scripts\python.exe -m tools efx convert-sunbreak beta/flare.tex.241106027 -o output/flare.tex.28 --json
+.\.venv\Scripts\python.exe -m tools efx convert-sunbreak beta/flare.uvs.8 -o output/flare.uvs.7 --json
+.\.venv\Scripts\python.exe -m tools efx convert-sunbreak beta/ring.mesh.241111606 --template rise/static.mesh.2109148288 -o output/ring.mesh.2109148288 --json
+```
+
+Conversion stops by default if a feature requires a substitution or omission.
+For a preview, add `--allow-approximations --dry-run --json` and review
+`details.issues` for omitted layers, native defaults and shader substitutions.
+Remove `--dry-run` to write the candidate. The optional `--rotate-y-180` applies
+the hit direction correction to Transform3D and EmitterShape3D. External assets,
+material authoring and gameplay bindings require separate work.
+
+```powershell
+.\.venv\Scripts\python.exe -m tools efx audit-sunbreak output/flare.efx.2818730 --json
+.\.venv\Scripts\python.exe -m tools efx audit-sunbreak output/flare.efx.2818730 --game-dir $RiseDir --json
+```
+
+The audit checks attribute byte lengths against independent layout rules,
+round-trip stability, internal references and RibbonFollow spawn capacity.
+Unknown boundaries fail the audit. Set `$RiseDir` to the Rise installation
+directory to check linked UV frames, textures, mesh allocations and MDF
+bindings. Loose files take precedence over PAK entries. This checks the assets
+available under that directory. Verify appearance and timing in game.
+
 ### EFX sequence asset bundles (Rise/Sunbreak)
 
 `sequence` generates TEX 28, UVS 7 and EFX 2818730 from an existing donor emitter

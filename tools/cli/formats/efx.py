@@ -26,6 +26,19 @@ def query(args):
 def register_edits(commands):
     from .efx_sequence import configure
     configure(commands)
+    parser = read_parser(commands, 'audit-sunbreak', 'Check Rise EFX stream bounds, references and spawn groups')
+    parser.add_argument('--game-dir', type=Path, help='also verify UVS, TEX, mesh and MDF links in Rise')
+    parser.set_defaults(inspect=audit_sunbreak)
+    parser = mutation_parser(commands, 'convert-sunbreak',
+                             'Convert one Ascendance EFX, TEX, UVS or static VFX MESH to Rise. '
+                             'External resources keep their paths and must be converted separately.')
+    parser.add_argument('--template', action='append', type=Path, default=[],
+                        help='native Rise EFX (repeat for more renderers), or one compatible Rise MESH')
+    parser.add_argument('--allow-approximations', action='store_true',
+                        help='allow reported EFX substitutions and omissions, retaining all binary checks')
+    parser.add_argument('--rotate-y-180', action='store_true',
+                        help='apply hit direction correction to Transform3D and EmitterShape3D')
+    parser.set_defaults(run=convert_sunbreak, extra_inputs=lambda args: args.template)
     channel_commands = ('curve-set', 'curve-delete', 'expression-set', 'expression-delete')
     for command in ('set', 'insert', 'copy', 'delete', 'move', 'replace', 'parameter-value', 'material-value', 'import', 'preset-export', 'preset-import', 'apply', 'new', *channel_commands):
         parser = mutation_parser(commands, command, f'{command.title()} EFX data with verified structural editing')
@@ -66,6 +79,72 @@ def load_editable(path):
     if not isinstance(document, EfxFile):
         raise ValueError('EFX editing is currently available for RE Engine containers, not MHW')
     return document
+
+
+def audit_sunbreak(args):
+    from file_handlers.efx.sunbreak_validation import audit_sunbreak as audit
+    if not args.source.name.lower().endswith('.efx.2818730'):
+        raise ValueError('Expected a .efx.2818730 file')
+    raw = args.source.read_bytes()
+    result = {'source': str(args.source), **audit(raw)}
+    if args.game_dir:
+        from file_handlers.efx.ascendance_assets import audit_render_assets
+        from file_handlers.pak.reader import CachedPakReader
+        root = args.game_dir.resolve()
+        reader = CachedPakReader.from_paks(sorted(str(p) for p in root.glob('*.pak')), game='MHRise')
+
+        def read(name):
+            key = 'natives/STM/' + name
+            loose = (root / key).resolve()
+            if not loose.is_relative_to(root):
+                raise ValueError(f'Invalid resource path {key}')
+            if loose.is_file():
+                return loose.read_bytes()
+            stream = reader.get_file(key) if reader.pak_file_priority else None
+            if stream is None:
+                raise ValueError(f'Missing effect resource {key}')
+            return stream.read()
+
+        result['render_assets'] = audit_render_assets(EfxFile.from_bytes(raw, version=2818730), read)
+    return result
+
+
+def convert_sunbreak(args):
+    from file_handlers.efx.ascendance_assets import convert_tex, convert_uvs
+    from file_handlers.efx.ascendance_conversion import Converter
+    from file_handlers.efx.sunbreak_validation import audit_sunbreak as audit
+    formats = {'.efx.6227468': '.efx.2818730', '.tex.241106027': '.tex.28',
+               '.uvs.8': '.uvs.7', '.mesh.241111606': '.mesh.2109148288'}
+    suffix = next((v for k, v in formats.items() if args.source.name.lower().endswith(k)), None)
+    if suffix is None:
+        raise ValueError('Unsupported Ascendance effect asset or source version')
+    if not args.output.name.lower().endswith(suffix):
+        raise ValueError(f'Output filename must end with {suffix}')
+    raw = args.source.read_bytes()
+    if suffix == '.efx.2818730':
+        source = EfxFile.from_bytes(raw, version=6227468)
+        if source.build_validated() != raw:
+            raise ValueError('Ascendance EFX changed on round trip')
+        converter = Converter([load_editable(p) for p in args.template],
+                              allow_approximations=args.allow_approximations)
+        result = converter.document(source, direction=args.rotate_y_180).build_validated()
+        if converter.issues and not getattr(args, 'json', False):
+            import sys
+            print(f'EFX approximations: {converter.summary()}. Use --json for affected paths.', file=sys.stderr)
+        return EditResult(result, {**audit(result), 'issues': converter.issues,
+                                   'rotate_y_180': args.rotate_y_180, 'external_assets_verified': False})
+    if args.rotate_y_180 or args.allow_approximations:
+        raise ValueError('Direction and approximation options apply only to EFX')
+    if suffix == '.mesh.2109148288':
+        from file_handlers.efx.ascendance_mesh import build_rise_static_mesh
+        if len(args.template) != 1 or not args.template[0].name.lower().endswith(suffix):
+            raise ValueError('Specify one native Rise .mesh.2109148288 template')
+        result = build_rise_static_mesh(raw, args.template[0].read_bytes())
+    else:
+        if args.template:
+            raise ValueError('UVS and TEX conversion do not use templates')
+        result = convert_uvs(raw) if suffix == '.uvs.7' else convert_tex(raw)
+    return EditResult(result, {'target': suffix})
 
 
 def plan_inputs(args):
