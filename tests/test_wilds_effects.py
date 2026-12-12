@@ -23,6 +23,71 @@ CORPUS = Path(os.environ.get('REASY_ASCENDANCE_CORPUS', ROOT/'tests/TESTFILE/Wil
 
 
 class EffectGraphTests(unittest.TestCase):
+    def test_import_preserves_group_and_externals_in_target_registry(self):
+        import struct
+        from file_handlers.efx.ascendance_assets import EffectPaths
+        from file_handlers.rsz.ascendance_effect import import_element
+        from file_handlers.rsz.effect_elements import ROOT_TYPE, find_root
+        from file_handlers.rsz.rsz_file import RszInstanceInfo, RszFile
+        from file_handlers.rsz.rsz_data_types import RawBytesData
+        from file_handlers.rsz.utils.rsz_field_utils import create_field_value_from_definition
+
+        def graph(registry, types):
+            doc = RszFile()
+            doc.type_registry = TypeRegistry(str(registry))
+            doc.instance_infos = [RszInstanceInfo()]
+            for i, name in enumerate(types, 1):
+                info = RszInstanceInfo()
+                definition, info.type_id = doc.type_registry.find_type_by_name(name)
+                info.crc = int(definition['crc'], 16)
+                doc.instance_infos.append(info)
+                doc.parsed_elements[i] = {f['name']: create_field_value_from_definition(f)[1]
+                                          for f in definition['fields']}
+            doc.object_table = [len(types)]
+            return doc
+
+        source = graph(REGISTRY, ['via.effect.script.GroupNameParameter',
+                                 'via.effect.script.EffectCustomExternParameter', ROOT_TYPE+'.Element', ROOT_TYPE])
+        target = graph(REGISTRY.with_name('rszmhrise.json'), [ROOT_TYPE])
+        source.parsed_elements[4]['v1'].add_element(ObjectData(3))
+        group, ext, element = (source.parsed_elements[i] for i in (1, 2, 3))
+        group['GroupNameLv0'].value = 'Group_0\0'
+        group['Enable'].value = True
+        ext['v0'].value = 'BinRate\0'
+        ext['v1'] = ObjectData(2)  # a scalar DATA word classified as a possible reference
+        ext['v2'] = RawBytesData(struct.pack('<f', .25), 4)
+        ext['v3'] = RawBytesData(struct.pack('<f', 1.), 4)
+        ext['v5'] = RawBytesData(bytes((8, 5, 10, 234)), 4)
+        element['v0'].add_element(StringData('Art/VFX/Beam.efx\0'))
+        element['GroupNameParameters'].values = [ObjectData(1), ObjectData(1)]
+        element['ExternParameters'].add_element(ObjectData(2))
+        element['PlaySpeed'].value = .875
+        element['Rotation'].z = 16.
+        element['JointName'].value = 'Blade\0'
+        element['RelationChildId'].value = 1090
+        with self.assertRaisesRegex(ValueError, 'Unmapped EPV'):
+            import_element(source, target, 3, 700)
+        self.assertEqual(len(target.instance_infos), 2)
+        row = import_element(source, target, 3, 700, remap=EffectPaths('vfx/import'),
+                             joint='_j003', child=90, allow_approximations=True)
+        self.assertEqual(find_root(target), len(target.instance_infos)-1)
+        self.assertEqual(row['children'], 2)
+        self.assertEqual(row['attachment']['RelationChildId'], {'source': 1090, 'target': 90})
+        out = target.parsed_elements[row['instance']]
+        self.assertEqual(out['PlaySpeed'].value, .875)
+        self.assertEqual(out['Rotation'].z, 16.)
+        self.assertEqual(out['JointName'].value, '_j003\0')
+        self.assertEqual(element['JointName'].value, 'Blade\0')
+        self.assertIn('vfx/import/beam.efx', target._resource_str_map.values())
+        first, second = out['GroupNameParameters'].values
+        self.assertEqual(first.value, second.value)
+        self.assertEqual(target.parsed_elements[first.value]['GroupNameLv0'].value, 'Group_0\0')
+        params = target.parsed_elements[out['ExternParameters'].values[0].value]
+        self.assertEqual((params['Name'].value, params['Type'].value, params['Value'].value), ('BinRate\0', 2, .25))
+        self.assertEqual((params['Color'].r, params['Color'].a), (8, 234))
+        with self.assertRaisesRegex(ValueError, 'duplicate'):
+            import_element(source, target, 3, 700, allow_approximations=True)
+
     def fixture(self):
         definitions = {1: {'name': 'app.EPVExpertHitData', 'fields': [
             {'name': 'v1', 'original_type': 'System.Collections.Generic.List`1<app.EPVExpertHitData.Element>'}]},

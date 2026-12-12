@@ -200,6 +200,7 @@ converted files under `natives/STM`.
 | `.efx.6227468` | `.efx.2818730` | Supply native Rise effects with matching primitives and shaders using repeated `--template` options. |
 | `.tex.241106027` | `.tex.28` | A resident single-image 2D texture with all mip levels. |
 | `.uvs.8` | `.uvs.7` | Valid texture indices and UV frames. Texture links are preserved. |
+| `.uvar.3` | `.uvar.3` | The external variable table must round-trip byte for byte. |
 | `.mesh.241111606` | `.mesh.2109148288` | One compatible native Rise MESH template. Only static single-LOD, single-material VFX meshes with UV0 and 16-bit indices are supported. |
 
 ```powershell
@@ -216,6 +217,44 @@ Remove `--dry-run` to write the candidate. The optional `--rotate-y-180` applies
 the hit direction correction to Transform3D and EmitterShape3D. External assets,
 material authoring and gameplay bindings require separate work.
 
+The converter reads the beta division count, texture repeat, length or stretch
+range and direction from ribbon records. RGB channel timings retain separate
+appear, keep and vanish ranges. A native GPU follow template can keep the GPU
+particle and segment counts. With approximations enabled, a compatible native
+shader can retain single-color polygon trails or substitute unbound Lightning3D
+for Wilds lightning. Excluded emitters include their original attributes and
+group names in the issue report. A successful audit does not imply visual parity.
+
+### Importing effect provider elements
+
+Use `rsz effects` with the matching OBT registry to locate the donor element's
+physical `instance`. Standard and Expert containers can reuse the same ID.
+The target must have a single Rise standard provider. Each import adds one
+element with a fresh identity. The importer translates group metadata, group
+names, external parameters and LOD children into the Rise registry. Review
+`details.unmapped` for source-only values, including Expert selectors. Use
+`details.attachment` to compare the joint, child ID and parent degree.
+
+```powershell
+$obt = 'resources/data/dumps/rszmhwilds_obt.json'
+& $py -m tools rsz effects beta/epvr_it09.pfb.18 --registry $obt --json
+& $py -m tools pfb import-wilds rise/provider.pfb.17 --donor beta/epvr_it09.pfb.18 --donor-registry $obt --instance 666 --new-id 4900 --joint L_Weapon_00 --child -1 --parent-degree 0 --vfx-root vfx/custom --allow-approximations --dry-run -o output/provider.pfb.17 --json
+```
+
+Attachment options are independent of offset, rotation, scale and timing.
+Omit them to retain the original values. For joints inside an EFX, pass
+`--bone-map '{"Blade":"_j003","Base":null}'` to `efx convert-sunbreak`.
+A null target detaches that binding. Names are case-sensitive.
+
+Use the same `--vfx-root` on PFB, EFX and UVS conversions to remap
+`Art/VFX/...` links to a relative directory under `natives/STM`.
+`details.links` lists the remapped paths. Place converted files at those
+paths with the appropriate version suffix. The converter leaves the linked
+files themselves untouched. The UVAR pass preserves authored variables
+and does not supply gameplay events that drive them at runtime.
+
+### Auditing a converted effect
+
 ```powershell
 .\.venv\Scripts\python.exe -m tools efx audit-sunbreak output/flare.efx.2818730 --json
 .\.venv\Scripts\python.exe -m tools efx audit-sunbreak output/flare.efx.2818730 --game-dir $RiseDir --json
@@ -224,7 +263,7 @@ material authoring and gameplay bindings require separate work.
 The audit checks attribute byte lengths against independent layout rules,
 round-trip stability, internal references and RibbonFollow spawn capacity.
 Unknown boundaries fail the audit. Set `$RiseDir` to the Rise installation
-directory to check linked UV frames, textures, mesh allocations and MDF
+directory to check linked UV frames, textures, UVAR tables, mesh allocations and MDF
 bindings. Loose files take precedence over PAK entries. This checks the assets
 available under that directory. Verify appearance and timing in game.
 

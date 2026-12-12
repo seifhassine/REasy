@@ -1,8 +1,63 @@
 """Lossless repacking of resident effect textures and UV atlases for Rise."""
 import struct
+from pathlib import PureWindowsPath
 
 from file_handlers.tex.tex_file import TexFile, TEX_MAGIC
 from file_handlers.uvs.uvs_file import UvsFile
+
+
+class EffectPaths:
+    """Use the same optional mount for the provider, EFX and UVS references."""
+    def __init__(self, root=None):
+        self.root = None
+        self.links = {}
+        if root is not None:
+            root = PureWindowsPath(root)
+            if root.anchor or '..' in root.parts or ':' in str(root) or not root.parts:
+                raise ValueError(f'Expected a relative VFX directory, got {root}')
+            self.root = root.as_posix()
+
+    def __call__(self, value):
+        if self.root is None or not value:
+            return value
+        path = PureWindowsPath(value.removeprefix('@'))
+        if tuple(p.lower() for p in path.parts[:2]) != ('art', 'vfx'):
+            return value
+        if '..' in path.parts or ':' in value or len(path.parts) < 3:
+            raise ValueError(f'Invalid VFX reference: {value}')
+        mapped = self.root + '/' + '/'.join(path.parts[2:]).lower()
+        self.links[value] = mapped
+        return mapped
+
+    def rebase(self, document):
+        from .graph import records, scopes
+        if self.root is None:
+            return
+        for _, doc, _ in scopes(document):
+            for group in doc.uvar_groups:
+                if 'path' in group.fields:
+                    group['path'] = self(group['path'])
+            for attr in doc.all_attributes():
+                for _, record in records(attr.body):
+                    for key, field in record.fields.items():
+                        if not key.lower().endswith(('path', 'paths')):
+                            continue
+                        if isinstance(field.value, str):
+                            record[key] = self(field.value)
+                        elif isinstance(field.value, list) and all(isinstance(v, str) for v in field.value):
+                            record[key] = [self(v) for v in field.value]
+                            field.elements = None
+
+
+def preserve_uvar(raw):
+    """Both games use UVAR v3 here. Preserve the external variable table verbatim."""
+    from file_handlers.uvar.uvar_file import UVarFile
+    if raw[:8] != b'\x03\x00\x00\x00uvar':
+        raise ValueError('Expected an effect UVAR version 3')
+    group = UVarFile(raw)
+    if group.write() != raw:
+        raise ValueError('UVAR changed on round trip')
+    return raw
 
 
 def convert_tex(raw):
@@ -80,10 +135,10 @@ def convert_uvs(raw, remap=None):
 
 def audit_render_assets(document, read):
     """Verify linked UV frames, resident texture data and Rise mesh allocations."""
-    from pathlib import PureWindowsPath
     from file_handlers.mdf.mdf_file import MdfFile
     from file_handlers.mesh.mesh_file import MeshFile
     from .ascendance_mesh import validate_rise_buffers
+    from .graph import scopes
     from .sequence_project import selection, validate_atlas
 
     def load(path, suffix):
@@ -92,6 +147,10 @@ def audit_render_assets(document, read):
             raise ValueError(f'Invalid effect resource path {path}')
         return read(key.as_posix() + suffix)
 
+    variables = {group['path'] for _, doc, _ in scopes(document) for group in doc.uvar_groups
+                 if group['type'] == 2 and 'path' in group.fields and group['path']}
+    for path in sorted(variables):
+        preserve_uvar(load(path, '.3'))
     atlases, textures, meshes, materials = {}, set(), {}, {}
     for attr in document.all_attributes(recursive=True):
         body = attr.body
@@ -145,4 +204,5 @@ def audit_render_assets(document, read):
             mip = tex.get_mip_map_data(level, image)
             if len(mip.data) != tex._expected_mip_layout(mip.width, mip.height)[0]:
                 raise ValueError(f'{path}: incomplete texture mip {level}')
-    return {'uvs': len(atlases), 'tex': len(textures), 'mesh': len(meshes), 'mdf': len(materials)}
+    return {'uvs': len(atlases), 'tex': len(textures), 'mesh': len(meshes), 'mdf': len(materials),
+            'uvar': len(variables)}

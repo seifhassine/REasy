@@ -7,6 +7,8 @@ import struct
 from .efx_file import (EfxFile, EfxRecord, EfxField, EfxAttribute, EfxEntry,
                        schema_for_version, condition_enabled, field_class, write_record)
 from .editing import empty_file
+from .graph import scopes
+from .inspection import record_data
 from .sunbreak_schema import DEPTH_SCALARS
 from .sunbreak_validation import VERSION as TARGET_VERSION, audit_sunbreak
 
@@ -25,13 +27,7 @@ def shader_signature(shader):
     return shader['shaderCRCHash0'], shader['shaderCRCHash1'], shader['shaderPath']
 
 
-GEOMETRY_FIELDS = {
-    'TypeRibbonLength': ('TextureRepeatNum', 'ShadowMultiplier', 'AlphaRate',
-                         'LengthFlags', 'Length', 'ShapeDivision', 'BasingPoint',
-                         'ReleaseFixEnd', 'DirectionX', 'DirectionY', 'DirectionZ'),
-    'TypeRibbonFollow': ('TextureRepeatNum', 'FadeSide', 'FollowFlags',
-                         'StretchDistance', 'Unkn', 'ShapeDivision', 'SplineDivision'),
-}
+RIBBONS = ('TypeRibbonLength', 'TypeRibbonFollow')
 
 
 def has_misaligned_geometry(kind, body):
@@ -47,15 +43,85 @@ def native_ribbon_geometry(documents):
             if shader is None:
                 continue
             for attr in entry.attributes:
-                if attr.name in GEOMETRY_FIELDS and not has_misaligned_geometry(attr.name, attr.body):
+                if attr.name in RIBBONS and not has_misaligned_geometry(attr.name, attr.body):
                     key = (attr.name, shader_signature(shader))
                     examples.setdefault(key, (entry.name, attr.body))
     return examples
 
 
-def geometry_overrides(examples, kind, shader):
-    name, native = examples[kind, shader_signature(shader)]
-    return name, {field: deepcopy(native[field]) for field in GEOMETRY_FIELDS[kind]}
+def ascendance_ribbon(kind, source, path):
+    """Decode the OBT variant without reinterpreting ordinary 6227468 ribbons."""
+    # At +48 the beta stores the division count before repeat and shadow.
+    # The -1 sentinel at +60 precedes the real flags, not the length range.
+    # After the range both layouts agree again (pivot or subdivision fields).
+    division, repeat, shadow, marker, flags, base, variation = struct.unpack_from(
+        '<I3fI2f', write_record(source), 48)
+    if (marker != -1 or not 2 <= division <= 0xffff
+            or not all(map(math.isfinite, (repeat, shadow, base, variation)))):
+        raise ConversionError(f'{path}: Invalid Ascendance ribbon geometry')
+    if kind == 'TypeRibbonLength':
+        if flags & ~0x4ff or not flags & 0x400:
+            raise ConversionError(f'{path}: Unknown Ascendance length flags {flags:#x}')
+        return dict(ShapeDivision=division, TextureRepeatNum=repeat, ShadowMultiplier=shadow,
+                    LengthFlags=flags & 0x7f, Length=(base, variation))
+    if flags & ~0xff:
+        raise ConversionError(f'{path}: Unknown Ascendance follow flags {flags:#x}')
+    # The native follow record stores the division count in its Unkn slot.
+    return dict(Unkn=division, TextureRepeatNum=repeat, FollowFlags=flags & 0x1f,
+                StretchDistance=(base, variation))
+
+
+def rgb_common(source):
+    target = {}
+    for key, source_key in (('Color', 'GreenChColor'), ('unknown0', 'GreenChIntensity'),
+                            ('unknown1', 'GreenChSaturate'), ('unknown2', 'GreenChCurve'),
+                            ('unknown3', 'RedChColor'), ('unknown4', 'RedChIntensity'),
+                            ('unknown5', 'RedChAlphaToB'), ('unknown6', 'Alpha')):
+        target[key] = source[source_key]
+    # Both channels have a packed 30-byte lifecycle (enable, three frame
+    # pairs, lighting, life type). Rise exposes these as 15 opaque words.
+    # Preserve the existing field API, including the word crossing channels.
+    lifetimes = write_record(source)[44:]
+    for index, word in enumerate(struct.unpack('<15I', lifetimes), 7):
+        target[f'unknown{index}'] = word
+    return target
+
+
+def remap_bones(document, mapping):
+    """Apply explicit joint exceptions once per bone table, including inherited tables."""
+    if not isinstance(mapping, dict) or any(
+            not isinstance(k, str) or not k or '\0' in k or
+            v is not None and (not isinstance(v, str) or not v or '\0' in v)
+            for k, v in mapping.items()):
+        raise ConversionError('Expected a map of source joints to target names or null')
+    seen, matched = set(), set()
+    for _, doc, _ in scopes(document):
+        table = doc.effective_bones
+        if id(table) not in seen:
+            seen.add(id(table))
+            by_name = {}
+            for bone in table:
+                if bone.name in mapping:
+                    matched.add(bone.name)
+                    name = mapping[bone.name]
+                    if name is None:
+                        continue
+                    bone.name = name
+                if bone.name in by_name and by_name[bone.name].value != bone.value:
+                    raise ConversionError(f'Conflicting bone data for {bone.name}')
+                by_name[bone.name] = bone
+            table[:] = by_name.values()
+        for attr in doc.all_attributes():
+            for slot, field in enumerate(attr.bone_fields):
+                name = attr.body[field]
+                if name in mapping:
+                    name = mapping[name] or ''
+                bone = next((b for b in table if b.name == name), None) if name else None
+                if name and bone is None:
+                    raise ConversionError(f'Unresolved target joint: {name}')
+                attr.bind_bone(bone, slot)
+    if mapping.keys() - matched:
+        raise ConversionError(f'No source joints named {sorted(mapping.keys() - matched)}')
 
 
 def depth_values(source):
@@ -85,6 +151,7 @@ class Converter:
         self.shaders = {}
         self.ribbon_shaders = {}
         self.family_shaders = {}
+        self.lightning = {}
         native_documents = tuple(native_documents)
         for document in native_documents:
             if document.resource_version != TARGET_VERSION or document.version != TARGET_VERSION:
@@ -96,11 +163,16 @@ class Converter:
                 types = {a.name for a in entry.attributes}
                 shader = next((a.body for a in entry.attributes if a.name == 'EffectShader'), None)
                 if shader:
+                    if ('TypeLightning3D' in types and not types.intersection(
+                            {'RgbCommon', 'ColorGrading', 'ProceduralDistortion', 'TypeLightning3DExpression'})):
+                        bolt = next(a.body for a in entry.attributes if a.name == 'TypeLightning3D')
+                        if not bolt['boneName']:
+                            self.lightning.setdefault('Distortion' in types, (shader, bolt))
                     for kind in types:
                         if kind.startswith('Type') and not kind.endswith(('Expression', 'Clip')):
                             self.shaders.setdefault((kind, shader['shaderCRCHash0']), shader)
                             self.family_shaders.setdefault((kind, 'RgbCommon' in types, 'Distortion' in types), shader)
-                            if (kind in GEOMETRY_FIELDS and shader['shaderPath'].lower() == 'vfx/effect_shader/ribbonac.vsdf'
+                            if (kind in RIBBONS and shader['shaderPath'].lower() == 'vfx/effect_shader/ribbonac.vsdf'
                                     and (kind, shader_signature(shader)) in self.ribbon_examples):
                                 self.ribbon_shaders.setdefault(kind, shader)
                 for attribute in entry.attributes:
@@ -116,11 +188,19 @@ class Converter:
             for item in value:
                 self._collect(item)
 
-    def issue(self, path, feature, handling):
-        row = {'path': path, 'feature': feature, 'handling': handling}
+    def issue(self, path, feature, handling, **details):
+        row = {'path': path, 'feature': feature, 'handling': handling, **details}
         self.issues.append(row)
         if not self.allow_approximations:
             raise ConversionError(f'{path}: {feature}: {handling}')
+
+    def _excluded(self, source, category, i, path, feature, reason):
+        entry = getattr(source, category)[i]
+        groups = [g.name for g in source.groups if i in g['indices']] if category == 'entries' else []
+        self.issue(f'{path}/{category}/{i}', feature, reason, entry=entry.name, groups=groups,
+                   source_attributes=[{'type': a.name, 'id': a.unique_id, 'fields': record_data(a.body)}
+                                      for a in entry.attributes])
+        return EfxEntry(entry.index, entry.name, entry.assignment, entry.name_hash, [], entry.original_name)
 
     def record(self, source, definition=None, *, overrides=None, path='', bones=None):
         definition = definition or self.schema['Structs'].get(source.classname)
@@ -176,7 +256,8 @@ class Converter:
             fields[name] = EfxField(name, kind, value, deepcopy(desc))
             scope[name] = value
         if simple not in ('EFXAttributeSpawn', 'EFXAttributeTypeNoDraw', 'DepthOperator',
-                          'EFXAttributeTypeGpuBillboard', 'EFXAttributeTypeGpuRibbonLength'):
+                          'EFXAttributeTypeGpuBillboard', 'EFXAttributeTypeGpuRibbonLength',
+                          'EFXAttributeTypeGpuRibbonFollow', 'RgbCommon'):
             dropped = sorted(source.fields.keys() - fields.keys())
             if dropped:
                 self.issue(path, simple, 'No target fields for ' + ', '.join(dropped))
@@ -188,7 +269,8 @@ class Converter:
     def attribute(self, attr, entry, path, bones=None):
         name, source = attr.name, attr.body
         if name not in self.schema['AttributeTypes']:
-            self.issue(path, name, 'Omitted: no Sunbreak attribute implementation; feature recorded in the report')
+            self.issue(path, name, 'Omitted: no Sunbreak attribute implementation',
+                       source_fields=record_data(source))
             return None
         if name == 'PtBehavior':
             self.issue(path, name, 'Omitted: Wilds behavior prefabs/variables cannot execute in Rise')
@@ -197,7 +279,7 @@ class Converter:
             self.issue(path, name, 'Emitter excluded: native MESH/MDF conversion and material validation required')
             return None
         definition = self.schema['AttributeTypes'][name]
-        if name in ('RgbCommon', 'TypeGpuRibbonLength', 'TypeGpuBillboard', 'TypeGpuPolygon') and name not in self.attributes:
+        if name in ('TypeGpuRibbonFollow', 'TypeGpuRibbonLength', 'TypeGpuBillboard', 'TypeGpuPolygon') and name not in self.attributes:
             raise ConversionError(f'{path}: Missing native template for {name}')
         overrides = {}
         if name == 'Spawn':
@@ -222,21 +304,18 @@ class Converter:
                 self.issue(path, 'EffectShader', f'Native shader backend: {shader["shaderPath"]}')
             return EfxAttribute(definition['TypeID'], name, attr.unique_id, deepcopy(shader))
         elif has_misaligned_geometry(name, source):
-            shader, _ = self.target_shader(entry, path)
-            try:
-                donor, overrides = geometry_overrides(self.ribbon_examples, name, shader)
-            except KeyError as error:
-                raise ConversionError(f'{path}: No matching Rise ribbon geometry') from error
-            self.issue(path, name, f'Ascendance geometry layout unresolved; using Rise geometry from {donor}')
+            overrides = ascendance_ribbon(name, source, path)
+            self.issue(path, name, 'Recovered OBT geometry; only Rise-compatible control bits transferred')
         elif name == 'RgbCommon':
-            self.issue(path, name, 'Target RGB layout uses native lifecycle defaults; channel tint/intensity transferred')
-            template = deepcopy(self.attributes[name])
-            for key, source_key in (('Color','GreenChColor'),('unknown0','GreenChIntensity'),
-                                    ('unknown1','GreenChSaturate'),('unknown2','GreenChCurve'),
-                                    ('unknown3','RedChColor'),('unknown4','RedChIntensity'),
-                                    ('unknown5','RedChAlphaToB'),('unknown6','Alpha')):
-                template[key] = source[source_key]
-            return EfxAttribute(definition['TypeID'], name, attr.unique_id, template)
+            self.issue(path, name, 'Transferred both channel lifecycles and tints; no Rise flags or color ranges',
+                       unmapped={k: source[k] for k in ('Flags', 'RedChColorRange', 'GreenChColorRange')})
+            overrides = rgb_common(source)
+        elif name == 'TypeGpuRibbonFollow':
+            native = self.attributes[name]
+            self.issue(path, name, 'Native GPU follow control words; source particle and segment counts retained')
+            overrides.update(BlendFlags=native['BlendFlags'], unkn1=native['unkn1'],
+                             unkn2=source['ParticleNum'], unkn3=source['SegmentNum'],
+                             unkn4=source['ControlPointNum'])
         elif name == 'TypeGpuRibbonLength':
             self.issue(path, name, 'Native ribbon control word unkn1 from template')
             overrides['unkn1'] = self.attributes[name]['unkn1']
@@ -267,11 +346,57 @@ class Converter:
             raise MissingPrimitiveShader(f'{path}: No native shader for {kind}')
         return shader, True
 
-    def document(self, source, *, path='effect', direction=False):
+    def document(self, source, *, path='effect', direction=False, bone_map=None):
         target = self._document(source, path, direction, None)
+        if bone_map is not None:
+            remap_bones(target, bone_map)
         raw = target.build_validated()
         audit_sunbreak(raw)
         return EfxFile.from_bytes(raw, version=TARGET_VERSION)
+
+    def _native_layer(self, entry, path):
+        """Keep an emitter and its timing when only the Wilds renderer is unavailable."""
+        attrs = {a.name: a for a in entry.attributes}
+        if 'EffectShader' not in attrs or 'RgbCommon' not in attrs:
+            return []
+        rgb = attrs['RgbCommon'].body
+        distortion = 'Distortion' in attrs
+
+        def strip_rgb():
+            for name in ('RgbCommonExpression', 'RgbCommonClip'):
+                if name in attrs:
+                    self.issue(path, name, 'Native single-color renderer uses static tints',
+                               source_fields=record_data(attrs[name].body))
+                    entry.attributes.remove(attrs[name])
+            entry.attributes.remove(attrs['RgbCommon'])
+
+        if 'TypeLightningExpensive' in attrs and distortion in self.lightning:
+            self.issue(path, 'TypeLightningExpensive',
+                       'Using native unbound Lightning3D geometry with source red and green tints',
+                       source_fields=record_data(attrs['TypeLightningExpensive'].body),
+                       source_rgb=record_data(rgb))
+            shader, bolt = deepcopy(self.lightning[distortion])
+            bolt['color0'], bolt['color1'] = rgb['RedChColor'], rgb['GreenChColor']
+            strip_rgb()
+            removed = {'TypeLightningExpensive', 'EffectShader'}
+            entry.attributes = [a for a in entry.attributes if a.name not in removed]
+            return [EfxAttribute(self.schema['AttributeTypes'][kind]['TypeID'], kind,
+                                 attrs[original].unique_id, body)
+                    for kind, original, body in [('EffectShader', 'EffectShader', shader),
+                                                 ('TypeLightning3D', 'TypeLightningExpensive', bolt)]]
+        for kind in ('TypePolygonTrail', 'TypePolygon'):
+            if kind not in attrs or (kind, False, distortion) not in self.family_shaders:
+                continue
+            try:
+                self.target_shader(entry, path)
+            except MissingPrimitiveShader:
+                self.issue(path, kind, 'Using native single-color shader; split RGB rendering unavailable',
+                           source_rgb=record_data(rgb))
+                body = attrs[kind].body
+                if not body['Color'] >> 24:
+                    body['Color'] = rgb['RedChColor']
+                strip_rgb()
+        return []
 
     def _cpu_ribbon(self, entry, path, shader_uid):
         attrs = {a.name: a for a in entry.attributes}
@@ -294,11 +419,19 @@ class Converter:
             raw = write_record(old)
             geometry['SizeScalar'] = struct.unpack_from('<2f', raw, 0x20)
             geometry['Width'] = struct.unpack_from('<2f', raw, 0x28)
+            for key, src in (('Color', 'color1'), ('ColorRange', 'color2'), ('ColorRate', 'ukn5'),
+                             ('AlphaRate', 'ukn8'), ('TextureRepeatNum', 'ukn16'),
+                             ('HeadColor', 'ukn22'), ('ColorPlace1', 'ukn23'), ('ColorPlace2', 'ukn24'),
+                             ('ColorPlace1Ratio', 'ukn25'), ('ColorPlace2Ratio', 'ukn26'),
+                             ('HeadScale', 'ukn27'), ('ScalePlace1', 'ukn28'), ('ScalePlace2', 'ukn29'),
+                             ('ScalePlace1Ratio', 'ukn30'), ('ScalePlace2Ratio', 'ukn31'),
+                             ('FadeByTwistMin', 'ukn32'), ('FadeByTwistMax', 'ukn33')):
+                geometry[key] = old[src]
         if 'RgbCommon' in attrs:
             color = attrs['RgbCommon'].body
-            for key, src in (('Color', 'GreenChColor'), ('ColorRange', 'GreenChColorRange'),
-                             ('ColorRate', 'GreenChIntensity')):
-                geometry[key] = color[src]
+            channel = 'GreenCh' if color['GreenChColor'] >> 24 else 'RedCh'
+            for key, src in (('Color', 'Color'), ('ColorRange', 'ColorRange'), ('ColorRate', 'Intensity')):
+                geometry[key] = color[channel + src]
         if 'EffectShader' in attrs:
             shader_uid = attrs['EffectShader'].unique_id
         # GPU bits address different channels on a CPU ribbon. Never forward
@@ -339,12 +472,15 @@ class Converter:
                 entry = deepcopy(original)
                 names = {a.name for a in entry.attributes}
                 if 'TypeGpuPolygon' in names and 'EffectShader' not in names and 'TypeGpuPolygon' not in self.attributes:
-                    self.issue(f'{path}/{category}/{i}', 'TypeGpuPolygon',
-                               'Emitter excluded: no Rise GPU polygon template or CPU polygon shader binding')
-                    output.append(EfxEntry(entry.index, entry.name, entry.assignment, entry.name_hash, [], entry.original_name))
+                    output.append(self._excluded(source, category, i, path, 'TypeGpuPolygon',
+                                  'Emitter excluded: no Rise GPU polygon template or CPU polygon shader binding'))
                     continue
-                attributes = []
-                if names.intersection({'TypeRibbonParticle', 'TypeGpuRibbonFollow', 'TypeGpuRibbonLengthExpression'}):
+                attributes = self._native_layer(entry, f'{path}/{category}/{i}')
+                names = {a.name for a in entry.attributes}
+                cpu_follow = ('TypeGpuRibbonFollow' in names and
+                              ('TypeGpuRibbonFollow' not in self.attributes or
+                               names.intersection({'TypeGpuRibbonFollowExpression', 'TypeGpuRibbonFollowClip', 'EffectShader'})))
+                if cpu_follow or names.intersection({'TypeRibbonParticle', 'TypeGpuRibbonLengthExpression'}):
                     attributes = self._cpu_ribbon(entry, f'{path}/{category}/{i}', next_uid)
                     next_uid += 1
                     names = {a.name for a in entry.attributes}
@@ -357,16 +493,14 @@ class Converter:
                                if a.name in ('TypeMesh', 'TypeGpuMesh', 'TypeBillboard3DMaterial')
                                or (a.name.startswith('Type') and a.name not in self.schema['AttributeTypes'])]
                 if unsupported:
-                    self.issue(f'{path}/{category}/{i}', 'unsupported render emitter',
-                               f'Excluded {entry.name} from groups: {", ".join(unsupported)}')
-                    output.append(EfxEntry(entry.index, entry.name, entry.assignment, entry.name_hash, [], entry.original_name))
+                    output.append(self._excluded(source, category, i, path, 'unsupported render emitter',
+                                  f'Excluded {entry.name} from groups: {", ".join(unsupported)}'))
                     continue
                 if 'EffectShader' in names:
                     try:
                         self.target_shader(entry, path)
                     except MissingPrimitiveShader as error:
-                        self.issue(f'{path}/{category}/{i}', 'unsupported shader emitter', str(error))
-                        output.append(EfxEntry(entry.index, entry.name, entry.assignment, entry.name_hash, [], entry.original_name))
+                        output.append(self._excluded(source, category, i, path, 'unsupported shader emitter', str(error)))
                         continue
                 for attr in entry.attributes:
                     converted = self.attribute(attr, entry, f'{path}/{category}/{i}/{attr.name}', target.effective_bones)

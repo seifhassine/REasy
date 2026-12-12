@@ -8,8 +8,8 @@ import tempfile
 from types import SimpleNamespace
 import unittest
 
-from file_handlers.efx.ascendance_assets import convert_tex, convert_uvs
-from file_handlers.efx.ascendance_conversion import Converter
+from file_handlers.efx.ascendance_assets import EffectPaths, convert_tex, convert_uvs
+from file_handlers.efx.ascendance_conversion import Converter, remap_bones
 from file_handlers.efx.ascendance_mesh import validate_rise_buffers
 from file_handlers.efx.efx_file import EfxFile
 from file_handlers.efx.sunbreak_validation import audit_sunbreak, payload_size
@@ -40,6 +40,87 @@ def ribbon(capacity, interval):
 
 
 class SunbreakWireTests(unittest.TestCase):
+    def test_obt_ribbons_use_source_ranges_and_divisions(self):
+        for tag, size, flag, count_key, range_key in (
+                (34, 164, 0x442, 'ShapeDivision', 'Length'),
+                (33, 140, 0x95, 'Unkn', 'StretchDistance')):
+            with self.subTest(tag=tag):
+                payload = bytearray(size)
+                struct.pack_into('<4fI3fI2f', payload, 32, .5, .1, .25, .125, 6, .375, 1., -1., flag, 2.5, .75)
+                if tag == 34:
+                    struct.pack_into('<2f', payload, 76, .3, .5)
+                    struct.pack_into('<6f', payload, 92, -1., .125, 0., 0., 0., 0.)
+                raw = effect((tag, payload), beta=True)
+                source = EfxFile.from_bytes(raw, version=6227468)
+                with self.assertRaisesRegex(ValueError, 'OBT geometry'):
+                    Converter([]).document(source)
+                result = Converter([], allow_approximations=True).document(source)
+                body = result.entries[0].attributes[0].body
+                self.assertEqual(body[count_key], 6)
+                self.assertEqual(body[range_key], (2.5, .75))
+                self.assertEqual(body['TextureRepeatNum'], .375)
+                self.assertEqual(body['Width'], (.25, .125))
+                if tag == 34:
+                    self.assertEqual(body['LengthFlags'], 0x42)
+                    self.assertEqual(body['DirectionX'], (-1., .125))
+                    self.assertAlmostEqual(body['BasingPoint'][0], .3)
+                else:
+                    self.assertEqual(body['FollowFlags'], 0x15)
+                self.assertEqual(source.build_validated(), raw)
+                struct.pack_into('<f', payload, 68, float('inf'))
+                bad = EfxFile.from_bytes(effect((tag, payload), beta=True), version=6227468)
+                with self.assertRaisesRegex(ValueError, 'Invalid Ascendance ribbon geometry'):
+                    Converter([], allow_approximations=True).document(bad)
+
+    def test_rgb_lifecycle_preserves_unaligned_second_channel(self):
+        life = struct.pack('<B6iBiB6iBi', 1, 2, 1, 40, 2, 20, 3, 0, 1, 1, 0, 0, 15, 8, 11, 5, 1, 0)
+        beta = struct.pack('<III3fII3f', 4, 0xff001122, 0xffffffff, 3., 2., .5,
+                           0xff773311, 0xffffffff, 1., 2., .875) + life
+        source = EfxFile.from_bytes(effect((242, beta), beta=True), version=6227468)
+        result = Converter([], allow_approximations=True).document(source)
+        expected = struct.pack('<I3fI3f', 0xff001122, 3., 2., .5, 0xff773311, 1., 2., .875) + life
+        self.assertEqual(result.write(), effect((208, expected)))
+
+    def test_gpu_follow_keeps_capacity_and_segments(self):
+        beta = struct.pack('<III4f4I4f', 0, 0xffffffff, 0xff000000, 4., 1., 0., 0.,
+                           0, 64, 2, 3, .25, .125, .75, .5)
+        source = EfxFile.from_bytes(effect((262, beta), beta=True), version=6227468)
+        native = EfxFile.from_bytes(effect((225, struct.pack('<5I', 4, 1, 32, 1, 2) + bytes(40))), version=2818730)
+        result = Converter([native], allow_approximations=True).document(source)
+        self.assertEqual(result.write(), effect((225, struct.pack('<5I', 4, 1, 64, 2, 3) + beta[4:28] + beta[44:])))
+
+    def test_trail_keeps_its_geometry_with_single_color_shader(self):
+        path = b'vfx/effect_shader/PolygonStrip.vsdf\0'
+        native = effect((2, struct.pack('<4I', 13, 7, 0, len(path)) + path), (66, bytes(84)))
+        trail = bytearray(88)
+        struct.pack_into('<3f', trail, 40, .875, .125, 3.75)
+        rgb = bytearray(104)
+        struct.pack_into('<I', rgb, 24, 0xffccbbaa)
+        raw = effect((3, bytes(108)), (73, trail), (242, rgb), beta=True)
+        donor = EfxFile.from_bytes(native, version=2818730)
+        source = EfxFile.from_bytes(raw, version=6227468)
+        converter = Converter([donor], allow_approximations=True)
+        doc = converter.document(source)
+        layer = {a.name: a.body for a in doc.entries[0].attributes}
+        self.assertEqual(set(layer), {'EffectShader', 'TypePolygonTrail'})
+        self.assertEqual(layer['TypePolygonTrail']['Length'], (.875, .125))
+        self.assertEqual(layer['TypePolygonTrail']['StretchDistance'], 3.75)
+        self.assertEqual(layer['TypePolygonTrail']['Color'], 0xffccbbaa)
+        self.assertEqual(source.write(), raw)
+        self.assertTrue(any('single-color' in x['handling'] for x in converter.issues))
+
+    def test_report_keeps_source_parameters_for_excluded_layers(self):
+        raw = effect((3, bytes(108)), (73, bytes(88)), beta=True)
+        source = EfxFile.from_bytes(raw, version=6227468)
+        converter = Converter([], allow_approximations=True)
+        with self.assertRaisesRegex(ValueError, 'No convertible entries'):
+            converter.document(source)
+        row = converter.issues[-1]
+        self.assertEqual(row['entry'], 'flare')
+        self.assertEqual(row['source_attributes'][1]['type'], 'TypePolygonTrail')
+        self.assertIn('StretchDistance', row['source_attributes'][1]['fields'])
+        json.dumps(row)
+
     def test_depth_union_and_target_layout(self):
         for mode, values in enumerate(((.5, 2**-.5, 0), (1, 2, 3), (1, 2, 0))):
             source = EfxFile.from_bytes(depth(mode), version=6227468)
@@ -150,6 +231,22 @@ class ConversionCliTests(unittest.TestCase):
             self.assertEqual(donor.read_bytes(), ribbon(30, 10))
             self.assertEqual(self.run_cli('convert-sunbreak', src, '-o', src.with_suffix('.99'))[0], 2)
 
+    def test_effect_uvar_v3_keeps_bytes_and_rejects_wrong_version(self):
+        from file_handlers.uvar.uvar_file import UVarFile
+        group = UVarFile()
+        group.header.version = 3
+        group.header.name = 'VFX_group'
+        raw = group.write()
+        with tempfile.TemporaryDirectory() as directory:
+            src, dst = (Path(directory) / (name + '.uvar.3') for name in ('wilds', 'rise'))
+            src.write_bytes(raw)
+            args = ('convert-sunbreak', src, '-o', dst)
+            self.assertEqual(self.run_cli(*args)[0], 0)
+            self.assertEqual(dst.read_bytes(), raw)
+            src.write_bytes(struct.pack('<I', 2) + raw[4:])
+            self.assertEqual(self.run_cli(*args)[0], 2)
+            self.assertEqual(dst.read_bytes(), raw)
+
     def test_linked_audit_rejects_missing_and_truncated_texture(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
@@ -180,6 +277,41 @@ class ConversionCliTests(unittest.TestCase):
 
 
 class EffectAssetTests(unittest.TestCase):
+    def test_joint_exception_changes_only_binding_and_bone_table(self):
+        from tests.test_efx import golden
+        for target in ('R_Wrist_00', None):
+            doc = EfxFile.from_bytes(golden(), version=2818730)
+            original = doc.bones[0].name
+            pos = doc.entries[0].attributes[1].body['LocalPosition']
+            remap_bones(doc, {original: target})
+            check = EfxFile.from_bytes(doc.build_validated(), version=2818730)
+            self.assertEqual(check.entries[0].attributes[-1].body['BoneName'], target or '')
+            self.assertEqual([b.name for b in check.bones], [target] if target else [])
+            self.assertEqual(check.entries[0].attributes[1].body['LocalPosition'], pos)
+        with self.assertRaisesRegex(ValueError, 'No source joints'):
+            remap_bones(doc, {'typo': 'Base'})
+
+    def test_rebase_atlas_and_effect_paths_together(self):
+        paths = EffectPaths('vfx/custom')
+        atlas = UvsFile()
+        atlas.version = 8
+        atlas.textures = [UvsTexture(path='Art/VFX/T.tex', normal_path='@Art/VFX/N.tex',
+                                    alpha_path='native/alpha.tex')]
+        atlas.sequences = [UvsSequence(patterns=[UvsPattern()])]
+        out = UvsFile()
+        out.read(convert_uvs(atlas.write(), paths), 7)
+        self.assertEqual(out.textures[0].path, 'vfx/custom/t.tex')
+        self.assertEqual(out.textures[0].normal_path, 'vfx/custom/n.tex')
+        self.assertEqual(out.textures[0].alpha_path, 'native/alpha.tex')
+        uv = 'Art/VFX/T.uvs\0'
+        body = struct.pack('<4i2fII', 0, 1, 0, 1, 1, 1, 0, len(uv)) + uv.encode('utf-16le')
+        doc = EfxFile.from_bytes(effect((88, body)), version=2818730)
+        paths.rebase(doc)
+        reopened = EfxFile.from_bytes(doc.build_validated(), version=2818730)
+        self.assertEqual(reopened.entries[0].attributes[0].body['UVSPath'], 'vfx/custom/t.uvs')
+        with self.assertRaises(ValueError):
+            paths('Art/VFX/../escape.tex')
+
     def test_index_allocation_cannot_be_inferred_from_draws(self):
         # The failing airwave file had all draw data but a zero GPU allocation.
         header = SimpleNamespace(format_version=MeshMainVersion.RE_RT, mesh_offset=128)

@@ -98,6 +98,9 @@ def build_parser():
             rsz.configure_query(sub)
             sub.set_defaults(inspect=rsz.query)
             if domain == 'pfb':
+                from .formats.pfb import import_wilds
+                sub = mutation_parser(commands, 'import-wilds', 'Import one Ascendance EPV element into a Rise provider')
+                import_wilds.configure(sub)
                 sub = read_parser(commands, 'elements', 'List effect elements with IDs and array positions')
                 sub.add_argument('--id', type=integer, dest='element_id', help='match the base ID field')
                 sub.add_argument('--root', type=integer, help='EPV container instance; IDs may repeat across containers')

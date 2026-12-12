@@ -30,14 +30,16 @@ def register_edits(commands):
     parser.add_argument('--game-dir', type=Path, help='also verify UVS, TEX, mesh and MDF links in Rise')
     parser.set_defaults(inspect=audit_sunbreak)
     parser = mutation_parser(commands, 'convert-sunbreak',
-                             'Convert one Ascendance EFX, TEX, UVS or static VFX MESH to Rise. '
-                             'External resources keep their paths and must be converted separately.')
+                             'Convert one Ascendance EFX, TEX, UVS, UVAR or static VFX MESH to Rise. '
+                             'Convert linked resources separately.')
     parser.add_argument('--template', action='append', type=Path, default=[],
                         help='native Rise EFX (repeat for more renderers), or one compatible Rise MESH')
     parser.add_argument('--allow-approximations', action='store_true',
                         help='allow reported EFX substitutions and omissions, retaining all binary checks')
     parser.add_argument('--rotate-y-180', action='store_true',
                         help='apply hit direction correction to Transform3D and EmitterShape3D')
+    parser.add_argument('--vfx-root', help='remap Art/VFX links in EFX and UVS to this relative Rise directory')
+    parser.add_argument('--bone-map', type=json.loads, help='JSON joint map, use null to detach a binding')
     parser.set_defaults(run=convert_sunbreak, extra_inputs=lambda args: args.template)
     channel_commands = ('curve-set', 'curve-delete', 'expression-set', 'expression-delete')
     for command in ('set', 'insert', 'copy', 'delete', 'move', 'replace', 'parameter-value', 'material-value', 'import', 'preset-export', 'preset-import', 'apply', 'new', *channel_commands):
@@ -110,31 +112,37 @@ def audit_sunbreak(args):
 
 
 def convert_sunbreak(args):
-    from file_handlers.efx.ascendance_assets import convert_tex, convert_uvs
+    from file_handlers.efx.ascendance_assets import EffectPaths, convert_tex, convert_uvs, preserve_uvar
     from file_handlers.efx.ascendance_conversion import Converter
     from file_handlers.efx.sunbreak_validation import audit_sunbreak as audit
     formats = {'.efx.6227468': '.efx.2818730', '.tex.241106027': '.tex.28',
-               '.uvs.8': '.uvs.7', '.mesh.241111606': '.mesh.2109148288'}
+               '.uvs.8': '.uvs.7', '.mesh.241111606': '.mesh.2109148288', '.uvar.3': '.uvar.3'}
     suffix = next((v for k, v in formats.items() if args.source.name.lower().endswith(k)), None)
     if suffix is None:
         raise ValueError('Unsupported Ascendance effect asset or source version')
     if not args.output.name.lower().endswith(suffix):
         raise ValueError(f'Output filename must end with {suffix}')
     raw = args.source.read_bytes()
+    paths = EffectPaths(args.vfx_root)
+    if paths.root and suffix not in ('.efx.2818730', '.uvs.7'):
+        raise ValueError('--vfx-root applies only to EFX and UVS')
     if suffix == '.efx.2818730':
         source = EfxFile.from_bytes(raw, version=6227468)
         if source.build_validated() != raw:
             raise ValueError('Ascendance EFX changed on round trip')
         converter = Converter([load_editable(p) for p in args.template],
                               allow_approximations=args.allow_approximations)
-        result = converter.document(source, direction=args.rotate_y_180).build_validated()
+        document = converter.document(source, direction=args.rotate_y_180, bone_map=args.bone_map)
+        paths.rebase(document)
+        result = document.build_validated()
         if converter.issues and not getattr(args, 'json', False):
             import sys
             print(f'EFX approximations: {converter.summary()}. Use --json for affected paths.', file=sys.stderr)
-        return EditResult(result, {**audit(result), 'issues': converter.issues,
-                                   'rotate_y_180': args.rotate_y_180, 'external_assets_verified': False})
-    if args.rotate_y_180 or args.allow_approximations:
-        raise ValueError('Direction and approximation options apply only to EFX')
+        return EditResult(result, {**audit(result), 'issues': converter.issues, 'links': paths.links,
+                                   'bone_map': args.bone_map, 'rotate_y_180': args.rotate_y_180,
+                                   'external_assets_verified': False})
+    if args.rotate_y_180 or args.allow_approximations or args.bone_map is not None:
+        raise ValueError('Joint, direction and approximation options apply only to EFX')
     if suffix == '.mesh.2109148288':
         from file_handlers.efx.ascendance_mesh import build_rise_static_mesh
         if len(args.template) != 1 or not args.template[0].name.lower().endswith(suffix):
@@ -142,9 +150,14 @@ def convert_sunbreak(args):
         result = build_rise_static_mesh(raw, args.template[0].read_bytes())
     else:
         if args.template:
-            raise ValueError('UVS and TEX conversion do not use templates')
-        result = convert_uvs(raw) if suffix == '.uvs.7' else convert_tex(raw)
-    return EditResult(result, {'target': suffix})
+            raise ValueError('UVS, UVAR and TEX conversion do not use templates')
+        if suffix == '.uvs.7':
+            result = convert_uvs(raw, paths)
+        elif suffix == '.uvar.3':
+            result = preserve_uvar(raw)
+        else:
+            result = convert_tex(raw)
+    return EditResult(result, {'target': suffix, 'links': paths.links})
 
 
 def plan_inputs(args):
