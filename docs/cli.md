@@ -220,10 +220,17 @@ material authoring and gameplay bindings require separate work.
 The converter reads the beta division count, texture repeat, length or stretch
 range and direction from ribbon records. RGB channel timings retain separate
 appear, keep and vanish ranges. A native GPU follow template can keep the GPU
-particle and segment counts. With approximations enabled, a compatible native
-shader can retain single-color polygon trails or substitute unbound Lightning3D
-for Wilds lightning. Excluded emitters include their original attributes and
-group names in the issue report. A successful audit does not imply visual parity.
+particle and segment counts.
+
+Template order has no priority. The converter matches the primitive, split RGB
+and distortion roles, then prefers a matching shader CRC and the closest native
+feature set. Provide templates with the same inputs as the source, especially
+for distortion, texture units and color grading. With approximations enabled,
+a compatible single-color shader can retain a billboard, ribbon, polygon or
+trail when the split RGB shader is unavailable. Check the selected shader,
+tint and original channel settings in `details.issues`. Excluded emitters keep
+their original attributes and group names in the report. A successful audit
+does not imply visual parity.
 
 ### Importing effect provider elements
 
@@ -237,13 +244,16 @@ names, external parameters and LOD children into the Rise registry. Review
 
 ```powershell
 $obt = 'resources/data/dumps/rszmhwilds_obt.json'
-& $py -m tools rsz effects beta/epvr_it09.pfb.18 --registry $obt --json
-& $py -m tools pfb import-wilds rise/provider.pfb.17 --donor beta/epvr_it09.pfb.18 --donor-registry $obt --instance 666 --new-id 4900 --joint L_Weapon_00 --child -1 --parent-degree 0 --vfx-root vfx/custom --allow-approximations --dry-run -o output/provider.pfb.17 --json
+& $py -m tools rsz effects beta/provider.pfb.18 --registry $obt --json
+& $py -m tools pfb elements rise/provider.pfb.17 --json
+& $py -m tools pfb import-wilds rise/provider.pfb.17 --donor beta/provider.pfb.18 --donor-registry $obt --instance $sourceInstance --new-id $unusedId --vfx-root vfx/custom --allow-approximations --dry-run -o output/provider.pfb.17 --json
 ```
 
-Attachment options are independent of offset, rotation, scale and timing.
+Set `$sourceInstance` to the donor instance you selected and `$unusedId` to
+an ID available in the target provider. Override `--joint`, `--child` and
+`--parent-degree` independently of offset, rotation, scale and timing.
 Omit them to retain the original values. For joints inside an EFX, pass
-`--bone-map '{"Blade":"_j003","Base":null}'` to `efx convert-sunbreak`.
+`--bone-map '{"SourceJoint":"TargetJoint","ExtraJoint":null}'` to `efx convert-sunbreak`.
 A null target detaches that binding. Names are case-sensitive.
 
 Use the same `--vfx-root` on PFB, EFX and UVS conversions to remap

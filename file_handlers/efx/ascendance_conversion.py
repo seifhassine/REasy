@@ -1,6 +1,8 @@
 """Ascendance EFX 6227468 to Sunbreak 2818730, using audited native templates."""
 from collections import Counter
 from copy import deepcopy
+from dataclasses import dataclass
+from hashlib import sha256
 import math
 import struct
 
@@ -27,7 +29,12 @@ def shader_signature(shader):
     return shader['shaderCRCHash0'], shader['shaderCRCHash1'], shader['shaderPath']
 
 
-RIBBONS = ('TypeRibbonLength', 'TypeRibbonFollow')
+RENDER_FEATURES = frozenset({
+    'AlphaCorrection', 'ColorGrading', 'TextureFilter', 'ProceduralDistortion',
+    'TextureUnit', 'TexelChannelOperator', 'UVSequence', 'UVScroll', 'UVSequenceModifier',
+})
+REQUIRED_INPUTS = frozenset({'TextureUnit', 'ProceduralDistortion', 'TexelChannelOperator'})
+SINGLE_TINT = ('TypeBillboard3D', 'TypeRibbonLength', 'TypeRibbonFollow', 'TypePolygonTrail', 'TypePolygon')
 
 
 def has_misaligned_geometry(kind, body):
@@ -35,18 +42,51 @@ def has_misaligned_geometry(kind, body):
     return bool(flag and flag in body.fields and body[flag] == 0xbf800000)
 
 
-def native_ribbon_geometry(documents):
-    examples = {}
-    for document in documents:
-        for entry in document.entries:
-            shader = next((a.body for a in entry.attributes if a.name == 'EffectShader'), None)
-            if shader is None:
+@dataclass(frozen=True)
+class ShaderExample:
+    shader: EfxRecord
+    geometry: EfxRecord
+    features: frozenset
+    unbound_lightning: bool
+
+
+class NativeShaders:
+    """Match only observed primitive/shader pairs with compatible inputs."""
+    def __init__(self):
+        self.families = {}
+
+    def add(self, entry):
+        attrs = {a.name: a.body for a in entry.attributes}
+        shader = attrs.get('EffectShader')
+        if shader is None:
+            return
+        features = RENDER_FEATURES.intersection(attrs)
+        for kind, geometry in attrs.items():
+            if not kind.startswith('Type') or kind.endswith(('Expression', 'Clip')):
                 continue
-            for attr in entry.attributes:
-                if attr.name in RIBBONS and not has_misaligned_geometry(attr.name, attr.body):
-                    key = (attr.name, shader_signature(shader))
-                    examples.setdefault(key, (entry.name, attr.body))
-    return examples
+            if has_misaligned_geometry(kind, geometry):
+                continue
+            key = kind, 'RgbCommon' in attrs, 'Distortion' in attrs
+            unbound = (kind == 'TypeLightning3D' and not geometry['boneName'] and
+                       not {'TypeLightning3DExpression', 'ColorGrading', 'ProceduralDistortion'}.intersection(attrs))
+            example = ShaderExample(shader, geometry, features, unbound)
+            self.families.setdefault(key, []).append(example)
+
+    def match(self, kind, attrs, *, crc=None, single=False, lightning=False):
+        key = kind, not single and 'RgbCommon' in attrs, 'Distortion' in attrs
+        wanted = RENDER_FEATURES.intersection(attrs)
+
+        def rank(example):
+            shader = example.shader
+            extra = example.features - wanted
+            return (shader['shaderCRCHash0'] != crc,
+                    len(extra), len(wanted - example.features),
+                    shader['shaderPath'].casefold(), shader_signature(shader))
+
+        candidates = (e for e in self.families.get(key, ())
+                      if (not lightning or e.unbound_lightning)
+                      and not ((e.features - wanted) & REQUIRED_INPUTS))
+        return min(candidates, key=rank, default=None)
 
 
 def ascendance_ribbon(kind, source, path):
@@ -148,36 +188,23 @@ class Converter:
         self.issues = []
         self.records = {}
         self.attributes = {}
-        self.shaders = {}
-        self.ribbon_shaders = {}
-        self.family_shaders = {}
-        self.lightning = {}
-        native_documents = tuple(native_documents)
+        self.shaders = NativeShaders()
+        # Also stabilize control words and target-only field defaults in case
+        # more than one native file supplies an otherwise equivalent example.
+        templates = {}
         for document in native_documents:
             if document.resource_version != TARGET_VERSION or document.version != TARGET_VERSION:
                 raise ConversionError('Native templates must be Sunbreak EFX')
-            audit_sunbreak(document.build_validated())
-        self.ribbon_examples = native_ribbon_geometry(native_documents)
-        for document in native_documents:
-            for entry in document.entries:
-                types = {a.name for a in entry.attributes}
-                shader = next((a.body for a in entry.attributes if a.name == 'EffectShader'), None)
-                if shader:
-                    if ('TypeLightning3D' in types and not types.intersection(
-                            {'RgbCommon', 'ColorGrading', 'ProceduralDistortion', 'TypeLightning3DExpression'})):
-                        bolt = next(a.body for a in entry.attributes if a.name == 'TypeLightning3D')
-                        if not bolt['boneName']:
-                            self.lightning.setdefault('Distortion' in types, (shader, bolt))
-                    for kind in types:
-                        if kind.startswith('Type') and not kind.endswith(('Expression', 'Clip')):
-                            self.shaders.setdefault((kind, shader['shaderCRCHash0']), shader)
-                            self.family_shaders.setdefault((kind, 'RgbCommon' in types, 'Distortion' in types), shader)
-                            if (kind in RIBBONS and shader['shaderPath'].lower() == 'vfx/effect_shader/ribbonac.vsdf'
-                                    and (kind, shader_signature(shader)) in self.ribbon_examples):
-                                self.ribbon_shaders.setdefault(kind, shader)
-                for attribute in entry.attributes:
-                    self.attributes.setdefault(attribute.name, attribute.body)
-                    self._collect(attribute.body)
+            raw = document.build_validated()
+            audit_sunbreak(raw)
+            templates[sha256(raw).digest()] = document
+        for digest in sorted(templates):
+            for _, doc, _ in scopes(templates[digest]):
+                for entry in (*doc.entries, *doc.actions):
+                    self.shaders.add(entry)
+                    for attribute in entry.attributes:
+                        self.attributes.setdefault(attribute.name, attribute.body)
+                        self._collect(attribute.body)
 
     def _collect(self, value):
         if isinstance(value, EfxRecord):
@@ -338,13 +365,11 @@ class Converter:
         types = {a.name for a in entry.attributes}
         kind = next((a.name for a in entry.attributes if a.name.startswith('Type') and
                      not a.name.endswith(('Expression', 'Clip'))), None)
-        shader = self.shaders.get((kind, source['unknShaderCRCHash0']))
-        if shader is not None:
-            return shader, False
-        shader = self.family_shaders.get((kind, 'RgbCommon' in types, 'Distortion' in types))
-        if shader is None:
+        crc = source['unknShaderCRCHash0']
+        example = self.shaders.match(kind, types, crc=crc)
+        if example is None:
             raise MissingPrimitiveShader(f'{path}: No native shader for {kind}')
-        return shader, True
+        return example.shader, example.shader['shaderCRCHash0'] != crc
 
     def document(self, source, *, path='effect', direction=False, bone_map=None):
         target = self._document(source, path, direction, None)
@@ -360,7 +385,6 @@ class Converter:
         if 'EffectShader' not in attrs or 'RgbCommon' not in attrs:
             return []
         rgb = attrs['RgbCommon'].body
-        distortion = 'Distortion' in attrs
 
         def strip_rgb():
             for name in ('RgbCommonExpression', 'RgbCommonClip'):
@@ -370,12 +394,15 @@ class Converter:
                     entry.attributes.remove(attrs[name])
             entry.attributes.remove(attrs['RgbCommon'])
 
-        if 'TypeLightningExpensive' in attrs and distortion in self.lightning:
+        if 'TypeLightningExpensive' in attrs:
+            example = self.shaders.match('TypeLightning3D', attrs, single=True, lightning=True)
+            if example is None:
+                return []
             self.issue(path, 'TypeLightningExpensive',
                        'Using native unbound Lightning3D geometry with source red and green tints',
                        source_fields=record_data(attrs['TypeLightningExpensive'].body),
-                       source_rgb=record_data(rgb))
-            shader, bolt = deepcopy(self.lightning[distortion])
+                       source_rgb=record_data(rgb), shader=example.shader['shaderPath'])
+            shader, bolt = deepcopy(example.shader), deepcopy(example.geometry)
             bolt['color0'], bolt['color1'] = rgb['RedChColor'], rgb['GreenChColor']
             strip_rgb()
             removed = {'TypeLightningExpensive', 'EffectShader'}
@@ -384,18 +411,28 @@ class Converter:
                                  attrs[original].unique_id, body)
                     for kind, original, body in [('EffectShader', 'EffectShader', shader),
                                                  ('TypeLightning3D', 'TypeLightningExpensive', bolt)]]
-        for kind in ('TypePolygonTrail', 'TypePolygon'):
-            if kind not in attrs or (kind, False, distortion) not in self.family_shaders:
-                continue
-            try:
-                self.target_shader(entry, path)
-            except MissingPrimitiveShader:
-                self.issue(path, kind, 'Using native single-color shader; split RGB rendering unavailable',
-                           source_rgb=record_data(rgb))
-                body = attrs[kind].body
-                if not body['Color'] >> 24:
-                    body['Color'] = rgb['RedChColor']
-                strip_rgb()
+        kind = next((k for k in SINGLE_TINT if k in attrs), None)
+        if kind is None or self.shaders.match(kind, attrs) is not None:
+            return []
+        crc = attrs['EffectShader'].body['unknShaderCRCHash0']
+        example = self.shaders.match(kind, attrs, single=True, crc=crc)
+        if example is None:
+            return []
+        body = attrs[kind].body
+        # Retain an authored primitive tint. A neutral or invisible primitive
+        # instead takes the visible mask's color in single-channel mode.
+        channel = 'GreenCh' if rgb['GreenChColor'] >> 24 else 'RedCh'
+        use_channel = (body['Color'] == 0xffffffff or not body['Color'] >> 24) and bool(rgb[channel + 'Color'] >> 24)
+        self.issue(path, kind, 'Using native single-color shader; split RGB rendering unavailable',
+                   source_rgb=record_data(rgb), shader=example.shader['shaderPath'],
+                   tint=channel if use_channel else 'primitive')
+        if use_channel:
+            body['Color'] = rgb[channel + 'Color']
+            if body['ColorRange'] == 0xffffffff:
+                body['ColorRange'] = rgb[channel + 'ColorRange']
+            if body['ColorRate'] == 1.0:
+                body['ColorRate'] = rgb[channel + 'Intensity']
+        strip_rgb()
         return []
 
     def _cpu_ribbon(self, entry, path, shader_uid):
@@ -403,14 +440,15 @@ class Converter:
         source_name = next(n for n in ('TypeRibbonParticle', 'TypeGpuRibbonFollow',
                                        'TypeGpuRibbonLength') if n in attrs)
         kind = 'TypeRibbonLength' if source_name == 'TypeGpuRibbonLength' else 'TypeRibbonFollow'
-        self.issue(path, source_name, f'Use {kind} with native RibbonAc controls and static tint')
-        shader = self.ribbon_shaders.get(kind)
-        if shader is None:
-            raise ConversionError(f'{path}: Need a native {kind} with RibbonAc.vsdf')
+        example = self.shaders.match(kind, attrs, single=True)
+        if example is None:
+            raise MissingPrimitiveShader(f'{path}: No compatible native shader for {kind}')
+        shader = example.shader
+        self.issue(path, source_name, f'Use {kind} with native controls and static tint',
+                   shader=shader['shaderPath'])
         original = attrs[source_name]
         old = original.body
-        _, donor = self.ribbon_examples[kind, shader_signature(shader)]
-        geometry = deepcopy(donor)
+        geometry = deepcopy(example.geometry)
         for key in ('Color', 'ColorRange', 'ColorRate', 'Intensity', 'EdgeBlendRange',
                     'SizeScalar', 'Width', 'Length', 'BasingPoint', 'DirectionX', 'DirectionY', 'DirectionZ'):
             if key in old.fields and key in geometry.fields:
@@ -447,6 +485,15 @@ class Converter:
                 EfxAttribute(self.schema['AttributeTypes'][kind]['TypeID'], kind, original.unique_id, geometry)]
 
     def _document(self, source, path, direction, parent_bones):
+        issues_start = len(self.issues)
+
+        def missing_layers(reason):
+            missing = {a['type'] for row in self.issues[issues_start:]
+                       for a in row.get('source_attributes', ())
+                       if a['type'].startswith('Type') and not a['type'].endswith(('Expression', 'Clip'))}
+            detail = f' (excluded primitives: {", ".join(sorted(missing))})' if missing else ''
+            return ConversionError(f'{path}: {reason}{detail}')
+
         if source.version != SOURCE_VERSION:
             raise ConversionError(f'Expected source EFX {SOURCE_VERSION}, got {source.version}')
         if source.resource_version != SOURCE_VERSION:
@@ -481,7 +528,11 @@ class Converter:
                               ('TypeGpuRibbonFollow' not in self.attributes or
                                names.intersection({'TypeGpuRibbonFollowExpression', 'TypeGpuRibbonFollowClip', 'EffectShader'})))
                 if cpu_follow or names.intersection({'TypeRibbonParticle', 'TypeGpuRibbonLengthExpression'}):
-                    attributes = self._cpu_ribbon(entry, f'{path}/{category}/{i}', next_uid)
+                    try:
+                        attributes = self._cpu_ribbon(entry, f'{path}/{category}/{i}', next_uid)
+                    except MissingPrimitiveShader as error:
+                        output.append(self._excluded(source, category, i, path, 'unsupported shader emitter', str(error)))
+                        continue
                     next_uid += 1
                     names = {a.name for a in entry.attributes}
                 if 'TypeGpuPolygon' in names and 'TypeGpuPolygon' not in self.attributes:
@@ -532,16 +583,16 @@ class Converter:
         for group in target.groups:
             group['indices'] = [i for i in group['indices'] if i not in excluded]
         if source.entries and not any(e.attributes for e in target.entries):
-            raise ConversionError(f'{path}: No convertible entries')
+            raise missing_layers('No convertible entries')
         def has_renderer(doc):
             return any(a.name.startswith('Type') and not a.name.startswith('TypeNoDraw')
                        and not a.name.endswith(('Expression', 'Clip')) for e in doc.entries for a in e.attributes)
 
         if has_renderer(source) and not has_renderer(target):
-            raise ConversionError(f'{path}: All rendering layers would be lost')
+            raise missing_layers('All rendering layers would be lost')
         for before, after in zip(source.groups, target.groups, strict=True):
             if before['indices'] and not after['indices']:
-                raise ConversionError(f'{path}: Empty converted group {before.name}')
+                raise missing_layers(f'Empty converted group {before.name}')
         return target
 
     def summary(self):

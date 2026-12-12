@@ -53,7 +53,7 @@ class EffectGraphTests(unittest.TestCase):
         group, ext, element = (source.parsed_elements[i] for i in (1, 2, 3))
         group['GroupNameLv0'].value = 'Group_0\0'
         group['Enable'].value = True
-        ext['v0'].value = 'BinRate\0'
+        ext['v0'].value = 'Intensity\0'
         ext['v1'] = ObjectData(2)  # a scalar DATA word classified as a possible reference
         ext['v2'] = RawBytesData(struct.pack('<f', .25), 4)
         ext['v3'] = RawBytesData(struct.pack('<f', 1.), 4)
@@ -63,27 +63,27 @@ class EffectGraphTests(unittest.TestCase):
         element['ExternParameters'].add_element(ObjectData(2))
         element['PlaySpeed'].value = .875
         element['Rotation'].z = 16.
-        element['JointName'].value = 'Blade\0'
-        element['RelationChildId'].value = 1090
+        element['JointName'].value = 'SourceJoint\0'
+        element['RelationChildId'].value = 27
         with self.assertRaisesRegex(ValueError, 'Unmapped EPV'):
             import_element(source, target, 3, 700)
         self.assertEqual(len(target.instance_infos), 2)
         row = import_element(source, target, 3, 700, remap=EffectPaths('vfx/import'),
-                             joint='_j003', child=90, allow_approximations=True)
+                             joint='TargetJoint', child=3, allow_approximations=True)
         self.assertEqual(find_root(target), len(target.instance_infos)-1)
         self.assertEqual(row['children'], 2)
-        self.assertEqual(row['attachment']['RelationChildId'], {'source': 1090, 'target': 90})
+        self.assertEqual(row['attachment']['RelationChildId'], {'source': 27, 'target': 3})
         out = target.parsed_elements[row['instance']]
         self.assertEqual(out['PlaySpeed'].value, .875)
         self.assertEqual(out['Rotation'].z, 16.)
-        self.assertEqual(out['JointName'].value, '_j003\0')
-        self.assertEqual(element['JointName'].value, 'Blade\0')
+        self.assertEqual(out['JointName'].value, 'TargetJoint\0')
+        self.assertEqual(element['JointName'].value, 'SourceJoint\0')
         self.assertIn('vfx/import/beam.efx', target._resource_str_map.values())
         first, second = out['GroupNameParameters'].values
         self.assertEqual(first.value, second.value)
         self.assertEqual(target.parsed_elements[first.value]['GroupNameLv0'].value, 'Group_0\0')
         params = target.parsed_elements[out['ExternParameters'].values[0].value]
-        self.assertEqual((params['Name'].value, params['Type'].value, params['Value'].value), ('BinRate\0', 2, .25))
+        self.assertEqual((params['Name'].value, params['Type'].value, params['Value'].value), ('Intensity\0', 2, .25))
         self.assertEqual((params['Color'].r, params['Color'].a), (8, 234))
         with self.assertRaisesRegex(ValueError, 'duplicate'):
             import_element(source, target, 3, 700, allow_approximations=True)

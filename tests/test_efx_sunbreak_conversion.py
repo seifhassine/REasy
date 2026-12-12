@@ -90,7 +90,7 @@ class SunbreakWireTests(unittest.TestCase):
         self.assertEqual(result.write(), effect((225, struct.pack('<5I', 4, 1, 64, 2, 3) + beta[4:28] + beta[44:])))
 
     def test_trail_keeps_its_geometry_with_single_color_shader(self):
-        path = b'vfx/effect_shader/PolygonStrip.vsdf\0'
+        path = 'vfx/effect_shader/PolygonStrip.vsdf\0'.encode('utf-16le')
         native = effect((2, struct.pack('<4I', 13, 7, 0, len(path)) + path), (66, bytes(84)))
         trail = bytearray(88)
         struct.pack_into('<3f', trail, 40, .875, .125, 3.75)
@@ -185,6 +185,84 @@ class SunbreakWireTests(unittest.TestCase):
             doc = EfxFile.from_bytes(raw, version=2818730)
             doc.entries[0].attributes[1].body['FollowFlags'] = 0xbf800000
             audit_sunbreak(doc.write())
+
+
+class ShaderSelectionTests(unittest.TestCase):
+    @staticmethod
+    def native(name, crc, *features, primitive=(21, bytes(76))):
+        path = ('vfx/effect_shader/' + name + '.vsdf\0').encode('utf-16le')
+        shader = struct.pack('<4I', crc, 15, 0, len(path)) + path
+        return EfxFile.from_bytes(effect((2, shader), primitive, *features), version=2818730)
+
+    @staticmethod
+    def source(*features, crc=5, primitive=None):
+        if primitive is None:
+            primitive = (25, struct.pack('<IIIf', 0, 0xffffffff, 0xffffffff, 1.) + bytes(60))
+        return EfxFile.from_bytes(effect((3, struct.pack('<I', crc) + bytes(104)), primitive,
+                                         *features, beta=True), version=6227468)
+
+    def convert(self, source, templates):
+        original = source.build_validated()
+        outputs = []
+        for order in (templates, reversed(templates)):
+            converter = Converter(order, allow_approximations=True)
+            result = converter.document(source)
+            outputs.append((result.build_validated(), converter.issues))
+        self.assertEqual(outputs[0], outputs[1])
+        self.assertEqual(source.build_validated(), original)
+        return {a.name: a.body for a in result.entries[0].attributes}, converter.issues
+
+    def test_prefer_matching_features_and_break_ties_deterministically(self):
+        source = self.source((107, bytes(16)))
+        plain = self.native('A', 1)
+        graded = self.native('B', 2, (99, bytes(16)), (101, bytes(24)))
+        first = self.native('C', 3, (99, bytes(16)))
+        second = self.native('D', 4, (99, bytes(16)))
+        attrs, _ = self.convert(source, [plain, second, graded, first])
+        self.assertEqual(attrs['EffectShader']['shaderCRCHash0'], 3)
+        attrs, _ = self.convert(self.source((107, bytes(16)), crc=4), [plain, first, second])
+        self.assertEqual(attrs['EffectShader']['shaderCRCHash0'], 4)
+
+    def test_crc_does_not_override_distortion_or_missing_texture_inputs(self):
+        source = self.source()
+        wrong = self.native('Distort', 5, (115, bytes(20)))
+        extra = self.native('Channels', 5, (105, bytes(68)))
+        attrs, _ = self.convert(source, [wrong, extra, self.native('Plain', 7)])
+        self.assertEqual(attrs['EffectShader']['shaderCRCHash0'], 7)
+        with self.assertRaisesRegex(ValueError, 'No convertible entries.*TypeBillboard3D'):
+            Converter([wrong, extra], allow_approximations=True).document(source)
+
+    def test_rgb_renderer_precedes_explicit_single_color_approximation(self):
+        rgb = bytearray(104)
+        struct.pack_into('<IIf', rgb, 4, 0xff2255ee, 0xff5577ff, 3.)
+        source = self.source((242, rgb))
+        split = self.native('Split', 8, (208, bytes(92)))
+        plain = self.native('Plain', 5)
+        attrs, _ = self.convert(source, [plain, split])
+        self.assertEqual(attrs['EffectShader']['shaderCRCHash0'], 8)
+        self.assertEqual(attrs['RgbCommon']['Color'], 0xff2255ee)
+        with self.assertRaisesRegex(ValueError, 'single-color shader'):
+            Converter([plain]).document(source)
+        attrs, issues = self.convert(source, [plain])
+        self.assertNotIn('RgbCommon', attrs)
+        body = attrs['TypeBillboard3D']
+        self.assertEqual((body['Color'], body['ColorRange'], body['ColorRate']),
+                         (0xff2255ee, 0xff5577ff, 3.))
+        self.assertEqual(issues[0]['tint'], 'GreenCh')
+        self.assertEqual(issues[0]['source_rgb']['GreenChIntensity'], 3.)
+
+    def test_cpu_ribbon_keeps_geometry_paired_with_shader_without_path_convention(self):
+        source = self.source(primitive=(38, bytes(136)))
+
+        def ribbon_shader(name, crc, flags):
+            geometry = bytearray(132)
+            struct.pack_into('<I', geometry, 52, flags)
+            return self.native(name, crc, primitive=(29, geometry))
+
+        attrs, issues = self.convert(source, [ribbon_shader('Alt', 4, 7), ribbon_shader('Other', 6, 8)])
+        self.assertEqual(attrs['EffectShader']['shaderCRCHash0'], 4)
+        self.assertEqual(attrs['TypeRibbonFollow']['FollowFlags'], 7)
+        self.assertTrue(issues[0]['shader'].endswith('Alt.vsdf'))
 
 
 class ConversionCliTests(unittest.TestCase):
@@ -313,7 +391,7 @@ class EffectAssetTests(unittest.TestCase):
             paths('Art/VFX/../escape.tex')
 
     def test_index_allocation_cannot_be_inferred_from_draws(self):
-        # The failing airwave file had all draw data but a zero GPU allocation.
+        # Complete draw data can coexist with a zero GPU allocation.
         header = SimpleNamespace(format_version=MeshMainVersion.RE_RT, mesh_offset=128)
         buffer = SimpleNamespace(vertex_buffer_size=89520, vertex_buffer_offset=256,
                                  index_buffer_offset=89776, has_32bit_indices=False,
